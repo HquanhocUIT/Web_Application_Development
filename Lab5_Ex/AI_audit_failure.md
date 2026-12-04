@@ -77,3 +77,12 @@ Chỉ bổ sung incident tiếp theo khi phát sinh lỗi thực tế. Với m�
 - **Cách khắc phục:** Chạy lại bằng `npm.cmd run lint` trong khi tạm nối `node_modules` backend tới dependency frontend có sẵn.
 - **Kết quả kiểm thử/xác minh:** Backend lint thành công; junction tạm được gỡ sau lệnh.
 - **Trạng thái:** Đã khắc phục.
+
+## Incident 009 — Vite API proxy không khớp với IPv4 test fixture
+
+- **Task:** Kiểm tra tích hợp frontend với API fixture trong vòng QA Ex1.
+- **Lỗi:** Chrome nhận trạng thái API unavailable; log Vite ghi `ECONNREFUSED ::1:3000`, trong khi fixture lắng nghe tại `127.0.0.1:3000`.
+- **Nguyên nhân:** Proxy dùng hostname `localhost` và Node phía proxy chọn loopback IPv6, còn fixture chỉ bind IPv4.
+- **Cách khắc phục:** Đổi đích proxy Vite thành `http://127.0.0.1:3000`.
+- **Kết quả kiểm thử/xác minh:** Chrome headless nhận dữ liệu fixture, hiển thị trạng thái `Live from MongoDB`, thông tin reel và nút endorse; test server fixture không phải MongoDB thật.
+- **Trạng thái:** Đã khắc phục.
