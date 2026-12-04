@@ -1,5 +1,6 @@
 import express from 'express'
 import mongoose from 'mongoose'
+import reelsRouter from './routes/reels.js'
 
 const app = express()
 
@@ -12,6 +13,8 @@ app.get('/api/health', (_request, response) => {
     database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
   })
 })
+
+app.use('/api/v2/reels', reelsRouter)
 
 app.use((_request, response) => {
   response.status(404).json({ error: 'Route not found' })

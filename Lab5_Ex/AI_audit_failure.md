@@ -68,3 +68,12 @@ Ghi nhận các lỗi do AI gây ra trong quá trình làm việc tại `Lab5_Ex
 ## Incident log
 
 Chỉ bổ sung incident tiếp theo khi phát sinh lỗi thực tế. Với mỗi mục, ghi task, lỗi quan sát được, nguyên nhân, cách khắc phục và kết quả kiểm thử hoặc xác minh thực tế.
+
+## Incident 008 — PowerShell chặn npm shim khi lint backend
+
+- **Task:** Lint backend sau khi thêm PATCH endorse endpoint.
+- **Lỗi:** Lệnh `npm run lint` không chạy; PowerShell chặn `D:\node\npm.ps1` theo execution policy.
+- **Nguyên nhân:** Lệnh gọi tên shim `npm` thay vì Windows command shim `npm.cmd`.
+- **Cách khắc phục:** Chạy lại bằng `npm.cmd run lint` trong khi tạm nối `node_modules` backend tới dependency frontend có sẵn.
+- **Kết quả kiểm thử/xác minh:** Backend lint thành công; junction tạm được gỡ sau lệnh.
+- **Trạng thái:** Đã khắc phục.
