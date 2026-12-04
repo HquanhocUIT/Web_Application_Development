@@ -113,3 +113,12 @@ Chỉ bổ sung incident tiếp theo khi phát sinh lỗi thực tế. Với m�
 - **Cách khắc phục:** Bổ sung `.lean()` vào mock, trả danh sách từ lời gọi đó.
 - **Kết quả kiểm thử/xác minh:** Backend test chạy lại đạt 11/11; lint backend cũng đạt bằng dependency ESLint có sẵn.
 - **Trạng thái:** Đã khắc phục.
+
+## Incident 013 — PowerShell cleanup không xóa được junction kiểm tra lint
+
+- **Task:** Chạy ESLint backend Ex2 bằng dependency có sẵn của Ex1.
+- **Lỗi:** `Remove-Item` báo `NullReferenceException` khi xóa junction `backend/node_modules` sau lint.
+- **Nguyên nhân:** PowerShell xử lý junction trong workspace này không ổn định; junction đã được xác minh trỏ tới `Ex1/frontend/node_modules`.
+- **Cách khắc phục:** Xóa đúng junction đã xác minh bằng `cmd.exe rmdir`, không đụng tới thư mục đích.
+- **Kết quả kiểm thử/xác minh:** ESLint backend chạy thành công; xác minh junction đã được dọn và không còn trong `Ex2/backend`.
+- **Trạng thái:** Đã khắc phục.
