@@ -11,7 +11,8 @@
     "start": "node src/server.js",
     "lint": "eslint .",
     "test": "node --test",
-    "migrate:endorsements": "node src/scripts/migrateEndorsements.js"
+    "migrate:endorsements": "node src/scripts/migrateEndorsements.js",
+    "seed": "node src/scripts/seedReels.js"
   },
   "dependencies": {
     "dotenv": "^16.4.7",

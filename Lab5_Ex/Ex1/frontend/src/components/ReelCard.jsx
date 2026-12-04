@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { observeReelPlayback } from './reelPlayback.js'
 
-function ReelCard({ reel, index, total, onEndorse }) {
+function ReelCard({ reel, index, total, onEndorse, isEndorsing = false }) {
   const containerRef = useRef(null)
   const videoRef = useRef(null)
   const [isPlaying, setIsPlaying] = useState(false)
@@ -108,9 +108,17 @@ function ReelCard({ reel, index, total, onEndorse }) {
             <span aria-hidden="true">{isPlaying ? 'Ⅱ' : '▶'}</span>
           </button>
           {onEndorse ? (
-            <button className="endorse-button" type="button" onClick={() => onEndorse(reel)}>
+            <button
+              className="endorse-button"
+              type="button"
+              onClick={() => onEndorse(reel)}
+              disabled={isEndorsing}
+              aria-label={isEndorsing
+                ? 'Saving appreciation'
+                : `Appreciate ${title}. ${endorsements.toLocaleString()} appreciations`}
+            >
               <span aria-hidden="true">✳</span>
-              <span>{endorsements.toLocaleString()} appreciations</span>
+              <span>{isEndorsing ? 'Saving…' : `${endorsements.toLocaleString()} appreciations`}</span>
             </button>
           ) : (
             <span className="endorsement-preview">

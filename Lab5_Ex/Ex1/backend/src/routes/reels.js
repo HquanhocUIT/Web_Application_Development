@@ -11,6 +11,15 @@ const isValidReelId = (id) => (
   && mongoose.Types.ObjectId.isValid(id)
 )
 
+router.get('/', async (_request, response, next) => {
+  try {
+    const reels = await Reel.find().sort({ createdAt: -1 }).lean()
+    return response.json(reels)
+  } catch (error) {
+    return next(error)
+  }
+})
+
 router.patch('/:id/endorse', createEndorseReelHandler({
   Reel,
   isValidId: isValidReelId,
