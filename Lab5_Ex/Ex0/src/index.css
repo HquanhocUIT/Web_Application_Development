@@ -1,4 +1,5 @@
 :root {
+  --accent-color: #67d8ff;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #f3f6fa;
   background: #101820;
@@ -11,6 +12,7 @@
 }
 
 :root[data-theme="light"] {
+  --accent-color: #006b80;
   color: #18232d;
   background: #f2f5f7;
 }
@@ -38,7 +40,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 3px solid #67d8ff;
+  outline: 3px solid var(--accent-color);
   outline-offset: 3px;
 }
 
@@ -47,14 +49,15 @@ textarea {
   align-content: center;
   min-height: 100vh;
   min-height: 100dvh;
-  width: min(100% - 2rem, 64rem);
+  width: calc(100% - 2rem);
+  max-width: 64rem;
   margin-inline: auto;
   padding-block: clamp(3rem, 10vh, 8rem);
 }
 
 .eyebrow {
   margin: 0 0 0.75rem;
-  color: #67d8ff;
+  color: var(--accent-color);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -63,11 +66,12 @@ textarea {
 
 h1 {
   margin: 0;
-  font-size: clamp(2.5rem, 9vw, 5.5rem);
+  font-size: clamp(2rem, 9vw, 5.5rem);
   line-height: 1;
 }
 
 .intro {
+  width: 100%;
   max-width: 42rem;
   margin-block: 1.25rem 0;
   color: #c5d0dc;
@@ -83,6 +87,11 @@ h1 {
   gap: 1.5rem;
 }
 
+.app-header > div {
+  min-width: 0;
+  width: 100%;
+}
+
 .theme-toggle,
 .tab-button {
   min-height: 44px;
@@ -96,7 +105,7 @@ h1 {
 
 :root[data-theme="light"] .theme-toggle,
 :root[data-theme="light"] .tab-button {
-  border-color: #b9c4cd;
+  border-color: #65727d;
   background: #fff;
 }
 
@@ -109,11 +118,12 @@ h1 {
 }
 
 .theme-toggle span:first-child {
-  color: #67d8ff;
+  color: var(--accent-color);
   font-size: 1.2rem;
 }
 
 .evidence-section {
+  container: evidence / inline-size;
   margin-block-start: clamp(3rem, 10vh, 6rem);
   border: 1px solid #2c3945;
   border-radius: 1.25rem;
@@ -128,7 +138,7 @@ h1 {
 
 .section-kicker {
   margin: 0 0 0.35rem;
-  color: #67d8ff;
+  color: var(--accent-color);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -157,10 +167,14 @@ h1 {
 }
 
 .tab-button.is-active {
-  border-color: #67d8ff;
+  border-color: var(--accent-color);
   color: #07141d;
-  background: #67d8ff;
+  background: var(--accent-color);
   font-weight: 700;
+}
+
+:root[data-theme="light"] .tab-button.is-active {
+  color: #fff;
 }
 
 .empty-state {
@@ -172,13 +186,17 @@ h1 {
 .load-samples-button,
 .pagination-button {
   min-height: 44px;
-  border: 1px solid #67d8ff;
+  border: 1px solid var(--accent-color);
   border-radius: 999px;
   padding-inline: 1rem;
   color: #07141d;
-  background: #67d8ff;
+  background: var(--accent-color);
   font-weight: 700;
   cursor: pointer;
+}
+
+:root[data-theme="light"] .load-samples-button {
+  color: #fff;
 }
 
 .load-samples-button {
@@ -187,8 +205,8 @@ h1 {
 
 .evidence-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: clamp(0.75rem, 1.5cqi, 1.25rem);
   margin-block-start: 1.5rem;
   padding: 0;
   list-style: none;
@@ -287,7 +305,7 @@ h1 {
   display: flex;
   justify-content: space-between;
   gap: 0.5rem;
-  color: #9cabb8;
+  color: #aebbc6;
   font-size: 0.75rem;
 }
 
@@ -298,7 +316,7 @@ h1 {
 }
 
 .saved-mark {
-  color: #67d8ff;
+  color: var(--accent-color);
 }
 
 .evidence-card h3 {
@@ -338,6 +356,10 @@ h1 {
   color: inherit;
 }
 
+:root[data-theme="light"] .pagination-button:not(:disabled) {
+  border-color: var(--accent-color);
+}
+
 .pagination-button:disabled {
   border-color: #53616d;
   color: #81909c;
@@ -356,7 +378,8 @@ h1 {
 :root[data-theme="light"] .empty-state,
 :root[data-theme="light"] .pagination-status,
 :root[data-theme="light"] .page-count,
-:root[data-theme="light"] .evidence-card p {
+:root[data-theme="light"] .evidence-card p,
+:root[data-theme="light"] .evidence-card__meta {
   color: #46535e;
 }
 
@@ -382,6 +405,39 @@ h1 {
 
   .pagination-controls {
     justify-content: space-between;
+  }
+}
+
+@container evidence (max-width: 37.5rem) {
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .evidence-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pagination {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .pagination-controls {
+    justify-content: space-between;
+  }
+}
+
+@container evidence (min-width: 37.5rem) and (max-width: 57.999rem) {
+  .evidence-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container evidence (min-width: 58rem) {
+  .evidence-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

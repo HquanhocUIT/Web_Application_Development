@@ -20,6 +20,24 @@ Ghi nhận các lỗi do AI gây ra trong quá trình làm việc tại `Lab5_Ex
 - **Kết quả kiểm thử/xác minh:** HTML trả HTTP 200 và biểu thức kiểm tra thẻ title trả `True`; `/src/main.jsx` trả HTTP 200 và có `createRoot`. Đây là lỗi của phép kiểm tra, không phải lỗi hiển thị đã xác nhận trong trình duyệt.
 - **Trạng thái:** Đã khắc phục.
 
+## Incident 003 — Nội dung tràn ngang ở viewport mobile
+
+- **Task:** Responsive design cho `Ex0`.
+- **Lỗi:** Ảnh chụp ở viewport 390px cho thấy phần mô tả trong header và panel nội dung bị cắt ở mép phải.
+- **Nguyên nhân:** Chiều rộng shell và nội dung trong header dạng flex chưa được giới hạn rõ ở màn hình hẹp; phần mô tả có thể giữ kích thước nội tại thay vì xuống dòng.
+- **Cách khắc phục:** Đặt shell bằng `width: calc(100% - 2rem)` cùng `max-width`, cho nội dung header và mô tả co theo chiều rộng khả dụng, đồng thời giảm cỡ chữ tối thiểu của tiêu đề.
+- **Kết quả kiểm thử/xác minh:** Headless Chrome ở viewport 390px báo document scroll width 375px, app width 343px, mô tả xuống 2 dòng, grid một cột và các nút cao 44px. Ở viewport 1440px, grid có ba cột. Không còn tràn ngang sau sửa.
+- **Trạng thái:** Đã khắc phục.
+
+## Incident 004 — QA profile Chrome bị khóa khi dọn dẹp
+
+- **Task:** Dọn môi trường sau kiểm tra responsive desktop/mobile.
+- **Lỗi:** Xóa profile Chrome tạm thất bại vì một tiến trình headless Chrome vẫn giữ file cache và lock.
+- **Nguyên nhân:** Kết thúc phiên lệnh chưa dừng tiến trình Chrome con được khởi chạy cho QA.
+- **Cách khắc phục:** Xác định PID của tiến trình QA từ log khởi chạy, dừng đúng PID đó, xác minh tiến trình đã thoát rồi xóa lại profile.
+- **Kết quả kiểm thử/xác minh:** Profile tạm cùng screenshot và script QA đã được xóa; không file dự án nào bị xóa nhầm.
+- **Trạng thái:** Đã khắc phục.
+
 ## Incident log
 
 Chỉ bổ sung incident tiếp theo khi phát sinh lỗi thực tế. Với mỗi mục, ghi task, lỗi quan sát được, nguyên nhân, cách khắc phục và kết quả kiểm thử hoặc xác minh thực tế.
