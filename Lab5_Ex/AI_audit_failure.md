@@ -104,3 +104,12 @@ Chỉ bổ sung incident tiếp theo khi phát sinh lỗi thực tế. Với m�
 - **Cách khắc phục:** Thêm `eslint-plugin-react` và cấu hình flat recommended rules.
 - **Kết quả kiểm thử/xác minh:** Cấu hình đã được cập nhật. Chưa chạy lại lint vì dependency install bị chặn/kẹt khi kết nối npm registry trong môi trường này.
 - **Trạng thái:** Đã sửa; lint cần xác minh sau khi cài dependency.
+
+## Incident 012 — Mock history chưa mô phỏng Mongoose `.lean()`
+
+- **Task:** Kiểm thử REST history handler Ex2.
+- **Lỗi:** Test history thất bại vì response body rỗng; mock query dừng ở `.limit()` trong khi controller tiếp tục gọi `.lean()`.
+- **Nguyên nhân:** Fixture do AI viết không phản ánh đủ chain của Mongoose query.
+- **Cách khắc phục:** Bổ sung `.lean()` vào mock, trả danh sách từ lời gọi đó.
+- **Kết quả kiểm thử/xác minh:** Backend test chạy lại đạt 11/11; lint backend cũng đạt bằng dependency ESLint có sẵn.
+- **Trạng thái:** Đã khắc phục.
