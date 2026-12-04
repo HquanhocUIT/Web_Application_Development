@@ -1,9 +1,4 @@
 import mongoose from 'mongoose'
+import { createDatabaseConnection } from './databaseConnection.js'
 
-export async function connectDatabase(uri) {
-  if (!uri) {
-    throw new Error('MONGODB_URI is required to start the API.')
-  }
-
-  await mongoose.connect(uri)
-}
+export const connectDatabase = createDatabaseConnection(mongoose)
