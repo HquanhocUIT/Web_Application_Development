@@ -47,6 +47,24 @@ Ghi nhận các lỗi do AI gây ra trong quá trình làm việc tại `Lab5_Ex
 - **Kết quả kiểm thử/xác minh:** `npm run lint`, `npm run test` (9/9) và `npm run build` đều thành công sau sửa; JSX dùng `<output aria-live="polite">` để công bố trang hiện tại.
 - **Trạng thái:** Đã khắc phục.
 
+## Incident 006 — Sai đường dẫn tương đối khi lấy lockfile frontend mẫu
+
+- **Task:** Thiết lập dependency frontend cho `Ex1` khi npm registry không truy cập được.
+- **Lỗi:** Lệnh PowerShell tìm `Ex0/package-lock.json` từ `Ex1/frontend` bằng đường dẫn thiếu một cấp thư mục; các lệnh tiếp theo không tìm thấy file lock.
+- **Nguyên nhân:** Tính sai vị trí tương đối từ thư mục frontend.
+- **Cách khắc phục:** Dùng đường dẫn `../../Ex0/package-lock.json`, đổi metadata tên package trong lockfile, rồi cài offline.
+- **Kết quả kiểm thử/xác minh:** `npm ci --offline` cài thành công 149 package; `npm run lint` và `npm run build` ở frontend đều đạt.
+- **Trạng thái:** Đã khắc phục.
+
+## Incident 007 — Lệnh dọn junction Node modules báo lỗi
+
+- **Task:** Dọn liên kết tạm tới dependency frontend sau khi lint backend.
+- **Lỗi:** `Remove-Item` báo `NullReferenceException` khi xóa junction `backend/node_modules`.
+- **Nguyên nhân:** PowerShell cmdlet không xử lý junction tạm này thành công trong phiên shell.
+- **Cách khắc phục:** Xác minh target junction, xóa chính junction bằng `fs.rmdirSync`, rồi kiểm tra lại target frontend vẫn còn nguyên.
+- **Kết quả kiểm thử/xác minh:** Junction backend đã được gỡ; `frontend/node_modules` vẫn tồn tại. Lint backend và `node --check` cho các file nguồn đều thành công trước bước dọn dẹp.
+- **Trạng thái:** Đã khắc phục.
+
 ## Incident log
 
 Chỉ bổ sung incident tiếp theo khi phát sinh lỗi thực tế. Với mỗi mục, ghi task, lỗi quan sát được, nguyên nhân, cách khắc phục và kết quả kiểm thử hoặc xác minh thực tế.
