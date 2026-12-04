@@ -1,0 +1,16 @@
+export const SAMPLE_CLIPS = [
+  { _id: 'clip-01', title: 'Coastal light', category: 'Landscape', source: 'Field notes · 08:42', mood: 'coast', isSaved: true },
+  { _id: 'clip-02', title: 'Quiet geometry', category: 'Architecture', source: 'Studio archive · 12:16', mood: 'studio', isSaved: false },
+  { _id: 'clip-03', title: 'After the rain', category: 'Street', source: 'City journal · 18:03', mood: 'city', isSaved: false },
+  { _id: 'clip-04', title: 'Blue hour study', category: 'Color', source: 'Night collection · 20:31', mood: 'night', isSaved: true },
+  { _id: 'clip-05', title: 'Open country', category: 'Landscape', source: 'Roadside archive · 09:27', mood: 'desert', isSaved: false },
+  { _id: 'clip-06', title: 'Soft structure', category: 'Interior', source: 'Material library · 14:05', mood: 'studio', isSaved: false },
+  { _id: 'clip-07', title: 'Green passage', category: 'Nature', source: 'Walking notes · 07:52', mood: 'forest', isSaved: true },
+  { _id: 'clip-08', title: 'Small details', category: 'Objects', source: 'Desk study · 11:38', mood: 'studio', isSaved: false },
+  { _id: 'clip-09', title: 'Harbor lines', category: 'Architecture', source: 'Coastal archive · 16:20', mood: 'coast', isSaved: false },
+  { _id: 'clip-10', title: 'Neon stillness', category: 'Street', source: 'Night collection · 22:09', mood: 'night', isSaved: true },
+  { _id: 'clip-11', title: 'Warm horizon', category: 'Landscape', source: 'Field notes · 17:44', mood: 'desert', isSaved: false },
+  { _id: 'clip-12', title: 'Morning canopy', category: 'Nature', source: 'Walking notes · 06:58', mood: 'forest', isSaved: false },
+  { _id: 'clip-13', title: 'Corner café', category: 'Street', source: 'City journal · 10:14', mood: 'city', isSaved: false },
+  { _id: 'clip-14', title: 'Tidal pattern', category: 'Landscape', source: 'Coastal archive · 13:33', mood: 'coast', isSaved: true },
+]
