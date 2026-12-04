@@ -86,3 +86,21 @@ Chỉ bổ sung incident tiếp theo khi phát sinh lỗi thực tế. Với m�
 - **Cách khắc phục:** Đổi đích proxy Vite thành `http://127.0.0.1:3000`.
 - **Kết quả kiểm thử/xác minh:** Chrome headless nhận dữ liệu fixture, hiển thị trạng thái `Live from MongoDB`, thông tin reel và nút endorse; test server fixture không phải MongoDB thật.
 - **Trạng thái:** Đã khắc phục.
+
+## Incident 010 — Sai đích junction khi chuẩn bị lint Ex2
+
+- **Task:** Dùng dependency frontend Ex1 có sẵn để lint frontend Ex2 trong môi trường chưa cài package.
+- **Lỗi:** Tạo junction dùng đường dẫn `..\Ex1\frontend\node_modules` từ `Ex2/frontend`, khiến PowerShell không tìm thấy đích; bước dọn cũng báo không có junction để xóa.
+- **Nguyên nhân:** Tính thiếu một cấp thư mục tương đối từ frontend Ex2.
+- **Cách khắc phục:** Dùng đích `..\..\Ex1\frontend\node_modules` và chỉ gỡ junction sau khi tạo thành công.
+- **Kết quả kiểm thử/xác minh:** Junction được tạo và dọn thành công ở lần chạy lại; lint sau đó phát hiện cấu hình JSX cần plugin React (Incident 011).
+- **Trạng thái:** Đã khắc phục.
+
+## Incident 011 — ESLint core không tính import được dùng trong JSX
+
+- **Task:** Lint giao diện React Ex2.
+- **Lỗi:** ESLint báo component imports và `AppContent` không được dùng dù chúng xuất hiện trong JSX.
+- **Nguyên nhân:** Cấu hình ban đầu chỉ dùng core `no-unused-vars`, không bật rule nhận diện biến được tham chiếu trong JSX.
+- **Cách khắc phục:** Thêm `eslint-plugin-react` và cấu hình flat recommended rules.
+- **Kết quả kiểm thử/xác minh:** Cấu hình đã được cập nhật. Chưa chạy lại lint vì dependency install bị chặn/kẹt khi kết nối npm registry trong môi trường này.
+- **Trạng thái:** Đã sửa; lint cần xác minh sau khi cài dependency.
