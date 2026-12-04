@@ -93,11 +93,54 @@ a {
   color: #d6ef70;
 }
 
-.header-caption,
 .connection-status {
   color: #aaa99f;
   font-size: 0.78rem;
   letter-spacing: 0.02em;
+}
+
+.marquee {
+  width: min(34vw, 26rem);
+  overflow: hidden;
+  color: #aaa99f;
+  font-size: 0.67rem;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.marquee-track span {
+  flex: 0 0 auto;
+  padding-right: 2.5rem;
+}
+
+.marquee-track b {
+  padding-inline: 0.4rem;
+  color: #d6ef70;
+  font-weight: 500;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
 .connection-status {
@@ -530,6 +573,24 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .marquee {
+    width: auto;
+    overflow: visible;
+    white-space: normal;
+  }
+
+  .marquee-track {
+    display: block;
+    width: auto;
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+
+  .marquee-track span:nth-child(2) {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {

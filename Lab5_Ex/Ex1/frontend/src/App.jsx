@@ -41,7 +41,13 @@ function App() {
           <span className="brand-mark" aria-hidden="true">L</span>
           <span>loop<span className="brand-period">.</span></span>
         </a>
-        <span className="header-caption">A little more in motion</span>
+        <div className="header-caption marquee" aria-hidden="true">
+          <div className="marquee-track">
+            <span>COLLECT A LITTLE JOY <b>✳</b> SHORT FILMS FOR THE IN-BETWEEN <b>✳</b> FIND A NEW PERSPECTIVE <b>✳</b></span>
+            <span>COLLECT A LITTLE JOY <b>✳</b> SHORT FILMS FOR THE IN-BETWEEN <b>✳</b> FIND A NEW PERSPECTIVE <b>✳</b></span>
+          </div>
+        </div>
+        <p className="visually-hidden">Short films, thoughtful finds, and details worth staying for.</p>
         <span className="connection-status">
           <span className="status-dot" aria-hidden="true" />
           Curated reels
