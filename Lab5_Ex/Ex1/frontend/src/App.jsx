@@ -1,3 +1,5 @@
+import ReelCard from './components/ReelCard.jsx'
+
 const PREVIEW_REELS = [
   {
     id: 'slow-morning',
@@ -7,6 +9,7 @@ const PREVIEW_REELS = [
     category: 'SLOW LIVING',
     endorsements: 1284,
     accent: 'coral',
+    videoUrl: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
   },
   {
     id: 'blue-hour',
@@ -16,6 +19,7 @@ const PREVIEW_REELS = [
     category: 'CITY NOTES',
     endorsements: 936,
     accent: 'blue',
+    videoUrl: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
   },
   {
     id: 'wild-light',
@@ -25,6 +29,7 @@ const PREVIEW_REELS = [
     category: 'OUTSIDE',
     endorsements: 2107,
     accent: 'lime',
+    videoUrl: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
   },
 ]
 
@@ -59,43 +64,12 @@ function App() {
 
         <section className="reel-feed" aria-label="Vertical reels" tabIndex={0}>
           {PREVIEW_REELS.map((reel, index) => (
-            <article
-              className={`reel-card reel-card--${reel.accent}`}
-              key={reel.id}
-              aria-label={`Reel ${index + 1}: ${reel.title}`}
-            >
-              <video
-                className="reel-video"
-                src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
-                muted
-                loop
-                playsInline
-                preload="none"
-                aria-label={`${reel.title}, video by ${reel.creator}`}
-              />
-              <div className="reel-shade" aria-hidden="true" />
-              <div className="reel-topline">
-                <span className="reel-index">0{index + 1} / 0{PREVIEW_REELS.length}</span>
-                <span className="reel-category">{reel.category}</span>
-              </div>
-              <div className="reel-caption">
-                <div className="creator-line">
-                  <span className="creator-avatar" aria-hidden="true">
-                    {reel.creator.split(' ').map((part) => part[0]).join('')}
-                  </span>
-                  <span className="creator-name">{reel.creator}</span>
-                  <span className="creator-handle">{reel.handle}</span>
-                </div>
-                <h2>{reel.title}</h2>
-                <p className="reel-description">
-                  A frame from the in-between. Take a breath and stay a while.
-                </p>
-                <span className="endorsement-preview">
-                  <span aria-hidden="true">✳</span> {reel.endorsements.toLocaleString()} appreciations
-                </span>
-              </div>
-              <span className="reel-decoration" aria-hidden="true">L</span>
-            </article>
+            <ReelCard
+              key={reel._id ?? reel.id}
+              reel={reel}
+              index={index}
+              total={PREVIEW_REELS.length}
+            />
           ))}
         </section>
 

@@ -350,11 +350,48 @@ a {
   line-height: 1.55;
 }
 
+.reel-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.1rem;
+}
+
+.playback-toggle,
+.endorse-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid rgb(255 255 255 / 42%);
+  border-radius: 999px;
+  color: #fff;
+  background: rgb(17 18 15 / 46%);
+  cursor: pointer;
+}
+
+.playback-toggle {
+  width: 44px;
+  padding: 0;
+}
+
+.endorse-button {
+  gap: 0.5rem;
+  padding-inline: 0.9rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.endorse-button span:first-child {
+  color: #d6ef70;
+  font-size: 1rem;
+}
+
 .endorsement-preview {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin-top: 1.2rem;
   color: #d6ef70;
   font-size: 0.74rem;
   font-weight: 600;
@@ -362,6 +399,13 @@ a {
 
 .endorsement-preview span {
   font-size: 1rem;
+}
+
+.playback-error {
+  margin: 0.65rem 0 0 3.4rem;
+  color: #ffe3c7;
+  font-size: 0.72rem;
+  line-height: 1.4;
 }
 
 .reel-decoration {
