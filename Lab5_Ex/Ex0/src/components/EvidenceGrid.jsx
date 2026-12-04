@@ -33,9 +33,9 @@ function EvidenceGrid({ clips, pageSize = 6 }) {
           >
             Previous
           </button>
-          <span className="page-count" aria-label={`Page ${currentPage} of ${totalPages}`}>
-            {currentPage} / {totalPages}
-          </span>
+          <output className="page-count" aria-live="polite">
+            Page {currentPage} of {totalPages}
+          </output>
           <button
             className="pagination-button"
             type="button"

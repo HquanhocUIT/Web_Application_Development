@@ -38,6 +38,15 @@ Ghi nhận các lỗi do AI gây ra trong quá trình làm việc tại `Lab5_Ex
 - **Kết quả kiểm thử/xác minh:** Profile tạm cùng screenshot và script QA đã được xóa; không file dự án nào bị xóa nhầm.
 - **Trạng thái:** Đã khắc phục.
 
+## Incident 005 — Bộ đếm trang chưa có vai trò trạng thái truy cập được
+
+- **Task:** Rà soát accessibility cho phân trang của `Ex0`.
+- **Lỗi:** Bộ đếm trang dùng `aria-label` trên `span` chung chung, nên nhãn này không đảm bảo được công bố như trạng thái cho công nghệ hỗ trợ khi đổi trang.
+- **Nguyên nhân:** Dùng thuộc tính ARIA trên phần tử không có vai trò ngữ nghĩa phù hợp và không đánh dấu nội dung cập nhật động.
+- **Cách khắc phục:** Đổi bộ đếm sang phần tử `<output>` với `aria-live="polite"`, đồng thời hiển thị “Page n of m”.
+- **Kết quả kiểm thử/xác minh:** `npm run lint`, `npm run test` (9/9) và `npm run build` đều thành công sau sửa; JSX dùng `<output aria-live="polite">` để công bố trang hiện tại.
+- **Trạng thái:** Đã khắc phục.
+
 ## Incident log
 
 Chỉ bổ sung incident tiếp theo khi phát sinh lỗi thực tế. Với mỗi mục, ghi task, lỗi quan sát được, nguyên nhân, cách khắc phục và kết quả kiểm thử hoặc xác minh thực tế.
