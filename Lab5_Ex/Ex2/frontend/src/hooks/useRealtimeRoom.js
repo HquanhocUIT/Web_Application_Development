@@ -22,7 +22,7 @@ export function useRealtimeRoom(roomId, user) {
   }, [user])
 
   useEffect(() => {
-    if (!roomId || !userRef.current || !import.meta.env.VITE_PUSHER_KEY || !import.meta.env.VITE_PUSHER_CLUSTER) {
+    if (!roomId || !userRef.current) {
       setStatus('disconnected')
       return undefined
     }
@@ -30,6 +30,12 @@ export function useRealtimeRoom(roomId, user) {
     let active = true
     setMessages([])
     setError('')
+    if (!import.meta.env.VITE_PUSHER_KEY || !import.meta.env.VITE_PUSHER_CLUSTER) {
+      fetchRoomHistory(roomId, userRef.current)
+        .then((history) => { if (active) setMessages((current) => mergeMessages(current, history)) })
+        .catch((requestError) => { if (active) setError(requestError.message) })
+      return () => { active = false }
+    }
     setStatus('connecting')
 
     const pusher = new Pusher(import.meta.env.VITE_PUSHER_KEY, {
