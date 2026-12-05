@@ -4,7 +4,7 @@ export const photos = [
     title: 'Morning on the lake',
     category: 'Nature',
     location: 'Dolomites, Italy',
-    src: '/images/alpine-lake.jpg',
+    src: '/images/alpine-lake.webp',
     alt: 'Sunrise over a quiet alpine lake surrounded by pine trees and misty mountains',
   },
   {
@@ -12,7 +12,7 @@ export const photos = [
     title: 'Lines and light',
     category: 'Architecture',
     location: 'Copenhagen, Denmark',
-    src: '/images/glass-architecture.jpg',
+    src: '/images/glass-architecture.webp',
     alt: 'Angular glass architecture rising toward a pale blue sky',
   },
   {
@@ -20,7 +20,7 @@ export const photos = [
     title: 'A slow morning',
     category: 'Everyday',
     location: 'At home',
-    src: '/images/coffee-and-croissant.jpg',
+    src: '/images/coffee-and-croissant.webp',
     alt: 'A ceramic coffee cup and golden croissant on a linen table',
   },
   {
@@ -28,7 +28,7 @@ export const photos = [
     title: 'Where the land ends',
     category: 'Travel',
     location: 'Algarve, Portugal',
-    src: '/images/coastal-cliffs.jpg',
+    src: '/images/coastal-cliffs.webp',
     alt: 'Turquoise water and a sandy cove below rugged coastal cliffs',
   },
   {
@@ -36,7 +36,7 @@ export const photos = [
     title: 'Field notes',
     category: 'Nature',
     location: 'Tuscany, Italy',
-    src: '/images/wildflower-meadow.jpg',
+    src: '/images/wildflower-meadow.webp',
     alt: 'Wild daisies and purple flowers glowing in a sunlit meadow',
   },
   {
@@ -44,7 +44,7 @@ export const photos = [
     title: 'After the rain',
     category: 'Travel',
     location: 'Tokyo, Japan',
-    src: '/images/tokyo-evening.jpg',
+    src: '/images/tokyo-evening.webp',
     alt: 'A quiet Tokyo lane with warm lanterns beneath a deep blue evening sky',
   },
 ];

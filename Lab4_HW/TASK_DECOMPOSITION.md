@@ -1,6 +1,6 @@
 ﻿# TASK DECOMPOSITION — HW1 Photo Gallery
 
-Scope: plan the Photo Gallery homework in `Lab4_HW/hw1`. This document defines work only; application code has not been implemented.
+Scope: track implementation and verification for `Lab4_HW/hw1`.
 
 ## Task 1: Initialize React Vite and Photo Gallery UI
 
@@ -38,10 +38,13 @@ Use a native HTML `<dialog>` lightbox for viewing an image, with accessible open
 
 ## Task 4: Testing, Lighthouse 100/100, and `AI_FAILURE_AUDIT.md`
 
-Verify the completed Photo Gallery behavior, measure Lighthouse performance, address findings, and document AI-related failure risks and mitigations in `hw1/AI_FAILURE_AUDIT.md`.
+Verify the completed Photo Gallery behavior, measure Lighthouse performance, address findings, and record observed issues and fixes in `hw1/AI_FAILURE_AUDIT.md`.
+
+**Status: In progress — mobile Performance is 99/100; target is 100/100.**
 
 **Acceptance criteria**
 - Gallery filtering, query-string deep links, dialog behavior, keyboard access, and responsive layouts are checked.
-- Lighthouse Performance reaches 100/100 for the agreed test configuration, with the result recorded.
-- `hw1/AI_FAILURE_AUDIT.md` records relevant AI failure modes, their impact, and practical checks or mitigations.
-- The completed task is checked and committed.
+- Mobile and desktop Lighthouse Performance and Accessibility scores are recorded in `hw1/AI_FAILURE_AUDIT.md`.
+- `hw1/AI_FAILURE_AUDIT.md` documents observed findings, causes, fixes, and measured outcomes without invented failures or scores.
+- Production build and gallery, deep-link, dialog, keyboard, and responsive behavior checks pass.
+- Task 4 is complete when Lighthouse Performance reaches 100/100 on both mobile and desktop and the work is committed.
