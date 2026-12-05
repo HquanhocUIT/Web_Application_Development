@@ -1,0 +1,40 @@
+﻿# TASK DECOMPOSITION — HW1 Photo Gallery
+
+Scope: plan the Photo Gallery homework in `Lab4_HW/hw1`. This document defines work only; application code has not been implemented.
+
+## Task 1: Initialize React Vite and Photo Gallery UI
+
+Create the React + Vite + JSX application in `hw1` and build the responsive Photo Gallery interface with clear, simple components.
+
+**Acceptance criteria**
+- The app starts using the documented development command.
+- Gallery images and their category labels render in a responsive layout.
+- UI components are understandable and use no deprecated APIs or hardcoded secrets.
+
+## Task 2: Category Filter and Deep Linking with `useSearchParams()`
+
+Add category filtering and synchronize the selected category with the URL using React Router v7 `useSearchParams()`.
+
+**Acceptance criteria**
+- Selecting a category shows only matching images; an all-categories option restores the full gallery.
+- The URL query parameter reflects the selected category and can initialize the filter on page load.
+- Direct links, refresh, and browser back/forward preserve the expected filter state.
+
+## Task 3: Native HTML5 Dialog Lightbox and Accessibility
+
+Use a native HTML `<dialog>` lightbox for viewing an image, with accessible open, close, and keyboard interactions.
+
+**Acceptance criteria**
+- Activating a gallery image opens its matching image in the dialog; close control and Escape dismiss it.
+- Dialog semantics, accessible names, meaningful image text, keyboard operation, and visible focus are provided.
+- Responsive layout and WCAG 2.2 AA contrast and interaction requirements are maintained.
+
+## Task 4: Testing, Lighthouse 100/100, and `AI_FAILURE_AUDIT.md`
+
+Verify the completed Photo Gallery behavior, measure Lighthouse performance, address findings, and document AI-related failure risks and mitigations in `hw1/AI_FAILURE_AUDIT.md`.
+
+**Acceptance criteria**
+- Gallery filtering, query-string deep links, dialog behavior, keyboard access, and responsive layouts are checked.
+- Lighthouse Performance reaches 100/100 for the agreed test configuration, with the result recorded.
+- `hw1/AI_FAILURE_AUDIT.md` records relevant AI failure modes, their impact, and practical checks or mitigations.
+- The completed task is checked and committed.
