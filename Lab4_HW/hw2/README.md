@@ -27,14 +27,14 @@ npm run server
 npm run dev
 ```
 
-The Vite development server proxies `/api` requests to the Express API on port 3000. Create a production build with `npm run build`. To serve it with Express, set `NODE_ENV=production` and run `npm run server` after building.
-
-On PowerShell, start the production server with:
+The Vite development server proxies `/api` requests to the Express API on port 3000. To build and serve the production app in CMD or PowerShell, run:
 
 ```powershell
-$env:NODE_ENV = "production"
-npm run server
+npm run build
+npm run server:production
 ```
+
+Keep that terminal running and open `http://localhost:3000`. The server logs the MongoDB connection step, then reports `listening` only after the HTTP port opens successfully. If startup fails, read the `Unable to start HW2 API` message. Use a second terminal for diagnostic commands such as `curl.exe -i http://127.0.0.1:3000/`.
 
 Sample portraits are served from `public/images` as local WebP files, including responsive 480px and 720px variants. The production build compresses responses and inlines the small stylesheet.
 
