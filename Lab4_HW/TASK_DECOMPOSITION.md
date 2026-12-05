@@ -186,7 +186,9 @@ Build the responsive React + Vite + JSX interface and represent relationship pro
 
 ## Task 2: Asymmetric Effort Reducer and Derived State
 
-**Status: Not started**
+**Status: Complete**
+
+**Progress:** Added immutable effort signals, reducer-driven logging, derived totals and imbalance warning. Four focused logic checks pass; production build passes.
 
 Track each participant's effort through a reducer and derive comparison summaries from recorded actions.
 

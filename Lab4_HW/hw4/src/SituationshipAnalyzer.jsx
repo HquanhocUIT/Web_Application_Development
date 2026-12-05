@@ -1,4 +1,11 @@
 import { useReducer } from 'react';
+import {
+  EFFORT_ACTORS,
+  effortLogReducer,
+  getEffortImbalance,
+  SAMPLE_EFFORT_SIGNALS,
+  summarizeEffort,
+} from './effortReducer.js';
 
 export const RELATIONSHIP_STATES = Object.freeze({
   FRIENDS: 'FRIENDS',
@@ -61,8 +68,19 @@ export function relationshipStateReducer(state, event) {
 
 export default function SituationshipAnalyzer() {
   const [state, dispatch] = useReducer(relationshipStateReducer, RELATIONSHIP_STATES.FRIENDS);
+  const [effortLog, dispatchEffort] = useReducer(effortLogReducer, SAMPLE_EFFORT_SIGNALS);
   const details = STATE_DETAILS[state];
   const actions = TRANSITIONS[state];
+  const effortTotals = summarizeEffort(effortLog);
+  const imbalance = getEffortImbalance(effortTotals);
+  const effortFormat = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 });
+
+  function recordEffort(actor, multiplier) {
+    dispatchEffort({
+      type: 'ADD_SIGNAL',
+      signal: { id: crypto.randomUUID(), actor, steps: 1, multiplier },
+    });
+  }
 
   return (
     <div className="app-shell">
@@ -136,6 +154,78 @@ export default function SituationshipAnalyzer() {
 
             <p className="privacy-note"><span aria-hidden="true">✳</span> Đây chỉ là mô phỏng vui, không phải lời khuyên tình cảm.</p>
           </aside>
+        </section>
+
+        <section className="effort-section" aria-labelledby="effort-title">
+          <div className="effort-heading">
+            <div>
+              <p className="eyebrow"><span className="eyebrow-dot" /> VÍ DỤ MINH HỌA</p>
+              <h2 id="effort-title">Nỗ lực có cân bằng?</h2>
+            </div>
+            <p className="effort-intro">Mỗi tín hiệu được ghi vào nhật ký. Tổng quy đổi luôn được tính từ các tín hiệu hiện có.</p>
+          </div>
+
+          <div className="effort-card">
+            <div className="effort-table-wrap">
+              <table className="effort-table">
+                <caption>So sánh nỗ lực quy đổi giữa hai người</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Người</th>
+                    <th scope="col">Tín hiệu nỗ lực</th>
+                    <th scope="col">Tổng quy đổi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    { actor: EFFORT_ACTORS.EM, name: 'Em cố', multiplier: 0.1 },
+                    { actor: EFFORT_ACTORS.AI_DO, name: 'Ai đó cố', multiplier: 50 },
+                  ].map(({ actor, name, multiplier }) => {
+                    const signals = effortLog.filter((signal) => signal.actor === actor);
+                    const steps = signals.reduce((total, signal) => total + signal.steps, 0);
+
+                    return (
+                      <tr key={actor}>
+                        <th scope="row">{name}</th>
+                        <td>{effortFormat.format(steps)} lần × {effortFormat.format(multiplier)}</td>
+                        <td className="effort-total">{effortFormat.format(effortTotals[actor])}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {imbalance ? (
+              <p className="imbalance-alert" role="status">
+                <span aria-hidden="true">!</span>
+                Mất cân bằng: {imbalance.largerActor === EFFORT_ACTORS.EM ? 'Em' : 'Ai đó'} đang đóng góp {Number.isFinite(imbalance.ratio) ? `${effortFormat.format(imbalance.ratio)} lần` : 'nhiều hơn'} mức nỗ lực quy đổi.
+              </p>
+            ) : (
+              <p className="balanced-note" role="status">Nỗ lực quy đổi hiện chưa chênh lệch đáng kể.</p>
+            )}
+
+            <div className="effort-actions" aria-label="Ghi nhận thêm nỗ lực">
+              <button className="effort-button" type="button" onClick={() => recordEffort(EFFORT_ACTORS.EM, 0.1)}>
+                + Ghi nhận Em cố
+              </button>
+              <button className="effort-button" type="button" onClick={() => recordEffort(EFFORT_ACTORS.AI_DO, 50)}>
+                + Ghi nhận Ai đó cố
+              </button>
+            </div>
+
+            <details className="effort-log">
+              <summary>Nhật ký tín hiệu ({effortLog.length})</summary>
+              <ul>
+                {effortLog.map((signal) => (
+                  <li key={signal.id}>
+                    <span>{signal.actor === EFFORT_ACTORS.EM ? 'Em' : 'Ai đó'}</span>
+                    <span>{effortFormat.format(signal.steps)} × {effortFormat.format(signal.multiplier)} = {effortFormat.format(signal.steps * signal.multiplier)}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </div>
         </section>
 
         <footer className="page-footer">
