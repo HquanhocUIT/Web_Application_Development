@@ -4,6 +4,8 @@ Scope: plan the Photo Gallery homework in `Lab4_HW/hw1`. This document defines w
 
 ## Task 1: Initialize React Vite and Photo Gallery UI
 
+**Status: Complete**
+
 Create the React + Vite + JSX application in `hw1` and build the responsive Photo Gallery interface with clear, simple components.
 
 **Acceptance criteria**
