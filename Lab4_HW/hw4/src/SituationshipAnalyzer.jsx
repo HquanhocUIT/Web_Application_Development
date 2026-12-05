@@ -1,4 +1,4 @@
-import { useReducer } from 'react';
+import { useEffect, useId, useReducer, useState } from 'react';
 import {
   EFFORT_ACTORS,
   effortLogReducer,
@@ -6,6 +6,8 @@ import {
   SAMPLE_EFFORT_SIGNALS,
   summarizeEffort,
 } from './effortReducer.js';
+import { INITIAL_RESPONSE_STATE, RESPONSE_STATUS, responseReducer } from './responseReducer.js';
+import { waitUntilDeadline } from './responseTimer.js';
 
 export const RELATIONSHIP_STATES = Object.freeze({
   FRIENDS: 'FRIENDS',
@@ -69,11 +71,60 @@ export function relationshipStateReducer(state, event) {
 export default function SituationshipAnalyzer() {
   const [state, dispatch] = useReducer(relationshipStateReducer, RELATIONSHIP_STATES.FRIENDS);
   const [effortLog, dispatchEffort] = useReducer(effortLogReducer, SAMPLE_EFFORT_SIGNALS);
+  const [response, dispatchResponse] = useReducer(responseReducer, INITIAL_RESPONSE_STATE);
+  const [messageInput, setMessageInput] = useState('');
+  const [activeViewpoint, setActiveViewpoint] = useState(EFFORT_ACTORS.EM);
+  const [clockNow, setClockNow] = useState(() => Date.now());
+  const messageInputId = useId();
   const details = STATE_DETAILS[state];
   const actions = TRANSITIONS[state];
   const effortTotals = summarizeEffort(effortLog);
   const imbalance = getEffortImbalance(effortTotals);
   const effortFormat = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 });
+  const remainingSeconds = response.pending
+    ? Math.max(0, Math.ceil((response.pending.sentAt + 5000 - clockNow) / 1000))
+    : null;
+
+  useEffect(() => {
+    if (!response.pending) return undefined;
+
+    const controller = new AbortController();
+    const pendingMessage = response.pending;
+    const deadline = pendingMessage.sentAt + 5000;
+    const clockInterval = window.setInterval(() => setClockNow(Date.now()), 250);
+
+    waitUntilDeadline(deadline, controller.signal)
+      .then(() => dispatchResponse({ type: 'TIMEOUT', id: pendingMessage.id }))
+      .catch(() => {});
+
+    return () => {
+      controller.abort();
+      window.clearInterval(clockInterval);
+    };
+  }, [response.pending, state, activeViewpoint]);
+
+  function cancelPendingResponse(reason) {
+    dispatchResponse({ type: 'CANCEL', reason });
+  }
+
+  function chooseRelationshipAction(event) {
+    cancelPendingResponse('Đã hủy chờ phản hồi vì trạng thái mối quan hệ thay đổi.');
+    dispatch({ type: event });
+  }
+
+  function switchViewpoint(viewpoint) {
+    cancelPendingResponse('Đã hủy chờ phản hồi vì bạn chuyển sang góc nhìn khác.');
+    setActiveViewpoint(viewpoint);
+  }
+
+  function sendMessage(event) {
+    event.preventDefault();
+    const text = messageInput.trim();
+    if (!text || response.status === RESPONSE_STATUS.WAITING) return;
+
+    dispatchResponse({ type: 'SEND', id: crypto.randomUUID(), sentAt: Date.now(), text });
+    setMessageInput('');
+  }
 
   function recordEffort(actor, multiplier) {
     dispatchEffort({
@@ -136,7 +187,7 @@ export default function SituationshipAnalyzer() {
                   className={`action-button${index === 0 ? ' action-primary' : ''}`}
                   key={action.event}
                   type="button"
-                  onClick={() => dispatch({ type: action.event })}
+                  onClick={() => chooseRelationshipAction(action.event)}
                 >
                   <span>{action.label}</span>
                   <span className="action-arrow" aria-hidden="true">↗</span>
@@ -154,6 +205,57 @@ export default function SituationshipAnalyzer() {
 
             <p className="privacy-note"><span aria-hidden="true">✳</span> Đây chỉ là mô phỏng vui, không phải lời khuyên tình cảm.</p>
           </aside>
+        </section>
+
+        <section className="response-section" aria-labelledby="response-title">
+          <div className="response-heading">
+            <div>
+              <p className="eyebrow"><span className="eyebrow-dot" /> THỬ NGHE TÍN HIỆU</p>
+              <h2 id="response-title">Một tin nhắn, năm giây chờ</h2>
+            </div>
+            <p>Đây là mô phỏng tại trình duyệt. Không có tin nhắn nào được gửi đi.</p>
+          </div>
+
+          <div className="response-card">
+            <fieldset className="viewpoint-control">
+              <legend>Góc nhìn người gửi</legend>
+              <button type="button" aria-pressed={activeViewpoint === EFFORT_ACTORS.EM} onClick={() => switchViewpoint(EFFORT_ACTORS.EM)}>Em</button>
+              <button type="button" aria-pressed={activeViewpoint === EFFORT_ACTORS.AI_DO} onClick={() => switchViewpoint(EFFORT_ACTORS.AI_DO)}>Ai đó</button>
+            </fieldset>
+
+            <form className="message-form" onSubmit={sendMessage}>
+              <label htmlFor={messageInputId}>Tin nhắn mô phỏng</label>
+              <div className="message-input-row">
+                <input
+                  id={messageInputId}
+                  name="message"
+                  type="text"
+                  maxLength={160}
+                  value={messageInput}
+                  onChange={(event) => setMessageInput(event.target.value)}
+                  placeholder="Ví dụ: Cuối tuần này mình gặp nhé?"
+                  aria-describedby="message-help"
+                  disabled={response.status === RESPONSE_STATUS.WAITING}
+                />
+                <button className="send-button" type="submit" disabled={!messageInput.trim() || response.status === RESPONSE_STATUS.WAITING}>
+                  Gửi tin nhắn
+                </button>
+              </div>
+              <p id="message-help">Khi gửi, bộ đếm chờ phản hồi sẽ bắt đầu trong 5 giây.</p>
+            </form>
+
+            {response.pending && (
+              <div className="waiting-state" aria-live="polite">
+                <span>Đang chờ phản hồi từ {activeViewpoint === EFFORT_ACTORS.EM ? 'phía bên kia' : 'Em'}…</span>
+                <strong>{remainingSeconds}s</strong>
+                <button type="button" onClick={() => cancelPendingResponse('Bạn đã chủ động dừng bộ đếm chờ phản hồi.')}>Hủy chờ</button>
+              </div>
+            )}
+
+            <output className={`response-alert${response.status === RESPONSE_STATUS.IGNORED ? ' is-red-flag' : ''}`} role="status" aria-live="polite">
+              {response.message}
+            </output>
+          </div>
         </section>
 
         <section className="effort-section" aria-labelledby="effort-title">

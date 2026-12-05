@@ -199,7 +199,9 @@ Track each participant's effort through a reducer and derive comparison summarie
 
 ## Task 3: Ghosting Timer, `AbortController`, and Accessibility
 
-**Status: Not started**
+**Status: Complete**
+
+**Progress:** Added the five-second absolute-deadline response timer, abort cleanup on scenario/view changes and unmount, labeled message input, and live red-flag alert. Seven logic checks pass; production build passes.
 
 Add the ghosting timeout behavior and safely cancel asynchronous work when the active scenario changes or unmounts.
 

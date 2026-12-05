@@ -99,6 +99,31 @@ button:focus-visible, a:focus-visible { outline: 3px solid #526443; outline-offs
 .effort-log ul { display: grid; gap: 5px; margin: 10px 0 0; padding: 0; list-style: none; }
 .effort-log li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 10px; border-radius: 6px; background: #f5f3ed; }
 .effort-log li span:last-child { color: #55594f; font-variant-numeric: tabular-nums; }
+.response-section { margin-top: 38px; }
+.response-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 16px; }
+.response-heading h2 { margin: 10px 0 0; font-family: var(--serif); font-size: clamp(26px, 3vw, 36px); font-weight: 500; letter-spacing: -.035em; }
+.response-heading > p { max-width: 350px; margin: 0 0 3px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.response-card { padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: #fbfaf7; }
+.viewpoint-control { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; border: 0; }
+.viewpoint-control legend { float: left; margin-right: 12px; color: var(--muted); font-size: 11px; }
+.viewpoint-control button, .waiting-state button { min-height: 40px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 7px; background: #fffefa; color: #4e5547; cursor: pointer; font-size: 11px; }
+.viewpoint-control button[aria-pressed="true"] { border-color: var(--olive); background: var(--olive-pale); color: #3e4a35; font-weight: 700; }
+.message-form { margin-top: 18px; }
+.message-form label { display: block; margin-bottom: 7px; color: var(--ink); font-size: 12px; font-weight: 600; }
+.message-input-row { display: flex; gap: 9px; }
+.message-input-row input { width: 100%; min-width: 0; min-height: 46px; padding: 10px 12px; border: 1px solid #c8c7be; border-radius: 7px; background: #fffefa; color: var(--ink); font: inherit; font-size: 12px; }
+.message-input-row input:focus-visible { outline: 3px solid #526443; outline-offset: 2px; }
+.message-input-row input::placeholder { color: #73756b; }
+.send-button { min-height: 46px; flex: 0 0 auto; padding: 10px 16px; border: 1px solid #68765d; border-radius: 7px; background: var(--olive); color: #fff; cursor: pointer; font-size: 11px; font-weight: 600; }
+.send-button:disabled { border-color: #d1d1c9; background: #e8e7e1; color: #65675f; cursor: not-allowed; }
+.message-form > p { margin: 7px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.waiting-state { display: flex; align-items: center; gap: 12px; margin-top: 15px; padding: 11px 13px; border-radius: 8px; background: #f0eee7; color: #4e5348; font-size: 11px; }
+.waiting-state strong { color: #59694c; font-variant-numeric: tabular-nums; }
+.waiting-state button { min-height: 36px; margin-left: auto; padding: 6px 11px; }
+.response-alert { display: block; margin-top: 12px; padding: 0; color: transparent; font-size: 0; }
+.response-alert:empty { display: none; }
+.response-alert:not(:empty) { padding: 12px 14px; border-radius: 8px; background: #eeece6; color: #55574f; font-size: 12px; line-height: 1.6; }
+.response-alert.is-red-flag:not(:empty) { border: 1px solid #dfb8ad; background: #f4e8e3; color: #743f35; }
 
 @media (max-width: 720px) {
   .site-header, .main-content { width: calc(100% - 36px); }
@@ -119,6 +144,14 @@ button:focus-visible, a:focus-visible { outline: 3px solid #526443; outline-offs
   .action-panel h2 { font-size: 25px; }
   .privacy-note { padding-top: 20px; }
   .effort-heading { align-items: flex-start; flex-direction: column; gap: 9px; }
+  .response-heading { align-items: flex-start; flex-direction: column; gap: 9px; }
+  .response-card { padding: 16px 13px; }
+  .viewpoint-control { flex-wrap: wrap; }
+  .viewpoint-control legend { width: 100%; margin: 0 0 2px; }
+  .message-input-row { flex-direction: column; }
+  .send-button { width: 100%; }
+  .waiting-state { flex-wrap: wrap; gap: 8px; }
+  .waiting-state button { margin-left: 0; }
   .effort-card { padding: 0 12px 14px; }
   .effort-table th, .effort-table td { padding: 11px 5px; font-size: 10px; }
   .effort-table thead th { font-size: 8px; letter-spacing: .05em; }
