@@ -58,13 +58,15 @@ Scope: track implementation and verification for `Lab4_HW/hw2`.
 
 ## Task 1: Initialize Frontend and Card Swipe UI
 
-**Status: Not started**
+**Status: Complete**
 
 Initialize the React + Vite + JSX frontend in `hw2` and build the responsive card-swipe deck interface.
 
 **Acceptance criteria**
 - The app starts with its documented development command and renders a responsive card deck.
-- Cards show their content and clear swipe or choice controls with semantic, accessible markup.
+- Sample profile cards show a photo, name, age, description, and interests in a responsive layout.
+- Like, pass, swipe-up, undo, and session score controls render with semantic, accessible labels.
+- The production build completes successfully.
 
 ## Task 2: Keyboard/Pointer Events, LIFO Undo, and Derived Score
 
