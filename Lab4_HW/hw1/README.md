@@ -20,6 +20,8 @@ npm run build
 npm run preview
 ```
 
+Use the production preview URL printed by Vite when running Lighthouse. The development server (`npm run dev`) includes development tooling and is not the production performance target.
+
 ## Deep links
 
 - `/?category=nature` opens the Nature filter.

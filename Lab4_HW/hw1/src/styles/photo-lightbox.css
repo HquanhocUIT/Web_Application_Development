@@ -33,7 +33,7 @@
 .lightbox-keyboard-hint {
   margin: 0;
   color: var(--color-muted);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 
@@ -139,7 +139,7 @@
 
 .lightbox-keyboard-hint {
   padding-bottom: 2px;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0;
   white-space: nowrap;
 }

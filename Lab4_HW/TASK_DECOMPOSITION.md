@@ -40,11 +40,12 @@ Use a native HTML `<dialog>` lightbox for viewing an image, with accessible open
 
 Verify the completed Photo Gallery behavior, measure Lighthouse performance, address findings, and record observed issues and fixes in `hw1/AI_FAILURE_AUDIT.md`.
 
-**Status: In progress — mobile Performance is 99/100; target is 100/100.**
+**Status: Complete**
 
 **Acceptance criteria**
 - Gallery filtering, query-string deep links, dialog behavior, keyboard access, and responsive layouts are checked.
-- Mobile and desktop Lighthouse Performance and Accessibility scores are recorded in `hw1/AI_FAILURE_AUDIT.md`.
+- Mobile and desktop Lighthouse category scores and key performance metrics are recorded in `hw1/AI_FAILURE_AUDIT.md`.
 - `hw1/AI_FAILURE_AUDIT.md` documents observed findings, causes, fixes, and measured outcomes without invented failures or scores.
 - Production build and gallery, deep-link, dialog, keyboard, and responsive behavior checks pass.
-- Task 4 is complete when Lighthouse Performance reaches 100/100 on both mobile and desktop and the work is committed.
+- Lighthouse Performance reaches 100/100 on both mobile and desktop; Accessibility, Best Practices, and SEO also reach 100/100.
+- The production build and gallery, deep-link, dialog, keyboard, and responsive behavior checks pass, and the work is committed.

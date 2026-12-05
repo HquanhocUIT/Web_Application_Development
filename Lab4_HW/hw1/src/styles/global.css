@@ -133,7 +133,7 @@ button:focus-visible {
   padding: 22px 0 28px;
   border-top: 1px solid var(--color-line);
   color: var(--color-muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .site-footer p {
