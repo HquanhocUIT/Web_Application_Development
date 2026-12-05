@@ -173,7 +173,9 @@ Scope: plan the implementation and verification for `Lab4_HW/hw4`, following `pr
 
 ## Task 1: Frontend UI and Finite State Machine
 
-**Status: Not started**
+**Status: Complete**
+
+**Progress:** Implemented the Vietnamese responsive interface and explicit four-state reducer. `npm run build` passes.
 
 Build the responsive React + Vite + JSX interface and represent relationship progression with an explicit finite state machine.
 
