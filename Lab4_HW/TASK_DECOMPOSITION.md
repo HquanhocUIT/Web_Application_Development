@@ -164,3 +164,53 @@ Verify the complete tribunal workflow, optimize the production build, and docume
 - Review responsive styles and source semantics, labels, error associations, visible focus, and keyboard controls. This source review does not replace a full browser/assistive-technology WCAG 2.2 AA audit.
 - HW3 production build passes; six automated tests pass. Lighthouse 12.8.2 measured production Performance 100/100 on mobile and desktop; mobile Accessibility 96, Best Practices 96, SEO 91; desktop Accessibility 96, Best Practices 100, SEO 91. The 100/100 performance target is met.
 - `hw3/AI_FAILURE_AUDIT.md` records the measured reports and remaining verification limits; `hw3/README.md` documents setup and run instructions. Full WCAG 2.2 AA and appeal persistence-after-refresh checks remain outstanding.
+
+---
+
+# TASK DECOMPOSITION — HW4 Situationship Analyzer
+
+Scope: plan the implementation and verification for `Lab4_HW/hw4`, following `project_rules.md`. The analyzer is a fictional relationship state-machine demonstration.
+
+## Task 1: Frontend UI and Finite State Machine
+
+**Status: Not started**
+
+Build the responsive React + Vite + JSX interface and represent relationship progression with an explicit finite state machine.
+
+**Acceptance criteria**
+- The interface presents the current relationship state and available transitions clearly across desktop and mobile layouts.
+- State transitions are defined explicitly; invalid transitions do not alter the current state.
+- Components are focused, accessible, and use the documented development and production build commands.
+
+## Task 2: Asymmetric Effort Reducer and Derived State
+
+**Status: Not started**
+
+Track each participant's effort through a reducer and derive comparison summaries from recorded actions.
+
+**Acceptance criteria**
+- Reducer actions update the correct participant and preserve prior state immutably.
+- Effort totals and asymmetry summaries are derived from reducer data without duplicated state.
+- Reducer behavior handles empty history and invalid actions safely and has focused checks.
+
+## Task 3: Ghosting Timer, `AbortController`, and Accessibility
+
+**Status: Not started**
+
+Add the ghosting timeout behavior and safely cancel asynchronous work when the active scenario changes or unmounts.
+
+**Acceptance criteria**
+- Timer state is calculated from an absolute timestamp, cleans up scheduled work, and handles expiration safely.
+- `AbortController` cancels stale requests or asynchronous scenario work; aborted work does not update the active scenario.
+- Keyboard operation, visible focus, semantic labels, status announcements, responsive behavior, and WCAG 2.2 AA are checked.
+
+## Task 4: Testing, Lighthouse 100/100, and AI Failure Audit
+
+**Status: Not started**
+
+Verify the complete analyzer, measure production Lighthouse, and document observed failures and fixes in `hw4/AI_FAILURE_AUDIT.md`.
+
+**Acceptance criteria**
+- State transitions, reducer rules, derived summaries, timer expiry/cleanup, abort behavior, and responsive interactions are checked.
+- Production build passes; Lighthouse mobile and desktop results are measured and recorded accurately, targeting Performance 100/100.
+- `hw4/AI_FAILURE_AUDIT.md` records only real failures, causes, corrections, and measured results; the completed work is committed.
