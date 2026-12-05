@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AppealContext } from './appealContext.js';
 import { validateAppeal } from './appealValidation.js';
+import { createAppeal, getLatestAppeal } from './api.js';
 
 const initialValues = {
   appealType: '',
@@ -8,13 +9,37 @@ const initialValues = {
   requestedOutcome: '',
 };
 
-export function AppealProvider({ children }) {
+export function AppealProvider({ children, playerID }) {
   const [values, setValues] = useState(initialValues);
   const [touched, setTouched] = useState({});
   const [submitAttempted, setSubmitAttempted] = useState(false);
   const [submission, setSubmission] = useState(null);
+  const [isLoadingStatus, setIsLoadingStatus] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [statusError, setStatusError] = useState('');
+  const [submitError, setSubmitError] = useState('');
   const errors = useMemo(() => validateAppeal(values), [values]);
   const isValid = Object.keys(errors).length === 0;
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function restoreLatestAppeal() {
+      setIsLoadingStatus(true);
+      setStatusError('');
+      try {
+        const appeal = await getLatestAppeal(playerID, controller.signal);
+        setSubmission(appeal);
+      } catch (error) {
+        if (error.name !== 'AbortError') setStatusError(error.message);
+      } finally {
+        if (!controller.signal.aborted) setIsLoadingStatus(false);
+      }
+    }
+
+    restoreLatestAppeal();
+    return () => controller.abort();
+  }, [playerID]);
 
   function updateField(event) {
     const { name, value } = event.currentTarget;
@@ -22,20 +47,24 @@ export function AppealProvider({ children }) {
     setTouched((current) => ({ ...current, [name]: true }));
   }
 
-  function submitAppeal(event, playerID) {
+  async function submitAppeal(event) {
     event.preventDefault();
     setSubmitAttempted(true);
-    if (!isValid || submission) return false;
+    if (!isValid || submission || isSubmitting) return false;
 
-    const now = Date.now();
-    setSubmission({
-      appealId: `demo-${now}`,
-      playerID,
-      submittedAt: new Date(now).toISOString(),
-      slaDeadline: new Date(now + 12 * 60 * 60 * 1000).toISOString(),
-      source: 'illustrative-local',
-    });
-    return true;
+    setIsSubmitting(true);
+    setSubmitError('');
+    try {
+      const appeal = await createAppeal({ playerID, ...values });
+      setSubmission(appeal);
+      setStatusError('');
+      return true;
+    } catch (error) {
+      setSubmitError(error.message);
+      return false;
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   const contextValue = useMemo(() => ({
@@ -44,10 +73,14 @@ export function AppealProvider({ children }) {
     touched,
     submitAttempted,
     submission,
+    isLoadingStatus,
+    isSubmitting,
+    statusError,
+    submitError,
     isValid,
     updateField,
     submitAppeal,
-  }), [values, errors, touched, submitAttempted, submission, isValid]);
+  }), [values, errors, touched, submitAttempted, submission, isLoadingStatus, isSubmitting, statusError, submitError, isValid]);
 
   return <AppealContext.Provider value={contextValue}>{children}</AppealContext.Provider>;
 }

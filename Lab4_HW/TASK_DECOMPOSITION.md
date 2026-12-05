@@ -129,7 +129,7 @@ Initialize React + Vite + JSX with React Router v7 and build the responsive trib
 
 ## Task 2: Appeal Form, Context, and Zero-Drift SLA Timer
 
-**Status: Implemented; server refresh awaits the Task 3 API**
+**Status: Implemented; database round-trip verification pending**
 
 Implement the appeal form, shared appeal data through React Context, and a deadline-based SLA timer.
 
@@ -142,7 +142,7 @@ Implement the appeal form, shared appeal data through React Context, and a deadl
 
 ## Task 3: Backend Express, Mongoose 8, and API Integration
 
-**Status: Not started**
+**Status: Implemented; MongoDB round-trip unavailable in this runtime**
 
 Build the Express + Mongoose 8 backend for dossiers and appeals, then integrate the frontend with persisted data.
 

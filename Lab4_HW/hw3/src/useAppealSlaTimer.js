@@ -21,7 +21,7 @@ async function readServerDeadline(appealId, signal) {
 }
 
 export default function useAppealSlaTimer(appeal) {
-  const appealId = appeal?.appealId ?? null;
+  const appealId = appeal?._id ?? appeal?.appealId ?? null;
   const [deadline, setDeadline] = useState(appeal?.slaDeadline ?? null);
   const [now, setNow] = useState(() => Date.now());
   const [syncStatus, setSyncStatus] = useState('idle');

@@ -13,13 +13,13 @@ function SlaPanel({ submission }) {
       <aside className="sla-panel" aria-label="Appeal service level timer">
         <p className="eyebrow">RESPONSE WINDOW</p>
         <h3>SLA countdown</h3>
-        <p className="sla-empty">Submit a valid illustrative appeal to start its 12-hour sample window.</p>
+        <p className="sla-empty">Submit a valid appeal to start the server-managed response window.</p>
       </aside>
     );
   }
 
   const syncMessage = {
-    idle: 'Deadline is measured from an absolute timestamp.',
+    idle: 'Deadline is measured from the server timestamp.',
     syncing: 'Refreshing the deadline from the server...',
     synced: 'Deadline refreshed from the server.',
     unavailable: 'Server refresh is unavailable; the original deadline remains active.',
@@ -33,18 +33,22 @@ function SlaPanel({ submission }) {
         {timer.formattedTime}
       </output>
       <p className="sla-sync" role="status" aria-live="polite">{syncMessage}</p>
-      <p className="sla-demo-note">Illustrative local deadline. The backend task will provide persisted server deadlines.</p>
+      <p className="sla-demo-note">The deadline and appeal status are stored by the HW3 API.</p>
     </aside>
   );
 }
 
-export default function AppealForm({ playerID }) {
+export default function AppealForm() {
   const {
     values,
     errors,
     touched,
     submitAttempted,
     submission,
+    isLoadingStatus,
+    isSubmitting,
+    statusError,
+    submitError,
     isValid,
     updateField,
     submitAppeal,
@@ -55,7 +59,7 @@ export default function AppealForm({ playerID }) {
   }
 
   function handleSubmit(event) {
-    submitAppeal(event, playerID);
+    submitAppeal(event);
   }
 
   return (
@@ -67,7 +71,8 @@ export default function AppealForm({ playerID }) {
         </div>
         <span className="appeal-demo-pill">ILLUSTRATIVE FORM</span>
       </div>
-      <p className="appeal-intro">Use this sample form to see the review flow. Submissions remain in this browser session and are not sent to a tribunal.</p>
+      <p className="appeal-intro">This is an illustrative interface. Submissions are stored in the HW3 demo database and are not sent to a real tribunal.</p>
+      {statusError && <p className="appeal-api-notice" role="status">Could not load the latest saved status: {statusError}</p>}
 
       <div className="appeal-layout">
         <form className="appeal-form" onSubmit={handleSubmit} noValidate>
@@ -81,7 +86,7 @@ export default function AppealForm({ playerID }) {
               aria-label="Appeal category"
               aria-invalid={Boolean(visibleError('appealType'))}
               aria-describedby={visibleError('appealType') ? 'appeal-type-error' : undefined}
-              disabled={Boolean(submission)}
+              disabled={Boolean(submission) || isLoadingStatus || isSubmitting}
             >
               <option value="">Select a category</option>
               <option value="penalty-review">Penalty review</option>
@@ -103,7 +108,7 @@ export default function AppealForm({ playerID }) {
               aria-label="Grounds for appeal"
               aria-invalid={Boolean(visibleError('grounds'))}
               aria-describedby={visibleError('grounds') ? 'appeal-grounds-help appeal-grounds-error' : 'appeal-grounds-help'}
-              disabled={Boolean(submission)}
+              disabled={Boolean(submission) || isLoadingStatus || isSubmitting}
             />
             <div className="appeal-field-meta">
               <span id="appeal-grounds-help">Explain what should be reviewed and why (30 to 1,200 characters).</span>
@@ -122,7 +127,7 @@ export default function AppealForm({ playerID }) {
               aria-label="Requested outcome"
               aria-invalid={Boolean(visibleError('requestedOutcome'))}
               aria-describedby={visibleError('requestedOutcome') ? 'appeal-outcome-error' : undefined}
-              disabled={Boolean(submission)}
+              disabled={Boolean(submission) || isLoadingStatus || isSubmitting}
             >
               <option value="">Select an outcome</option>
               <option value="reassess">Reassess the sample decision</option>
@@ -133,18 +138,19 @@ export default function AppealForm({ playerID }) {
           </div>
 
           <div className="appeal-submit-row">
-            <button className="appeal-submit" type="submit" aria-label={submission ? 'Illustrative appeal submitted' : 'Submit illustrative appeal'} disabled={Boolean(submission)}>
-              {submission ? 'Appeal received' : 'Submit illustrative appeal'}
+            <button className="appeal-submit" type="submit" aria-label={submission ? 'Appeal submitted' : 'Submit illustrative appeal'} disabled={Boolean(submission) || isLoadingStatus || isSubmitting}>
+              {isLoadingStatus ? 'Loading saved status...' : isSubmitting ? 'Submitting...' : submission ? 'Appeal received' : 'Submit illustrative appeal'}
               {!submission && <span aria-hidden="true">-&gt;</span>}
             </button>
             <p className="appeal-submit-status" role="status" aria-live="polite">
               {submission
-                ? `Illustrative appeal ${submission.appealId} is active for ${submission.playerID}.`
+                ? `Appeal ${submission._id} status: ${submission.status}. Saved for ${submission.playerID}.`
                 : submitAttempted && !isValid
                   ? 'Review the highlighted fields before submitting.'
                   : 'Required fields are marked with an asterisk.'}
             </p>
           </div>
+          {submitError && <p className="appeal-field-error" role="alert">{submitError}</p>}
         </form>
 
         <SlaPanel submission={submission} />
