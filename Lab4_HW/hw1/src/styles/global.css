@@ -9,7 +9,7 @@
   font-optical-sizing: auto;
   font-weight: 400;
   --color-ink: #242923;
-  --color-muted: #777d74;
+  --color-muted: #62685f;
   --color-line: #dedfd8;
   --color-paper: #f7f7f4;
   --color-accent: #66755e;
@@ -42,7 +42,7 @@ a {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid #8a9e7f;
+  outline: 3px solid #405237;
   outline-offset: 4px;
 }
 
@@ -114,6 +114,9 @@ button:focus-visible {
 }
 
 .header-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
   text-decoration: none;
 }
 

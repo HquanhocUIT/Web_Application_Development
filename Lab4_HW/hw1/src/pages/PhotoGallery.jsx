@@ -1,5 +1,5 @@
 import { photos } from '../data/photos.js';
-import { useSearchParams } from 'react-router';
+import { useSearchParams, useOutletContext } from 'react-router';
 import '../styles/photo-gallery.css';
 
 const categoryOptions = [
@@ -16,9 +16,10 @@ function PhotoCard({ photo, priority = false, selected = false, onSelect }) {
       <button
         className="photo-card-select"
         type="button"
-        aria-label={`Select ${photo.title}`}
-        aria-pressed={selected}
-        onClick={() => onSelect(photo.id)}
+        aria-label={`Open ${photo.title} in photo viewer`}
+        aria-haspopup="dialog"
+        aria-current={selected ? 'true' : undefined}
+        onClick={(event) => onSelect(photo.id, event.currentTarget)}
       >
         <span className="photo-card-image-wrap">
           <img
@@ -49,6 +50,7 @@ function PhotoCard({ photo, priority = false, selected = false, onSelect }) {
 
 export default function PhotoGallery() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { openPhoto } = useOutletContext();
   const categoryValues = searchParams.getAll('category');
   const photoIdValues = searchParams.getAll('photoId');
   const validCategories = categoryOptions.map(({ value }) => value);
@@ -97,22 +99,14 @@ export default function PhotoGallery() {
     });
   }
 
-  function handlePhotoSelect(photoId) {
-    updateParams((params) => {
-      if (params.get('photoId') === photoId) {
-        params.delete('photoId');
-      } else {
-        params.set('photoId', photoId);
-      }
-    });
-  }
-
   return (
     <main id="main-content" className="gallery-page">
       <section className="gallery-intro" aria-labelledby="gallery-title">
         <p className="eyebrow"><span /> CURATED COLLECTION — 2026</p>
         <div className="intro-content">
-          <h1 id="gallery-title">A little collection<br />of <em>moments.</em></h1>
+          <h1 id="gallery-title" tabIndex={-1}>
+            A little collection<br />of <em>moments.</em>
+          </h1>
           <p className="intro-description">
             Places, details, and everyday scenes worth taking a second look at.
           </p>
@@ -166,7 +160,7 @@ export default function PhotoGallery() {
               photo={photo}
               priority={index === 0}
               selected={selectedPhoto?.id === photo.id}
-              onSelect={handlePhotoSelect}
+              onSelect={openPhoto}
             />
           ))}
         </div>

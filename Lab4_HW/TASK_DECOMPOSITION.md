@@ -27,12 +27,14 @@ Add category filtering and synchronize the selected category and photo ID with t
 
 ## Task 3: Native HTML5 Dialog Lightbox and Accessibility
 
+**Status: Complete**
+
 Use a native HTML `<dialog>` lightbox for viewing an image, with accessible open, close, and keyboard interactions.
 
 **Acceptance criteria**
-- Activating a gallery image opens its matching image in the dialog; close control and Escape dismiss it.
-- Dialog semantics, accessible names, meaningful image text, keyboard operation, and visible focus are provided.
-- Responsive layout and WCAG 2.2 AA contrast and interaction requirements are maintained.
+- A `photoId` deep link opens its matching photo; close control and Escape remove only `photoId`, retaining `category`.
+- Native modal behavior, a focus trap, focus restoration, arrow-key photo navigation, accessible names, and meaningful alt text work.
+- Responsive dialog controls, visible focus, and WCAG 2.2 AA contrast and interaction requirements are maintained.
 
 ## Task 4: Testing, Lighthouse 100/100, and `AI_FAILURE_AUDIT.md`
 
