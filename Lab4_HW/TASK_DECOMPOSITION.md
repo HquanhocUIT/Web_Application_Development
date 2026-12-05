@@ -15,12 +15,15 @@ Create the React + Vite + JSX application in `hw1` and build the responsive Phot
 
 ## Task 2: Category Filter and Deep Linking with `useSearchParams()`
 
-Add category filtering and synchronize the selected category with the URL using React Router v7 `useSearchParams()`.
+**Status: Complete**
+
+Add category filtering and synchronize the selected category and photo ID with the URL using React Router v7 `useSearchParams()`.
 
 **Acceptance criteria**
 - Selecting a category shows only matching images; an all-categories option restores the full gallery.
-- The URL query parameter reflects the selected category and can initialize the filter on page load.
-- Direct links, refresh, and browser back/forward preserve the expected filter state.
+- The URL query parameters reflect category and photo selection and can initialize the gallery on page load or refresh.
+- Direct links and browser back/forward preserve the expected filter and photo selection.
+- Invalid or repeated category/photo parameters fall back safely and show a helpful notice.
 
 ## Task 3: Native HTML5 Dialog Lightbox and Accessibility
 
