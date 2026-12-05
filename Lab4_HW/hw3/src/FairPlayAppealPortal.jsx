@@ -4,6 +4,7 @@ import AppealForm from './AppealForm.jsx';
 import { AppealProvider } from './AppealContext.jsx';
 import { getDossiers } from './api.js';
 import { computeMatrix } from './computeMatrix.js';
+import { dossierData } from './dossierData.js';
 
 function BrandMark() {
   return (
@@ -39,23 +40,18 @@ function getDossier(dossiers, playerID) {
 
 export default function FairPlayAppealPortal() {
   const { playerID } = useParams();
-  const [dossiers, setDossiers] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [dossiers, setDossiers] = useState(dossierData);
   const [loadError, setLoadError] = useState('');
   const [reloadToken, setReloadToken] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
-    setIsLoading(true);
     setLoadError('');
 
     getDossiers(controller.signal)
       .then(setDossiers)
       .catch((error) => {
         if (error.name !== 'AbortError') setLoadError(error.message);
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setIsLoading(false);
       });
 
     return () => controller.abort();
@@ -63,21 +59,6 @@ export default function FairPlayAppealPortal() {
 
   const dossier = getDossier(dossiers, playerID);
   const matrix = useMemo(() => computeMatrix(dossier), [dossier]);
-
-  if (isLoading) {
-    return <main className="not-found" role="status" aria-live="polite"><p className="eyebrow">FAIRPLAY TRIBUNAL</p><h1>Loading dossier</h1><p>Connecting to the illustrative case archive...</p></main>;
-  }
-
-  if (loadError) {
-    return (
-      <main className="not-found" aria-labelledby="load-error-title">
-        <p className="eyebrow">FAIRPLAY TRIBUNAL</p>
-        <h1 id="load-error-title">Dossiers could not load</h1>
-        <p role="alert">{loadError}</p>
-        <button className="button-link" type="button" onClick={() => setReloadToken((current) => current + 1)}>Try again</button>
-      </main>
-    );
-  }
 
   if (!dossier) {
     return (
@@ -111,6 +92,12 @@ export default function FairPlayAppealPortal() {
           <p><strong>Illustrative demo data.</strong> These fictional scenarios are not allegations, findings, or records about real people.</p>
           <span className="demo-tag">SAMPLE ONLY</span>
         </div>
+        {loadError && (
+          <div className="api-fallback" role="status" aria-live="polite">
+            <p>The dossier API is unavailable. Showing built-in illustrative data; appeal records cannot be loaded or saved.</p>
+            <button className="button-link" type="button" onClick={() => setReloadToken((current) => current + 1)}>Retry API</button>
+          </div>
+        )}
 
         <section className="hero" aria-labelledby="page-title">
           <div className="hero-copy">

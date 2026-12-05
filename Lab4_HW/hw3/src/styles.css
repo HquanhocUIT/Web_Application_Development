@@ -47,6 +47,9 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 .demo-notice p { flex: 1; min-width: 0; margin: 0; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
 .demo-notice strong { color: #f0d47f; }
 .demo-tag { flex: 0 0 auto; color: #e7c66b; font-size: 8px; font-weight: 700; letter-spacing: .12em; }
+.api-fallback { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 12px; padding: 10px 14px; border: 1px solid #534b2b; border-radius: 8px; background: #242319; color: #d6d1b8; }
+.api-fallback p { margin: 0; font-size: 12px; line-height: 1.5; }
+.api-fallback .button-link { flex: 0 0 auto; margin: 0; }
 .hero { display: flex; align-items: end; justify-content: space-between; gap: 32px; padding: 57px 0 43px; }
 .eyebrow { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .15em; }
 .eyebrow-line { width: 22px; height: 1px; background: var(--accent); }

@@ -1,26 +1,33 @@
 # AI Failure Audit — HW3 FairPlay Appeal Tribunal
 
-This audit contains observed implementation issues and checks from the current Task 4 pass. It does not claim Lighthouse or live MongoDB results that were not obtained.
+This audit records observed behavior and test results from the HW3 Task 4 performance pass. Lighthouse 12.8.2 was run against the Express production server using Chrome on mobile and desktop presets.
 
 ## Observed issues and corrections
 
 | Observed issue | Cause | Correction | Verified result |
 | --- | --- | --- | --- |
-| During Task 2, the SLA hook raised a runtime `ReferenceError` for an undefined `deadlineMs` identifier. | The countdown path referred to a deadline variable outside its valid scope instead of the computed remaining duration. | The display now derives all countdown fields from `remainingMs`, which is calculated from the absolute deadline and `Date.now()`. | Added Node tests for elapsed time, expiry clamping, and invalid dates; all pass. |
-| The HW3 API did not reach its listening message during this verification run. | `npm run server` reported `Connecting to MongoDB database lab4_hw3...` and then remained pending for about 30 seconds in this runtime. The connection attempt was stopped; no MongoDB round trip was established. | Added setup guidance covering the MongoDB URI, Atlas IP access, the separate `lab4_hw3` database, and the requirement for a reachable service. No application change can establish Atlas connectivity from a runtime that cannot reach the configured server. | Live dossier reads, appeal persistence after refresh, and server deadline refresh remain unverified here. API route validation tests that do not require a database pass. |
-| Mobile and desktop Lighthouse scores could not be measured in this environment. | No Lighthouse command/package is installed or available in the local package directories, and `npm exec --offline -- lighthouse -- --version` failed because the package is not cached and the registry cannot be reached. | Documented the production run path and retained the build output for a later audit from an environment with Lighthouse and a running API/database. | No HW3 Lighthouse score is claimed. The 100/100 target remains unverified. |
+| The user's Lighthouse screenshot on Vite development URL `:5173` showed Performance 46. A separate Lighthouse run on that development URL measured 55, FCP 15.2 s, and LCP 28.5 s. | The screenshot audited Vite's development server, which includes development transforms and HMR; its score varied between runs. The production build is the relevant deployment target. | Measured the production build through the Express server and documented the production URL. Also fixed the production CLS discovered during measurement. | The current production audit scores Performance 100 on both mobile and desktop. Do not compare a `:5173` development score to the production scores below. |
+| The first production mobile Lighthouse run measured Performance 84 and CLS 0.300. It also identified a render-blocking CSS file with an estimated 158 ms saving. | The app first rendered a centered loading/error view while waiting for the dossier API, then replaced it with the full dossier layout. The separately emitted stylesheet also delayed rendering. | Render the built-in fictional dossiers immediately and refresh them from the API in the background; show API failures as an inline notice with retry. Inline the production CSS during the Vite build. | Mobile production CLS is 0. FCP improved from 1.366 s to 1.222 s and LCP from 1.674 s to 1.545 s; Performance rose from 84 to 100. Desktop production also measures CLS 0 and Performance 100. |
+| A prior timer implementation raised `ReferenceError: deadlineMs is not defined` during Task 2. | The countdown referenced a deadline variable outside its valid scope instead of the computed remaining duration. | Derive display values from `remainingMs`, computed from the absolute deadline and `Date.now()`. | Automated tests cover remaining-time arithmetic, expiry, and invalid dates; all pass. |
+| The API remained at MongoDB connection startup in the restricted execution context. | The normal sandboxed process could not reach the configured MongoDB endpoint. | Started the configured API in the approved network context; no application or connection-string changes were needed. | The server logged that it was listening, and `/api/health` and `/api/dossiers` both returned HTTP 200. A full appeal write/refresh persistence round trip was not performed in this pass. |
 
-## Architecture and verification
+## Production Lighthouse results
 
-- `FairPlayAppealPortal.jsx` fetches dossier data from the API, resolves the dynamic `/dossier/:playerID` route, and memoizes `computeMatrix(dossier)`; the matrix is derived from dossier fields rather than separately stored state.
-- `AppealContext.jsx` owns form/session state and derives validation errors from current values. The server stores appeals and their authoritative SLA deadline; the client calculates remaining time from that deadline instead of decrementing a counter. `visibilitychange` triggers a server deadline refresh when the tab becomes visible, and effect cleanup removes the interval and listener.
-- Form labels, error descriptions, status announcements, semantic sections, and keyboard-operable native controls are present in the source. This was a source review, not a complete assistive-technology audit or a claim of formal WCAG certification.
+Measured against `http://127.0.0.1:3002/dossier/Himass` with Lighthouse CLI 12.8.2. The audit server used the production build and the connected HW3 API/database.
+
+| Preset | Performance | Accessibility | Best Practices | SEO | FCP | LCP | TBT | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mobile | 100 | 96 | 96 | 91 | 1.222 s | 1.545 s | 30 ms | 0 |
+| Desktop | 100 | 96 | 100 | 91 | 0.308 s | 0.405 s | 0 ms | 0 |
+
+Performance reached 100 on both production presets. Accessibility, Best Practices, and SEO are reported as measured; this pass did not expand scope to resolve their remaining Lighthouse findings. The 96 Accessibility score is not a WCAG 2.2 AA certification.
+
+## Architecture and checks
+
+- `FairPlayAppealPortal.jsx` uses the dynamic dossier route and memoizes `computeMatrix(dossier)`. The matrix derives from dossier fields rather than duplicated state.
+- The two local dossiers are fictional preview data. They render synchronously to avoid replacing a loading screen with the full page; API data refreshes them in the background. When the API request fails, an inline message explains that the page is using built-in illustrative data and appeal persistence is unavailable.
+- `AppealContext.jsx` derives validation errors from current form values. The server stores the authoritative SLA deadline; the client derives remaining time from that deadline and `Date.now()`, and refreshes it when a hidden tab becomes visible.
 - `npm test` — passed, 6 tests: API health, invalid appeal rejection, malformed appeal ID, Mongoose validation, absolute-deadline arithmetic, and expiry/invalid-date handling.
-- `npm run build` — passed. Vite emitted 16.26 kB CSS (4.26 kB gzip) and 278.59 kB JavaScript (87.56 kB gzip).
-- Production Vite preview returned HTTP 200 for `/`, `/dossier/Himass`, `/dossier/TanVuu`, and `/dossier/unknown`, confirming SPA refresh fallback. React-rendered dossier contents and the unknown-route UI were not browser-verified because the API could not start without MongoDB.
-- HW1 build — passed. HW2 tests — 7/7 passed; HW2 production build — passed. Their existing audits and Lighthouse records are unchanged.
-- MongoDB persistence after refresh, rendered browser interactions, mobile and desktop Lighthouse, and a full WCAG 2.2 AA audit are not verified by this run.
-
-## Performance target
-
-The requested 100/100 mobile and desktop Lighthouse Performance scores are not reported for HW3 because Lighthouse was unavailable. No score has been estimated or copied from HW1/HW2. Run Lighthouse against the production server with the API and database available, then append the actual reports here.
+- `npm run build` — passed. Vite emitted a 17.07 kB HTML file (4.60 kB gzip) containing inlined CSS and a 278.80 kB JavaScript bundle (87.66 kB gzip).
+- HW1 production build — passed. HW2 tests — 7/7 passed; HW2 production build — passed. Their audits were not changed by this performance fix.
+- Live API health and dossier reads passed. Appeal persistence after a submitted appeal and browser refresh was not exercised in this pass. Source accessibility review and Lighthouse were run, but a full assistive-technology WCAG audit was not performed.

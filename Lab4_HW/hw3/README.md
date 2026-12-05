@@ -37,6 +37,8 @@ npm run server:production
 
 The production server serves both the built frontend and `/api` on port 3001. Visit `http://localhost:3001/`. The database must connect before the server starts.
 
+For a Lighthouse audit, build first and measure the production URL (for example, `http://localhost:3001/dossier/Himass`). The Vite development URL on port 5173 includes development transforms and HMR, so its Performance score is not representative of the production build.
+
 ## Checks
 
 - `npm test` checks API validation and error paths, Mongoose schema validation, and the SLA calculation from an absolute deadline.

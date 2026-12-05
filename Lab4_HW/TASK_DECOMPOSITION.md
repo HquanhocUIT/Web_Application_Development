@@ -155,12 +155,12 @@ Build the Express + Mongoose 8 backend for dossiers and appeals, then integrate 
 
 ## Task 4: Testing, Lighthouse 100/100, and AI Failure Audit
 
-**Status: Checks and documentation complete; Lighthouse and live MongoDB verification remain unavailable in this runtime**
+**Status: Production Performance verified at 100 on mobile and desktop; full persistence and WCAG checks remain outstanding**
 
 Verify the complete tribunal workflow, optimize the production build, and document actual findings in `hw3/AI_FAILURE_AUDIT.md`.
 
 **Acceptance criteria**
-- Check dossier route refresh fallback (HTTP 200 for both sample dossiers and an unknown dossier URL), derived matrix and form behavior by source review, SLA arithmetic/expiry tests, and API validation errors. Live MongoDB persistence after refresh could not be checked because the API remained at its MongoDB connection attempt in this runtime.
+- Check dossier route refresh fallback (HTTP 200 for both sample dossiers and an unknown dossier URL), derived matrix and form behavior by source review, SLA arithmetic/expiry tests, API validation errors, and live API health/dossier reads. Appeal persistence after submit and refresh was not exercised.
 - Review responsive styles and source semantics, labels, error associations, visible focus, and keyboard controls. This source review does not replace a full browser/assistive-technology WCAG 2.2 AA audit.
-- HW3 production build passes; six automated tests pass. Lighthouse was unavailable, so mobile and desktop scores are unmeasured and the 100/100 target remains unverified.
-- `hw3/AI_FAILURE_AUDIT.md` records only observed issues and outcomes; `hw3/README.md` documents setup and run instructions. Commit the verified work while clearly marking runtime-limited checks.
+- HW3 production build passes; six automated tests pass. Lighthouse 12.8.2 measured production Performance 100/100 on mobile and desktop; mobile Accessibility 96, Best Practices 96, SEO 91; desktop Accessibility 96, Best Practices 100, SEO 91. The 100/100 performance target is met.
+- `hw3/AI_FAILURE_AUDIT.md` records the measured reports and remaining verification limits; `hw3/README.md` documents setup and run instructions. Full WCAG 2.2 AA and appeal persistence-after-refresh checks remain outstanding.
