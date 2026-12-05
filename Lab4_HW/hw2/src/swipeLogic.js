@@ -20,7 +20,7 @@ export function addDecision(history, action, profiles) {
   if (history.length >= profiles.length) return history;
 
   return [...history, {
-    profileId: profiles[history.length].id,
+    profileId: profiles[history.length].slug ?? profiles[history.length].id,
     action,
   }];
 }

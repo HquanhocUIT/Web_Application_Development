@@ -1,41 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { actionForKey, actionForSwipe, addDecision, deriveSummary, undoDecision } from '../swipeLogic.js';
-
-const profiles = [
-  {
-    id: 'maya',
-    name: 'Maya',
-    age: 27,
-    location: 'Brooklyn, NY',
-    bio: 'Collecting little bookstores, big sunsets, and recipes worth sharing.',
-    interests: ['Film photography', 'Hiking', 'Good coffee'],
-    image:
-      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=960&q=82',
-    alt: 'Maya smiling outdoors in warm afternoon light',
-  },
-  {
-    id: 'leo',
-    name: 'Leo',
-    age: 29,
-    location: 'Queens, NY',
-    bio: 'Weekend climber, weekday designer. Always down to find the best dumplings.',
-    interests: ['Climbing', 'Design', 'Food'],
-    image:
-      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=960&q=82',
-    alt: 'Leo smiling for a portrait',
-  },
-  {
-    id: 'amara',
-    name: 'Amara',
-    age: 26,
-    location: 'Manhattan, NY',
-    bio: 'Plant parent and live-music regular. Tell me what you are reading.',
-    interests: ['Live music', 'Plants', 'Reading'],
-    image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=960&q=82',
-    alt: 'Amara smiling in a bright portrait',
-  },
-];
+import { createSwipe, getProfiles, getSwipeHistory, undoLastSwipe } from '../api/deckApi.js';
+import { actionForKey, actionForSwipe, deriveSummary, undoDecision } from '../swipeLogic.js';
 
 function SparkleIcon() {
   return (
@@ -106,22 +71,79 @@ function Scoreboard({ summary, remaining }) {
 }
 
 function SwipeDeck() {
+  const [profiles, setProfiles] = useState([]);
   const [history, setHistory] = useState([]);
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  const [actionError, setActionError] = useState('');
+  const [actionPending, setActionPending] = useState(false);
   const pointerStart = useRef(null);
+  const actionInFlight = useRef(false);
   const profile = profiles[history.length] ?? null;
-  const remaining = profiles.length - history.length;
+  const remaining = Math.max(0, profiles.length - history.length);
   const summary = useMemo(() => deriveSummary(history), [history]);
 
-  const decide = useCallback((action) => {
-    setHistory((previous) => addDecision(previous, action, profiles));
-    setDragOffset({ x: 0, y: 0 });
+  const loadDeck = useCallback(async () => {
+    setIsLoading(true);
+    setLoadError('');
+    setActionError('');
+
+    try {
+      const [loadedProfiles, loadedHistory] = await Promise.all([
+        getProfiles(),
+        getSwipeHistory(),
+      ]);
+      setProfiles(loadedProfiles);
+      setHistory(loadedHistory);
+    } catch (error) {
+      setLoadError(error.message);
+    } finally {
+      setIsLoading(false);
+    }
   }, []);
 
+  useEffect(() => {
+    loadDeck();
+  }, [loadDeck]);
+
+  const decide = useCallback((action) => {
+    if (!profile || isLoading || loadError || actionInFlight.current) return;
+
+    actionInFlight.current = true;
+    setActionPending(true);
+    setActionError('');
+    createSwipe(profile.slug, action)
+      .then((swipe) => {
+        setHistory((previous) => previous.length >= profiles.length
+          ? previous
+          : [...previous, swipe]);
+        setDragOffset({ x: 0, y: 0 });
+      })
+      .catch((error) => setActionError(error.message))
+      .finally(() => {
+        actionInFlight.current = false;
+        setActionPending(false);
+      });
+  }, [isLoading, loadError, profile, profiles]);
+
   const undo = useCallback(() => {
-    setHistory(undoDecision);
-    setDragOffset({ x: 0, y: 0 });
-  }, []);
+    if (history.length === 0 || isLoading || loadError || actionInFlight.current) return;
+
+    actionInFlight.current = true;
+    setActionPending(true);
+    setActionError('');
+    undoLastSwipe()
+      .then((removed) => {
+        if (removed) setHistory(undoDecision);
+        setDragOffset({ x: 0, y: 0 });
+      })
+      .catch((error) => setActionError(error.message))
+      .finally(() => {
+        actionInFlight.current = false;
+        setActionPending(false);
+      });
+  }, [history.length, isLoading, loadError]);
 
   useEffect(() => {
     function handleKeyDown(event) {
@@ -219,9 +241,19 @@ function SwipeDeck() {
             </div>
 
             <div className="card-stack">
-              <div className="card-shadow card-shadow-back" aria-hidden="true" />
-              <div className="card-shadow card-shadow-front" aria-hidden="true" />
-              {profile ? (
+              {!isLoading && !loadError && <>
+                <div className="card-shadow card-shadow-back" aria-hidden="true" />
+                <div className="card-shadow card-shadow-front" aria-hidden="true" />
+              </>}
+              {isLoading ? (
+                <section className="api-state" role="status">Loading profiles…</section>
+              ) : loadError ? (
+                <section className="api-state api-error" role="alert">
+                  <h2>Couldn’t load the deck</h2>
+                  <p>{loadError}</p>
+                  <button type="button" onClick={loadDeck}>Try again</button>
+                </section>
+              ) : profile ? (
                 <article
                   className="profile-card"
                   aria-label={`${profile.name}, ${profile.age}`}
@@ -256,32 +288,45 @@ function SwipeDeck() {
               ) : (
                 <section className="empty-deck" aria-labelledby="empty-deck-title">
                   <span className="empty-deck-icon" aria-hidden="true">✦</span>
-                  <h2 id="empty-deck-title">You’re all caught up.</h2>
-                  <p>That’s everyone for today. You can undo your last choice any time.</p>
+                  <h2 id="empty-deck-title">{profiles.length === 0 ? 'No profiles yet.' : 'You’re all caught up.'}</h2>
+                  <p>{profiles.length === 0
+                    ? 'Seed the profile collection to start the deck.'
+                    : 'That’s everyone for today. You can undo your last choice any time.'}</p>
                 </section>
               )}
             </div>
 
             <p className="sr-only" aria-live="polite" aria-atomic="true">
-              {profile
-                ? `Profile ${history.length + 1} of ${profiles.length}: ${profile.name}, age ${profile.age}.`
-                : 'You have reached the end of the profile deck.'}
+              {isLoading
+                ? 'Loading profile deck.'
+                : loadError
+                  ? 'The profile deck could not be loaded.'
+                  : profile
+                    ? `Profile ${history.length + 1} of ${profiles.length}: ${profile.name}, age ${profile.age}.`
+                    : 'You have reached the end of the profile deck.'}
             </p>
 
+            {actionPending && <p className="action-status" role="status">Saving your choice…</p>}
+            {actionError && (
+              <p className="action-error" role="alert">
+                {actionError} <button type="button" onClick={loadDeck}>Reload deck</button>
+              </p>
+            )}
+
             <div className="action-area" aria-label="Profile actions">
-              <button className="action-button undo-button" type="button" disabled={history.length === 0} onClick={undo} aria-label="Undo last choice">
+              <button className="action-button undo-button" type="button" disabled={history.length === 0 || actionPending || isLoading || Boolean(loadError)} onClick={undo} aria-label="Undo last choice">
                 <UndoIcon />
                 <span>Undo</span>
               </button>
-              <button className="action-button pass-button" type="button" disabled={!profile} onClick={() => decide('DISLIKE')} aria-label={profile ? `Dislike ${profile.name}` : 'Dislike unavailable'}>
+              <button className="action-button pass-button" type="button" disabled={!profile || actionPending || isLoading || Boolean(loadError)} onClick={() => decide('DISLIKE')} aria-label={profile ? `Dislike ${profile.name}` : 'Dislike unavailable'}>
                 <PassIcon />
                 <span>Dislike</span>
               </button>
-              <button className="action-button super-button" type="button" disabled={!profile} onClick={() => decide('SWIPE_UP')} aria-label={profile ? `Swipe up to super like ${profile.name}` : 'Swipe up unavailable'}>
+              <button className="action-button super-button" type="button" disabled={!profile || actionPending || isLoading || Boolean(loadError)} onClick={() => decide('SWIPE_UP')} aria-label={profile ? `Swipe up to super like ${profile.name}` : 'Swipe up unavailable'}>
                 <SparkleIcon />
                 <span>Swipe Up</span>
               </button>
-              <button className="action-button like-button" type="button" disabled={!profile} onClick={() => decide('LIKE')} aria-label={profile ? `Like ${profile.name}` : 'Like unavailable'}>
+              <button className="action-button like-button" type="button" disabled={!profile || actionPending || isLoading || Boolean(loadError)} onClick={() => decide('LIKE')} aria-label={profile ? `Like ${profile.name}` : 'Like unavailable'}>
                 <HeartIcon />
                 <span>Like</span>
               </button>
@@ -297,7 +342,7 @@ function SwipeDeck() {
                 <h2 id="swipe-tip-title">Stand out a little</h2>
                 <p>Swipe up to send a super like and let someone know they caught your eye.</p>
               </div>
-              <button className="swipe-up-button" type="button" disabled={!profile} onClick={() => decide('SWIPE_UP')} aria-label={profile ? `Swipe up to super like ${profile.name}` : 'Swipe up unavailable'}>
+              <button className="swipe-up-button" type="button" disabled={!profile || actionPending || isLoading || Boolean(loadError)} onClick={() => decide('SWIPE_UP')} aria-label={profile ? `Swipe up to super like ${profile.name}` : 'Swipe up unavailable'}>
                 <span aria-hidden="true">↑</span>
                 <span>Swipe up</span>
               </button>

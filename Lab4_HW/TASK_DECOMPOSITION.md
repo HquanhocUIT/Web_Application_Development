@@ -83,13 +83,16 @@ Implement equivalent keyboard and pointer actions, last-in-first-out undo, and a
 
 ## Task 3: Express + Mongoose 8 Backend and API Integration
 
-**Status: Not started**
+**Status: Complete**
 
 Build the backend API with Express and Mongoose 8, then connect the frontend to its persistence endpoints.
 
 **Acceptance criteria**
-- API routes persist and retrieve deck/session decisions using async/await and Mongoose 8.
-- Frontend handles loading, success, and error states; configuration and secrets come from environment variables.
+- Profile and swipe Mongoose 8 models support validated profiles and persisted swipe decisions.
+- `GET /api/profiles` uses `find().lean()`; POST swipe, history read, and last-swipe undo routes use async/await and try/catch.
+- Frontend loads profiles/history from the API, persists choices and undo, and presents loading and error states.
+- `MONGODB_URI` comes from the environment; `.env.example` documents local MongoDB and `.env` is ignored.
+- API route checks and production build pass; live database verification depends on a configured MongoDB instance.
 
 ## Task 4: Testing, Lighthouse 100/100, and AI Failure Audit
 
