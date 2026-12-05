@@ -106,3 +106,57 @@ Verify the complete card-swipe experience, measure Lighthouse, address findings,
 - `hw2/AI_FAILURE_AUDIT.md` documents only observed issues, their causes, fixes, and measured results.
 - Desktop Lighthouse Performance reaches 100/100; the measured mobile score is 99/100, so the mobile score acceptance criterion remains unmet.
 - The verified work is committed; the recorded results distinguish checks that passed from the unmet mobile score target.
+
+---
+
+# TASK DECOMPOSITION — HW3 Full-Stack Esports Fair-Play Appeal Tribunal
+
+Scope: track implementation and verification for `Lab4_HW/hw3`, following `project_rules.md`.
+
+## Task 1: Frontend UI, Dossier Routing, and Derived Matrix
+
+**Status: Not started**
+
+Initialize React + Vite + JSX with React Router v7 and build the responsive tribunal interface with sample dossiers.
+
+**Acceptance criteria**
+- Dossier list and detail views have clear navigation; direct URLs, refresh, Back/Forward, and unknown dossier routes behave safely.
+- Each dossier presents its case summary and evidence with semantic markup, visible focus, and accessible keyboard navigation.
+- The matrix is derived directly from dossier data and applicable rules, without duplicated state or invented scoring rules.
+- Components remain simple and focused; the production build passes.
+
+## Task 2: Appeal Form, Context, and Zero-Drift SLA Timer
+
+**Status: Not started**
+
+Implement the appeal form, shared appeal data through React Context, and a deadline-based SLA timer.
+
+**Acceptance criteria**
+- The form has accessible labels and error messages; event-based or derived validation prevents invalid submissions without useEffect validation loops.
+- Context shares appeal data across relevant views without duplicating derived validation or matrix state.
+- Remaining SLA time is calculated from an absolute deadline and current time, rather than decrementing a counter; background-tab delays and rerenders do not extend the deadline.
+- Expired deadlines display zero safely, timer resources are cleaned up, and pending/error states prevent accidental duplicate submissions.
+
+## Task 3: Backend Express, Mongoose 8, and API Integration
+
+**Status: Not started**
+
+Build the Express + Mongoose 8 backend for dossiers and appeals, then integrate the frontend with persisted data.
+
+**Acceptance criteria**
+- Validated dossier and appeal models support dossier reads and appeal submission/history through documented API routes.
+- Routes use async/await, try/catch, appropriate HTTP statuses, and safe validation; invalid requests and missing dossiers return helpful errors.
+- Frontend loading, empty, success, and error states work; saved appeals and their SLA deadlines remain consistent after refresh using persisted server data.
+- MongoDB connects through `process.env.MONGODB_URI`; `.env.example` is provided, `.env` stays ignored, and no secrets, deprecated flags, or Mongoose callbacks are committed.
+
+## Task 4: Testing, Lighthouse 100/100, and AI Failure Audit
+
+**Status: Not started**
+
+Verify the complete tribunal workflow, optimize the production build, and document actual findings in `hw3/AI_FAILURE_AUDIT.md`.
+
+**Acceptance criteria**
+- Check dossier routing, derived matrix, appeal validation/Context, timer drift and expiry, API errors, and MongoDB persistence after refresh.
+- Verify responsive layouts, keyboard access, focus, labels, errors, and contrast against WCAG 2.2 AA.
+- Production build passes; measure mobile and desktop Lighthouse with a working API, optimize toward Performance 100/100, and record actual scores and any unmet target.
+- Document observed failures, causes, fixes, and verified results; update `hw3/README.md` with setup/run instructions, check the completed work, and Git commit.
