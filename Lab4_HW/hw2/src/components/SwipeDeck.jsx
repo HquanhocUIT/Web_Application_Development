@@ -83,6 +83,9 @@ function SwipeDeck() {
   const profile = profiles[history.length] ?? null;
   const remaining = Math.max(0, profiles.length - history.length);
   const summary = useMemo(() => deriveSummary(history), [history]);
+  const imageSrcSet = profile?.image.startsWith('/images/')
+    ? `${profile.image.replace(/\.webp$/, '-480.webp')} 480w, ${profile.image} 720w`
+    : undefined;
 
   const loadDeck = useCallback(async () => {
     setIsLoading(true);
@@ -211,7 +214,7 @@ function SwipeDeck() {
   return (
     <main className="app-shell">
       <header className="topbar">
-        <a className="brand" href="/" aria-label="Kindred home">
+        <a className="brand" href="/">
           <span className="brand-mark" aria-hidden="true">k.</span>
           <span>kindred</span>
         </a>
@@ -269,6 +272,8 @@ function SwipeDeck() {
                   <img
                     className="profile-image"
                     src={profile.image}
+                    srcSet={imageSrcSet}
+                    sizes="(max-width: 760px) calc(100vw - 36px), 480px"
                     alt={profile.alt}
                     width="960"
                     height="1200"

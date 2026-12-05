@@ -29,6 +29,15 @@ npm run dev
 
 The Vite development server proxies `/api` requests to the Express API on port 3000. Create a production build with `npm run build`. To serve it with Express, set `NODE_ENV=production` and run `npm run server` after building.
 
+On PowerShell, start the production server with:
+
+```powershell
+$env:NODE_ENV = "production"
+npm run server
+```
+
+Sample portraits are served from `public/images` as local WebP files, including responsive 480px and 720px variants. The production build compresses responses and inlines the small stylesheet.
+
 ## API
 
 - `GET /api/profiles` returns the ordered profile deck.
@@ -39,3 +48,9 @@ The Vite development server proxies `/api` requests to the Express API on port 3
 Run the API and swipe logic checks with `npm test`.
 
 The frontend restores its deck and score from the API. The database stores profile records and the swipe history; score remains derived in the client from that history.
+
+## Task 4 verification
+
+- `npm test` passes all 7 swipe logic, API route, and Mongoose validation checks.
+- A temporary standalone MongoDB 8.2.6 integration run verified profile reads, swipe writes, history after reconnecting Mongoose, and persisted undo. No temporary database dependency or test data is committed.
+- Lighthouse CLI 12.8.2 on the Express production server measured mobile Performance 99, Accessibility 100, Best Practices 100, SEO 100; desktop measured 100 in all four categories. Mobile Performance remains one point below the 100 target. See `AI_FAILURE_AUDIT.md` for the exact run metrics and observed fixes.

@@ -92,11 +92,11 @@ Build the backend API with Express and Mongoose 8, then connect the frontend to 
 - `GET /api/profiles` uses `find().lean()`; POST swipe, history read, and last-swipe undo routes use async/await and try/catch.
 - Frontend loads profiles/history from the API, persists choices and undo, and presents loading and error states.
 - `MONGODB_URI` comes from the environment; `.env.example` documents local MongoDB and `.env` is ignored.
-- API route checks and production build pass; live database verification depends on a configured MongoDB instance.
+- API route checks, a standalone MongoDB persistence integration check, and the production build pass.
 
 ## Task 4: Testing, Lighthouse 100/100, and AI Failure Audit
 
-**Status: Not started**
+**Status: Verified; mobile Performance target remains 99/100**
 
 Verify the complete card-swipe experience, measure Lighthouse, address findings, and record observed failures and fixes in `hw2/AI_FAILURE_AUDIT.md`.
 
@@ -104,4 +104,5 @@ Verify the complete card-swipe experience, measure Lighthouse, address findings,
 - Keyboard/pointer actions, LIFO undo, derived score, API persistence, and responsive behavior are checked.
 - Production build and mobile/desktop Lighthouse Performance and Accessibility results are recorded accurately.
 - `hw2/AI_FAILURE_AUDIT.md` documents only observed issues, their causes, fixes, and measured results.
-- Lighthouse Performance reaches 100/100 on mobile and desktop, and the completed work is committed.
+- Desktop Lighthouse Performance reaches 100/100; the measured mobile score is 99/100, so the mobile score acceptance criterion remains unmet.
+- The verified work is committed; the recorded results distinguish checks that passed from the unmet mobile score target.

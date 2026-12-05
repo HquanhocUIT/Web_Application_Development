@@ -1,4 +1,5 @@
 import express from 'express';
+import compression from 'compression';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import apiRouter from './routes/api.js';
@@ -7,6 +8,7 @@ const app = express();
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 const clientBuildDirectory = path.resolve(currentDirectory, '../dist');
 
+app.use(compression());
 app.use(express.json({ limit: '20kb' }));
 app.use('/api', apiRouter);
 app.use('/api', (_request, response) => {
