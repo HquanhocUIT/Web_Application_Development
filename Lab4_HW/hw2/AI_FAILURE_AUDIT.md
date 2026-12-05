@@ -26,3 +26,17 @@ This audit records observed Task 4 checks and Lighthouse runs only. Lighthouse w
 The mobile Performance result is one point below the requested 100/100 target. This audit records the observed 99/100 result rather than claiming the target was reached.
 
 HW1 audit content remains in `../hw1/AI_FAILURE_AUDIT.md` and was not modified.
+
+## Follow-up: database setup and production startup
+
+These observations come from the subsequent local setup session. They do not replace the Lighthouse measurements above.
+
+| Observed issue | Cause | Fix | Verified result |
+| --- | --- | --- | --- |
+| The deck displayed an unreadable API response; local checks found no listener on ports 27017 or 3000. | The initial configuration pointed to local MongoDB, but MongoDB was not installed. Without a database connection, the API does not start. | The user configured MongoDB Atlas in the ignored `.env` file instead of installing a local database. | The user supplied logs confirming the MongoDB connection and HTTP listener, followed by a screenshot of the production UI showing three saved decisions and a derived score of -15. This confirms startup and history loading, not a new complete persistence test. |
+| Visiting the API server root returned `{"error":"Route was not found."}`. A supplied PowerShell environment command also failed in CMD. | Serving the built frontend requires production mode; the documented shell-specific command was unsuitable for CMD. Later empty `netstat` output and connection-refused `curl` output also showed that no server was running at those times. | Added `npm run server:production`, which sets production mode before importing the server, and documented building and keeping that server terminal running. | A local check with a stubbed database connection verified that the production root returns HTML with status 200. The user's final browser screenshot confirms that the production UI loads at `http://127.0.0.1:3000/`. |
+| The startup callback could print `listening` even when opening the HTTP port failed. | Express 5 passes a listen error into the callback; the original callback ignored that argument. This is a confirmed code defect, but it does not establish why every earlier browser request failed. | Await the listen callback, reject on errors, disconnect Mongoose after startup failure, and log database connection progress. Limit server selection to 15 seconds. | An occupied-port check with a stubbed database connection verified `EADDRINUSE`, exit code 1, and no success message. A separate startup check verified HTML 200 when the port was available. |
+
+Follow-up checks: `npm test` passed all 7 existing tests, and `npm run build` passed. The real `.env` is ignored and is not tracked by Git.
+
+The user's Lighthouse screenshot at `http://localhost:5173/` showed Performance 61, Accessibility 95, Best Practices 96, and SEO 100. That was a Vite development-server result; it does not establish production scores. No new production Lighthouse report was supplied or completed during this follow-up. The last recorded production measurements remain mobile Performance 99/100 and desktop Performance 100/100, from the earlier temporary-database run. A mobile production score of 100/100 remains unverified.
