@@ -70,13 +70,16 @@ Initialize the React + Vite + JSX frontend in `hw2` and build the responsive car
 
 ## Task 2: Keyboard/Pointer Events, LIFO Undo, and Derived Score
 
-**Status: Not started**
+**Status: Complete**
 
 Implement equivalent keyboard and pointer actions, last-in-first-out undo, and a score derived from deck decisions.
 
 **Acceptance criteria**
-- Card decisions work with keyboard and pointer input, with visible focus and accessible labels.
-- Undo restores the most recent decision first; score is derived from the current decisions without duplicate state.
+- ArrowLeft dislikes, ArrowRight likes, ArrowUp swipes up, and Backspace undoes; held-key repeats do not skip cards.
+- Mouse and touch pointer swipes use a 50px threshold and choose the action from the swipe direction.
+- History is a LIFO stack; undo restores the last profile, safely handles empty history, and decisions stop at the end of the deck.
+- Score and action totals are derived from history with `reduce()`; likes add 10 points and other decisions subtract 5.
+- Swipe logic checks and the production build pass.
 
 ## Task 3: Express + Mongoose 8 Backend and API Integration
 

@@ -8,5 +8,6 @@ npm run dev
 ```
 
 Create a production build with `npm run build`; preview it with `npm run preview`.
+Run the swipe decision logic checks with `npm test`.
 
-Task 1 provides the responsive React card deck interface. Deck actions and score updates are planned for Task 2; backend persistence is planned for Task 3.
+The responsive React card deck, keyboard and pointer decisions, LIFO undo, and derived session score are implemented. Backend persistence is planned for Task 3.

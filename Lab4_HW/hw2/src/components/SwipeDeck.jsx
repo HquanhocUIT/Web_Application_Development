@@ -1,3 +1,6 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { actionForKey, actionForSwipe, addDecision, deriveSummary, undoDecision } from '../swipeLogic.js';
+
 const profiles = [
   {
     id: 'maya',
@@ -67,11 +70,11 @@ function UndoIcon() {
   );
 }
 
-function Scoreboard() {
+function Scoreboard({ summary, remaining }) {
   const scores = [
-    { label: 'Liked', value: '00', tone: 'rose' },
-    { label: 'Passed', value: '00', tone: 'slate' },
-    { label: 'Super likes', value: '00', tone: 'gold' },
+    { label: 'Likes', value: summary.likes, tone: 'rose' },
+    { label: 'Dislikes', value: summary.dislikes, tone: 'slate' },
+    { label: 'Swipe ups', value: summary.swipeUps, tone: 'gold' },
   ];
 
   return (
@@ -79,9 +82,11 @@ function Scoreboard() {
       <div className="section-heading">
         <div>
           <p className="eyebrow">A little recap</p>
-          <h2 id="scoreboard-title">Your session</h2>
+          <h2 id="scoreboard-title">Your score</h2>
         </div>
-        <span className="deck-count">03 profiles</span>
+        <span className="score-total" aria-label={`${summary.score} points`}>
+          {summary.score} <span>pts</span>
+        </span>
       </div>
       <dl className="score-list">
         {scores.map(({ label, value, tone }) => (
@@ -91,13 +96,95 @@ function Scoreboard() {
           </div>
         ))}
       </dl>
-      <p className="score-note">Take your time. Good connections are worth a moment.</p>
+      <p className="score-note" aria-live="polite">
+        {remaining > 0
+          ? `${remaining} ${remaining === 1 ? 'profile' : 'profiles'} left in today’s deck.`
+          : 'You’ve reached the end of today’s deck.'}
+      </p>
     </section>
   );
 }
 
 function SwipeDeck() {
-  const profile = profiles[0];
+  const [history, setHistory] = useState([]);
+  const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
+  const pointerStart = useRef(null);
+  const profile = profiles[history.length] ?? null;
+  const remaining = profiles.length - history.length;
+  const summary = useMemo(() => deriveSummary(history), [history]);
+
+  const decide = useCallback((action) => {
+    setHistory((previous) => addDecision(previous, action, profiles));
+    setDragOffset({ x: 0, y: 0 });
+  }, []);
+
+  const undo = useCallback(() => {
+    setHistory(undoDecision);
+    setDragOffset({ x: 0, y: 0 });
+  }, []);
+
+  useEffect(() => {
+    function handleKeyDown(event) {
+      const target = event.target;
+      const isEditable = target instanceof HTMLElement
+        && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+      if (isEditable || event.altKey || event.ctrlKey || event.metaKey) return;
+
+      const action = actionForKey(event.key);
+
+      if (action) {
+        event.preventDefault();
+        if (!event.repeat) decide(action);
+      } else if (event.key === 'Backspace') {
+        event.preventDefault();
+        if (!event.repeat) undo();
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [decide, undo]);
+
+  function handlePointerDown(event) {
+    if (event.button !== 0 && event.pointerType !== 'touch') return;
+
+    pointerStart.current = {
+      pointerId: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function handlePointerMove(event) {
+    if (pointerStart.current?.pointerId !== event.pointerId) return;
+
+    setDragOffset({
+      x: event.clientX - pointerStart.current.x,
+      y: event.clientY - pointerStart.current.y,
+    });
+  }
+
+  function handlePointerUp(event) {
+    const start = pointerStart.current;
+    if (!start || start.pointerId !== event.pointerId) return;
+
+    pointerStart.current = null;
+    const deltaX = event.clientX - start.x;
+    const deltaY = event.clientY - start.y;
+
+    const action = actionForSwipe(deltaX, deltaY);
+    if (action) decide(action);
+    else setDragOffset({ x: 0, y: 0 });
+  }
+
+  function handlePointerCancel(event) {
+    if (pointerStart.current?.pointerId !== event.pointerId) return;
+    pointerStart.current = null;
+    setDragOffset({ x: 0, y: 0 });
+  }
+
+  const cardTransform = `translate(${dragOffset.x}px, ${dragOffset.y}px) rotate(${dragOffset.x * 0.035}deg)`;
 
   return (
     <main className="app-shell">
@@ -125,64 +212,92 @@ function SwipeDeck() {
           <section className="discover-column" aria-label="Profile card deck">
             <div className="deck-toolbar">
               <span>Today’s picks</span>
-              <span><span className="deck-index">01</span> / 03</span>
+              <span>
+                <span className="deck-index">{profile ? String(history.length + 1).padStart(2, '0') : '—'}</span>
+                {' / '}{String(profiles.length).padStart(2, '0')}
+              </span>
             </div>
 
             <div className="card-stack">
               <div className="card-shadow card-shadow-back" aria-hidden="true" />
               <div className="card-shadow card-shadow-front" aria-hidden="true" />
-              <article className="profile-card" aria-label={`${profile.name}, ${profile.age}`}>
-                <img
-                  className="profile-image"
-                  src={profile.image}
-                  alt={profile.alt}
-                  width="960"
-                  height="1200"
-                  fetchPriority="high"
-                />
-                <div className="photo-wash" aria-hidden="true" />
-                <span className="match-badge"><span aria-hidden="true">✦</span> Suggested for you</span>
-                <div className="profile-details">
-                  <p className="profile-location"><span aria-hidden="true">⌖</span> {profile.location}</p>
-                  <h2>{profile.name}<span>, {profile.age}</span></h2>
-                  <p className="profile-bio">{profile.bio}</p>
-                  <ul className="interest-list" aria-label={`${profile.name}'s interests`}>
-                    {profile.interests.map((interest) => <li key={interest}>{interest}</li>)}
-                  </ul>
-                </div>
-              </article>
+              {profile ? (
+                <article
+                  className="profile-card"
+                  aria-label={`${profile.name}, ${profile.age}`}
+                  onPointerDown={handlePointerDown}
+                  onPointerMove={handlePointerMove}
+                  onPointerUp={handlePointerUp}
+                  onPointerCancel={handlePointerCancel}
+                  style={{
+                    transform: cardTransform,
+                    transition: pointerStart.current ? 'none' : undefined,
+                  }}
+                >
+                  <img
+                    className="profile-image"
+                    src={profile.image}
+                    alt={profile.alt}
+                    width="960"
+                    height="1200"
+                    fetchPriority={history.length === 0 ? 'high' : 'auto'}
+                  />
+                  <div className="photo-wash" aria-hidden="true" />
+                  <span className="match-badge"><span aria-hidden="true">✦</span> Suggested for you</span>
+                  <div className="profile-details">
+                    <p className="profile-location"><span aria-hidden="true">⌖</span> {profile.location}</p>
+                    <h2>{profile.name}<span>, {profile.age}</span></h2>
+                    <p className="profile-bio">{profile.bio}</p>
+                    <ul className="interest-list" aria-label={`${profile.name}'s interests`}>
+                      {profile.interests.map((interest) => <li key={interest}>{interest}</li>)}
+                    </ul>
+                  </div>
+                </article>
+              ) : (
+                <section className="empty-deck" aria-labelledby="empty-deck-title">
+                  <span className="empty-deck-icon" aria-hidden="true">✦</span>
+                  <h2 id="empty-deck-title">You’re all caught up.</h2>
+                  <p>That’s everyone for today. You can undo your last choice any time.</p>
+                </section>
+              )}
             </div>
 
+            <p className="sr-only" aria-live="polite" aria-atomic="true">
+              {profile
+                ? `Profile ${history.length + 1} of ${profiles.length}: ${profile.name}, age ${profile.age}.`
+                : 'You have reached the end of the profile deck.'}
+            </p>
+
             <div className="action-area" aria-label="Profile actions">
-              <button className="action-button undo-button" type="button" disabled aria-label="Undo last choice">
+              <button className="action-button undo-button" type="button" disabled={history.length === 0} onClick={undo} aria-label="Undo last choice">
                 <UndoIcon />
                 <span>Undo</span>
               </button>
-              <button className="action-button pass-button" type="button" aria-label={`Pass on ${profile.name}`}>
+              <button className="action-button pass-button" type="button" disabled={!profile} onClick={() => decide('DISLIKE')} aria-label={profile ? `Dislike ${profile.name}` : 'Dislike unavailable'}>
                 <PassIcon />
-                <span>Pass</span>
+                <span>Dislike</span>
               </button>
-              <button className="action-button super-button" type="button" aria-label={`Super like ${profile.name}`}>
+              <button className="action-button super-button" type="button" disabled={!profile} onClick={() => decide('SWIPE_UP')} aria-label={profile ? `Swipe up to super like ${profile.name}` : 'Swipe up unavailable'}>
                 <SparkleIcon />
-                <span>Super like</span>
+                <span>Swipe Up</span>
               </button>
-              <button className="action-button like-button" type="button" aria-label={`Like ${profile.name}`}>
+              <button className="action-button like-button" type="button" disabled={!profile} onClick={() => decide('LIKE')} aria-label={profile ? `Like ${profile.name}` : 'Like unavailable'}>
                 <HeartIcon />
                 <span>Like</span>
               </button>
             </div>
-            <p className="keyboard-hint"><span aria-hidden="true">↔</span> Your next connection is one good choice away</p>
+            <p className="keyboard-hint"><span aria-hidden="true">↔</span> ← Dislike · → Like · ↑ Swipe Up · Backspace Undo</p>
           </section>
 
           <aside className="sidebar" aria-label="Deck information">
-            <Scoreboard />
+            <Scoreboard summary={summary} remaining={remaining} />
             <section className="swipe-tip" aria-labelledby="swipe-tip-title">
               <div className="tip-icon"><SparkleIcon /></div>
               <div>
                 <h2 id="swipe-tip-title">Stand out a little</h2>
                 <p>Swipe up to send a super like and let someone know they caught your eye.</p>
               </div>
-              <button className="swipe-up-button" type="button" aria-label={`Swipe up to super like ${profile.name}`}>
+              <button className="swipe-up-button" type="button" disabled={!profile} onClick={() => decide('SWIPE_UP')} aria-label={profile ? `Swipe up to super like ${profile.name}` : 'Swipe up unavailable'}>
                 <span aria-hidden="true">↑</span>
                 <span>Swipe up</span>
               </button>
