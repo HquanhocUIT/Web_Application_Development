@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
 import { Link, NavLink, useParams } from 'react-router';
+import AppealForm from './AppealForm.jsx';
+import { AppealProvider } from './AppealContext.jsx';
 import { computeMatrix } from './computeMatrix.js';
 import { dossierData } from './dossierData.js';
 
@@ -52,6 +54,7 @@ export default function FairPlayAppealPortal() {
   }
 
   return (
+    <AppealProvider key={dossier.playerID}>
     <div className="portal-shell">
       <header className="topbar">
         <Link className="brand" to="/dossier/Himass" aria-label="FairPlay Tribunal home">
@@ -182,6 +185,8 @@ export default function FairPlayAppealPortal() {
               </section>
             </div>
 
+            <AppealForm playerID={dossier.playerID} />
+
             <footer className="dossier-footer">
               <span>FAIRPLAY TRIBUNAL <span className="footer-dot">·</span> UI DEMONSTRATION</span>
               <span>Scenario values are fictional and for layout preview only.</span>
@@ -190,5 +195,6 @@ export default function FairPlayAppealPortal() {
         </div>
       </main>
     </div>
+    </AppealProvider>
   );
 }

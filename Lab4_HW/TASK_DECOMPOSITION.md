@@ -129,15 +129,16 @@ Initialize React + Vite + JSX with React Router v7 and build the responsive trib
 
 ## Task 2: Appeal Form, Context, and Zero-Drift SLA Timer
 
-**Status: Not started**
+**Status: Implemented; server refresh awaits the Task 3 API**
 
 Implement the appeal form, shared appeal data through React Context, and a deadline-based SLA timer.
 
 **Acceptance criteria**
 - The form has accessible labels and error messages; event-based or derived validation prevents invalid submissions without useEffect validation loops.
 - Context shares appeal data across relevant views without duplicating derived validation or matrix state.
-- Remaining SLA time is calculated from an absolute deadline and current time, rather than decrementing a counter; background-tab delays and rerenders do not extend the deadline.
-- Expired deadlines display zero safely, timer resources are cleaned up, and pending/error states prevent accidental duplicate submissions.
+- Remaining SLA time is derived from an absolute deadline and `Date.now()`; it does not decrement a stored counter.
+- On `visibilitychange` back to a visible tab, the timer requests the authoritative deadline from `GET /api/appeals/:appealId`; it retains the last deadline if the API is unavailable.
+- Expired deadlines display zero safely; interval and event listener cleanup, keyboard operation, accessible names, validation, and duplicate-submit prevention are checked.
 
 ## Task 3: Backend Express, Mongoose 8, and API Integration
 
@@ -147,6 +148,7 @@ Build the Express + Mongoose 8 backend for dossiers and appeals, then integrate 
 
 **Acceptance criteria**
 - Validated dossier and appeal models support dossier reads and appeal submission/history through documented API routes.
+- `POST /api/appeals` returns the persisted appeal ID and SLA deadline; `GET /api/appeals/:appealId` returns the authoritative deadline for tab-resume synchronization.
 - Routes use async/await, try/catch, appropriate HTTP statuses, and safe validation; invalid requests and missing dossiers return helpful errors.
 - Frontend loading, empty, success, and error states work; saved appeals and their SLA deadlines remain consistent after refresh using persisted server data.
 - MongoDB connects through `process.env.MONGODB_URI`; `.env.example` is provided, `.env` stays ignored, and no secrets, deprecated flags, or Mongoose callbacks are committed.
