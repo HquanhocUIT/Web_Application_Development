@@ -115,13 +115,15 @@ Scope: track implementation and verification for `Lab4_HW/hw3`, following `proje
 
 ## Task 1: Frontend UI, Dossier Routing, and Derived Matrix
 
-**Status: Not started**
+**Status: Complete**
 
 Initialize React + Vite + JSX with React Router v7 and build the responsive tribunal interface with sample dossiers.
 
 **Acceptance criteria**
 - Dossier list and detail views have clear navigation; direct URLs, refresh, Back/Forward, and unknown dossier routes behave safely.
+- `FairPlayAppealPortal.jsx` renders the Himass and TanVuu dossiers at `/dossier/:playerID`; `computeMatrix()` derives the displayed comparisons from `dossierData` and is memoized with `useMemo()`.
 - Each dossier presents its case summary and evidence with semantic markup, visible focus, and accessible keyboard navigation.
+- All dossier names, values, and evidence labels are clearly marked fictional UI examples, not allegations or records about real people.
 - The matrix is derived directly from dossier data and applicable rules, without duplicated state or invented scoring rules.
 - Components remain simple and focused; the production build passes.
 
