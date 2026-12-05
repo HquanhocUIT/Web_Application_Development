@@ -49,3 +49,51 @@ Verify the completed Photo Gallery behavior, measure Lighthouse performance, add
 - Production build and gallery, deep-link, dialog, keyboard, and responsive behavior checks pass.
 - Lighthouse Performance reaches 100/100 on both mobile and desktop; Accessibility, Best Practices, and SEO also reach 100/100.
 - The production build and gallery, deep-link, dialog, keyboard, and responsive behavior checks pass, and the work is committed.
+
+---
+
+# TASK DECOMPOSITION — HW2 Full-Stack Interactive Card-Swipe Deck
+
+Scope: track implementation and verification for `Lab4_HW/hw2`.
+
+## Task 1: Initialize Frontend and Card Swipe UI
+
+**Status: Not started**
+
+Initialize the React + Vite + JSX frontend in `hw2` and build the responsive card-swipe deck interface.
+
+**Acceptance criteria**
+- The app starts with its documented development command and renders a responsive card deck.
+- Cards show their content and clear swipe or choice controls with semantic, accessible markup.
+
+## Task 2: Keyboard/Pointer Events, LIFO Undo, and Derived Score
+
+**Status: Not started**
+
+Implement equivalent keyboard and pointer actions, last-in-first-out undo, and a score derived from deck decisions.
+
+**Acceptance criteria**
+- Card decisions work with keyboard and pointer input, with visible focus and accessible labels.
+- Undo restores the most recent decision first; score is derived from the current decisions without duplicate state.
+
+## Task 3: Express + Mongoose 8 Backend and API Integration
+
+**Status: Not started**
+
+Build the backend API with Express and Mongoose 8, then connect the frontend to its persistence endpoints.
+
+**Acceptance criteria**
+- API routes persist and retrieve deck/session decisions using async/await and Mongoose 8.
+- Frontend handles loading, success, and error states; configuration and secrets come from environment variables.
+
+## Task 4: Testing, Lighthouse 100/100, and AI Failure Audit
+
+**Status: Not started**
+
+Verify the complete card-swipe experience, measure Lighthouse, address findings, and record observed failures and fixes in `hw2/AI_FAILURE_AUDIT.md`.
+
+**Acceptance criteria**
+- Keyboard/pointer actions, LIFO undo, derived score, API persistence, and responsive behavior are checked.
+- Production build and mobile/desktop Lighthouse Performance and Accessibility results are recorded accurately.
+- `hw2/AI_FAILURE_AUDIT.md` documents only observed issues, their causes, fixes, and measured results.
+- Lighthouse Performance reaches 100/100 on mobile and desktop, and the completed work is committed.
