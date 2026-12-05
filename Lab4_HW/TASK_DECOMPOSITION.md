@@ -212,7 +212,9 @@ Add the ghosting timeout behavior and safely cancel asynchronous work when the a
 
 ## Task 4: Testing, Lighthouse 100/100, and AI Failure Audit
 
-**Status: Not started**
+**Status: Checks complete; Lighthouse target unverified**
+
+**Progress:** Nine automated tests and the production build pass. Chromium checks covered FSM, effort logging, keyboard form submission, timer cancellation/timeout, labels/status semantics, and 375px layout without horizontal overflow. Contrast samples below 4.5:1 were darkened. Lighthouse could not run because the CLI was unavailable and the npm registry request stalled; mobile and desktop scores are recorded as not measured in `hw4/AI_FAILURE_AUDIT.md`.
 
 Verify the complete analyzer, measure production Lighthouse, and document observed failures and fixes in `hw4/AI_FAILURE_AUDIT.md`.
 
@@ -220,3 +222,5 @@ Verify the complete analyzer, measure production Lighthouse, and document observ
 - State transitions, reducer rules, derived summaries, timer expiry/cleanup, abort behavior, and responsive interactions are checked.
 - Production build passes; Lighthouse mobile and desktop results are measured and recorded accurately, targeting Performance 100/100.
 - `hw4/AI_FAILURE_AUDIT.md` records only real failures, causes, corrections, and measured results; the completed work is committed.
+
+Lighthouse mobile and desktop scores remain unverified in this environment; the Performance 100/100 target is not claimed as achieved.
