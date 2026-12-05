@@ -30,7 +30,7 @@ function PhotoCard({ photo, priority = false, selected = false, onSelect }) {
             height="512"
             loading={priority ? 'eager' : 'lazy'}
             fetchPriority={priority ? 'high' : 'auto'}
-            decoding="async"
+            decoding={priority ? 'sync' : 'async'}
           />
           <span className="photo-category">{photo.category}</span>
         </span>
