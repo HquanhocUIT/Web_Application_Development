@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "test": "node --test",
     "server": "node server/index.js",
+    "server:production": "node server/production.js",
     "seed": "node server/seed.js"
   },
   "dependencies": {
