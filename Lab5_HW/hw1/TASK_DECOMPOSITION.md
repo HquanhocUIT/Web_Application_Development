@@ -59,19 +59,22 @@ Scope: track Lab5_HW homework tasks supplied in project requests. HW1 is complet
 
 ## HW2: Agentic WebMCP Evidence & Chat Copilot
 
-**Status: Planned — decomposition only; implementation has not started.**
+**Status: In progress — Task 1 complete; Tasks 2–4 not started.**
 
 **Objective:** Build a dual-interface web app for people and browser AI agents using W3C WebMCP 2026.
 
 ### Task 1: Frontend Evidence & Chat Copilot
 
-**Status: Not started**
+**Status: Complete**
 
-**Scope:** Build the user-facing evidence interface and chat copilot in `Lab5_HW/hw2`.
+**Progress:** Created an independent React + Vite app in `Lab5_HW/hw2` with a responsive Evidence Dashboard and Chat Copilot. The dashboard shows Himass/TanVuu profiles, telemetry cards, and a ban timeline. The chat accepts prompts and creates an editable appeal draft. HW1 player names are reused; telemetry and timeline values are clearly labeled simulated and are not presented as verified case facts. Production build passes.
 
 **Acceptance criteria**
-- The app provides the requested evidence interface and chat copilot for human users.
-- The frontend is implemented in `Lab5_HW/hw2` and follows `Lab5_HW/project_rules.md`.
+- A responsive Evidence Dashboard displays Himass and TanVuu profiles, telemetry, and a ban timeline.
+- A Chat Copilot accepts a user prompt and provides an editable community appeal draft.
+- Reused HW1 names and illustrative data are clearly distinguished; simulated values are not presented as verified evidence.
+- The frontend is implemented in `Lab5_HW/hw2`, does not modify HW1 source, and follows `Lab5_HW/project_rules.md`.
+- `npm run build` succeeds from `Lab5_HW/hw2`.
 
 ### Task 2: WebMCP Tools and Lifecycle
 
