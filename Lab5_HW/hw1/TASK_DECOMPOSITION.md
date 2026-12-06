@@ -1,6 +1,6 @@
 # TASK DECOMPOSITION — Lab5_HW / HW1 Esports Reels
 
-Scope: track only the HW1 task supplied in the project request. No prior Lab5 task decomposition file was present, so future task names and requirements are intentionally not inferred.
+Scope: track Lab5_HW homework tasks supplied in project requests. HW1 is complete; HW2 is decomposed below and has not been implemented. Future tasks and requirements are intentionally not inferred.
 
 ## Task 1: React + Vite Esports Reels interface
 
@@ -56,3 +56,55 @@ Scope: track only the HW1 task supplied in the project request. No prior Lab5 ta
 - Production build passes; Lighthouse mobile and desktop Performance score 100/100.
 - Automated WCAG 2.2 AA axe scan reports no violations; Lighthouse Accessibility scores 100/100 on mobile and desktop.
 - `AI_FAILURE_AUDIT.md` records only observed findings, with causes, code before/after, and verification results.
+
+## HW2: Agentic WebMCP Evidence & Chat Copilot
+
+**Status: Planned — decomposition only; implementation has not started.**
+
+**Objective:** Build a dual-interface web app for people and browser AI agents using W3C WebMCP 2026.
+
+### Task 1: Frontend Evidence & Chat Copilot
+
+**Status: Not started**
+
+**Scope:** Build the user-facing evidence interface and chat copilot in `Lab5_HW/hw2`.
+
+**Acceptance criteria**
+- The app provides the requested evidence interface and chat copilot for human users.
+- The frontend is implemented in `Lab5_HW/hw2` and follows `Lab5_HW/project_rules.md`.
+
+### Task 2: WebMCP Tools and Lifecycle
+
+**Status: Not started**
+
+**Scope:** Expose evidence queries and appeal drafting as WebMCP tools and manage their browser lifecycle.
+
+**Acceptance criteria**
+- `queryEvidenceTelemetry` is registered with `readOnlyHint=true` and returns FPS stability, vertical recoil, and desync metrics.
+- `compareBanTimeline` is registered with `readOnlyHint=true` and compares server ban logs with 60 fps handcam video.
+- `draftCommunityAppeal` is registered with `readOnlyHint=false` and validates input against a strict JSON/Zod `inputSchema`.
+- WebMCP tools are registered in `useEffect`; cleanup calls `unregisterTool()` when the component unmounts.
+- WebMCP capability detection checks `'modelContext' in navigator`.
+
+### Task 3: Consent Gate, Security, and Agent Discovery
+
+**Status: Not started**
+
+**Scope:** Gate mutations on user consent, defend against unsafe agent input, and publish agent discovery files.
+
+**Acceptance criteria**
+- Every write action calls `client.requestUserInteraction()` for confirmation before changing state.
+- Prompt injection is mitigated, inputs are sanitized, and agent actions do not silently mutate state.
+- `public/llms.txt` and `public/robots.txt` are provided.
+
+### Task 4: Testing, Lighthouse, and AI Failure Audit
+
+**Status: Not started**
+
+**Scope:** Verify the dual-interface app, WebMCP tool behavior and lifecycle, consent/security gates, accessibility, and performance; document observed AI failures.
+
+**Acceptance criteria**
+- Checks cover tool registration and cleanup, read-only versus write tool behavior, strict schema validation, and confirmation before write actions.
+- Checks cover prompt-injection defenses, input sanitization, and absence of silent mutations.
+- Production build, responsive behavior, WCAG 2.2 AA, and Lighthouse performance are checked against the project rules.
+- The AI failure audit records only observed failures, their causes, fixes, and verification results; it does not invent test results or scores.
