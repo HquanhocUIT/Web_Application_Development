@@ -135,7 +135,9 @@ Scope: track the Lab5_HW homework tasks supplied in project requests. HW1 and HW
 
 ### Task 1: Frontend Multi-Room Chat
 
-**Status: Not started**
+**Status: Complete**
+
+**Progress:** Created the independent React + Vite frontend in `Lab5_HW/hw3` with both requested rooms, room navigation, seeded local-preview conversations, timestamped message bubbles, a local send composer, and a clearly labeled preview connection state. State and dispatch use separate Contexts. The adaptive drawer uses a 600px CSS container query and `aria-expanded`; interactive controls have at least 44px targets. Calculated contrast ratios for the chat text color pairs are above 4.5:1. Production build passes with Vite 8.4.1 and React 19.3.1 using the matching local dependency set available in HW2; registry installation was unavailable in this environment. No browser interaction test or live connection is claimed.
 
 **Scope:** Create the React + Vite chat interface for both rooms, with room navigation and responsive message views.
 
@@ -145,7 +147,7 @@ Scope: track the Lab5_HW homework tasks supplied in project requests. HW1 and HW
 - Interactive touch targets are at least 44×44 CSS pixels; text contrast is at least 4.5:1. Keyboard use, visible focus, and screen-reader labels are supported under WCAG 2.2 AA.
 - The layout works across mobile and desktop sizes and follows the simple component/state guidance in `project_rules.md`; use Split State/Dispatch Context only if global state is needed.
 - Any unverified room or message content is identified as demo/simulated data rather than asserted as fact.
-- Check the task behavior and production build, then create a Git commit for this task.
+- Check the task behavior and production build, then create a Git commit for this task. The production build passes; the interface is a local preview and is not connected to a live backend.
 
 ### Task 2: Backend, Change Streams and Pusher
 
