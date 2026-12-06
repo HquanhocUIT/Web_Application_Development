@@ -29,3 +29,17 @@ Scope: track only the HW1 task supplied in the project request. No prior Lab5 ta
 - Evidence records use stable `_id` keys. Filter changes and unmount abort stale fetch requests.
 - `prefers-reduced-motion` remains supported.
 - Relevant interaction checks and the production build pass.
+
+## Task 3: Express API, MongoDB transactions, and endorsement integration
+
+**Status: Implemented; Replica Set integration check pending environment setup**
+
+**Progress:** Added Express 5 API routes, Mongoose 8 models, compound unique endorsement index, request validation, and transaction-backed signature plus `$inc` updates. The React UI now loads MongoDB reels, displays stored telemetry, and updates the displayed endorsement count from the API response. Added a simulated-data seed command and a concurrent request integration check. This environment currently has no MongoDB server listening on `127.0.0.1:27017`, so the transaction and concurrent request check cannot run until a Replica Set is configured.
+
+**Acceptance criteria**
+- `EvidenceReel` stores video metadata, player, stage, telemetry, and endorsement count; `AppealSignature` enforces unique `{ reelId, voterHash }`.
+- Express exposes `GET /api/v2/reels` and validated `PATCH /api/v2/reels/:id/endorse` endpoints.
+- An endorsement signature and atomic `$inc` execute in one MongoDB transaction; duplicate key errors return HTTP 409.
+- The frontend loads reels, handles request/endorsement loading and errors, and updates the visible count from the server response.
+- Mongo configuration uses `process.env.MONGODB_URI`, `.env.example`, and ignores `.env`; no secret is committed.
+- Build and interaction checks pass. The concurrency integration check passes with a transaction-capable Replica Set, or the missing Replica Set is clearly reported with setup instructions.

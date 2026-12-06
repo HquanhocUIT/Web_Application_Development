@@ -1,9 +1,9 @@
-import { useState } from 'react';
 import { Icon } from './components/Icon.jsx';
 
 import { EvidenceGrid } from './components/EvidenceGrid.jsx';
 import { ReelCard } from './components/ReelCard.jsx';
 import { RecoilTelemetryHud } from './components/RecoilTelemetryHud.jsx';
+import { useEvidenceReels } from './hooks/useEvidenceReels.js';
 
 const sampleVideo = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
 
@@ -32,12 +32,12 @@ function Header() {
   );
 }
 
-function FeedView() {
+function FeedView({ videoSrc, telemetry }) {
   return (
     <section className="feed-shell" id="feed" aria-label="Vertical esports replay feed">
       <div className="feed-label"><span className="feed-label-dot" /> FOR YOU <span className="feed-label-line" /> <span className="muted">01 / 01</span></div>
       <div className="reel-feed">
-        <ReelCard videoSrc={sampleVideo} />
+        <ReelCard videoSrc={videoSrc || sampleVideo} telemetry={telemetry} />
       </div>
     </section>
   );
@@ -81,34 +81,37 @@ function TimelinePanel() {
   );
 }
 
-function EndorsementCard() {
-  const [endorsed, setEndorsed] = useState(false);
+function EndorsementCard({ reel, pending, error, onEndorse }) {
   return (
     <section className="endorsement panel">
       <div className="endorse-copy"><span className="endorse-spark"><Icon name="flame" size={17} /></span><div><b>Good read?</b><span>Endorse this moment</span></div></div>
-      <button className={`endorse-button${endorsed ? ' endorsed' : ''}`} onClick={() => setEndorsed((value) => !value)} aria-pressed={endorsed}>
-        <Icon name="heart" size={15} fill={endorsed ? 'currentColor' : 'none'} /> {endorsed ? 'Endorsed' : 'Endorse'} <span className="endorse-count">{endorsed ? '2.5k' : '2.4k'}</span>
+      <button className="endorse-button" type="button" onClick={() => onEndorse(reel?._id)} disabled={!reel || pending}>
+        <Icon name="heart" size={15} /> {pending ? 'Saving…' : 'Endorse'} <span className="endorse-count">{reel?.endorseCount ?? '—'}</span>
       </button>
+      {error && <p className="filter-status" role="alert">{error}</p>}
     </section>
   );
 }
 
 function App() {
+  const evidence = useEvidenceReels();
+  const selectedReel = evidence.reels[0];
+
   return (
     <div className="app-frame">
       <Sidebar />
       <div className="app-main">
         <Header />
         <main className="workspace">
-          <div className="left-column"><FeedView /></div>
+          <div className="left-column"><FeedView videoSrc={selectedReel?.video?.url} telemetry={selectedReel?.telemetry} /></div>
           <div className="right-column">
             <div className="insight-heading"><div><span className="section-kicker">MATCH INTELLIGENCE</span><h1>Moment breakdown<span>.</span></h1></div><button className="filter-button"><Icon name="activity" size={14} /> All signals <Icon name="chevronDown" size={13} /></button></div>
             <MatchPanel />
             <PlayerPanel />
-            <RecoilTelemetryHud />
-            <EvidenceGrid />
+            <RecoilTelemetryHud telemetry={selectedReel?.telemetry} />
+            <EvidenceGrid evidence={evidence.filteredReels} playerFilter={evidence.playerFilter} stageFilter={evidence.stageFilter} setPlayerFilter={evidence.setPlayerFilter} setStageFilter={evidence.setStageFilter} loading={evidence.loading} error={evidence.loadError} retry={evidence.retry} />
             <TimelinePanel />
-            <EndorsementCard />
+            <EndorsementCard reel={selectedReel} pending={evidence.endorsePending} error={evidence.endorseError} onEndorse={evidence.endorse} />
             <div className="footer-note"><Icon name="volume" size={12} /><span>Demo interface · CC0 sample footage · no real match data</span></div>
           </div>
         </main>

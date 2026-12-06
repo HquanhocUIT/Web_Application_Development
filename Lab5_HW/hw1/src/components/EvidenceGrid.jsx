@@ -1,7 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
 import { Icon } from './Icon.jsx';
-import { fetchEvidence } from '../lib/fetchEvidence.js';
-import { filterEvidence } from '../lib/filterEvidence.js';
 
 const playerOptions = [
   { value: 'all', label: 'All players' },
@@ -10,38 +7,8 @@ const playerOptions = [
 ];
 const stageOptions = ['all', 'Quarterfinal', 'Semifinal', 'Final'];
 
-function EvidenceGrid() {
-  const [evidence, setEvidence] = useState([]);
-  const [playerFilter, setPlayerFilter] = useState('all');
-  const [stageFilter, setStageFilter] = useState('all');
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const filteredEvidence = useMemo(
-    () => filterEvidence(evidence, playerFilter, stageFilter),
-    [evidence, playerFilter, stageFilter],
-  );
-
-  useEffect(() => {
-    const controller = new AbortController();
-    const params = new URLSearchParams({ player: playerFilter, stage: stageFilter });
-
-    async function loadEvidence() {
-      setLoading(true);
-      setError('');
-
-      try {
-        const records = await fetchEvidence(fetch, `/evidence.json?${params}`, controller.signal);
-        if (!controller.signal.aborted) setEvidence(records);
-      } catch (requestError) {
-        if (requestError.name !== 'AbortError') setError('Evidence could not be loaded. Try changing a filter to retry.');
-      } finally {
-        if (!controller.signal.aborted) setLoading(false);
-      }
-    }
-
-    loadEvidence();
-    return () => controller.abort();
-  }, [playerFilter, stageFilter]);
+function EvidenceGrid({ evidence, playerFilter, stageFilter, setPlayerFilter, setStageFilter, loading, error, retry }) {
+  const filteredEvidence = evidence;
 
   return (
     <section className="evidence-section" id="evidence" aria-labelledby="evidence-title" aria-busy={loading}>
@@ -59,6 +26,7 @@ function EvidenceGrid() {
         </div>
       </div>
       <p className="filter-status" role="status" aria-live="polite">{loading ? 'Loading simulated evidence…' : error || `${filteredEvidence.length} simulated evidence items shown.`}</p>
+      {!loading && error && <button type="button" className="text-button" onClick={retry}>Retry loading evidence</button>}
       {filteredEvidence.length > 0 ? (
         <div className="evidence-grid">
           {filteredEvidence.map((item, index) => (

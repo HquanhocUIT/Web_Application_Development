@@ -3,7 +3,7 @@ import { Icon } from './Icon.jsx';
 import { RecoilTelemetryHud } from './RecoilTelemetryHud.jsx';
 import { observeVideoVisibility } from '../lib/observeVideoVisibility.js';
 
-function ReelCard({ videoSrc, videoSrc60Fps }) {
+function ReelCard({ videoSrc, videoSrc60Fps, telemetry }) {
   const videoRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
@@ -63,7 +63,7 @@ function ReelCard({ videoSrc, videoSrc60Fps }) {
       <div className="reel-title"><span className="reel-kicker">ROUND 08 · 01:28</span><h2>Hold the line.<br /><em>Read the room.</em></h2><p>A sample clip inside a simulated esports replay experience.</p></div>
       <div className="reel-bottom-row"><div className="clip-source"><span className="source-avatar">V</span><span><b>Vanta Replay Lab</b><small>CC0 sample footage · 60 fps sources supported</small></span></div><div className="reel-controls"><button type="button" onClick={togglePlayback} aria-label={isPlaying ? 'Pause sample video' : 'Play sample video'} aria-pressed={isPlaying}><Icon name={isPlaying ? 'pause' : 'play'} size={15} fill={isPlaying ? 'currentColor' : 'none'} /></button><button type="button" onClick={toggleMuted} aria-label={isMuted ? 'Unmute sample video' : 'Mute sample video'} aria-pressed={!isMuted}><Icon name={isMuted ? 'volumeX' : 'volume'} size={16} /></button></div></div>
       {playbackError && <p className="playback-notice" role="status">Autoplay was blocked. Use the play control to start the sample.</p>}
-      <RecoilTelemetryHud compact />
+      <RecoilTelemetryHud compact telemetry={telemetry} />
       <div className="reel-progress"><i /></div>
       <span className="reel-cc">CC0 · SAMPLE</span>
     </article>
