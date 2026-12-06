@@ -1,21 +1,6 @@
 import { useState } from 'react';
-
-const players = [
-  { name: 'Himass', initials: 'HM', color: 'mint', status: 'SAMPLE PROFILE', stage: 'Quarterfinal · illustrative' },
-  { name: 'TanVuu', initials: 'TV', color: 'violet', status: 'SAMPLE PROFILE', stage: 'Quarterfinal · illustrative' },
-];
-
-const metrics = [
-  { name: 'FPS stability', value: '97.4', unit: '%', foot: 'Simulated 60 FPS input', icon: '↗', tone: 'mint' },
-  { name: 'Vertical recoil', value: '+3.8', unit: '°', foot: 'Illustrative estimate', icon: '⌁', tone: 'blue' },
-  { name: 'Desync window', value: '42', unit: 'ms', foot: 'Illustrative offset', icon: '◷', tone: 'violet' },
-];
-
-const timeline = [
-  { time: '02:14.280', title: 'Server log · review flag', detail: 'Detection event recorded in the demo timeline.', kind: 'log' },
-  { time: '02:14.322', title: 'Handcam · reference frame (demo)', detail: 'Illustrative 60 FPS frame marker · estimated offset 42 ms.', kind: 'video' },
-  { time: '02:14.610', title: 'Replay · recoil sample', detail: 'Vertical movement sample marked for comparison.', kind: 'sample' },
-];
+import { useWebMcpChatTools } from './hooks/useWebMcpChatTools.js';
+import { banTimeline as timeline, metrics, players } from './data/evidenceData.js';
 
 const starter = 'Help me prepare a neutral appeal summary from the selected evidence.';
 
@@ -101,9 +86,9 @@ function TimelinePanel() {
       <PanelTitle kicker="CROSS-REFERENCE" title="Ban timeline" action={<span className="simulation-tag"><i /> SIMULATED LOG</span>} id="timeline-title" />
       <div className="timeline-list">
         {timeline.map((item, index) => (
-          <article className="timeline-item" key={item.time}>
-            <div className={`timeline-track ${index === timeline.length - 1 ? 'last' : ''}`}><span className={`timeline-point ${item.kind}`} /></div>
-            <div className="timeline-copy"><div className="timeline-meta"><time>{item.time}</time><span className="sim-pill">DEMO EVENT</span></div><h3>{item.title}</h3><p>{item.detail}</p></div>
+          <article className="timeline-item" key={item.timestamp}>
+            <div className={`timeline-track ${index === timeline.length - 1 ? 'last' : ''}`}><span className={`timeline-point ${item.kind === 'handcam' ? 'video' : item.kind === 'replay' ? 'sample' : 'log'}`} /></div>
+            <div className="timeline-copy"><div className="timeline-meta"><time>{item.timestamp}</time><span className="sim-pill">DEMO EVENT</span></div><h3>{item.title}</h3><p>{item.detail}</p></div>
           </article>
         ))}
       </div>
@@ -117,6 +102,7 @@ function MessageBubble({ role, children }) {
 }
 
 function ChatCopilot() {
+  const webMcp = useWebMcpChatTools();
   const [prompt, setPrompt] = useState('');
   const [sentPrompt, setSentPrompt] = useState('');
   const [draft, setDraft] = useState('');
@@ -140,6 +126,7 @@ function ChatCopilot() {
     <aside className="copilot-panel" id="copilot" aria-labelledby="copilot-title">
       <div className="copilot-heading"><div className="copilot-symbol" aria-hidden="true"><span>✳</span></div><div><span className="kicker">WRITING ASSISTANT</span><h2 id="copilot-title">Appeal copilot</h2></div><button className="more-button" aria-label="More copilot options">···</button></div>
       <div className="copilot-context"><span className="context-check" aria-hidden="true">✓</span><span>Using selected case context</span><span className="context-count">3 signals</span></div>
+      <p className={`webmcp-status ${webMcp.status}`} role="status" aria-live="polite"><span aria-hidden="true">{webMcp.status === 'ready' ? '●' : 'i'}</span>{webMcp.message}</p>
       <div className="chat-stream" aria-live="polite" aria-label="Copilot conversation">
         <div className="chat-date"><span />TODAY<span /></div>
         <MessageBubble role="assistant">I can help organize the available material into a neutral appeal draft. This workspace contains <strong>simulated telemetry and timeline data</strong>, so I’ll label it clearly.</MessageBubble>

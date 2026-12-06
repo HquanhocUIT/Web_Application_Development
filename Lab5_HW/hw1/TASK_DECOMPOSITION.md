@@ -59,7 +59,7 @@ Scope: track Lab5_HW homework tasks supplied in project requests. HW1 is complet
 
 ## HW2: Agentic WebMCP Evidence & Chat Copilot
 
-**Status: In progress — Task 1 complete; Tasks 2–4 not started.**
+**Status: In progress — Tasks 1–2 complete; Tasks 3–4 not started.**
 
 **Objective:** Build a dual-interface web app for people and browser AI agents using W3C WebMCP 2026.
 
@@ -78,7 +78,9 @@ Scope: track Lab5_HW homework tasks supplied in project requests. HW1 is complet
 
 ### Task 2: WebMCP Tools and Lifecycle
 
-**Status: Not started**
+**Status: Complete**
+
+**Progress:** Added `useWebMcpChatTools` and three typed, validated Imperative API tools. Checked the current WebMCP draft and Chrome guidance before implementation: use `document.modelContext` in current browsers, retain the requested `'modelContext' in navigator` legacy check, and pass an `AbortSignal` to `registerTool()` then abort it on cleanup. The WebMCP API does not define an `unregisterTool()` method. Added a visible unsupported-browser fallback. Production build, TypeScript typecheck, and all six tool tests pass.
 
 **Scope:** Expose evidence queries and appeal drafting as WebMCP tools and manage their browser lifecycle.
 
@@ -86,8 +88,11 @@ Scope: track Lab5_HW homework tasks supplied in project requests. HW1 is complet
 - `queryEvidenceTelemetry` is registered with `readOnlyHint=true` and returns FPS stability, vertical recoil, and desync metrics.
 - `compareBanTimeline` is registered with `readOnlyHint=true` and compares server ban logs with 60 fps handcam video.
 - `draftCommunityAppeal` is registered with `readOnlyHint=false` and validates input against a strict JSON/Zod `inputSchema`.
-- WebMCP tools are registered in `useEffect`; cleanup calls `unregisterTool()` when the component unmounts.
-- WebMCP capability detection checks `'modelContext' in navigator`.
+- WebMCP tools are registered in `useEffect`; cleanup aborts the registration `AbortSignal`, which unregisters the tools. The API does not define `unregisterTool()`.
+- Feature detection checks `'modelContext' in navigator` for the legacy location and prefers current `document.modelContext` when available.
+- A clear fallback UI is shown in browsers without WebMCP support.
+- References: [W3C WebMCP draft](https://github.com/webmachinelearning/webmcp), [Chrome Imperative API](https://developer.chrome.com/docs/ai/webmcp/imperative-api), [Chrome API updates](https://developer.chrome.com/docs/ai/webmcp/updates).
+- Tool behavior and registration lifecycle checks pass.
 
 ### Task 3: Consent Gate, Security, and Agent Discovery
 

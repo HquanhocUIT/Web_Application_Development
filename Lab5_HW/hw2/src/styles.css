@@ -143,6 +143,12 @@ button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 2px sol
 .copilot-heading h2 { font-size: 15px; }
 .more-button { margin-left: auto; background: none; border: 0; border-radius: 6px; color: #b1bdcd; font-size: 21px; letter-spacing: 1px; padding: 3px 8px; cursor: pointer; }
 .copilot-context { margin: 12px 15px 0; display: flex; align-items: center; gap: 7px; border: 1px solid #435a50; border-radius: 7px; padding: 8px 9px; color: #c4d8ce; font-size: 9px; background: #16231f; }
+.webmcp-status { display: flex; align-items: flex-start; gap: 7px; margin: 8px 15px 0; padding: 8px 9px; border: 1px solid #354355; border-radius: 7px; color: #c0cad6; background: #141b25; font-size: 9px; line-height: 1.45; }
+.webmcp-status > span { flex: 0 0 auto; color: #a8c3e7; }
+.webmcp-status.ready { border-color: #435a50; color: #c4d8ce; background: #16231f; }
+.webmcp-status.ready > span { color: #91d8b6; font-size: 7px; margin-top: 2px; }
+.webmcp-status.unsupported { color: #c3cbd6; }
+.webmcp-status.error { border-color: #704846; color: #f0c2bc; }
 .context-check { display: grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: #27453a; color: #9be0bb; font-size: 9px; }
 .context-count { margin-left: auto; color: #a8c9b9; font: 500 8px var(--mono); }
 .chat-stream { padding: 12px 16px 2px; min-height: 218px; }
