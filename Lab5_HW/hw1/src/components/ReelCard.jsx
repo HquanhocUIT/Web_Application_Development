@@ -1,0 +1,21 @@
+import { Icon } from './Icon.jsx';
+
+import { RecoilTelemetryHud } from './RecoilTelemetryHud.jsx';
+
+function ReelCard({ videoSrc }) {
+  return (
+    <article className="reel-card" aria-label="Sample vertical replay">
+      <video className="reel-video" src={videoSrc} autoPlay muted loop playsInline preload="metadata" aria-label="CC0 sample video footage used as a visual placeholder" />
+      <div className="video-wash" />
+      <div className="reel-topline"><span className="clip-tag"><Icon name="play" size={11} fill="currentColor" /> CLIP 08:42</span><button className="reel-more" aria-label="More clip options"><Icon name="more" size={20} /></button></div>
+      <div className="reel-overline"><span className="reel-ring"><i /></span> PRACTICE LOBBY <span className="tiny-separator">/</span> DEMO FEED</div>
+      <div className="reel-title"><span className="reel-kicker">ROUND 08 · 01:28</span><h2>Hold the line.<br /><em>Read the room.</em></h2><p>A sample clip inside a simulated esports replay experience.</p></div>
+      <div className="reel-bottom-row"><div className="clip-source"><span className="source-avatar">V</span><span><b>Vanta Replay Lab</b><small>CC0 sample footage</small></span></div><div className="reel-controls"><button aria-label="Toggle audio" title="Muted by default"><Icon name="volumeX" size={16} /></button><button aria-label="Expand video"><Icon name="expand" size={16} /></button></div></div>
+      <RecoilTelemetryHud compact />
+      <div className="reel-progress"><i /></div>
+      <span className="reel-cc">CC0 · SAMPLE</span>
+    </article>
+  );
+}
+
+export { ReelCard };
