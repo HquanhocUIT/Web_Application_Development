@@ -1,6 +1,6 @@
 # TASK DECOMPOSITION — Lab5_HW / HW1 Esports Reels
 
-Scope: track Lab5_HW homework tasks supplied in project requests. HW1 is complete; HW2 is decomposed below and has not been implemented. Future tasks and requirements are intentionally not inferred.
+Scope: track the Lab5_HW homework tasks supplied in project requests. HW1 and HW2 are complete; later tasks and requirements are intentionally not inferred.
 
 ## Task 1: React + Vite Esports Reels interface
 
@@ -59,7 +59,7 @@ Scope: track Lab5_HW homework tasks supplied in project requests. HW1 is complet
 
 ## HW2: Agentic WebMCP Evidence & Chat Copilot
 
-**Status: In progress — Tasks 1–3 complete; Task 4 not started.**
+**Status: Complete**
 
 **Objective:** Build a dual-interface web app for people and browser AI agents using W3C WebMCP 2026.
 
@@ -110,12 +110,15 @@ Scope: track Lab5_HW homework tasks supplied in project requests. HW1 is complet
 
 ### Task 4: Testing, Lighthouse, and AI Failure Audit
 
-**Status: Not started**
+**Status: Complete**
+
+**Progress:** Verified the Human Interface on desktop/mobile and the Agent Interface in Chrome 158, including the native WebMCP preview in an isolated profile with its test flag enabled. Checked the three native tools, Zod rejection, prompt injection, consent denied/accepted and concurrent requests, unsupported-browser fallback, React effect cleanup, and responsive overflow. Fixed the observed axe `label-content-name-mismatch` for the brand and review-analyst button; desktop/mobile axe WCAG 2.2 AA scans report zero violations. Production build, typecheck, and all 9 unit tests pass. Lighthouse 12.8.2 on the production preview reports Performance 100/100 and Accessibility 100/100 for both mobile and desktop. Added HW2 Code Contract table to README and documented the observed failure and verification in AI_FAILURE_AUDIT.md. Native API checks directly invoked local tools; they did not use an external AI agent or verified evidence source.
 
 **Scope:** Verify the dual-interface app, WebMCP tool behavior and lifecycle, consent/security gates, accessibility, and performance; document observed AI failures.
 
 **Acceptance criteria**
-- Checks cover tool registration and cleanup, read-only versus write tool behavior, strict schema validation, and confirmation before write actions.
-- Checks cover prompt-injection defenses, input sanitization, and absence of silent mutations.
-- Production build, responsive behavior, WCAG 2.2 AA, and Lighthouse performance are checked against the project rules.
-- The AI failure audit records only observed failures, their causes, fixes, and verification results; it does not invent test results or scores.
+- Three native WebMCP tools register; read-only outputs, write draft behavior, invalid Zod input, consent denied/accepted, and registration AbortSignal cleanup are verified.
+- Browser checks cover prompt-injection rejection, sanitization, concurrent consent requests, no silent draft mutation, and the unsupported-browser fallback.
+- Production build and typecheck pass; mobile/desktop responsive behavior passes; axe WCAG 2.2 AA reports zero violations at both viewport sizes.
+- Lighthouse 12.8.2 production-preview scores are Performance 100/100 and Accessibility 100/100 on mobile and desktop.
+- README contains the two-column Human Interface/Agent Interface Code Contract. `AI_FAILURE_AUDIT.md` documents the observed accessibility defect, cause, before/after code, and verified outcomes without invented metrics.

@@ -1,4 +1,6 @@
-# HW1 — Esports Reels
+# Lab5_HW — Homework projects
+
+## HW1 — Esports Reels
 
 React + Vite frontend prototype for a simulated vertical esports replay interface.
 
@@ -38,3 +40,26 @@ The reel uses `IntersectionObserver` to play at least half-visible video and pau
 Start the frontend at the Playwright test URL in one terminal with `npm run dev -- --host 127.0.0.1 --port 4189 --strictPort`; in another terminal, run `npm run test:browser`. The browser checks video playback, scroll snap, telemetry, filter combinations, stale-request cancellation, endorsement count updates, and an axe WCAG 2.2 AA scan. Set `PLAYWRIGHT_BASE_URL` to use a different frontend URL.
 
 To run Lighthouse on the production build, use `npm run build`, start `npm run preview -- --host 127.0.0.1 --port 4173`, then run Lighthouse once with its default mobile preset and again with `--preset=desktop`. In the final Task 4 run, Performance and Accessibility both measured 100/100 on mobile and desktop. The measured test context and findings are recorded in `AI_FAILURE_AUDIT.md`.
+
+## HW2 — Agentic WebMCP Evidence & Chat Copilot
+
+From this `hw1` directory, start the independent HW2 app with:
+
+```powershell
+Set-Location ..\hw2
+npm install
+npm run dev
+```
+
+Check its strict input/security tests, typecheck, and production build with `npm.cmd test`, `npm.cmd run typecheck`, and `npm.cmd run build`. The app has no API server, database, or secret-bearing environment configuration. All displayed case telemetry and timeline entries are simulated.
+
+### Code Contract
+
+| Human Interface | Agent Interface |
+| --- | --- |
+| Evidence dashboard shows sample player profiles, simulated telemetry, and demo timeline markers. The chat composer validates and displays user text; instruction-like input is rejected as untrusted data. | `queryEvidenceTelemetry` and `compareBanTimeline` are read-only tools. They return illustrative values and mark outputs as untrusted. `draftCommunityAppeal` uses a strict JSON Schema and Zod validation. |
+| “Draft an appeal” and editable draft changes are user-controlled. Generating a draft opens a visible confirmation dialog; Escape or Decline leaves the draft unchanged. | `draftCommunityAppeal` sanitizes bounded text, rejects prompt-injection patterns, then requires affirmative confirmation before committing the draft to React state. Invalid, missing, or denied confirmation causes no write. |
+| The app remains usable when WebMCP is unsupported and reports that state in the copilot panel. | Tools register with `document.modelContext` when present; the legacy navigator location is feature-detected for older implementations. Registration receives an `AbortSignal`, which is aborted during React effect cleanup. |
+| Drafts stay in the page editor and are not submitted or persisted. Keyboard focus, semantic controls, reduced motion, and responsive layouts are supported. | The app publishes tool descriptions and policy in `public/llms.txt`; `public/robots.txt` grants crawlers access to the demo page. No tool submits an appeal or executes commands. |
+
+The WebMCP browser API is an early preview and requires enabling Chrome’s `#enable-webmcp-testing` flag for local testing. In Task 4, Chrome 158.0.8127.89 with Lighthouse 12.8.2 measured Performance 100/100 and Accessibility 100/100 on the production preview in mobile and desktop presets. Chrome’s native WebMCP API was exercised directly; no external AI agent or live case source is connected. Detailed results and the observed accessibility fix are in `AI_FAILURE_AUDIT.md`.

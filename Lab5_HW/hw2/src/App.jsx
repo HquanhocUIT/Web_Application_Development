@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useWebMcpChatTools } from './hooks/useWebMcpChatTools.js';
 import { banTimeline as timeline, metrics, players } from './data/evidenceData.js';
 import { containsPromptInjection, validateChatInput } from './lib/webMcpTools.ts';
@@ -6,7 +6,7 @@ import { containsPromptInjection, validateChatInput } from './lib/webMcpTools.ts
 const starter = 'Help me prepare a neutral appeal summary from the selected evidence.';
 
 function BrandMark() {
-  return <a className="brand" href="#top" aria-label="Casework home"><span className="brand-icon">C</span><span>casework<span className="brand-dot">.</span></span></a>;
+  return <a className="brand" href="#top"><span className="brand-icon" aria-hidden="true">C</span><span>casework<span className="brand-dot">.</span></span></a>;
 }
 
 function Topbar() {
@@ -18,7 +18,7 @@ function Topbar() {
         <a className="top-link" href="#timeline">Timeline</a>
         <a className="top-link" href="#copilot">Copilot</a>
       </nav>
-      <div className="top-actions"><span className="demo-state"><i aria-hidden="true" /> DEMO WORKSPACE</span><button className="user-chip" aria-label="Signed in as review analyst">RA</button></div>
+      <div className="top-actions"><span className="demo-state"><i aria-hidden="true" /> DEMO WORKSPACE</span><button className="user-chip" aria-label="RA, signed in as review analyst">RA</button></div>
     </header>
   );
 }
@@ -111,11 +111,20 @@ function ChatCopilot() {
   const consentResolver = useRef(null);
 
   const requestConsent = useCallback((details) => new Promise((resolve) => {
+    if (consentResolver.current) {
+      resolve(false);
+      return;
+    }
     consentResolver.current = resolve;
     setConsentRequest(details);
   }), []);
   const onAgentDraft = useCallback((value) => setDraft(value), []);
   const webMcp = useWebMcpChatTools({ requestConsent, onDraft: onAgentDraft });
+
+  useEffect(() => () => {
+    consentResolver.current?.(false);
+    consentResolver.current = null;
+  }, []);
 
   function settleConsent(approved) {
     consentResolver.current?.(approved);

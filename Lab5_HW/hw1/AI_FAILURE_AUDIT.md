@@ -94,3 +94,46 @@ The test now requires the HW1 Vite server to be started explicitly on port 4189 
 - Lighthouse 12.8.2, local production build: mobile Performance 100/100, Accessibility 100/100, Best Practices 93/100, SEO 91/100; desktop Performance 100/100, Accessibility 100/100, Best Practices 96/100, SEO 91/100.
 
 The Lighthouse run used the production Vite preview with the API unavailable, so the measurement covers the frontend shell, fallback sample media, and API error state rather than a database-populated feed. Browser behavior and database concurrency were checked separately as described above. No failed score or test result is omitted from the findings above.
+
+## HW2 — Agentic WebMCP Evidence & Chat Copilot
+
+The dashboard's player names, telemetry, and timeline are simulated. The native WebMCP checks below use only this demo's local values and do not establish facts about any real player or case.
+
+### 1. Visible labels did not match accessible names
+
+**Observed:** The first desktop axe WCAG 2.2 AA scan reported `label-content-name-mismatch` (serious) for the brand link and review-analyst button. The link's `aria-label` replaced its visible `C casework.` text with “Casework home”; the button's label omitted its visible “RA” text.
+
+**Before:**
+
+```jsx
+<a className="brand" href="#top" aria-label="Casework home">
+  <span className="brand-icon">C</span><span>casework<span className="brand-dot">.</span></span>
+</a>
+<button className="user-chip" aria-label="Signed in as review analyst">RA</button>
+```
+
+**After:**
+
+```jsx
+<a className="brand" href="#top">
+  <span className="brand-icon" aria-hidden="true">C</span>
+  <span>casework<span className="brand-dot">.</span></span>
+</a>
+<button className="user-chip" aria-label="RA, signed in as review analyst">RA</button>
+```
+
+**Cause:** The accessible names replaced or omitted visible label text, which can make speech-input users unable to activate the controls by their visible names.
+
+**Verification:** The repeated axe WCAG 2.2 AA scans report zero violations at desktop 1440×900 and mobile 390×844 after the fix.
+
+### Verification record
+
+- `npm run build`: passed for the production Vite build.
+- `npm run typecheck`: passed.
+- `npm test`: 9 tests passed, including all three tool results, invalid Zod input, sanitization, prompt-injection rejection, consent denied/missing, consent-before-commit ordering, and AbortSignal cleanup.
+- Chrome 158 browser checks against the local app: 8 Human/Agent interface checks passed. Covered unsupported-browser fallback, manual draft consent and Escape/decline behavior, prompt-injection rejection in chat, responsive mobile layout without horizontal overflow, all three tool registrations, telemetry/timeline results, invalid tool input, concurrent consent (only the confirmed draft was committed), and React StrictMode effect cleanup (all 3 registration signals aborted before re-registration).
+- Native WebMCP check: Chrome 158 with the local `#enable-webmcp-testing` flag enabled in a temporary isolated profile exposed all 3 tools through `document.modelContext.getTools()` and executed them with `executeTool()`. Read values were FPS stability 97.4 and timeline offset 42 ms; invalid input returned `INVALID_INPUT`; a declined draft returned `CONSENT_REQUIRED` with no state change; an approved draft updated the editor. No external AI agent was connected. Navigating away removed the document's WebMCP context.
+- Axe WCAG 2.2 AA: 0 violations on desktop and mobile after the accessible-name fix.
+- Lighthouse 12.8.2 on the production preview, Chrome 158.0.8127.89: mobile Performance 100/100 and Accessibility 100/100; desktop Performance 100/100 and Accessibility 100/100. Scores were read from the saved JSON reports. Lighthouse wrote each report successfully; the local process could not terminate its Chrome child (`taskkill` access denied) and was interrupted after report generation.
+
+The native API remains an early-preview feature; the unflagged browser path was also checked and displays the supported fallback state. The WebMCP calls above were direct local API invocations, not a live AI conversation or a connection to verified evidence.
