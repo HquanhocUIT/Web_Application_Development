@@ -64,7 +64,7 @@ export default function SituationshipAnalyzer() {
     const controller = new AbortController();
     const pendingMessage = response.pending;
     const deadline = pendingMessage.sentAt + 5000;
-    const clockInterval = window.setInterval(() => setClockNow(Date.now()), 250);
+    const clockInterval = window.setInterval(() => setClockNow(Date.now()), 1000);
 
     waitUntilDeadline(deadline, controller.signal)
       .then(() => dispatchResponse({ type: 'TIMEOUT', id: pendingMessage.id }))
