@@ -32,9 +32,9 @@ Scope: track only the HW1 task supplied in the project request. No prior Lab5 ta
 
 ## Task 3: Express API, MongoDB transactions, and endorsement integration
 
-**Status: Implemented; Replica Set integration check pending environment setup**
+**Status: Complete**
 
-**Progress:** Added Express 5 API routes, Mongoose 8 models, compound unique endorsement index, request validation, and transaction-backed signature plus `$inc` updates. The React UI now loads MongoDB reels, displays stored telemetry, and updates the displayed endorsement count from the API response. Added a simulated-data seed command and a concurrent request integration check. This environment currently has no MongoDB server listening on `127.0.0.1:27017`, so the transaction and concurrent request check cannot run until a Replica Set is configured.
+**Progress:** Added Express 5 API routes, Mongoose 8 models, compound unique endorsement index, request validation, and transaction-backed signature plus `$inc` updates. The React UI loads MongoDB reels, displays stored telemetry, and updates the displayed endorsement count from the API response. The 12-request concurrency check passed against a temporary MongoDB Replica Set: one 200, eleven 409, stored counter one, and one signature.
 
 **Acceptance criteria**
 - `EvidenceReel` stores video metadata, player, stage, telemetry, and endorsement count; `AppealSignature` enforces unique `{ reelId, voterHash }`.
@@ -43,3 +43,16 @@ Scope: track only the HW1 task supplied in the project request. No prior Lab5 ta
 - The frontend loads reels, handles request/endorsement loading and errors, and updates the visible count from the server response.
 - Mongo configuration uses `process.env.MONGODB_URI`, `.env.example`, and ignores `.env`; no secret is committed.
 - Build and interaction checks pass. The concurrency integration check passes with a transaction-capable Replica Set, or the missing Replica Set is clearly reported with setup instructions.
+
+## Task 4: Playback, API concurrency, Lighthouse, and accessibility audit
+
+**Status: Complete**
+
+**Progress:** Verified real Chrome video playback, computed vertical scroll snap, telemetry from API data, combined Himass/TanVuu and stage filters, request cancellation, and server response count updates with Playwright. Verified duplicate concurrent endorsements on MongoDB Replica Set: one HTTP 200, eleven HTTP 409, `endorseCount=1`, and one signature. Fixed three accessibility findings from Lighthouse/axe. Production build passes; Lighthouse mobile and desktop Performance are both 100/100 and Accessibility is 100/100. See `AI_FAILURE_AUDIT.md` for measured results and before/after fixes.
+
+**Acceptance criteria**
+- Video playback, scroll snap, telemetry, filters, and AbortController behavior pass Chrome browser checks.
+- Concurrent endorsement requests produce one increment and return HTTP 409 for duplicate signatures.
+- Production build passes; Lighthouse mobile and desktop Performance score 100/100.
+- Automated WCAG 2.2 AA axe scan reports no violations; Lighthouse Accessibility scores 100/100 on mobile and desktop.
+- `AI_FAILURE_AUDIT.md` records only observed findings, with causes, code before/after, and verification results.

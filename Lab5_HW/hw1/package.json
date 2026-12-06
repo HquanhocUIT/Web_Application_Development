@@ -9,8 +9,10 @@
     "seed": "node server/seed.js",
     "start:server": "node server/index.js",
     "test:concurrency": "node server/check-endorse-concurrency.js",
+    "test:concurrency:memory": "node server/check-endorse-concurrency-memory.js",
+    "test:browser": "playwright test",
     "build": "vite build",
-    "test": "node --test",
+    "test": "node --test test/hw1-interactions.test.js test/server-api.test.js",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -21,7 +23,10 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
     "@vitejs/plugin-react": "6.1.2",
+    "mongodb-memory-server": "^11.4.0",
     "vite": "8.4.1"
   }
 }

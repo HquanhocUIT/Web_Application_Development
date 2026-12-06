@@ -17,7 +17,7 @@ function Sidebar() {
         <a className="nav-item" href="#feed" aria-label="Reels"><Icon name="radio" size={19} /><span>Reels</span></a>
         <a className="nav-item" href="#evidence" aria-label="Saved"><Icon name="bookmark" size={19} /><span>Saved</span></a>
       </nav>
-      <button className="avatar-button" aria-label="Open profile menu">NX</button>
+      <button className="avatar-button" aria-label="Open profile menu for NX">NX</button>
     </aside>
   );
 }
@@ -72,7 +72,7 @@ function TimelinePanel() {
   return (
     <section className="timeline-panel panel">
       <div className="panel-heading"><div><span className="section-kicker">ROUND TIMELINE</span><h2>Key moments <span className="time-zone">(SIM)</span></h2></div><button className="text-button">View all <Icon name="arrowUpRight" size={14} /></button></div>
-      <div className="timeline-track" aria-label="Round timeline, demo markers at 18 seconds, 42 seconds, and 1 minute 6 seconds">
+      <div className="timeline-track" role="img" aria-label="Round timeline, demo markers at 18 seconds, 42 seconds, and 1 minute 6 seconds">
         <div className="timeline-progress" /><span className="timeline-marker marker-one"><i /></span><span className="timeline-marker marker-two"><i /></span><span className="timeline-marker marker-three"><i /></span><span className="timeline-cursor" />
       </div>
       <div className="timeline-labels"><span>00:00</span><span>00:18 · Setup</span><span>00:42 · Contact</span><span>01:06 · Reset</span><span>01:28</span></div>
