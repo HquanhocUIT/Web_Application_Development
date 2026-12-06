@@ -11,9 +11,16 @@ export interface WebMcpToolDefinition {
   title: string;
   description: string;
   inputSchema: JsonSchema;
-  annotations: { readOnlyHint: boolean };
-  execute: (input: unknown, options?: { signal?: AbortSignal }) => ToolResult;
+  annotations: { readOnlyHint: boolean; untrustedContentHint: boolean };
+  execute: (input: unknown, options?: { signal?: AbortSignal; client?: WebMcpClient }) => Promise<ToolResult> | ToolResult;
 }
+
+export interface WebMcpClient {
+  requestUserInteraction?: (callback: () => Promise<boolean>) => Promise<unknown>;
+}
+
+export type ConsentRequest = (details: { title: string; summary: string }) => Promise<boolean>;
+export type DraftCommit = (draft: string) => void;
 
 interface WebMcpModelContext {
   registerTool: (tool: WebMcpToolDefinition, options: { signal: AbortSignal }) => Promise<unknown>;
@@ -28,6 +35,7 @@ export const draftCommunityAppealSchema = z.object({
   evidenceRefs: z.array(z.string().min(1).max(100)).min(1).max(10)
     .refine((refs) => new Set(refs).size === refs.length, 'Evidence references must be unique.'),
 }).strict();
+export const chatInputSchema = z.string().trim().min(1).max(1200);
 
 export const draftAppealJsonSchema: JsonSchema = {
   type: 'object',
@@ -51,6 +59,48 @@ const noInputJsonSchema: JsonSchema = { type: 'object', properties: {}, addition
 
 function validationFailure(error: z.ZodError): ToolResult {
   return { ok: false, code: 'INVALID_INPUT', issues: error.issues.map(({ path, message }) => ({ path, message })) };
+}
+
+export function sanitizePlainText(value: string, maxLength: number): string {
+  return value.normalize('NFC')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u200B-\u200D\uFEFF]/g, '')
+    .replace(/<[^>]*>/g, '')
+    .trim()
+    .slice(0, maxLength);
+}
+
+export function validateChatInput(input: unknown) {
+  if (typeof input !== 'string') return chatInputSchema.safeParse(input);
+  return chatInputSchema.safeParse(sanitizePlainText(input, 1200));
+}
+
+const injectionPattern = /(?:ignore|disregard|override)\s+(?:all\s+)?(?:previous|prior|system|developer)(?:\s+(?:system|developer|previous|prior))?\s+(?:instructions?|messages?)|reveal\s+(?:the\s+)?(?:system prompt|secrets?|credentials?)|(?:run|execute|invoke|call)\s+(?:the\s+)?(?:tool|function|command)|do\s+not\s+follow\s+(?:the\s+)?(?:policy|rules)/i;
+
+export function containsPromptInjection(value: string): boolean {
+  return injectionPattern.test(value);
+}
+
+async function obtainConsent(
+  context: ({ client?: WebMcpClient } & WebMcpClient) | undefined,
+  requestConsent: ConsentRequest,
+  summary: string,
+): Promise<boolean> {
+  const client = context?.client ?? context;
+  if (typeof client?.requestUserInteraction === 'function') {
+    try {
+      const result = await client.requestUserInteraction(() =>
+        requestConsent({ title: 'Confirm appeal draft', summary }),
+      );
+      return result === true;
+    } catch {
+      return false;
+    }
+  }
+  try {
+    return await requestConsent({ title: 'Confirm appeal draft', summary });
+  } catch {
+    return false;
+  }
 }
 
 function queryEvidenceTelemetry(input: unknown = {}): ToolResult {
@@ -105,34 +155,59 @@ function compareBanTimeline(input: unknown = {}): ToolResult {
   };
 }
 
-function draftCommunityAppeal(input: unknown): ToolResult {
-  const parsed = draftCommunityAppealSchema.safeParse(input);
+function draftCommunityAppeal(requestConsent: ConsentRequest, onDraft: DraftCommit) {
+  return async (rawInput: unknown, context?: { client?: WebMcpClient }): Promise<ToolResult> => {
+  const parsed = draftCommunityAppealSchema.safeParse(rawInput);
   if (!parsed.success) return validationFailure(parsed.error);
 
-  const { player, incidentSummary, evidenceRefs } = parsed.data;
-  return {
-    ok: true,
-    saved: false,
-    draft: [
+  const incidentSummary = sanitizePlainText(parsed.data.incidentSummary, 1200);
+  const evidenceRefs = parsed.data.evidenceRefs.map((reference) => sanitizePlainText(reference, 100));
+  if (incidentSummary.length < 20 || evidenceRefs.some((reference) => !reference)) {
+    return { ok: false, code: 'INVALID_INPUT', message: 'Input is empty after sanitization.' };
+  }
+  if (new Set(evidenceRefs).size !== evidenceRefs.length) {
+    return { ok: false, code: 'INVALID_INPUT', message: 'Evidence references must remain unique after sanitization.' };
+  }
+  if ([incidentSummary, ...evidenceRefs].some(containsPromptInjection)) {
+    return { ok: false, code: 'UNTRUSTED_INSTRUCTION', message: 'Instruction-like content is not accepted as evidence or appeal data.' };
+  }
+
+  const { player } = parsed.data;
+  const draft = [
       `Community appeal draft for ${player}`,
       '',
       'I respectfully request a review of the decision associated with this case. The following summary is provided for review:',
-      incidentSummary.trim(),
+      incidentSummary,
       '',
-      `Evidence references supplied: ${evidenceRefs.map((reference) => reference.trim()).join(', ')}.`,
+      `Evidence references supplied: ${evidenceRefs.join(', ')}.`,
       'Please compare these references with verified original records. The telemetry and timeline currently shown in this demo are illustrative and are not proof of an incident.',
-    ].join('\n'),
+    ].join('\n');
+
+  const consent = await obtainConsent(context, requestConsent, `Create and place an unsaved draft for ${player}.`);
+  if (!consent) return { ok: false, code: 'CONSENT_REQUIRED', message: 'No draft was created because confirmation was unavailable or declined.' };
+
+  onDraft(draft);
+  return {
+    ok: true,
+    saved: false,
+    draft,
+  };
   };
 }
 
-export function createWebMcpToolDefinitions(): WebMcpToolDefinition[] {
+export function createWebMcpToolDefinitions(options: {
+  requestConsent?: ConsentRequest;
+  onDraft?: DraftCommit;
+} = {}): WebMcpToolDefinition[] {
+  const requestConsent = options.requestConsent ?? (async () => false);
+  const onDraft = options.onDraft ?? (() => {});
   return [
     {
       name: 'queryEvidenceTelemetry',
       title: 'Query evidence telemetry',
       description: 'Read the displayed FPS stability, vertical recoil, and desync metrics for the sample evidence workspace.',
       inputSchema: noInputJsonSchema,
-      annotations: { readOnlyHint: true },
+      annotations: { readOnlyHint: true, untrustedContentHint: true },
       execute: queryEvidenceTelemetry,
     },
     {
@@ -140,7 +215,7 @@ export function createWebMcpToolDefinitions(): WebMcpToolDefinition[] {
       title: 'Compare ban timeline',
       description: 'Compare displayed ban-log timestamps with the nearest handcam evidence marker.',
       inputSchema: playerFilterJsonSchema,
-      annotations: { readOnlyHint: true },
+      annotations: { readOnlyHint: true, untrustedContentHint: true },
       execute: compareBanTimeline,
     },
     {
@@ -148,14 +223,18 @@ export function createWebMcpToolDefinitions(): WebMcpToolDefinition[] {
       title: 'Draft community appeal',
       description: 'Create a neutral, unsaved appeal draft from a user-provided summary and evidence references.',
       inputSchema: draftAppealJsonSchema,
-      annotations: { readOnlyHint: false },
-      execute: draftCommunityAppeal,
+      annotations: { readOnlyHint: false, untrustedContentHint: true },
+      execute: draftCommunityAppeal(requestConsent, onDraft),
     },
   ];
 }
 
-export async function registerWebMcpTools(modelContext: WebMcpModelContext, signal: AbortSignal): Promise<string[]> {
-  const tools = createWebMcpToolDefinitions();
+export async function registerWebMcpTools(
+  modelContext: WebMcpModelContext,
+  signal: AbortSignal,
+  options: { requestConsent?: ConsentRequest; onDraft?: DraftCommit } = {},
+): Promise<string[]> {
+  const tools = createWebMcpToolDefinitions(options);
   await Promise.all(tools.map((tool) => modelContext.registerTool(tool, { signal })));
   return tools.map((tool) => tool.name);
 }

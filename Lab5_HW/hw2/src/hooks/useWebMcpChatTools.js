@@ -6,7 +6,7 @@ function findModelContext(documentHost = document, navigatorHost = navigator) {
   return documentHost.modelContext ?? legacyNavigatorContext;
 }
 
-function useWebMcpChatTools() {
+function useWebMcpChatTools({ requestConsent, onDraft } = {}) {
   const [state, setState] = useState({ status: 'checking', toolNames: [], message: '' });
 
   useEffect(() => {
@@ -34,7 +34,7 @@ function useWebMcpChatTools() {
 
     async function registerTools() {
       try {
-        await registerWebMcpTools(modelContext, controller.signal);
+        await registerWebMcpTools(modelContext, controller.signal, { requestConsent, onDraft });
         if (active) {
           setState({ status: 'ready', toolNames, message: '3 WebMCP tools are ready in this browser.' });
         }
@@ -52,7 +52,7 @@ function useWebMcpChatTools() {
       // The WebMCP API unregisters tools by aborting the signal passed to registerTool().
       controller.abort();
     };
-  }, []);
+  }, [requestConsent, onDraft]);
 
   return state;
 }

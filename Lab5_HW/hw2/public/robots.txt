@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# The demo contains no private API or authenticated crawl paths.
+# Do not crawl common development or generated dependency paths.
+Disallow: /node_modules/
+Disallow: /src/
+Disallow: /dist/

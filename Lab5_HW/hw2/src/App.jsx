@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useWebMcpChatTools } from './hooks/useWebMcpChatTools.js';
 import { banTimeline as timeline, metrics, players } from './data/evidenceData.js';
+import { containsPromptInjection, validateChatInput } from './lib/webMcpTools.ts';
 
 const starter = 'Help me prepare a neutral appeal summary from the selected evidence.';
 
@@ -102,24 +103,52 @@ function MessageBubble({ role, children }) {
 }
 
 function ChatCopilot() {
-  const webMcp = useWebMcpChatTools();
   const [prompt, setPrompt] = useState('');
   const [sentPrompt, setSentPrompt] = useState('');
   const [draft, setDraft] = useState('');
   const [notice, setNotice] = useState('');
+  const [consentRequest, setConsentRequest] = useState(null);
+  const consentResolver = useRef(null);
+
+  const requestConsent = useCallback((details) => new Promise((resolve) => {
+    consentResolver.current = resolve;
+    setConsentRequest(details);
+  }), []);
+  const onAgentDraft = useCallback((value) => setDraft(value), []);
+  const webMcp = useWebMcpChatTools({ requestConsent, onDraft: onAgentDraft });
+
+  function settleConsent(approved) {
+    consentResolver.current?.(approved);
+    consentResolver.current = null;
+    setConsentRequest(null);
+    setNotice(approved ? 'Confirmation received. The appeal draft was placed in the editor.' : 'No changes were made because confirmation was declined.');
+  }
 
   function submitPrompt(event) {
     event.preventDefault();
-    const message = prompt.trim();
-    if (!message) return;
+    const parsed = validateChatInput(prompt);
+    if (!parsed.success) {
+      setNotice('Enter a message with at most 1,200 characters.');
+      return;
+    }
+    const message = parsed.data;
+    if (containsPromptInjection(message)) {
+      setNotice('This demo treats chat text as untrusted data and does not follow embedded instructions. No chat state was changed.');
+      return;
+    }
     setSentPrompt(message);
     setPrompt('');
     setNotice('Copilot response is a local demo. No AI service or case records are connected.');
   }
 
-  function createDraft() {
+  async function createDraft() {
+    const approved = await requestConsent({ title: 'Create appeal draft', summary: 'Place an unsaved illustrative appeal in the editor.' });
+    if (!approved) {
+      setNotice('No changes were made because confirmation was declined.');
+      return;
+    }
     setDraft('Please review the case using the complete source material. The values currently displayed in this workspace are illustrative demo data and should not be treated as verified server logs, video analysis, or proof of an incident. I respectfully request that the relevant records be checked and the decision reconsidered based on verified evidence.');
-    setNotice('Draft created from the displayed demo fields. Review and edit it before use.');
+    setNotice('Draft created after confirmation. Review and edit it before use.');
   }
 
   return (
@@ -146,6 +175,7 @@ function ChatCopilot() {
         {notice && <p className="draft-notice" role="status">{notice}</p>}
         <p className="draft-disclaimer">Review every detail. This demo does not submit or save your appeal.</p>
       </div>
+      {consentRequest && <div className="consent-backdrop"><section className="consent-dialog" role="alertdialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-summary" onKeyDown={(event) => { if (event.key === 'Escape') settleConsent(false); }}><span className="kicker">USER CONFIRMATION REQUIRED</span><h3 id="consent-title">{consentRequest.title}</h3><p id="consent-summary">{consentRequest.summary}</p><p>This creates an unsaved draft in this page. No appeal will be submitted.</p><div className="consent-actions"><button type="button" autoFocus onClick={() => settleConsent(false)}>Decline</button><button type="button" className="consent-approve" onClick={() => settleConsent(true)}>Confirm and continue</button></div></section></div>}
     </aside>
   );
 }

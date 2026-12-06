@@ -59,7 +59,7 @@ Scope: track Lab5_HW homework tasks supplied in project requests. HW1 is complet
 
 ## HW2: Agentic WebMCP Evidence & Chat Copilot
 
-**Status: In progress — Tasks 1–2 complete; Tasks 3–4 not started.**
+**Status: In progress — Tasks 1–3 complete; Task 4 not started.**
 
 **Objective:** Build a dual-interface web app for people and browser AI agents using W3C WebMCP 2026.
 
@@ -96,14 +96,17 @@ Scope: track Lab5_HW homework tasks supplied in project requests. HW1 is complet
 
 ### Task 3: Consent Gate, Security, and Agent Discovery
 
-**Status: Not started**
+**Status: Complete**
+
+**Progress:** Added an explicit consent dialog for manual and agent-generated drafts. The draft tool validates strict Zod input, sanitizes bounded plain text, rejects instruction-like payloads, and only commits after affirmative consent. Invalid input, declined/missing consent, and injection checks pass. Added `public/llms.txt` and explicit crawler rules in `public/robots.txt`. Verified the current WebMCP CG draft dated 4 December 2026: it does not define `requestUserInteraction()`/`ModelContextClient`; the older Chrome security explainer still describes it as under discussion. The app calls that method only when a client actually supplies it, and otherwise requires visible page confirmation.
 
 **Scope:** Gate mutations on user consent, defend against unsafe agent input, and publish agent discovery files.
 
 **Acceptance criteria**
-- Every write action calls `client.requestUserInteraction()` for confirmation before changing state.
+- Every agent draft write uses `client.requestUserInteraction()` when the browser/client exposes that draft API; otherwise a visible page confirmation is required before state changes. Missing or denied consent produces no mutation. Manual draft generation also requires the visible confirmation.
 - Prompt injection is mitigated, inputs are sanitized, and agent actions do not silently mutate state.
 - `public/llms.txt` and `public/robots.txt` are provided.
+- References: [current WebMCP CG draft](https://webmachinelearning.github.io/webmcp/), [Chrome WebMCP tool security guidance](https://developer.chrome.com/docs/ai/webmcp/secure-tools).
 
 ### Task 4: Testing, Lighthouse, and AI Failure Audit
 
