@@ -181,7 +181,9 @@ Scope: track the Lab5_HW homework tasks supplied in project requests. HW1 and HW
 
 ### Task 4: Testing, Lighthouse, Deployment and AI Audit
 
-**Status: Not started**
+**Status: Local checks complete; Lighthouse, live services and deployment pending**
+
+**Progress:** Ran all three homework suites and production builds. HW1 unit/API tests 9/9, browser tests 5/5, and Replica Set endorsement concurrency (one success, eleven conflicts, one stored signature/counter) passed. HW2 tests 9/9 and typecheck passed. HW3 auth tests 5/5 and build passed. Chrome production-preview checks selected both rooms; checked drawer `aria-expanded`, responsive layout, 599/600 px container widths, visible touch targets ≥44×44 px, horizontal overflow, and axe WCAG 2.2 AA at mobile 390×844 and desktop 1280×900; both axe scans report zero violations. Fixed the observed drawer grid/position defect and two accessibility defects; `AI_FAILURE_AUDIT.md` records their before/after code and evidence. Live OAuth, MongoDB Change Streams, Pusher delivery, and the 20+ message single-WebSocket check remain unverified because credentials/services are absent. Lighthouse could not run: Lighthouse is not installed and access to npm registry is blocked; no score is claimed. Full-stack deployment is not available from the current Sites hosting path (static/Workers only) without Firebase, MongoDB, and Pusher configuration. No deployed URL is claimed. The Lab5 README records setup, Code Contract, current test results, and these deployment limitations.
 
 **Scope:** Verify both rooms and authentication, measure accessibility and performance, deploy the full stack, and document observed AI/tool failures.
 

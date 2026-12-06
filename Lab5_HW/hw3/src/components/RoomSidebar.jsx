@@ -28,7 +28,7 @@ export default function RoomSidebar() {
           <p className="eyebrow">YOUR SPACES</p>
           <h2>Rooms <span className="room-total">02</span></h2>
         </div>
-        <span className="online-dot" aria-label="2 rooms available" />
+        <span className="online-dot" role="img" aria-label="2 rooms available" />
       </div>
       <div className="room-list" role="group" aria-label="Choose a room">
         {rooms.map((room) => <RoomItem key={room.id} room={room} selected={room.id === activeRoomId} />)}

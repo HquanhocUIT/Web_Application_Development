@@ -12,6 +12,7 @@ const connectionLabels = {
   failed: 'Unsupported',
   disconnected: 'Disconnected',
   'not-configured': 'Not configured',
+  'signed-out': 'Sign in',
 };
 
 function RoomHeader({ room, connectionState }) {

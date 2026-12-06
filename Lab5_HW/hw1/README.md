@@ -63,3 +63,40 @@ Check its strict input/security tests, typecheck, and production build with `npm
 | Drafts stay in the page editor and are not submitted or persisted. Keyboard focus, semantic controls, reduced motion, and responsive layouts are supported. | The app publishes tool descriptions and policy in `public/llms.txt`; `public/robots.txt` grants crawlers access to the demo page. No tool submits an appeal or executes commands. |
 
 The WebMCP browser API is an early preview and requires enabling Chrome’s `#enable-webmcp-testing` flag for local testing. In Task 4, Chrome 158.0.8127.89 with Lighthouse 12.8.2 measured Performance 100/100 and Accessibility 100/100 on the production preview in mobile and desktop presets. Chrome’s native WebMCP API was exercised directly; no external AI agent or live case source is connected. Detailed results and the observed accessibility fix are in `AI_FAILURE_AUDIT.md`.
+
+## HW3 — Multi-Room Real-Time Chat
+
+The HW3 app is in `Lab5_HW/hw3`. It provides the Community Appeal Hub (`#JusticeForHimassTanVuu`) and Hẹn Hò Nhưng Không Yêu rooms. Messages are persisted by the Express/Mongoose API and published through room-scoped MongoDB Change Streams to Pusher private channels. Google sign-in uses Firebase Authentication; the API derives sender identity from a verified Firebase ID token.
+
+### Run locally
+
+From `Lab5_HW/hw3`, copy `.env.example` to `.env` and fill in the values. Start MongoDB as a Replica Set or use an Atlas URI (Change Streams do not work with standalone MongoDB). Configure the Firebase Web app values and enable the Google provider in Firebase Console. For the Admin SDK, use Application Default Credentials; for local development set `GOOGLE_APPLICATION_CREDENTIALS` to an ignored service-account JSON file under `secrets/`. Create a Pusher Channels app and set its credentials. Never commit `.env` or service-account JSON.
+
+Start backend and frontend in separate terminals:
+
+```powershell
+npm install
+npm run dev:server
+```
+
+```powershell
+npm run dev
+```
+
+The backend listens on port 4000 and the Vite dev server proxies `/api`. The UI requires Google sign-in before loading history or sending messages. Production builds use `npm run build`; configure the `VITE_*` public Firebase and Pusher values at build time and server-only credentials in the backend runtime.
+
+### HW3 Code Contract
+
+| Human Interface | Authenticated API and Realtime Contract |
+| --- | --- |
+| People can select either room, read its own message history, and send a message after Google sign-in. The responsive drawer exposes its expanded state and works with keyboard and touch. | `GET` and `POST /api/rooms/:roomId/messages` require a Firebase `Authorization: Bearer` ID token. Missing/invalid tokens return HTTP 401. Sender UID/name are derived from verified claims; client-supplied identity fields are rejected. |
+| The UI shows connection/authentication errors and does not label local placeholder content as live messages. | `POST /api/pusher/auth` verifies the same Firebase token and allows only the two known `private-room-*` channels. MongoDB Change Stream inserts publish to their corresponding Pusher private channel. |
+| Room changes unsubscribe the old Pusher channel, detach event listeners, cancel stale history requests, and deduplicate messages by `_id`. | One cached Pusher client is shared by the realtime hook; one connection across 20+ messages still requires live Pusher/MongoDB credentials to verify. |
+
+### Task 4 verification and deployment
+
+Verified locally on 6 December 2026: HW1 tests 9/9, browser tests 5/5, and Replica Set concurrency test (one HTTP 200, eleven HTTP 409, one signature/counter); HW2 tests 9/9 and typecheck; HW3 authentication tests 5/5. All three production builds passed. Chrome checks at mobile 390×844 and desktop 1280×900 selected both rooms, checked `aria-expanded`, verified visible controls were at least 44×44 px, reported zero horizontal overflow, and found zero axe WCAG 2.2 AA violations. The 600 px container breakpoint was checked at 599 px and 600 px content widths.
+
+Live OAuth, Change Stream delivery, Pusher authorization, and the 20+ message WebSocket connection count were not verified: this workspace has no Firebase, MongoDB, or Pusher credentials/configuration. Lighthouse was not run because no Lighthouse package is available and npm registry access is blocked; no Lighthouse score is claimed. Full-stack deployment is **not deployed**. The available Sites hosting supports static sites or Workers, while this app's backend requires Express, MongoDB Change Streams, and server credentials; no compatible deployment credentials or external service configuration are available. No deployed URL exists yet. Configure those services first, deploy frontend and backend, then replace this status with URLs verified from the live services.
+
+Git repository: [Web_Application_Development](https://github.com/HquanhocUIT/Web_Application_Development).

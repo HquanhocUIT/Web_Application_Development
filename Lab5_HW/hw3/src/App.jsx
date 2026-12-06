@@ -26,7 +26,7 @@ export default function App() {
   return (
     <main className="app-shell">
       <header className="app-topbar">
-        <a className="brand" href="#home" aria-label="Common Room home">
+        <a className="brand" href="#home">
           <span className="brand-mark" aria-hidden="true"><span /></span>
           <span>common<span className="brand-light">room</span></span>
         </a>
@@ -49,9 +49,11 @@ export default function App() {
       {authError && <p className="chat-error auth-error" role="alert">{authError}</p>}
       {authStatus === 'unconfigured' && <p className="chat-error auth-error" role="status">Google sign-in is unavailable until the Firebase web configuration is set in .env.</p>}
       <div className="chat-frame">
-        <RoomSidebar />
-        {drawerOpen && <button className="drawer-backdrop" type="button" aria-label="Close room list" onClick={() => dispatch({ type: 'drawer/close' })} />}
-        <ChatRoom />
+        <div className={`chat-content${drawerOpen ? ' drawer-expanded' : ''}`}>
+          <RoomSidebar />
+          {drawerOpen && <button className="drawer-backdrop" type="button" aria-label="Close room list" onClick={() => dispatch({ type: 'drawer/close' })} />}
+          <ChatRoom />
+        </div>
       </div>
       <footer className="app-footer"><span>COMMON ROOM</span><span>LIVE EVENTS REQUIRE MONGODB + PUSHER CONFIGURATION</span></footer>
     </main>
