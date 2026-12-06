@@ -1,6 +1,6 @@
-# TASK DECOMPOSITION — Lab5_HW / HW1 Esports Reels
+# TASK DECOMPOSITION — Lab5_HW
 
-Scope: track the Lab5_HW homework tasks supplied in project requests. HW1 and HW2 are complete; later tasks and requirements are intentionally not inferred.
+Scope: track the Lab5_HW homework tasks supplied in project requests. HW1 and HW2 are complete. HW3 is specified below and has not started.
 
 ## Task 1: React + Vite Esports Reels interface
 
@@ -122,3 +122,67 @@ Scope: track the Lab5_HW homework tasks supplied in project requests. HW1 and HW
 - Production build and typecheck pass; mobile/desktop responsive behavior passes; axe WCAG 2.2 AA reports zero violations at both viewport sizes.
 - Lighthouse 12.8.2 production-preview scores are Performance 100/100 and Accessibility 100/100 on mobile and desktop.
 - README contains the two-column Human Interface/Agent Interface Code Contract. `AI_FAILURE_AUDIT.md` documents the observed accessibility defect, cause, before/after code, and verified outcomes without invented metrics.
+
+## HW3: Multi-Room Real-Time Chat & Production Deploy
+
+**Status: Not started**
+
+**Objective:** Build and deploy a responsive, accessible, real-time chat app in `Lab5_HW/hw3`. Keep the existing HW1 then HW2 order; do not change their source code.
+
+**Chat rooms**
+- Community Appeal Hub (`#JusticeForHimassTanVuu`)
+- Hẹn Hò Nhưng Không Yêu (Khiêm & Hương Giang)
+
+### Task 1: Frontend Multi-Room Chat
+
+**Status: Not started**
+
+**Scope:** Create the React + Vite chat interface for both rooms, with room navigation and responsive message views.
+
+**Acceptance criteria**
+- Users can select and view both named rooms, and messages are visibly scoped to their room.
+- The adaptive drawer uses a CSS `@container` query at the 600px breakpoint and a semantic toggle that reports its state with `aria-expanded`.
+- Interactive touch targets are at least 44×44 CSS pixels; text contrast is at least 4.5:1. Keyboard use, visible focus, and screen-reader labels are supported under WCAG 2.2 AA.
+- The layout works across mobile and desktop sizes and follows the simple component/state guidance in `project_rules.md`; use Split State/Dispatch Context only if global state is needed.
+- Any unverified room or message content is identified as demo/simulated data rather than asserted as fact.
+- Check the task behavior and production build, then create a Git commit for this task.
+
+### Task 2: Backend, Change Streams and Pusher
+
+**Status: Not started**
+
+**Scope:** Implement the Express 5 and Mongoose 8 real-time message backend, with room-scoped MongoDB Change Streams and a lifecycle-safe Pusher client hook.
+
+**Acceptance criteria**
+- Message reads and change notifications are scoped to the selected room; a message in one room does not leak into the other room's feed.
+- The Pusher hook establishes one WebSocket connection and reuses it while sending 20 or more messages; sending messages does not create per-message connections or subscriptions.
+- Change streams, Pusher subscriptions/connections, and React effects clean up on room changes and unmount, without duplicate listeners or memory leaks.
+- Async operations use `async`/`await`, validate inputs, and report loading/error states. Abortable requests are canceled when obsolete.
+- Verify room isolation, delivery, connection count with 20+ messages, and cleanup; then create a Git commit for this task.
+
+### Task 3: Firebase Authentication and Security
+
+**Status: Not started**
+
+**Scope:** Add Firebase v10+ Modular Google OAuth and secure Express API access with Firebase token verification.
+
+**Acceptance criteria**
+- Google sign-in uses the Firebase Modular SDK (v10 or newer); the UI communicates authentication state and sign-in errors.
+- Express 5 `verifyFirebaseToken` middleware requires a Bearer token and verifies it server-side. Missing, malformed, expired, or invalid tokens receive HTTP 401 and cannot reach protected handlers.
+- Secrets and credentials are read from environment configuration, never hardcoded. Provide safe placeholder variable names in `.env.example` and ensure local `.env` files are ignored by Git.
+- Validate and sanitize untrusted message and identity inputs; authenticated writes are explicit and cannot silently mutate state.
+- Check valid and invalid authentication paths and secret hygiene; then create a Git commit for this task.
+
+### Task 4: Testing, Lighthouse, Deployment and AI Audit
+
+**Status: Not started**
+
+**Scope:** Verify both rooms and authentication, measure accessibility and performance, deploy the full stack, and document observed AI/tool failures.
+
+**Acceptance criteria**
+- Checks cover room separation, real-time delivery, Change Stream and Pusher cleanup, exactly one WebSocket connection while sending 20+ messages, Google OAuth, and HTTP 401 for invalid/missing Bearer tokens.
+- Verify the adaptive drawer at and around the 600px container breakpoint, its `aria-expanded` state, keyboard access, minimum 44×44px targets, and at least 4.5:1 contrast.
+- WCAG 2.2 AA review is recorded; Lighthouse Accessibility is at least 95. Report only scores actually measured, with device/profile and run context. Apply the `project_rules.md` Lighthouse Performance target and report the measured result without claiming an unverified score.
+- Production build and deployment checks pass. Deploy the frontend and backend, then record their working deployed URL(s) and the actual Git repository URL in the HW3 README; do not use placeholder or invented URLs as deployment evidence.
+- Add an HW3 section to `AI_FAILURE_AUDIT.md` containing only failures observed during this work, their causes, actual before/after code, and verification results. If no failure was observed, state that rather than inventing one.
+- Update `TASK_DECOMPOSITION.md` with verified progress and results. Provide `.env.example`, confirm `.env` is ignored, and create a Git commit for this task after checking changes.
