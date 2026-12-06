@@ -7,12 +7,6 @@ import { RecoilTelemetryHud } from './components/RecoilTelemetryHud.jsx';
 
 const sampleVideo = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
 
-const simulatedEvidence = [
-  { id: 'map', label: 'MAP CONTROL', detail: 'North lane · 02:14', kind: 'map' },
-  { id: 'aim', label: 'AIM TRACE', detail: 'Tracking sample · 04:08', kind: 'aim' },
-  { id: 'timeline', label: 'ROUND TIMELINE', detail: 'Practice lobby · 06:32', kind: 'timeline' },
-];
-
 function Sidebar() {
   return (
     <aside className="sidebar" aria-label="Main navigation">
@@ -112,7 +106,7 @@ function App() {
             <MatchPanel />
             <PlayerPanel />
             <RecoilTelemetryHud />
-            <EvidenceGrid evidence={simulatedEvidence} />
+            <EvidenceGrid />
             <TimelinePanel />
             <EndorsementCard />
             <div className="footer-note"><Icon name="volume" size={12} /><span>Demo interface · CC0 sample footage · no real match data</span></div>

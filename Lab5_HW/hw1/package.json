@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "lab5-hw1-esports-reels",
   "private": true,
   "version": "1.0.0",
@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "test": "node --test",
     "preview": "vite preview"
   },
   "dependencies": {

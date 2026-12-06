@@ -1,0 +1,8 @@
+[
+  { "_id": "himass-quarter-map", "player": "Himass", "stage": "Quarterfinal", "label": "MAP CONTROL", "detail": "North lane · 02:14", "kind": "map" },
+  { "_id": "himass-semi-aim", "player": "Himass", "stage": "Semifinal", "label": "AIM TRACE", "detail": "Tracking sample · 04:08", "kind": "aim" },
+  { "_id": "himass-final-time", "player": "Himass", "stage": "Final", "label": "ROUND TIMELINE", "detail": "Practice lobby · 06:32", "kind": "timeline" },
+  { "_id": "tanvuu-quarter-aim", "player": "TanVuu", "stage": "Quarterfinal", "label": "AIM TRACE", "detail": "Tracking sample · 03:42", "kind": "aim" },
+  { "_id": "tanvuu-semi-time", "player": "TanVuu", "stage": "Semifinal", "label": "ROUND TIMELINE", "detail": "Practice lobby · 05:18", "kind": "timeline" },
+  { "_id": "tanvuu-final-map", "player": "TanVuu", "stage": "Final", "label": "MAP CONTROL", "detail": "North lane · 07:05", "kind": "map" }
+]

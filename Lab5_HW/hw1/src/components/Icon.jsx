@@ -1,4 +1,4 @@
-﻿const paths = {
+const paths = {
   activity: <path d="M22 12h-4l-3 9L9 3l-3 9H2" />,
   arrowDownRight: <path d="M7 7l10 10M17 7v10H7" />,
   arrowUpRight: <path d="M7 17 17 7M7 7h10v10" />,
@@ -20,6 +20,7 @@
   audio: <><path d="M2 10v4m4-8v12m4-16v20m4-15v10m4-14v18m4-12v6" /></>,
   scan: <><path d="M3 7V5a2 2 0 0 1 2-2h2m12 0h2a2 2 0 0 1 2 2v2M3 17v2a2 2 0 0 0 2 2h2m12 0h2a2 2 0 0 0 2-2v-2M3 12h18" /></>,
   play: <><path d="m8 5 12 7-12 7z" /></>,
+  pause: <><path d="M8 5h3v14H8zM15 5h3v14h-3z" /></>,
   more: <><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></>,
   expand: <><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3" /></>,
   focus: <><circle cx="12" cy="12" r="3" /><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3" /></>,
