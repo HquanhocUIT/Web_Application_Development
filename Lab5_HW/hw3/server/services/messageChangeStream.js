@@ -6,6 +6,7 @@ function toRealtimeMessage(message, roomSlug) {
     roomId: roomSlug,
     text: message.text,
     senderName: message.senderName,
+    senderUid: message.senderUid,
     createdAt: message.createdAt,
   };
 }
@@ -20,7 +21,7 @@ export function startRoomMessageChangeStream(rooms, pusher) {
 
   async function publishMessage(message, roomSlug) {
     try {
-      await pusher.trigger(`room-${roomSlug}`, 'new-message', toRealtimeMessage(message, roomSlug));
+      await pusher.trigger(`private-room-${roomSlug}`, 'new-message', toRealtimeMessage(message, roomSlug));
     } catch (error) {
       console.error('Pusher publish failed:', error.message);
     }

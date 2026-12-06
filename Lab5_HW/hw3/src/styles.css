@@ -31,6 +31,10 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .topbar-center { display: flex; align-items: center; gap: 10px; }
 .topbar-caption, .app-footer { color: #a3a2ae; font-size: 10px; font-weight: 700; letter-spacing: 1.8px; }
 .topbar-sparkle { color: #d1baff; font-size: 18px; }
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+.auth-button { min-height: 44px; max-width: 250px; padding: 0 12px; border: 1px solid #65587b; border-radius: 9px; color: #f3effa; background: #292333; font-size: 11px; font-weight: 600; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.auth-button:disabled { color: #c6c2cc; cursor: wait; }
+.auth-error { max-width: none; margin: 8px 0 0; }
 .invite-button, .icon-button, .room-item, .send-button { border: 0; cursor: pointer; }
 .invite-button { min-height: 44px; padding: 0 16px; border: 1px solid #393741; border-radius: 9px; color: #f0edf5; background: #1b1a21; font-size: 12px; font-weight: 600; }
 .invite-button span:first-child { color: #c6a8ff; font-size: 16px; margin-right: 4px; }
@@ -123,6 +127,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
   .app-topbar { height: 70px; }
   .topbar-center { display: none; }
   .invite-button { padding: 0 12px; }
+  .topbar-actions { gap: 5px; }
+  .auth-button { max-width: 150px; padding: 0 8px; font-size: 10px; }
   .chat-frame { margin-top: 15px; min-height: min(690px, calc(100dvh - 145px)); }
   .conversation { min-height: min(690px, calc(100dvh - 145px)); }
   .chat-header { gap: 8px; padding: 0 10px; }
@@ -137,6 +143,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
   .brand { font-size: 16px; }
   .brand-mark { width: 26px; height: 26px; }
   .invite-button { font-size: 11px; }
+  .auth-button { max-width: 120px; font-size: 9px; }
   .header-room-copy h1 { font-size: 11px; }
   .connection-pill { gap: 5px; font-size: 8px; }
 }

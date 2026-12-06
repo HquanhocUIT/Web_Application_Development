@@ -125,7 +125,7 @@ Scope: track the Lab5_HW homework tasks supplied in project requests. HW1 and HW
 
 ## HW3: Multi-Room Real-Time Chat & Production Deploy
 
-**Status: Not started**
+**Status: In progress**
 
 **Objective:** Build and deploy a responsive, accessible, real-time chat app in `Lab5_HW/hw3`. Keep the existing HW1 then HW2 order; do not change their source code.
 
@@ -166,7 +166,9 @@ Scope: track the Lab5_HW homework tasks supplied in project requests. HW1 and HW
 
 ### Task 3: Firebase Authentication and Security
 
-**Status: Not started**
+**Status: Implemented; live provider verification pending**
+
+**Progress:** Added Firebase JS SDK 12.19.0 Modular Google OAuth, auth state/dispatch contexts, login/logout, ID-token retrieval, and bearer headers for chat history and writes. The Pusher authorization header reads the synchronously cached ID token, refreshed via `onIdTokenChanged`, matching the installed `pusher-js` callback contract. Express verifies Firebase ID tokens with Admin SDK 13.10.0; missing or invalid tokens receive HTTP 401 on both chat APIs and the Pusher private-channel authorization endpoint. Message sender UID/name come from verified token claims, and request validation rejects client-supplied identity fields. Pusher subscriptions and Change Stream events use private room channels authorized only for the two known room slugs. Added Firebase, MongoDB and Pusher placeholders to `.env.example`, ignored local `.env` and service-account JSON, and added middleware plus endpoint checks: `npm test` passes 5/5; production build passes; `git check-ignore .env` confirms the local env file is ignored. No Firebase web config, Admin credentials, MongoDB URI or Pusher credentials are configured here, so Google popup sign-in, real Firebase token verification, and successful private-channel authorization have not been exercised against live services.
 
 **Scope:** Add Firebase v10+ Modular Google OAuth and secure Express API access with Firebase token verification.
 
@@ -175,7 +177,7 @@ Scope: track the Lab5_HW homework tasks supplied in project requests. HW1 and HW
 - Express 5 `verifyFirebaseToken` middleware requires a Bearer token and verifies it server-side. Missing, malformed, expired, or invalid tokens receive HTTP 401 and cannot reach protected handlers.
 - Secrets and credentials are read from environment configuration, never hardcoded. Provide safe placeholder variable names in `.env.example` and ensure local `.env` files are ignored by Git.
 - Validate and sanitize untrusted message and identity inputs; authenticated writes are explicit and cannot silently mutate state.
-- Check valid and invalid authentication paths and secret hygiene; then create a Git commit for this task.
+- Check valid and invalid middleware paths, HTTP 401 behavior and secret hygiene; then create a Git commit for this task. The valid decoded-token path is unit-tested with an injected verifier; a real Firebase token requires project configuration.
 
 ### Task 4: Testing, Lighthouse, Deployment and AI Audit
 

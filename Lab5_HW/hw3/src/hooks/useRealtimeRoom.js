@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { acquirePusherClient, releasePusherClient } from '../lib/pusherClient.js';
+import { getFirebaseIdToken } from '../lib/firebase.js';
+import { useAuthState } from '../state/AuthContext.jsx';
 
 const apiBase = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '');
 const hasPusherConfig = Boolean(import.meta.env.VITE_PUSHER_KEY && import.meta.env.VITE_PUSHER_CLUSTER);
@@ -27,6 +29,7 @@ function initialRoomState(roomId) {
 }
 
 export function useRealtimeRoom(roomId) {
+  const { user } = useAuthState();
   const [roomState, setRoomState] = useState(() => initialRoomState(roomId));
   const messagesRef = useRef([]);
   const activeRoomRef = useRef(roomId);
@@ -44,6 +47,15 @@ export function useRealtimeRoom(roomId) {
     messagesRef.current = [];
     setRoomState(initialRoomState(roomId));
 
+    if (!user) {
+      setRoomState({ ...initialRoomState(roomId), historyStatus: 'signed-out', realtimeStatus: 'signed-out' });
+      return () => {
+        disposed = true;
+        activeRoomRef.current = null;
+        historyController.abort();
+      };
+    }
+
     function updateRoom(patch) {
       if (disposed || activeRoomRef.current !== roomId) return;
       setRoomState((current) => ({ ...initialRoomState(roomId), ...(current.roomId === roomId ? current : {}), ...patch }));
@@ -57,7 +69,9 @@ export function useRealtimeRoom(roomId) {
 
     async function loadHistory() {
       try {
+        const token = await getFirebaseIdToken();
         const response = await fetch(`${apiBase}/api/rooms/${encodeURIComponent(roomId)}/messages`, {
+          headers: { Authorization: `Bearer ${token}` },
           signal: historyController.signal,
         });
         const result = await response.json();
@@ -77,7 +91,7 @@ export function useRealtimeRoom(roomId) {
         pusherClient = acquirePusherClient();
         if (disposed || !pusherClient) return;
 
-        const channelName = `room-${roomId}`;
+        const channelName = `private-room-${roomId}`;
         roomChannel = pusherClient.subscribe(channelName);
         onNewMessage = (message) => {
           if (message?.roomId === roomId) receiveMessages([message]);
@@ -102,14 +116,14 @@ export function useRealtimeRoom(roomId) {
       sendControllerRef.current?.abort();
       if (roomChannel && onNewMessage) roomChannel.unbind('new-message', onNewMessage);
       if (pusherClient && onConnectionChange) pusherClient.connection.unbind('state_change', onConnectionChange);
-      if (roomChannel && pusherClient) pusherClient.unsubscribe(`room-${roomId}`);
+      if (roomChannel && pusherClient) pusherClient.unsubscribe(`private-room-${roomId}`);
       if (pusherClient) releasePusherClient(pusherClient);
     };
-  }, [roomId]);
+  }, [roomId, user?.uid]);
 
   const sendMessage = useCallback(async (rawText) => {
     const text = rawText.trim();
-    if (!text || text.length > 1000) return false;
+    if (!user || !text || text.length > 1000) return false;
 
     const controller = new AbortController();
     sendControllerRef.current = controller;
@@ -118,9 +132,10 @@ export function useRealtimeRoom(roomId) {
       : current);
 
     try {
+      const token = await getFirebaseIdToken();
       const response = await fetch(`${apiBase}/api/rooms/${encodeURIComponent(roomId)}/messages`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ text }),
         signal: controller.signal,
       });
@@ -145,7 +160,7 @@ export function useRealtimeRoom(roomId) {
     } finally {
       if (sendControllerRef.current === controller) sendControllerRef.current = null;
     }
-  }, [roomId]);
+  }, [roomId, user?.uid]);
 
   const currentRoomState = roomState.roomId === roomId ? roomState : initialRoomState(roomId);
   return { ...currentRoomState, sendMessage };

@@ -1,9 +1,10 @@
 import 'dotenv/config';
 import mongoose from 'mongoose';
-import { app } from './app.js';
+import { createApp } from './app.js';
 import { ensureRooms } from './services/rooms.js';
 import { createPusherClient } from './services/pusher.js';
 import { startRoomMessageChangeStream } from './services/messageChangeStream.js';
+import { initializeFirebaseAdmin } from './services/firebaseAdmin.js';
 
 const port = Number(process.env.PORT) || 4000;
 const mongoUri = process.env.MONGODB_URI;
@@ -18,7 +19,9 @@ let changeStream;
 let shuttingDown = false;
 
 async function start() {
+  initializeFirebaseAdmin();
   const pusher = createPusherClient();
+  const app = createApp(pusher);
   await mongoose.connect(mongoUri);
 
   const topology = await mongoose.connection.db.admin().command({ hello: 1 });

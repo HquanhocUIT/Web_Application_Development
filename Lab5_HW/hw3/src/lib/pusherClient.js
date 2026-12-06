@@ -1,4 +1,5 @@
 import Pusher from 'pusher-js';
+import { getCachedFirebaseIdToken } from './firebase.js';
 
 let pusherInstance = null;
 let subscriberCount = 0;
@@ -15,7 +16,16 @@ export function acquirePusherClient() {
   }
 
   if (!pusherInstance) {
-    pusherInstance = new Pusher(key, { cluster, forceTLS: true });
+    const apiBase = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '');
+    pusherInstance = new Pusher(key, {
+      cluster,
+      forceTLS: true,
+      channelAuthorization: {
+        endpoint: `${apiBase}/api/pusher/auth`,
+        transport: 'ajax',
+        headersProvider: () => ({ Authorization: `Bearer ${getCachedFirebaseIdToken()}` }),
+      },
+    });
   }
   subscriberCount += 1;
   return pusherInstance;

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useChatDispatch, useChatState } from '../state/ChatContext.jsx';
 import { useRealtimeRoom } from '../hooks/useRealtimeRoom.js';
 import MessageBubble from './MessageBubble.jsx';
+import { useAuthState } from '../state/AuthContext.jsx';
 
 const connectionLabels = {
   initialized: 'Connecting',
@@ -48,6 +49,7 @@ function DateDivider() {
 
 export default function ChatRoom() {
   const { rooms, activeRoomId } = useChatState();
+  const { user } = useAuthState();
   const [draft, setDraft] = useState('');
   const inputRef = useRef(null);
   const room = rooms.find((item) => item.id === activeRoomId) ?? rooms[0];
@@ -59,6 +61,7 @@ export default function ChatRoom() {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    if (!user) return;
     const text = draft.trim();
     if (!text) return;
     if (await realtime.sendMessage(text)) setDraft('');
@@ -76,7 +79,7 @@ export default function ChatRoom() {
       </div>
       <div className="message-area" aria-live="polite" aria-relevant="additions text">
         <DateDivider />
-        {realtime.messages.map((message) => <MessageBubble key={message._id} message={message} />)}
+        {realtime.messages.map((message) => <MessageBubble key={message._id} message={message} isOwn={message.senderUid === user?.uid} />)}
         {realtime.historyStatus === 'ready' && realtime.messages.length === 0 && (
           <p className="empty-room">No messages yet. Start the conversation.</p>
         )}
@@ -92,7 +95,7 @@ export default function ChatRoom() {
           maxLength={1000}
           autoComplete="off"
         />
-        <button className="send-button" type="submit" disabled={!draft.trim() || realtime.isSending} aria-label="Send message">
+        <button className="send-button" type="submit" disabled={!user || !draft.trim() || realtime.isSending} aria-label="Send message">
           <span aria-hidden="true">{'\u2191'}</span>
         </button>
       </form>

@@ -2,6 +2,7 @@ import { Router } from 'express';
 import mongoose from 'mongoose';
 import { Message } from '../models/Message.js';
 import { Room } from '../models/Room.js';
+import { verifyFirebaseToken } from '../middleware/verifyFirebaseToken.js';
 
 const router = Router();
 const roomSlugPattern = /^[a-z0-9-]{1,80}$/;
@@ -18,9 +19,12 @@ function serializeMessage(message, roomSlug) {
     roomId: roomSlug,
     text: message.text,
     senderName: message.senderName,
+    senderUid: message.senderUid,
     createdAt: message.createdAt,
   };
 }
+
+router.use(verifyFirebaseToken);
 
 router.get('/:roomId/messages', async (request, response) => {
   const room = await findRoom(request.params.roomId);
@@ -52,7 +56,10 @@ router.post('/:roomId/messages', async (request, response) => {
     return response.status(400).json({ error: 'Message text must contain 1 to 1000 characters.' });
   }
 
-  const message = await Message.create({ roomId: room._id, text });
+  const identityName = typeof request.user.name === 'string' ? request.user.name : '';
+  const emailName = typeof request.user.email === 'string' ? request.user.email.split('@')[0] : '';
+  const senderName = (identityName || emailName || 'Community member').replace(controlCharacters, '').trim().slice(0, 60) || 'Community member';
+  const message = await Message.create({ roomId: room._id, text, senderUid: request.user.uid, senderName });
   return response.status(201).json({ message: serializeMessage(message, room.slug) });
 });
 
