@@ -72,6 +72,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .header-room-copy p { margin: 0; color: #b7b4c0; font-size: 10px; }
 .connection-pill { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 11px; border: 1px solid #34333c; border-radius: 99px; color: #d3d0d9; font-size: 10px; white-space: nowrap; }
 .connection-indicator { width: 6px; height: 6px; background: #e2b766; box-shadow: 0 0 0 3px #e2b76622; }
+.connection-connected .connection-indicator { background: #76d5a4; box-shadow: 0 0 0 3px #76d5a422; }
+.connection-unavailable .connection-indicator, .connection-failed .connection-indicator, .connection-not-configured .connection-indicator, .connection-disconnected .connection-indicator { background: #e58b8b; box-shadow: 0 0 0 3px #e58b8b22; }
 .more-button { letter-spacing: 2px; font-size: 13px; }
 .room-intro { padding: 30px 24px 17px; text-align: center; }
 .intro-mark { width: 45px; height: 45px; display: grid; place-items: center; margin: 0 auto 12px; border: 1px solid #716083; border-radius: 15px; font-size: 23px; box-shadow: 0 8px 35px #0003; }
@@ -92,6 +94,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .message-bubble { margin: 0; padding: 10px 13px; border: 1px solid #373640; border-radius: 4px 13px 13px; color: #efedf3; background: #25252d; font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
 .from-me .message-bubble { border-color: #65507e; border-radius: 13px 4px 13px 13px; color: #fbf8ff; background: #423653; }
 .message-time { color: #b1afba; font-size: 9px; }
+.empty-room { margin: 35px 0; color: #c4c1cb; text-align: center; font-size: 12px; }
 .composer { width: min(calc(100% - 40px), 690px); min-height: 52px; display: flex; align-items: center; gap: 8px; margin: 0 auto 8px; padding: 4px 5px 4px 16px; border: 1px solid #45434e; border-radius: 11px; background: #202027; box-shadow: 0 9px 22px #0002; }
 .composer:focus-within { border-color: #ad91db; }
 .composer input { flex: 1; min-width: 0; height: 42px; border: 0; outline: 0; color: #f3f0f7; background: transparent; font-size: 12px; }
@@ -100,6 +103,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .send-button:disabled { color: #d1c8dd; background: #514b5b; cursor: not-allowed; }
 .send-button:not(:disabled):hover { background: #d3beff; }
 .preview-note { margin: 0 0 12px; color: #b1aeb8; text-align: center; font-size: 9px; }
+.chat-error { max-width: 690px; margin: 0 auto 12px; padding: 9px 12px; border: 1px solid #915454; border-radius: 8px; color: #ffe0e0; background: #45292d; font-size: 11px; }
 .drawer-backdrop { position: absolute; inset: 0; z-index: 3; width: 100%; border: 0; background: #07070a9c; cursor: pointer; }
 .rooms-drawer.is-open { z-index: 4; }
 .app-footer { height: 31px; flex: 0 0 auto; display: flex; justify-content: space-between; align-items: flex-start; color: #9d9ba6; font-size: 8px; letter-spacing: 1.6px; }

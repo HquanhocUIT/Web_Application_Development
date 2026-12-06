@@ -1,8 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { useChatDispatch, useChatState } from '../state/ChatContext.jsx';
+import { useRealtimeRoom } from '../hooks/useRealtimeRoom.js';
 import MessageBubble from './MessageBubble.jsx';
 
-function RoomHeader({ room }) {
+const connectionLabels = {
+  initialized: 'Connecting',
+  connecting: 'Connecting',
+  connected: 'Live',
+  unavailable: 'Unavailable',
+  failed: 'Unsupported',
+  disconnected: 'Disconnected',
+  'not-configured': 'Not configured',
+};
+
+function RoomHeader({ room, connectionState }) {
   const { drawerOpen } = useChatState();
   const dispatch = useChatDispatch();
   return (
@@ -15,16 +26,16 @@ function RoomHeader({ room }) {
         aria-expanded={drawerOpen}
         onClick={() => dispatch({ type: 'drawer/toggle' })}
       >
-        <span aria-hidden="true">☰</span>
+        <span aria-hidden="true">{'\u2630'}</span>
       </button>
       <span className={`header-room-icon ${room.color}`} aria-hidden="true">{room.icon}</span>
       <div className="header-room-copy">
         <h1>{room.name}</h1>
         <p>{room.hashtag}</p>
       </div>
-      <div className="connection-pill" role="status">
+      <div className={`connection-pill connection-${connectionState}`} role="status">
         <span className="connection-indicator" />
-        <span>Preview mode</span>
+        <span>{connectionLabels[connectionState] ?? connectionState}</span>
       </div>
       <button className="icon-button more-button" type="button" aria-label="Room options" title="Room options">•••</button>
     </header>
@@ -36,28 +47,26 @@ function DateDivider() {
 }
 
 export default function ChatRoom() {
-  const { rooms, activeRoomId, messagesByRoom } = useChatState();
-  const dispatch = useChatDispatch();
+  const { rooms, activeRoomId } = useChatState();
   const [draft, setDraft] = useState('');
   const inputRef = useRef(null);
   const room = rooms.find((item) => item.id === activeRoomId) ?? rooms[0];
-  const messages = messagesByRoom[room.id] ?? [];
+  const realtime = useRealtimeRoom(room.id);
 
   useEffect(() => {
     inputRef.current?.focus({ preventScroll: true });
   }, [room.id]);
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
     const text = draft.trim();
     if (!text) return;
-    dispatch({ type: 'message/send', text });
-    setDraft('');
+    if (await realtime.sendMessage(text)) setDraft('');
   }
 
   return (
     <section className="conversation" aria-label={`${room.name} conversation`}>
-      <RoomHeader room={room} />
+      <RoomHeader room={room} connectionState={realtime.realtimeStatus} />
       <div className="room-intro">
         <div className={`intro-mark ${room.color}`} aria-hidden="true">{room.icon}</div>
         <p className="eyebrow">WELCOME TO THE ROOM</p>
@@ -67,7 +76,10 @@ export default function ChatRoom() {
       </div>
       <div className="message-area" aria-live="polite" aria-relevant="additions text">
         <DateDivider />
-        {messages.map((message) => <MessageBubble key={message.id} message={message} />)}
+        {realtime.messages.map((message) => <MessageBubble key={message._id} message={message} />)}
+        {realtime.historyStatus === 'ready' && realtime.messages.length === 0 && (
+          <p className="empty-room">No messages yet. Start the conversation.</p>
+        )}
       </div>
       <form className="composer" onSubmit={handleSubmit}>
         <label className="sr-only" htmlFor="message-input">Write a message</label>
@@ -80,11 +92,12 @@ export default function ChatRoom() {
           maxLength={1000}
           autoComplete="off"
         />
-        <button className="send-button" type="submit" disabled={!draft.trim()} aria-label="Send message">
-          <span aria-hidden="true">↑</span>
+        <button className="send-button" type="submit" disabled={!draft.trim() || realtime.isSending} aria-label="Send message">
+          <span aria-hidden="true">{'\u2191'}</span>
         </button>
       </form>
-      <p className="preview-note">Messages are stored in this local preview only.</p>
+      <p className="preview-note">Messages are saved to MongoDB before live delivery. Messages are not simulated.</p>
+      {realtime.error && <p className="chat-error" role="alert">{realtime.error}</p>}
     </section>
   );
 }

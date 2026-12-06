@@ -20,7 +20,7 @@ export default function App() {
           aria-expanded={drawerOpen}
           onClick={() => dispatch({ type: 'drawer/toggle' })}
         >
-          <span aria-hidden="true">＋</span> <span>{drawerOpen ? 'Close rooms' : 'Browse rooms'}</span>
+          <span aria-hidden="true">{'\uFF0B'}</span> <span>{drawerOpen ? 'Close rooms' : 'Browse rooms'}</span>
         </button>
       </header>
       <div className="chat-frame">
@@ -28,7 +28,7 @@ export default function App() {
         {drawerOpen && <button className="drawer-backdrop" type="button" aria-label="Close room list" onClick={() => dispatch({ type: 'drawer/close' })} />}
         <ChatRoom />
       </div>
-      <footer className="app-footer"><span>COMMON ROOM</span><span>LOCAL DEMO · NOT CONNECTED</span></footer>
+      <footer className="app-footer"><span>COMMON ROOM</span><span>LIVE EVENTS REQUIRE MONGODB + PUSHER CONFIGURATION</span></footer>
     </main>
   );
 }

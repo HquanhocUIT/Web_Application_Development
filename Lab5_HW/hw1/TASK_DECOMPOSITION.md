@@ -137,7 +137,7 @@ Scope: track the Lab5_HW homework tasks supplied in project requests. HW1 and HW
 
 **Status: Complete**
 
-**Progress:** Created the independent React + Vite frontend in `Lab5_HW/hw3` with both requested rooms, room navigation, seeded local-preview conversations, timestamped message bubbles, a local send composer, and a clearly labeled preview connection state. State and dispatch use separate Contexts. The adaptive drawer uses a 600px CSS container query and `aria-expanded`; interactive controls have at least 44px targets. Calculated contrast ratios for the chat text color pairs are above 4.5:1. Production build passes with Vite 8.4.1 and React 19.3.1 using the matching local dependency set available in HW2; registry installation was unavailable in this environment. No browser interaction test or live connection is claimed.
+**Progress:** Created the independent React + Vite frontend in `Lab5_HW/hw3` with both requested rooms, room navigation, timestamped message bubbles, and a composer. State and dispatch use separate Contexts. The adaptive drawer uses a 600px CSS container query and `aria-expanded`; interactive controls have at least 44px targets. Task 2 replaced the original local preview messages with API-backed history and sends; no simulated messages are shown as live data.
 
 **Scope:** Create the React + Vite chat interface for both rooms, with room navigation and responsive message views.
 
@@ -151,7 +151,9 @@ Scope: track the Lab5_HW homework tasks supplied in project requests. HW1 and HW
 
 ### Task 2: Backend, Change Streams and Pusher
 
-**Status: Not started**
+**Status: Implemented; service verification pending**
+
+**Progress:** Added Express 5 and Mongoose 8 `Room`/`Message` models, room-scoped history and message APIs, and a MongoDB Change Stream filtered to inserts in the two room IDs. Change events publish to their matching Pusher room channel. Added a cached browser Pusher client, room subscribe/unsubscribe and event cleanup, message ID deduplication, abortable room-history requests, validation, and explicit server startup checks for Replica Set/Atlas plus Pusher configuration. Production build and JavaScript syntax checks pass. Integration verification is pending: HW3 has no `.env`, `MONGODB_URI` or Pusher server configuration, and local MongoDB port 27017 is unreachable. Therefore the Change Stream and actual 20+ message WebSocket connection count have not been run or claimed.
 
 **Scope:** Implement the Express 5 and Mongoose 8 real-time message backend, with room-scoped MongoDB Change Streams and a lifecycle-safe Pusher client hook.
 

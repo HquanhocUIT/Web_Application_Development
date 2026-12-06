@@ -1,13 +1,16 @@
 export default function MessageBubble({ message }) {
+  const createdAt = new Date(message.createdAt);
+  const sender = message.senderName ?? 'Community member';
   return (
-    <article className={`message-row ${message.mine ? 'from-me' : ''}`}>
-      {!message.mine && <div className={`message-avatar ${message.color}`} aria-hidden="true">{message.initials}</div>}
+    <article className="message-row">
+      <div className="message-avatar peach" aria-hidden="true">{sender.slice(0, 2).toUpperCase()}</div>
       <div className="message-content">
-        {!message.mine && <span className="message-author">{message.author}</span>}
+        <span className="message-author">{sender}</span>
         <p className="message-bubble">{message.text}</p>
-        <time className="message-time">{message.time}</time>
+        <time className="message-time" dateTime={createdAt.toISOString()}>
+          {new Intl.DateTimeFormat('en', { hour: 'numeric', minute: '2-digit' }).format(createdAt)}
+        </time>
       </div>
-      {message.mine && <div className={`message-avatar ${message.color}`} aria-hidden="true">{message.initials}</div>}
     </article>
   );
 }
