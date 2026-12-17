@@ -53,8 +53,15 @@ export default function ChatRoom() {
   const { user } = useAuthState();
   const [draft, setDraft] = useState('');
   const inputRef = useRef(null);
+  const messageAreaRef = useRef(null);
   const room = rooms.find((item) => item.id === activeRoomId) ?? rooms[0];
   const realtime = useRealtimeRoom(room.id);
+  const latestMessageId = realtime.messages.at(-1)?._id;
+
+  useEffect(() => {
+    const area = messageAreaRef.current;
+    if (area) area.scrollTop = area.scrollHeight;
+  }, [room.id, latestMessageId]);
 
   useEffect(() => {
     inputRef.current?.focus({ preventScroll: true });
@@ -78,7 +85,7 @@ export default function ChatRoom() {
         <p>{room.description}</p>
         <span className="member-count"><span className="online-dot" /> Community space</span>
       </div>
-      <div className="message-area" aria-live="polite" aria-relevant="additions text">
+      <div ref={messageAreaRef} className="message-area" aria-live="polite" aria-relevant="additions text">
         <DateDivider />
         {realtime.messages.map((message) => <MessageBubble key={message._id} message={message} isOwn={message.senderUid === user?.uid} />)}
         {realtime.historyStatus === 'ready' && realtime.messages.length === 0 && (
@@ -100,7 +107,7 @@ export default function ChatRoom() {
           <span aria-hidden="true">{'\u2191'}</span>
         </button>
       </form>
-      <p className="preview-note">Messages are saved to MongoDB before live delivery. Messages are not simulated.</p>
+      <p className="preview-note">{user ? 'Your messages are saved before live delivery.' : 'Sign in with Google to read and send messages.'}</p>
       {realtime.error && <p className="chat-error" role="alert">{realtime.error}</p>}
     </section>
   );

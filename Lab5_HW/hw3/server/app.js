@@ -1,4 +1,5 @@
 import express from 'express';
+import { fileURLToPath } from 'node:url';
 import { messagesRouter } from './routes/messages.js';
 import { createPusherAuthRouter } from './routes/pusherAuth.js';
 
@@ -23,6 +24,7 @@ export function createApp(pusher) {
   app.get('/api/health', (_request, response) => response.json({ status: 'ok' }));
   app.use('/api/rooms', messagesRouter);
   if (pusher) app.use('/api/pusher', createPusherAuthRouter(pusher));
+  app.use(express.static(fileURLToPath(new URL('../dist/', import.meta.url))));
   app.use((request, response) => response.status(404).json({ error: 'Route not found.' }));
   app.use((error, _request, response, _next) => {
     if (response.headersSent) return;

@@ -4,4 +4,6 @@ dist/
 .env.*
 !.env.example
 secrets/
+.firebase/
+firebase-debug.log
 *service-account*.json

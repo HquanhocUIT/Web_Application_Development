@@ -47,7 +47,7 @@ export default function App() {
         </div>
       </header>
       {authError && <p className="chat-error auth-error" role="alert">{authError}</p>}
-      {authStatus === 'unconfigured' && <p className="chat-error auth-error" role="status">Google sign-in is unavailable until the Firebase web configuration is set in .env.</p>}
+      {authStatus === 'unconfigured' && <p className="chat-error auth-error" role="status">Google sign-in is currently unavailable. You can browse rooms; sending messages requires sign-in.</p>}
       <div className="chat-frame">
         <div className={`chat-content${drawerOpen ? ' drawer-expanded' : ''}`}>
           <RoomSidebar />
