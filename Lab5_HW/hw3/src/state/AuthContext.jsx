@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { auth, cacheFirebaseIdToken, firebaseConfigured, listenForIdTokenChange, loginWithGoogle, logoutUser } from '../lib/firebase.js';
+import { cacheFirebaseIdToken, firebaseConfigured, listenForIdTokenChange, loginWithGoogle, logoutUser } from '../lib/firebase.js';
 
 const AuthStateContext = createContext(null);
 const AuthDispatchContext = createContext(null);
@@ -8,7 +8,7 @@ export function AuthProvider({ children }) {
   const [state, setState] = useState({ user: null, status: firebaseConfigured ? 'loading' : 'unconfigured', error: '' });
 
   useEffect(() => {
-    if (!auth) return undefined;
+    if (!firebaseConfigured) return undefined;
     let active = true;
     let tokenGeneration = 0;
     const unsubscribe = listenForIdTokenChange(async (user) => {
@@ -22,6 +22,8 @@ export function AuthProvider({ children }) {
       } catch (error) {
         if (active && generation === tokenGeneration) setState({ user: null, status: 'ready', error: error.message || 'Could not obtain a Firebase ID token.' });
       }
+    }, () => {
+      if (active) setState({ user: null, status: 'error', error: 'Sign-in could not load. Please reload the page to try again.' });
     });
     return () => {
       active = false;

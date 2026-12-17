@@ -32,7 +32,7 @@ export default function App() {
         </a>
         <div className="topbar-center"><span className="topbar-caption">A GOOD PLACE TO TALK</span><span className="topbar-sparkle" aria-hidden="true">✳</span></div>
         <div className="topbar-actions">
-          <button className="auth-button" type="button" onClick={handleAuthAction} disabled={authBusy || authStatus === 'loading' || authStatus === 'unconfigured'}>
+          <button className="auth-button" type="button" onClick={handleAuthAction} disabled={authBusy || authStatus === 'loading' || authStatus === 'unconfigured' || authStatus === 'error'}>
             {authBusy ? 'Please wait' : user ? `Sign out ${user.displayName || user.email || ''}` : 'Continue with Google'}
           </button>
           <button

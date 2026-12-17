@@ -1,14 +1,15 @@
-import Pusher from 'pusher-js';
 import { getCachedFirebaseIdToken } from './firebase.js';
 
 let pusherInstance = null;
 let subscriberCount = 0;
 let disconnectTimer = null;
+let pusherSdkPromise = null;
 
-export function acquirePusherClient() {
+export async function acquirePusherClient() {
   const key = import.meta.env.VITE_PUSHER_KEY;
   const cluster = import.meta.env.VITE_PUSHER_CLUSTER;
   if (!key || !cluster) return null;
+  const { default: Pusher } = await (pusherSdkPromise ??= import('pusher-js'));
 
   if (disconnectTimer) {
     window.clearTimeout(disconnectTimer);

@@ -1,5 +1,4 @@
 import { getApp, getApps, initializeApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider, onIdTokenChanged, signInWithPopup, signOut } from 'firebase/auth';
 
 const config = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -12,20 +11,35 @@ export const firebaseConfigured = Object.values(config).every(Boolean);
 export const firebaseApp = firebaseConfigured
   ? (getApps().length ? getApp() : initializeApp(config))
   : null;
-export const auth = firebaseApp ? getAuth(firebaseApp) : null;
+let auth = null;
+let authSdkPromise = null;
 let currentIdToken = '';
 
+async function loadAuthSdk() {
+  if (!firebaseApp) throw new Error('Firebase client configuration is missing.');
+  if (!authSdkPromise) {
+    authSdkPromise = import('firebase/auth').then((sdk) => {
+      auth = sdk.initializeAuth(firebaseApp, {
+        persistence: [sdk.indexedDBLocalPersistence, sdk.browserLocalPersistence, sdk.browserSessionPersistence],
+      });
+      return sdk;
+    }).catch((error) => { authSdkPromise = null; throw error; });
+  }
+  return authSdkPromise;
+}
+
 export async function loginWithGoogle() {
-  if (!auth) throw new Error('Firebase client configuration is missing.');
-  return signInWithPopup(auth, new GoogleAuthProvider());
+  const { signInWithPopup, GoogleAuthProvider, browserPopupRedirectResolver } = await loadAuthSdk();
+  return signInWithPopup(auth, new GoogleAuthProvider(), browserPopupRedirectResolver);
 }
 
 export async function logoutUser() {
-  if (!auth) throw new Error('Firebase client configuration is missing.');
+  const { signOut } = await loadAuthSdk();
   await signOut(auth);
 }
 
 export async function getFirebaseIdToken() {
+  await loadAuthSdk();
   const user = auth?.currentUser;
   if (!user) throw new Error('Sign in with Google before using chat.');
   currentIdToken = await user.getIdToken();
@@ -41,7 +55,17 @@ export function getCachedFirebaseIdToken() {
   return currentIdToken;
 }
 
-export function listenForIdTokenChange(callback) {
-  if (!auth) return () => {};
-  return onIdTokenChanged(auth, callback);
+export function listenForIdTokenChange(callback, onError = () => {}) {
+  let active = true;
+  let unsubscribe = () => {};
+  async function subscribe() {
+    try {
+      const { onIdTokenChanged } = await loadAuthSdk();
+      if (active) unsubscribe = onIdTokenChanged(auth, callback, onError);
+    } catch (error) {
+      if (active) onError(error);
+    }
+  }
+  void subscribe();
+  return () => { active = false; unsubscribe(); };
 }

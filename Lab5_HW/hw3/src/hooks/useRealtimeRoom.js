@@ -85,11 +85,12 @@ export function useRealtimeRoom(roomId) {
       }
     }
 
-    function connectRealtime() {
+    async function connectRealtime() {
       if (!hasPusherConfig) return;
       try {
-        pusherClient = acquirePusherClient();
-        if (disposed || !pusherClient) return;
+        pusherClient = await acquirePusherClient();
+        if (!pusherClient) return;
+        if (disposed) { releasePusherClient(pusherClient); return; }
 
         const channelName = `private-room-${roomId}`;
         roomChannel = pusherClient.subscribe(channelName);
@@ -107,7 +108,7 @@ export function useRealtimeRoom(roomId) {
     }
 
     void loadHistory();
-    connectRealtime();
+    void connectRealtime();
 
     return () => {
       disposed = true;

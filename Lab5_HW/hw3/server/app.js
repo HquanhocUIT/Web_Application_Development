@@ -1,4 +1,5 @@
 import express from 'express';
+import compression from 'compression';
 import { fileURLToPath } from 'node:url';
 import { messagesRouter } from './routes/messages.js';
 import { createPusherAuthRouter } from './routes/pusherAuth.js';
@@ -7,6 +8,7 @@ const allowedOrigins = new Set((process.env.CLIENT_ORIGINS ?? 'http://localhost:
 
 export function createApp(pusher) {
   const app = express();
+  app.use(compression());
   app.use((request, response, next) => {
     const origin = request.get('origin');
     if (origin && allowedOrigins.has(origin)) {
