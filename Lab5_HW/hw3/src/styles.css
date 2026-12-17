@@ -100,7 +100,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .empty-room { margin: 35px 0; color: #c4c1cb; text-align: center; font-size: 12px; }
 .composer { width: min(calc(100% - 40px), 690px); min-height: 52px; display: flex; align-items: center; gap: 8px; margin: 0 auto 8px; padding: 4px 5px 4px 16px; border: 1px solid #45434e; border-radius: 11px; background: #202027; box-shadow: 0 9px 22px #0002; }
 .composer:focus-within { border-color: #ad91db; }
-.composer input { flex: 1; min-width: 0; height: 42px; border: 0; outline: 0; color: #f3f0f7; background: transparent; font-size: 12px; }
+.composer input { flex: 1; min-width: 0; height: 44px; border: 0; outline: 0; color: #f3f0f7; background: transparent; font-size: 12px; }
 .composer input::placeholder { color: #b7b4bf; }
 .send-button { width: 44px; height: 44px; border-radius: 9px; color: #1c1725; background: #c2a5ff; font-size: 24px; line-height: 1; }
 .send-button:disabled { color: #d1c8dd; background: #514b5b; cursor: not-allowed; }
