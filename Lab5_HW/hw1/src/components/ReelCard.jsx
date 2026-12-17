@@ -14,13 +14,13 @@ function ReelCard({ videoSrc, videoSrc60Fps, telemetry }) {
     const video = videoRef.current;
     if (!video) return undefined;
 
-    const handlePlay = () => setIsPlaying(true);
+    const handlePlay = () => { setIsPlaying(true); setPlaybackError(false); };
     const handlePause = () => setIsPlaying(false);
     video.addEventListener('play', handlePlay);
     video.addEventListener('pause', handlePause);
 
     const stopObserving = observeVideoVisibility(video, {
-      onPlaybackError: () => setPlaybackError(true),
+      onPlaybackError: (error) => { if (error?.name !== 'AbortError') setPlaybackError(true); },
     });
 
     return () => {

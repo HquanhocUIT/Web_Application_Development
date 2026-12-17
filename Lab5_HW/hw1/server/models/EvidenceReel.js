@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 
 const evidenceReelSchema = new mongoose.Schema({
   video: {
-    url: { type: String, required: true, trim: true, maxlength: 2048, match: /^https?:\/\// },
+    url: { type: String, required: true, trim: true, maxlength: 2048, match: /^(https?:\/\/|\/(?!\/))/ },
     frameRate: { type: Number, min: 1, max: 240, default: 30 },
   },
   player: { type: String, required: true, trim: true, maxlength: 80 },

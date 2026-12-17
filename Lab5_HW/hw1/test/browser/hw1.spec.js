@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const sampleVideo = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
+const sampleVideo = '/media/flower.mp4';
 const reels = [
   {
     _id: '65a000000000000000000001', player: 'Himass', stage: 'Quarterfinal',
@@ -41,6 +41,7 @@ test('feed playback, scroll snapping, and telemetry use the selected reel', asyn
   await expect(telemetry.nth(1)).toContainText('0.42');
   await expect(telemetry.nth(2)).toContainText('+8');
   await expect(page.getByRole('button', { name: 'Pause sample video' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.playback-notice')).toHaveCount(0);
 });
 test('player and stage filters combine and expose their selected state', async ({ page }) => {
   await mockReelApi(page);
@@ -54,6 +55,11 @@ test('player and stage filters combine and expose their selected state', async (
   await expect(page.locator('.evidence-tile')).toHaveCount(1);
   await expect(playerFilters.getByRole('button', { name: 'Himass' })).toHaveAttribute('aria-pressed', 'true');
   await expect(stageFilters.getByRole('button', { name: 'Quarterfinal' })).toHaveAttribute('aria-pressed', 'true');
+  await playerFilters.getByRole('button', { name: 'TanVuu' }).click();
+  await stageFilters.getByRole('button', { name: 'Final', exact: true }).click();
+  await expect(page.locator('.evidence-tile')).toHaveCount(1);
+  await expect(page.locator('.telemetry-compact .telemetry-reading strong').nth(0)).toHaveText('120');
+  await expect(page.locator('.telemetry-compact .telemetry-reading strong').nth(1)).toContainText('0.75');
 });
 
 test('filter changes abort the previous API fetch', async ({ page }) => {

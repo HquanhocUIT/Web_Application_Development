@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const sampleVideo = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
+const sampleVideo = '/media/flower.mp4';
 const reels = [{
   _id: '65a000000000000000000001', player: 'Himass', stage: 'Quarterfinal',
   label: 'MAP CONTROL', detail: 'North lane · demo', kind: 'map', endorseCount: 2,

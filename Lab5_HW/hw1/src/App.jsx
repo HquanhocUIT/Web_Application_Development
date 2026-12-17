@@ -5,7 +5,7 @@ import { ReelCard } from './components/ReelCard.jsx';
 import { RecoilTelemetryHud } from './components/RecoilTelemetryHud.jsx';
 import { useEvidenceReels } from './hooks/useEvidenceReels.js';
 
-const sampleVideo = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
+const sampleVideo = '/media/flower.mp4';
 
 function Sidebar() {
   return (
@@ -95,7 +95,7 @@ function EndorsementCard({ reel, pending, error, onEndorse }) {
 
 function App() {
   const evidence = useEvidenceReels();
-  const selectedReel = evidence.reels[0];
+  const selectedReel = evidence.filteredReels[0];
 
   return (
     <div className="app-frame">

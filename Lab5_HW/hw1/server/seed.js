@@ -12,7 +12,7 @@ if (!process.env.MONGODB_URI) {
 try {
   await mongoose.connect(process.env.MONGODB_URI);
   const records = JSON.parse(await readFile(new URL('../public/evidence.json', import.meta.url), 'utf8'));
-  const sampleVideo = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
+  const sampleVideo = '/media/flower.mp4';
 
   for (const [index, { _id, ...record }] of records.entries()) {
     await EvidenceReel.updateOne({ label: record.label, player: record.player, stage: record.stage }, {
