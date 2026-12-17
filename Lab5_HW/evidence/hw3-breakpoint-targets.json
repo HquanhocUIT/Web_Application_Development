@@ -1,0 +1,32 @@
+[
+  {
+    "viewport": 705,
+    "containerWidth": 599,
+    "drawerPosition": "absolute"
+  },
+  {
+    "viewport": 706,
+    "containerWidth": 600,
+    "drawerPosition": "relative"
+  },
+  {
+    "viewport": 320,
+    "touchTargets": "PASS",
+    "minimumCssPixels": 44
+  },
+  {
+    "viewport": 390,
+    "touchTargets": "PASS",
+    "minimumCssPixels": 44
+  },
+  {
+    "viewport": 768,
+    "touchTargets": "PASS",
+    "minimumCssPixels": 44
+  },
+  {
+    "viewport": 1440,
+    "touchTargets": "PASS",
+    "minimumCssPixels": 44
+  }
+]

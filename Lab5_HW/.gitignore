@@ -1,0 +1,7 @@
+tools/.python/
+tools/.local/
+tools/desktop.py
+tools/open-service-login.mjs
+evidence/.runtime/
+~$*.docx
+reports/Lab5_HW1_HW2_HW3_Bao_cao.docx

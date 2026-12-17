@@ -1,0 +1,171 @@
+{
+  "startedAt": "2026-12-17T08:27:20.930Z",
+  "authorizations": [
+    {
+      "socketId": "43959.14147379",
+      "channel": "private-room-community-appeal-hub",
+      "time": "2026-12-17T08:28:02.512Z"
+    },
+    {
+      "socketId": "44186.15518889",
+      "channel": "private-room-community-appeal-hub",
+      "time": "2026-12-17T08:30:21.773Z"
+    },
+    {
+      "socketId": "44095.15640663",
+      "channel": "private-room-community-appeal-hub",
+      "time": "2026-12-17T08:30:55.837Z"
+    },
+    {
+      "socketId": "44095.15640663",
+      "channel": "private-room-hen-ho-nhung-khong-yeu",
+      "time": "2026-12-17T08:31:35.500Z"
+    }
+  ],
+  "published": [
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239d50cace12bcab57181a",
+      "time": "2026-12-17T08:29:04.566Z"
+    },
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239d5dcace12bcab57181d",
+      "time": "2026-12-17T08:29:17.995Z"
+    },
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239d5ecace12bcab571820",
+      "time": "2026-12-17T08:29:18.447Z"
+    },
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239d5ecace12bcab571823",
+      "time": "2026-12-17T08:29:19.008Z"
+    },
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239d5fcace12bcab571826",
+      "time": "2026-12-17T08:29:19.516Z"
+    },
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239d5fcace12bcab571829",
+      "time": "2026-12-17T08:29:20.030Z"
+    },
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239d60cace12bcab57182c",
+      "time": "2026-12-17T08:29:20.569Z"
+    },
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239d61cace12bcab57182f",
+      "time": "2026-12-17T08:29:21.077Z"
+    },
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239d61cace12bcab571832",
+      "time": "2026-12-17T08:29:21.598Z"
+    },
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239d62cace12bcab571835",
+      "time": "2026-12-17T08:29:22.144Z"
+    },
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239d62cace12bcab571838",
+      "time": "2026-12-17T08:29:22.661Z"
+    },
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239d63cace12bcab57183b",
+      "time": "2026-12-17T08:29:23.159Z"
+    },
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239d63cace12bcab57183e",
+      "time": "2026-12-17T08:29:23.696Z"
+    },
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239d64cace12bcab571841",
+      "time": "2026-12-17T08:29:24.217Z"
+    },
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239d64cace12bcab571844",
+      "time": "2026-12-17T08:29:24.720Z"
+    },
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239d65cace12bcab571847",
+      "time": "2026-12-17T08:29:25.241Z"
+    },
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239d65cace12bcab57184a",
+      "time": "2026-12-17T08:29:25.760Z"
+    },
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239d66cace12bcab57184d",
+      "time": "2026-12-17T08:29:26.279Z"
+    },
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239d66cace12bcab571850",
+      "time": "2026-12-17T08:29:26.814Z"
+    },
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239d67cace12bcab571853",
+      "time": "2026-12-17T08:29:27.333Z"
+    },
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239d67cace12bcab571856",
+      "time": "2026-12-17T08:29:27.862Z"
+    },
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239d68cace12bcab571859",
+      "time": "2026-12-17T08:29:28.373Z"
+    },
+    {
+      "channel": "private-room-community-appeal-hub",
+      "event": "new-message",
+      "messageId": "6b239dd3cace12bcab571860",
+      "time": "2026-12-17T08:31:15.394Z"
+    },
+    {
+      "channel": "private-room-hen-ho-nhung-khong-yeu",
+      "event": "new-message",
+      "messageId": "6b239de8cace12bcab571865",
+      "time": "2026-12-17T08:31:36.715Z"
+    }
+  ]
+}

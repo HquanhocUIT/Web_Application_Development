@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-12-17T08:37:46.106Z",
+  "browser": "158.0.8127.108",
+  "context": "isolated Chrome experimental profile; actual native document.modelContext",
+  "checks": [
+    "PASS: three native tools registered; both read-only tools execute and return illustrative data.",
+    "PASS: native tool rejects prompt injection before consent or mutation.",
+    "PASS: native draft execution requires visible consent; declined request leaves editor unchanged, accepted request commits draft."
+  ],
+  "tools": [
+    {
+      "name": "compareBanTimeline",
+      "annotations": {
+        "consequentialHint": false,
+        "debugging": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": true
+      }
+    },
+    {
+      "name": "draftCommunityAppeal",
+      "annotations": {
+        "consequentialHint": false,
+        "debugging": false,
+        "readOnlyHint": false,
+        "untrustedContentHint": true
+      }
+    },
+    {
+      "name": "queryEvidenceTelemetry",
+      "annotations": {
+        "consequentialHint": false,
+        "debugging": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": true
+      }
+    }
+  ],
+  "telemetry": "{\"ok\":true,\"scope\":\"sample case\",\"simulated\":true,\"telemetry\":{\"fpsStability\":97.4,\"verticalRecoilDeg\":3.8,\"desyncMs\":42},\"note\":\"Illustrative values only; no verified telemetry source is connected.\"}",
+  "timeline": "{\"ok\":true,\"simulated\":true,\"comparisons\":[{\"player\":\"Himass\",\"banTimestamp\":\"02:14.280\",\"handcamTimestamp\":\"02:14.322\",\"offsetMs\":42,\"simulated\":true}],\"note\":\"Demo timeline markers only; no server ban logs or verified 60 FPS handcam footage are connected.\"}"
+}

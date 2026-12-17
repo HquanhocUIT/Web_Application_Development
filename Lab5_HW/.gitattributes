@@ -1,0 +1,2 @@
+# Preserve Lighthouse's generated HTML unchanged, including its template whitespace.
+evidence/*-lighthouse-*.html -whitespace

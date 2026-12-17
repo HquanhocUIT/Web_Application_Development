@@ -1,0 +1,132 @@
+{
+  "timestamp": "2026-12-17T08:45:14.143Z",
+  "browser": "158.0.8127.108",
+  "checks": [
+    {
+      "name": "HW1 combined filters select TanVuu / Final and update video telemetry",
+      "status": "PASS",
+      "details": "1 item; recoil 0.82 degrees"
+    },
+    {
+      "name": "HW1 real MongoDB endorsement transaction and duplicate rejection",
+      "status": "PASS",
+      "details": "counter 2 -> 3; repeat blocked with HTTP 409"
+    },
+    {
+      "name": "HW1 endorsement survives reload",
+      "status": "PASS",
+      "details": "persisted in real temporary MongoDB Replica Set"
+    },
+    {
+      "name": "HW1 video playback and pause",
+      "status": "PASS",
+      "details": "CC0 sample video served locally; native video currentTime advanced"
+    },
+    {
+      "name": "HW1 mobile dashboard and endorsement remain reachable below video",
+      "status": "PASS",
+      "details": "page scroll reveals filters, telemetry, timeline and Endorse at 390px"
+    },
+    {
+      "name": "HW1 axe WCAG AA 390px",
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "name": "HW1 axe WCAG AA 1440px",
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "name": "HW1 responsive width checks",
+      "status": "PASS",
+      "details": "320, 390, 768, 1440 CSS px; no horizontal overflow"
+    },
+    {
+      "name": "HW1 runtime JavaScript errors",
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "name": "HW2 consent focus trap, Escape and denied draft",
+      "status": "PASS",
+      "details": "focus stays in modal, returns to trigger; draft remains empty"
+    },
+    {
+      "name": "HW2 prompt, confirmed draft, editable document",
+      "status": "PASS",
+      "details": "local copilot demo; no appeal submission or external AI service"
+    },
+    {
+      "name": "HW2 axe WCAG AA 390px",
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "name": "HW2 axe WCAG AA 1440px",
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "name": "HW2 responsive width checks",
+      "status": "PASS",
+      "details": "320, 390, 768, 1440 CSS px; no horizontal overflow"
+    },
+    {
+      "name": "HW2 runtime JavaScript errors",
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "name": "HW3 two rooms, drawer state, signed-out send gate",
+      "status": "PASS",
+      "details": "Google OAuth / Pusher live delivery still require external account configuration"
+    },
+    {
+      "name": "HW3 real protected HTTP endpoint rejects unauthenticated reads",
+      "status": "PASS",
+      "details": "HTTP 401; {\"error\":\"A valid Bearer token is required.\"}"
+    },
+    {
+      "name": "HW3 axe WCAG AA 390px",
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "name": "HW3 axe WCAG AA 1440px",
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "name": "HW3 responsive width checks",
+      "status": "PASS",
+      "details": "320, 390, 768, 1440 CSS px; no horizontal overflow"
+    },
+    {
+      "name": "HW3 runtime JavaScript errors",
+      "status": "PASS",
+      "details": []
+    }
+  ],
+  "screenshots": [
+    "hw1-ui-desktop",
+    "hw1-function-filter",
+    "hw1-function-endorse",
+    "hw1-function-duplicate",
+    "hw1-responsive-390",
+    "hw1-responsive-390-evidence",
+    "hw1-responsive-768",
+    "hw2-ui-desktop",
+    "hw2-function-chat",
+    "hw2-function-consent",
+    "hw2-function-draft",
+    "hw2-responsive-390",
+    "hw2-responsive-390-copilot",
+    "hw2-responsive-768",
+    "hw3-ui-desktop",
+    "hw3-function-room2",
+    "hw3-function-auth-gate",
+    "hw3-responsive-390",
+    "hw3-responsive-768"
+  ]
+}

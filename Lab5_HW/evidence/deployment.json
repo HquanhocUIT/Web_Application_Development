@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-17T09:13:06.194Z",
+  "frontend": {
+    "url": "https://lab5-hw3-common-room.web.app/",
+    "status": 200,
+    "provider": "Firebase Hosting Spark"
+  },
+  "backend": {
+    "status": "local only",
+    "url": "http://localhost:4303",
+    "productionDeployed": false
+  }
+}

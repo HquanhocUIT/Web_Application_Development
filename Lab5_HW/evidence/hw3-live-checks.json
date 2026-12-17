@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-12-17T08:29:28.373Z",
+  "checks": [
+    "PASS: Google OAuth thật bằng tài khoản School; Firebase Admin xác minh ID token hợp lệ; API tải lịch sử và ghi tin nhắn thành công.",
+    "PASS: 22 tin nhắn gửi qua form chat thật được MongoDB lưu và Change Stream phát sang Pusher.",
+    "PASS: trong giai đoạn gửi 22 tin chỉ ghi nhận 1 authorization socket ID, không tạo socket theo từng tin.",
+    "PASS: tab nhận tải được đủ 22 tin lịch sử; tin số 23 xuất hiện đúng một lần qua Pusher mà không reload.",
+    "PASS: phòng thứ hai chứa tin riêng số 24, không có tin phòng thứ nhất; phòng thứ nhất không nhận tin phòng thứ hai.",
+    "PASS: đăng xuất Google đồng bộ giữa hai tab; Pusher HTTP API trả danh sách channel trống sau cleanup."
+  ],
+  "singleBrowser22Messages": {
+    "messages": 22,
+    "socketIds": [
+      "44175.15784553"
+    ],
+    "authorizations": 1,
+    "phaseStart": {
+      "authorizations": 2,
+      "published": 0
+    },
+    "optimizedSdkBuild": true
+  },
+  "logoutPusherChannels": [],
+  "optimizedBuildRecheckedAt": "2026-12-17T09:11:18.913Z"
+}

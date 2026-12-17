@@ -1,3 +1,5 @@
+> Current 17 December 2026 results, Word reports and setup: [Lab5_HW README](../README.md) and [task review](../TASK_REVIEW.md). Dated notes below document earlier runs.
+
 # Lab5_HW — Homework projects
 
 ## HW1 — Esports Reels

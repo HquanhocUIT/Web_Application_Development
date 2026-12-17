@@ -1,6 +1,6 @@
 # TASK DECOMPOSITION — Lab5_HW
 
-Scope: track the Lab5_HW homework tasks supplied in project requests. HW1 and HW2 are complete. HW3 is specified below and has not started.
+Scope: track all three Lab5_HW homework projects. Current acceptance review (17 December 2026): see ../TASK_REVIEW.md and ../README.md. All three implementations have been checked; full public HW3 backend deployment remains pending.
 
 ## Task 1: React + Vite Esports Reels interface
 
@@ -147,13 +147,13 @@ Scope: track the Lab5_HW homework tasks supplied in project requests. HW1 and HW
 - Interactive touch targets are at least 44×44 CSS pixels; text contrast is at least 4.5:1. Keyboard use, visible focus, and screen-reader labels are supported under WCAG 2.2 AA.
 - The layout works across mobile and desktop sizes and follows the simple component/state guidance in `project_rules.md`; use Split State/Dispatch Context only if global state is needed.
 - Any unverified room or message content is identified as demo/simulated data rather than asserted as fact.
-- Check the task behavior and production build, then create a Git commit for this task. The production build passes; the interface is a local preview and is not connected to a live backend.
+- Check the task behavior and production build, then create a Git commit for this task. The production build passes; the local interface is now connected to actual Firebase, MongoDB and Pusher services, verified on 17 December 2026.
 
 ### Task 2: Backend, Change Streams and Pusher
 
-**Status: Implemented; service verification pending**
+**Status: Complete; verified with live services on 17 December 2026**
 
-**Progress:** Added Express 5 and Mongoose 8 `Room`/`Message` models, room-scoped history and message APIs, and a MongoDB Change Stream filtered to inserts in the two room IDs. Change events publish to their matching Pusher room channel. Added a cached browser Pusher client, room subscribe/unsubscribe and event cleanup, message ID deduplication, abortable room-history requests, validation, and explicit server startup checks for Replica Set/Atlas plus Pusher configuration. Production build and JavaScript syntax checks pass. Integration verification is pending: HW3 has no `.env`, `MONGODB_URI` or Pusher server configuration, and local MongoDB port 27017 is unreachable. Therefore the Change Stream and actual 20+ message WebSocket connection count have not been run or claimed.
+**Progress:** Verified 17 December: real MongoDB Replica Set, Change Streams and private Pusher Channels. One browser sent 22 messages while one authorized socket ID was reused. A second tab received message 23 exactly once without reload. Message 24 remained in the other room. Logout emptied occupied Pusher channels. See ../evidence/hw3-live-checks.json and ../evidence/hw3-live-server.json.
 
 **Scope:** Implement the Express 5 and Mongoose 8 real-time message backend, with room-scoped MongoDB Change Streams and a lifecycle-safe Pusher client hook.
 
@@ -166,9 +166,9 @@ Scope: track the Lab5_HW homework tasks supplied in project requests. HW1 and HW
 
 ### Task 3: Firebase Authentication and Security
 
-**Status: Implemented; live provider verification pending**
+**Status: Complete; real Google OAuth verified on 17 December 2026**
 
-**Progress:** Added Firebase JS SDK 12.19.0 Modular Google OAuth, auth state/dispatch contexts, login/logout, ID-token retrieval, and bearer headers for chat history and writes. The Pusher authorization header reads the synchronously cached ID token, refreshed via `onIdTokenChanged`, matching the installed `pusher-js` callback contract. Express verifies Firebase ID tokens with Admin SDK 13.10.0; missing or invalid tokens receive HTTP 401 on both chat APIs and the Pusher private-channel authorization endpoint. Message sender UID/name come from verified token claims, and request validation rejects client-supplied identity fields. Pusher subscriptions and Change Stream events use private room channels authorized only for the two known room slugs. Added Firebase, MongoDB and Pusher placeholders to `.env.example`, ignored local `.env` and service-account JSON, and added middleware plus endpoint checks: `npm test` passes 5/5; production build passes; `git check-ignore .env` confirms the local env file is ignored. No Firebase web config, Admin credentials, MongoDB URI or Pusher credentials are configured here, so Google popup sign-in, real Firebase token verification, and successful private-channel authorization have not been exercised against live services.
+**Progress:** Configured Firebase project lab5-hw3-common-room and completed the actual Google OAuth popup through the School session. Successful API reads/writes used Firebase Admin token verification; missing/invalid tokens still return 401. No service-account private key or custom authentication token was generated. Configuration remains in ignored hw3/.env. Auth/API tests pass 5/5.
 
 **Scope:** Add Firebase v10+ Modular Google OAuth and secure Express API access with Firebase token verification.
 
@@ -181,9 +181,9 @@ Scope: track the Lab5_HW homework tasks supplied in project requests. HW1 and HW
 
 ### Task 4: Testing, Lighthouse, Deployment and AI Audit
 
-**Status: Local checks complete; Lighthouse, live services and deployment pending**
+**Status: Testing/Lighthouse/frontend deployment complete; public backend deployment pending**
 
-**Progress:** Ran all three homework suites and production builds. HW1 unit/API tests 9/9, browser tests 5/5, and Replica Set endorsement concurrency (one success, eleven conflicts, one stored signature/counter) passed. HW2 tests 9/9 and typecheck passed. HW3 auth tests 5/5 and build passed. Chrome production-preview checks selected both rooms; checked drawer `aria-expanded`, responsive layout, 599/600 px container widths, visible touch targets ≥44×44 px, horizontal overflow, and axe WCAG 2.2 AA at mobile 390×844 and desktop 1280×900; both axe scans report zero violations. Fixed the observed drawer grid/position defect and two accessibility defects; `AI_FAILURE_AUDIT.md` records their before/after code and evidence. Live OAuth, MongoDB Change Streams, Pusher delivery, and the 20+ message single-WebSocket check remain unverified because credentials/services are absent. Lighthouse could not run: Lighthouse is not installed and access to npm registry is blocked; no score is claimed. Full-stack deployment is not available from the current Sites hosting path (static/Workers only) without Firebase, MongoDB, and Pusher configuration. No deployed URL is claimed. The Lab5 README records setup, Code Contract, current test results, and these deployment limitations.
+**Progress:** Verified 17 December: all three builds, HW1 tests 9/9 and browser suite 5/5, HW2 tests 9/9 and typecheck, HW3 auth/API tests 5/5, and HW1 Replica Set concurrency passed. Each desktop Lighthouse report scores 100/100/100/100. Browser/axe and native WebMCP checks pass. Real Google/MongoDB/Pusher behavior is verified. HW3 frontend is deployed at https://lab5-hw3-common-room.web.app/ and HTTP 200/rendered UI were checked. Backend Express/database still run locally, so full production deployment remains incomplete. See ../TASK_REVIEW.md, ../AI_FAILURE_AUDIT.md and ../reports/.
 
 **Scope:** Verify both rooms and authentication, measure accessibility and performance, deploy the full stack, and document observed AI/tool failures.
 
