@@ -221,7 +221,7 @@ button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 2px sol
   .top-nav { gap: 13px; }
   .top-link { font-size: 10px; }
   .top-actions { gap: 9px; }
-  .demo-state { font-size: 0; padding: 8px; }
+  .demo-state { display: none; }
   .demo-state i { width: 7px; height: 7px; }
   .user-chip { height: 30px; width: 30px; }
   .workspace { padding: 23px 14px 14px; }
@@ -250,6 +250,12 @@ button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 2px sol
   .timeline-copy p { font-size: 8px; }
   .page-footer { font-size: 7px; line-height: 1.5; flex-direction: column; gap: 5px; }
   .top-link.active::after { bottom: 0; }
+}
+
+@media (max-width: 360px) {
+  .topbar { gap: 9px; padding-inline: 10px; }
+  .top-nav { gap: 9px; }
+  .top-actions { flex-shrink: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

@@ -109,6 +109,27 @@ function ChatCopilot() {
   const [notice, setNotice] = useState('');
   const [consentRequest, setConsentRequest] = useState(null);
   const consentResolver = useRef(null);
+  const consentDialog = useRef(null);
+
+  useEffect(() => {
+    if (!consentRequest) return undefined;
+    const previousFocus = document.activeElement;
+    const dialog = consentDialog.current;
+    dialog?.querySelector('button')?.focus();
+    function keepFocus(event) {
+      if (event.key !== 'Tab') return;
+      const buttons = [...dialog.querySelectorAll('button')];
+      const first = buttons[0];
+      const last = buttons.at(-1);
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+    dialog?.addEventListener('keydown', keepFocus);
+    return () => {
+      dialog?.removeEventListener('keydown', keepFocus);
+      previousFocus?.focus();
+    };
+  }, [consentRequest]);
 
   const requestConsent = useCallback((details) => new Promise((resolve) => {
     if (consentResolver.current) {
@@ -184,7 +205,7 @@ function ChatCopilot() {
         {notice && <p className="draft-notice" role="status">{notice}</p>}
         <p className="draft-disclaimer">Review every detail. This demo does not submit or save your appeal.</p>
       </div>
-      {consentRequest && <div className="consent-backdrop"><section className="consent-dialog" role="alertdialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-summary" onKeyDown={(event) => { if (event.key === 'Escape') settleConsent(false); }}><span className="kicker">USER CONFIRMATION REQUIRED</span><h3 id="consent-title">{consentRequest.title}</h3><p id="consent-summary">{consentRequest.summary}</p><p>This creates an unsaved draft in this page. No appeal will be submitted.</p><div className="consent-actions"><button type="button" autoFocus onClick={() => settleConsent(false)}>Decline</button><button type="button" className="consent-approve" onClick={() => settleConsent(true)}>Confirm and continue</button></div></section></div>}
+      {consentRequest && <div className="consent-backdrop"><section ref={consentDialog} className="consent-dialog" role="alertdialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-summary" onKeyDown={(event) => { if (event.key === 'Escape') settleConsent(false); }}><span className="kicker">USER CONFIRMATION REQUIRED</span><h3 id="consent-title">{consentRequest.title}</h3><p id="consent-summary">{consentRequest.summary}</p><p>This creates an unsaved draft in this page. No appeal will be submitted.</p><div className="consent-actions"><button type="button" onClick={() => settleConsent(false)}>Decline</button><button type="button" className="consent-approve" onClick={() => settleConsent(true)}>Confirm and continue</button></div></section></div>}
     </aside>
   );
 }
