@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Soạn bài · Ex 1</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <main>
+      <h1>Soạn bài</h1>
+      <p id="session-status" role="status">Đang kiểm tra phiên đăng nhập…</p>
+      <form id="sign-in" hidden>
+        <h2>Đăng nhập</h2>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="password">Mật khẩu</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Đăng nhập</button>
+        <p id="sign-in-error" role="alert" hidden></p>
+      </form>
+
+      <section id="workspace" hidden>
+        <button id="sign-out" type="button">Đăng xuất</button>
+        <p id="session-error" role="alert" hidden></p>
+        <form id="post-form">
+          <fieldset aria-label="Nội dung bài">
+            <label for="title">Tiêu đề</label>
+            <input id="title" name="title" maxlength="200" required>
+            <label for="content">Nội dung</label>
+            <textarea id="content" name="content" rows="5" maxlength="5000" required></textarea>
+            <label for="attachment">Ảnh đính kèm</label>
+            <input id="attachment" name="attachment" type="file" accept="image/jpeg,image/png,image/webp" required>
+          </fieldset>
+          <p id="upload-error" role="alert" hidden></p>
+          <p id="upload-status" role="status"></p>
+          <button type="submit">Tải ảnh và đăng bài</button>
+        </form>
+
+        <section aria-labelledby="posts-heading">
+          <h2 id="posts-heading" tabindex="-1">Bài đã đăng</h2>
+          <p id="posts-error" role="alert" hidden></p>
+          <div id="posts-list"></div>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

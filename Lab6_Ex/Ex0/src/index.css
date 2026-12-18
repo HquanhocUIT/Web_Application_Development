@@ -1,0 +1,92 @@
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dm-sans-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Manrope;
+  src: url('/fonts/manrope-latin.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+:root {
+  font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  color: #272d2b;
+  background: #f4f1eb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --ink: #272d2b;
+  --muted: #747a74;
+  --paper: #f4f1eb;
+  --cream: #fbfaf7;
+  --green: #526a56;
+  --green-dark: #3a5240;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { width: 100%; min-width: 320px; min-height: 100%; height: 100%; margin: 0; }
+body { min-height: 100vh; min-height: 100dvh; }
+button, input, textarea { font: inherit; }
+button { color: inherit; }
+:focus-visible { outline: 3px solid #7b9a69; outline-offset: 3px; }
+
+.brand-mark { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border-radius: 0.9rem 0.9rem 0.9rem 0.25rem; color: #fff; background: var(--green); font-family: Manrope, sans-serif; font-size: 1.2rem; font-weight: 800; }
+.eyebrow { margin: 0; color: var(--green); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; }
+
+.config-screen, .loading-screen { display: grid; min-height: 100vh; min-height: 100dvh; align-content: center; justify-items: center; gap: 1rem; padding: 2rem; text-align: center; }
+.config-screen h1 { margin: 0; font-family: Manrope, sans-serif; font-size: clamp(1.8rem, 6vw, 2.8rem); letter-spacing: -0.06em; }
+.config-screen p { max-width: 35rem; color: var(--muted); line-height: 1.7; }
+.config-screen code { padding: 0.12rem 0.3rem; border-radius: 0.3rem; background: #e9e6dc; font-size: 0.88em; }
+.loading-screen { place-items: center; color: var(--muted); }
+
+.auth-layout { display: grid; grid-template-columns: minmax(26rem, 0.94fr) minmax(20rem, 1.06fr); min-height: 100vh; min-height: 100dvh; background: var(--cream); }
+.auth-card { display: flex; width: min(100%, 34rem); flex-direction: column; justify-content: center; justify-self: center; padding: clamp(2rem, 7vw, 6.5rem); }
+.auth-card > .brand-mark { margin-bottom: 2.1rem; }
+.auth-card .eyebrow { margin-bottom: 1rem; }
+.auth-card h1 { margin: 0; font-family: Manrope, sans-serif; font-size: clamp(2.8rem, 5vw, 4.3rem); font-weight: 600; letter-spacing: -0.075em; line-height: 1.03; }
+.auth-intro { max-width: 24rem; margin: 1.25rem 0 2rem; color: var(--muted); font-size: 0.96rem; line-height: 1.7; }
+.auth-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.auth-actions .primary-button { margin: 0; padding-inline: 1.2rem; }
+.auth-secondary, .auth-close { min-height: 44px; padding-inline: 0.85rem; border: 1px solid var(--green); border-radius: 0.75rem; color: var(--green-dark); background: transparent; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+.auth-dialog { width: min(28rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; padding: clamp(1.25rem, 5vw, 2rem); border: 1px solid #deded5; border-radius: 1rem; color: var(--ink); background: var(--cream); }
+.auth-dialog::backdrop { background: rgb(39 45 43 / 55%); }
+.auth-dialog h2 { margin: 0 0 1.25rem; font-family: Manrope, sans-serif; font-size: 1.75rem; }
+.auth-close { margin-top: 0.5rem; }
+.auth-form { display: grid; gap: 1rem; }
+.auth-field { display: grid; gap: 0.45rem; }
+.auth-field label { color: #575f59; font-size: 0.77rem; font-weight: 600; }
+.auth-form input { width: 100%; min-height: 48px; padding: 0.75rem 0.9rem; border: 1px solid #deded5; border-radius: 0.7rem; color: var(--ink); background: #fff; }
+.auth-form input:focus { border-color: var(--green); outline: 2px solid rgb(82 106 86 / 22%); }
+.primary-button { min-height: 48px; margin-top: 0.35rem; border: 0; border-radius: 0.75rem; color: white; background: var(--green); font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: background 140ms ease, transform 140ms ease; }
+.primary-button:hover:not(:disabled) { background: var(--green-dark); transform: translateY(-1px); }
+.primary-button:disabled { opacity: 0.7; cursor: wait; }
+.form-error { margin: 0; color: #a44735; font-size: 0.82rem; line-height: 1.5; }
+.auth-switch { margin: 1.25rem 0 0; color: var(--muted); font-size: 0.8rem; }
+.auth-switch button { min-height: 44px; padding: 0 0.25rem; border: 0; color: var(--green-dark); background: transparent; font-weight: 700; cursor: pointer; }
+.auth-aside { position: relative; display: flex; min-height: 100vh; min-height: 100dvh; flex-direction: column; justify-content: flex-end; overflow: hidden; padding: clamp(2rem, 6vw, 5rem); color: white; background: #506c59; }
+.auth-aside::before { position: absolute; inset: 0; background: radial-gradient(ellipse at 55% 42%, rgb(211 226 185 / 26%), transparent 39%), linear-gradient(155deg, transparent 32%, rgb(23 48 37 / 28%)); content: ''; }
+.orbit { position: absolute; top: 40%; left: 51%; border: 1px solid rgb(240 242 219 / 38%); border-radius: 50%; transform: translate(-50%, -50%) rotate(-28deg); }
+.orbit--one { width: min(34vw, 28rem); aspect-ratio: 1; }
+.orbit--two { width: min(46vw, 38rem); aspect-ratio: 0.62; transform: translate(-50%, -50%) rotate(34deg); }
+.orbit--three { width: min(54vw, 44rem); aspect-ratio: 0.62; transform: translate(-50%, -50%) rotate(-62deg); }
+.aside-quote, .aside-caption { position: relative; z-index: 1; }
+.aside-quote { max-width: 25rem; margin: 0 0 1.5rem; font-family: Manrope, sans-serif; font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 500; letter-spacing: -0.05em; line-height: 1.22; }
+.aside-caption { color: rgb(255 255 255 / 72%); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.17em; }
+
+@media (max-width: 760px) {
+  .auth-layout { grid-template-columns: 1fr; }
+  .auth-card { width: min(100%, 34rem); min-height: 100vh; min-height: 100dvh; padding: 2.25rem clamp(1.4rem, 8vw, 3.5rem); }
+  .auth-card > .brand-mark { margin-bottom: 2rem; }
+  .auth-card h1 { font-size: clamp(2.75rem, 12vw, 4rem); }
+  .auth-aside { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
+
+.config-screen .primary-button { padding-inline: 1.25rem; }
