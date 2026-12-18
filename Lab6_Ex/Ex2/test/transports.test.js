@@ -99,7 +99,7 @@ test('Streamable HTTP accepts an allowed Origin and rejects an unlisted Origin',
       const call = (toolCallId, toolName, input) => answer([
         { type: 'tool-call', toolCallId, toolName, input: JSON.stringify(input) },
       ], 'tool-calls')
-      const before = source.match(/  useEffect\(\(\) => \{\r?\n    const dialog = dialogRef\.current\r?\n    if \(dialog && !dialog\.open\) dialog\.showModal\(\)\r?\n  }, \[\]\)/)?.[0]
+      const before = source.match(/ {2}useEffect\(\(\) => \{\r?\n {4}const dialog = dialogRef\.current\r?\n {4}if \(dialog && !dialog\.open\) dialog\.showModal\(\)\r?\n {2}}, \[\]\)/)?.[0]
       assert.ok(before)
       const after = [
         '  useEffect(() => {',

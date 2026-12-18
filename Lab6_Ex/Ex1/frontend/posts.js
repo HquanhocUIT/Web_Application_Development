@@ -11,6 +11,13 @@ export async function requestPosts(idToken, draft) {
   return data
 }
 
+export function mergePostsById(feed, posts) {
+  for (const post of posts) {
+    const id = post._id ?? post.id
+    if (typeof id === 'string' && id) feed.set(id, post)
+  }
+}
+
 export function showPosts(container, posts) {
   const articles = posts.map((post) => {
     const article = document.createElement('article')

@@ -1,6 +1,6 @@
 import { initializeApp } from 'firebase/app'
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth'
-import { requestPosts, showPosts } from './posts.js'
+import { mergePostsById, requestPosts, showPosts } from './posts.js'
 import { uploadAttachment } from './upload.js'
 
 const firebaseConfig = {
@@ -55,7 +55,7 @@ function start(auth) {
     try {
       const posts = await requestPosts(await user.getIdToken())
       if (auth.currentUser?.uid !== user.uid) return
-      for (const post of posts) published.set(post.id, post)
+      mergePostsById(published, posts)
       renderPosts()
     } catch (error) {
       if (auth.currentUser?.uid === user.uid) showError(postsError, error.message)
@@ -129,7 +129,7 @@ function start(auth) {
       uploadStatus.textContent = 'Đang tạo bài đăng…'
       const post = await requestPosts(token, { title, content, imageUrl: uploaded.imageUrl })
       if (auth.currentUser?.uid !== user.uid) return
-      published.set(post.id, post)
+      mergePostsById(published, [post])
       renderPosts()
       postForm.reset()
       uploaded = null

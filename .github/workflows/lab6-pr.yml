@@ -1,0 +1,56 @@
+name: Lab 6 PR checks
+
+on:
+  pull_request:
+    paths:
+      - 'Lab6_Ex/**'
+      - 'AGENTS.md'
+      - '.github/workflows/lab6-pr.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Lab6_Ex/Ex3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: 'Lab6_Ex/**/package-lock.json'
+
+      - name: Install locked dependencies
+        working-directory: .
+        run: |
+          npm ci --prefix Lab6_Ex/Ex0
+          npm ci --prefix Lab6_Ex/Ex1
+          npm ci --prefix Lab6_Ex/Ex2
+          npm ci --prefix Lab6_Ex/Ex3
+
+      - name: TypeScript (tsc --noEmit)
+        if: ${{ !cancelled() }}
+        run: npm run typecheck
+      - name: ESLint
+        if: ${{ !cancelled() }}
+        run: npm run lint
+      - name: Vitest regression tests
+        if: ${{ !cancelled() }}
+        run: npm run test:unit
+      - name: Playwright headless E2E
+        if: ${{ !cancelled() }}
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+
+      - name: Upload Playwright screenshots and failure traces
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab6-playwright
+          path: Lab6_Ex/Ex3/test-results/
+          if-no-files-found: ignore
