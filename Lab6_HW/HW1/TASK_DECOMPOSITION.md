@@ -110,9 +110,10 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 3.2 Persist only verified uploads and publish committed posts
 
-- **Status:** Not started.
+- **Status:** Done.
 - **Dependencies:** 2.2, 3.1.
 - **Acceptance criteria:** Post creation validates text and upload reference, verifies uploaded object existence/type/size and actor ownership, and persists metadata with server identity/timestamps. Return canonical `_id` and correlation data. Repeated/concurrent retries create one post. Publish only persisted posts; a realtime publication failure must not cause duplicate writes on retry. Choose a recoverable publication strategy and expose sync failure honestly.
+- **Evidence:** Owned/versioned upload verification, idempotent post creation, post-commit publication port and pending recovery, strict HTTP mutation, validated runtime configuration and real Firebase Admin/S3/Mongoose composition implemented. Typecheck/lint/build and 27/27 backend tests passed after correcting the configuration failure recorded in the AI audit. Concrete Pusher transport follows in 5.1.
 - **Tests:** Reject foreign/unissued URLs, incomplete/missing objects, mismatched metadata, forged author/timestamps, malformed payloads, and duplicate concurrent writes. Verify one stored post and no event before persistence; simulate storage/database/Pusher failures and retries. Test actual database adapter separately from fake storage/publisher tests.
 
 ### 3.3 Build FormData upload with real progress and cancellation
@@ -215,3 +216,5 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **WBS 2.2:** Typecheck/lint and `npm test` passed (16/16). Database tests launched a real isolated mongod 8.2.6 Replica Set using the existing executable through `MONGOMS_SYSTEM_BINARY`; no previous-lab code or database was modified. Transactions, physical indexes, canonical DTOs, HTTP query validation, persistence and delta ordering were verified. Production still requires a configured Replica Set/Atlas.
 
 - **WBS 3.1:** `npm run typecheck`, lint, and 19/19 then-existing backend tests passed; final targeted `node --import tsx --test tests/media.test.ts` passed 3/3 after adding version/404/403 adapter coverage. SDK policy checks use explicit test-only credentials without network storage; metadata checks use a fake HTTP transport; issued metadata persistence uses real MongoDB. External S3 CORS/versioning and actual uploads remain for 6.1.
+
+- **WBS 3.2:** Typecheck, lint, build, and `npm test` passed (27/27). Real MongoDB HTTP journey: six concurrent create requests produced one 201 and five 200 responses, one persisted post, pending status during injected publisher failure, delta recovery, and publication on identical retry. Port tests cover ownership/expiry/MIME/size, immutable URL identity, write failure/no event, and invalid HTTP payloads before side effects. Startup failure is sanitized. Live providers remain unverified.

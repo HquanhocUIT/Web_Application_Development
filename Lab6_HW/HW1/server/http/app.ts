@@ -6,10 +6,11 @@ import type { VerifyToken } from '../application/identity.js'
 import { AppError } from '../domain/errors.js'
 import { requireBearer } from './auth.js'
 import { handleError } from './errors.js'
-import type { PostRepository } from '../application/posts.js'
+import type { PostCreationService, PostRepository } from '../application/posts.js'
 import { registerPostReads } from './post-reads.js'
 import type { SigningService } from '../application/media.js'
 import { registerMedia } from './media.js'
+import { registerPostCreation } from './post-create.js'
 
 export interface AppDependencies {
   verifyToken?: VerifyToken
@@ -17,6 +18,7 @@ export interface AppDependencies {
   registerRoutes?: (app: Express) => void
   posts?: PostRepository
   signing?: SigningService
+  creation?: PostCreationService
 }
 
 export function createApp(deps: AppDependencies = {}) {
@@ -24,13 +26,6 @@ export function createApp(deps: AppDependencies = {}) {
   app.disable('x-powered-by')
   app.set('query parser', 'simple')
   app.use(helmet())
-  app.use('/api/v2', (req, res, next) => {
-    res.set('Cache-Control', 'no-store')
-    if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) { next(); return }
-    return requireBearer(deps.verifyToken ?? (async () => {
-      throw new AppError(503, 'AUTH_UNAVAILABLE', 'Authentication is not configured.')
-    }))(req, res, next)
-  })
   app.use(cors({
     origin(origin, callback) {
       if (!origin || origin === (deps.clientOrigin ?? 'http://127.0.0.1:5173')) callback(null, true)
@@ -40,9 +35,19 @@ export function createApp(deps: AppDependencies = {}) {
     allowedHeaders: ['Authorization', 'Content-Type'],
     maxAge: 600,
   }))
+  // Apply CORS first so allowed browser origins can read 401 responses as JSON.
+  // Authentication still runs before every mutation parser and handler.
+  app.use('/api/v2', (req, res, next) => {
+    res.set('Cache-Control', 'no-store')
+    if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) { next(); return }
+    return requireBearer(deps.verifyToken ?? (async () => {
+      throw new AppError(503, 'AUTH_UNAVAILABLE', 'Authentication is not configured.')
+    }))(req, res, next)
+  })
   app.get('/api/v2/health', (_req, res) => { res.json({ status: 'ok' } satisfies HealthResponse) })
   if (deps.posts) registerPostReads(app, deps.posts)
   if (deps.signing) registerMedia(app, deps.signing)
+  if (deps.creation) registerPostCreation(app, deps.creation)
   deps.registerRoutes?.(app)
   app.use((_req, _res, next) => { next(new AppError(404, 'NOT_FOUND', 'Resource not found.')) })
   app.use(handleError)

@@ -17,3 +17,9 @@ A combined Vite/plugin/Vitest upgrade encountered npm's existing peer-resolution
 The clean dependency resolution also exposed an npm 10 Arborist `edgesOut` crash. Switching to an isolated npm 11 with Node 24 resolved dependency-tree construction without bypassing peer constraints.
 
 The initial browser smoke check timed out on the development server: its trace showed the document and source responses arriving while dependency transformation requests remained incomplete after 30 seconds. Typecheck, lint, backend/component smoke checks, and the production build had passed. The reproducible browser smoke server now builds and serves production assets, avoiding first-use dependency optimization during the test. This does not establish development-console or full UI conformance; those remain later checks.
+
+## Backend configuration and integration review
+
+The first post-creation verification run passed 25/26 tests; the configuration test failed because the selected Zod release treats a missing `z.undefined()` object property as nonoptional. The forbidden-emulator field is now explicitly optional while still rejecting any configured string. A startup test checks the entrypoint's sanitized failure behavior. An integration review also found that auth ran before CORS, preventing an allowed cross-origin browser from reading a 401 JSON response. CORS now precedes auth; authentication remains before mutation parsing and side effects. A regression assertion covers the 401 origin header.
+
+One editing attempt was rejected atomically because a patch tried to delete and add the same file. No partial implementation was applied; it was retried as a normal update.

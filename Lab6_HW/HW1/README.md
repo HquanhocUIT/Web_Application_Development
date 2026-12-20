@@ -2,6 +2,8 @@
 
 Work in progress. The current authorized scope is project setup and backend implementation. Interactive Stories, upload UI, optimistic rendering, and browser Pusher synchronization remain pending.
 
+Implemented backend routes and payloads are listed in [CONTRACTS.md](CONTRACTS.md). Public reads expose the shared community feed and individual posts. Mutations use Firebase Bearer authentication and strict Zod parsing; unsigned media and client-supplied authors/URLs are rejected. Post creation is idempotent per verified user/mutation ID and per issued upload, with transactional revisions for snapshot pagination and delta recovery.
+
 See [TASK_DECOMPOSITION.md](TASK_DECOMPOSITION.md) for statuses and actual verification, and [CONTRACTS.md](CONTRACTS.md) for the local API design and missing Part 2 Slide 30 reference. No live service or UI quality result is implied by this setup.
 
 Reusable source is adapted locally from Lab6 Ex0 (`createRoot`), Lab6 Ex1 (injected Express/auth, S3 presigned POST and owned-upload verification), and Lab5 HW3 (Pusher channel authorization). Strict TypeScript, Zod, transactional sequence ordering, and HW1 DTOs replace incompatible legacy behavior. Previous labs are not modified.
@@ -20,6 +22,16 @@ npm run dev:server
 ```
 
 The frontend uses port 5173 and proxies `/api` to port 4001. `npm run build` emits the frontend under `dist/client` and the compiled server under `dist/server`; `npm start` runs the compiled backend. `npm run preview` serves only the built frontend, so configure a reverse proxy for `/api` in production. No production hosting is configured.
+
+Backend service setup:
+
+- MongoDB must be a Replica Set/Atlas, even for a single-node development database, because post insertion and feed sequencing are transactional. Startup creates the indexes and initial feed counter. Do not point tests at production data.
+- Firebase Admin uses Application Default Credentials and the explicit project ID. Enable the intended client auth provider later. Auth emulator environment variables are rejected by this backend; tests inject an explicit verifier. Missing/invalid credentials return 401, while an identity-service outage returns 503. `GOOGLE_APPLICATION_CREDENTIALS` is a server-only path to an ignored credential file; workload identity is preferable in production.
+- Use an S3 bucket with **versioning enabled**, a least-privilege server role able to issue uploads and inspect/read object versions, and a CDN/origin that serves and caches the requested `versionId`. The backend stores a version-specific URL, preventing subsequent signed-policy reuse from changing committed media. Set bucket CORS to the exact frontend origin, method POST, and the headers required by the browser. Do not enable unrestricted unsigned uploads. No bucket/CORS/identity resources are created by this repository.
+- Signing allows 30 requests/minute per verified user; post creation allows 60/minute. Limit stores are process-local. A multi-instance deployment needs a shared rate-limit store and explicitly configured trusted reverse proxies; the app does not trust arbitrary forwarded IP headers.
+- Server timeouts bound inbound HTTP requests. Environment/configuration errors and upstream failures are sanitized; raw SDK errors, request bodies, and tokens are not logged.
+
+The post service publishes only after persistence and returns `realtime: pending` if no publisher is available or publication fails. Retrying the same mutation republishes without inserting again; delta reads recover persisted posts. The concrete Pusher publisher and authorization route are tracked in WBS 5.1. External Firebase, S3, and Pusher verification remains WBS 6.1.
 
 Checks are `npm run typecheck`, `npm run lint`, `npm test` (backend), `npm run test:client` (component smoke check), and `npm run test:e2e` (browser setup smoke check). Playwright needs its Chromium install: `npx playwright install chromium`. Browser checks currently cover setup only, not the pending social UI. Backend database tests will start an isolated real MongoDB Replica Set; optionally set `MONGOMS_SYSTEM_BINARY` to an existing mongod binary to avoid a download.
 

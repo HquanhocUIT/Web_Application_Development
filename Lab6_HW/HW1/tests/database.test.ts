@@ -9,6 +9,9 @@ import { createPostRepository, preparePostModels } from '../server/infrastructur
 import type { PostRepository, StoredPostInput } from '../server/application/posts.js'
 import { createApp } from '../server/http/app.js'
 import { createUploadRepository } from '../server/infrastructure/uploads.js'
+import { createPostCreationService } from '../server/application/posts.js'
+import { createSigningService, type MediaStorage } from '../server/application/media.js'
+import type { PostEvent } from '../shared/contracts.js'
 
 let repl: MongoMemoryReplSet
 let connection: Connection
@@ -128,4 +131,41 @@ test('issued-upload metadata persists with server ownership and unique object ke
   assert.deepEqual(await uploads.get(upload.uploadId), upload)
   assert.equal(await uploads.get(randomUUID()), null)
   await assert.rejects(uploads.issue({ ...upload, uploadId: randomUUID() }))
+})
+
+test('HTTP signing-to-persistence journey uses real MongoDB and concurrent retries converge after publish failure', async () => {
+  const uploads = await createUploadRepository(connection)
+  let uploaded = false
+  let publishAvailable = false
+  const events: PostEvent[] = []
+  const storage: MediaStorage = {
+    sign: async (uid, id) => ({ key: `uploads/${uid}/${id}`, method: 'POST', url: 'https://storage.example.test/', fields: { key: id }, expiresIn: 120 }),
+    inspect: async () => uploaded ? { contentType: 'image/png', size: 123, versionId: 'immutable-v1' } : null,
+    urlFor: (key, version) => `https://cdn.example.test/${key}?versionId=${version}`,
+  }
+  const creation = createPostCreationService(posts, uploads, storage, { publish: async (event) => {
+    assert.ok(await posts.get(event.post._id))
+    if (!publishAvailable) throw new Error('test-only offline publisher')
+    events.push(event)
+  } })
+  const app = createApp({ verifyToken: async () => ({ uid: 'http-verified-user' }), posts, signing: createSigningService(uploads, storage), creation })
+  const signed = await request(app).post('/api/v2/media/sign').auth('test-token', { type: 'bearer' }).send({ contentType: 'image/png', size: 123 }).expect(201)
+  const draft = { uploadId: signed.body.uploadId as string, clientMutationId: randomUUID(), caption: 'HTTP replay', altText: 'Illustrative replay' }
+  const create = () => request(app).post('/api/v2/posts').auth('test-token', { type: 'bearer' }).send(draft)
+  await create().expect(409)
+  uploaded = true
+  const before = await posts.list({ limit: 1 })
+  const responses = await Promise.all(Array.from({ length: 6 }, create))
+  assert.equal(responses.filter((response) => response.status === 201).length, 1)
+  assert.equal(responses.filter((response) => response.status === 200).length, 5)
+  assert.equal(responses.every((response) => response.body.realtime === 'pending'), true)
+  const delta = await request(app).get(`/api/v2/posts/delta?after=${before.syncCursor}`).expect(200)
+  assert.equal(delta.body.items.length, 1)
+  assert.equal(delta.body.items[0].authorUid, 'http-verified-user')
+  assert.equal(events.length, 0)
+  publishAvailable = true
+  const retry = await create().expect(200)
+  assert.equal(retry.body.realtime, 'published')
+  assert.equal(events.length, 1)
+  assert.equal(await models.Post.countDocuments({ uploadId: draft.uploadId }), 1)
 })

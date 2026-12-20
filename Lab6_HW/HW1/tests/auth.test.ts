@@ -54,6 +54,8 @@ test('read health is public, unknown mutations fail closed, origins are restrict
   const app = createApp({ verifyToken: async () => ({ uid: 'user' }) })
   await request(app).get('/api/v2/health').expect(200)
   await request(app).delete('/api/v2/posts/id').expect(401)
+  const unauthorized = await request(app).post('/api/v2/posts').set('Origin', 'http://127.0.0.1:5173').expect(401)
+  assert.equal(unauthorized.headers['access-control-allow-origin'], 'http://127.0.0.1:5173')
   await request(app).get('/api/v2/health').set('Origin', 'https://untrusted.example').expect(403)
   const preflight = await request(app).options('/api/v2/posts').set('Origin', 'http://127.0.0.1:5173')
     .set('Access-Control-Request-Method', 'POST').expect(204)
