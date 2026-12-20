@@ -3,8 +3,8 @@
 ## Scope and execution rules
 
 - Governing rules: `../../AGENTS.md` and `../project_rules.md`.
-- Current authorization: inspect previous labs, write this plan, and commit it. No homework implementation, scaffolding, dependency installation, service configuration, or application testing is authorized in this step.
-- All implementation tasks below are **Not started**. Tests and commands below are planned, not executed; no application behavior, service integration, accessibility result, or Lighthouse score is claimed.
+- Current authorization: implement project setup and backend tasks, add backend tests and environment examples, and verify/update/commit each completed task. Interactive UI and browser realtime implementation remain outside this step.
+- Statuses and the verification ledger distinguish implemented backend behavior from pending frontend and live-service verification. No accessibility result, Lighthouse score, or unexecuted service integration is claimed.
 - On future implementation authorization, execute one ready leaf task at a time: mark `In progress`, implement, run its checks, record actual outcomes and evidence, update status, inspect the staged diff, then commit with its WBS ID before beginning the next task. Use `Blocked` with a reason when acceptance cannot be verified; never mark it `Done` on mock-only evidence for a live-service criterion.
 - Keep all changes within `Lab6_HW/HW1`. Adapt reusable code locally; do not modify previous labs, unrelated homeworks, or existing unrelated working-tree changes.
 
@@ -44,9 +44,10 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 1.1 Freeze the HW1 contracts
 
-- **Status:** Not started.
+- **Status:** Done.
 - **Dependencies:** 0.1; Part 2 Slide 30 availability as described above.
 - **Acceptance criteria:** Document every input, DTO, error response, media type/size limit, auth boundary, channel/event shape, pagination and delta cursor, optimistic correlation ID, and retry/idempotency behavior. Require `POST /api/v2/media/sign`. Record other proposed routes as local contracts until reconciled with any available slide. Define which controls are local UI toggles versus persisted mutations, and Stories content/source without adding an unrequested Stories authoring feature.
+- **Evidence:** `CONTRACTS.md` defines the local routes, DTOs, trust boundaries, immutable media version requirement, retry and cursor strategy. Content/coverage reviewed; missing slide remains disclosed.
 - **Tests:** Review requirement-to-task coverage and request/response examples; include invalid-input and 401 examples. Review the missing-slide note and any later differences. No assertion of slide compliance without the source.
 
 ### 1.2 Establish strict application boundaries and tooling
@@ -181,3 +182,5 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **Planning step:** Rules and reusable source inspected; local slide/reference searches completed with the limitations stated in 0.1. Content and staged file review completed. An ad hoc document-structure check passed for all 16 task sections, required fields, valid dependency IDs, and all 15 implementation statuses remaining `Not started`; two preliminary checker attempts failed because of the checker's parsing/count assumptions, which were corrected. `git diff --cached --check` passed. These checks concern this document only.
 - **Application tests/builds/audits/live services:** Not run. No implementation exists under HW1 in this planning step.
 - Append actual commands, outcomes, evidence paths, limitations, and completed task IDs here or in linked verification notes during authorized implementation. Record commit references in subsequent entries or use `git log` by WBS ID; never invent commit hashes in advance.
+
+- **WBS 1.1:** Local contracts and README scope reviewed against the supplied requirements; no slide conformance claim. Documentation diff check passed before commit.
