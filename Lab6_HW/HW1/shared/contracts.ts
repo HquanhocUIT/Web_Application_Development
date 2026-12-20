@@ -52,7 +52,10 @@ export const postSchema = z.strictObject({
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
 })
-export const postEventSchema = z.strictObject({ type: z.literal('post.created'), post: postSchema })
+// Keep notifications bounded regardless of caption Unicode size; fetch actual deltas by revision.
+export const postEventSchema = z.strictObject({
+  type: z.literal('post.created'), post: postSchema.pick({ _id: true, revision: true, clientMutationId: true }),
+})
 export const feedResponseSchema = z.strictObject({
   items: z.array(postSchema).max(50),
   nextCursor: z.string().max(1024).nullable(),

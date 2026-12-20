@@ -1,10 +1,12 @@
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Server } from 'node:http'
+import { Agent } from 'node:https'
 import mongoose, { type Connection } from 'mongoose'
 import { applicationDefault, deleteApp, initializeApp, type App } from 'firebase-admin/app'
 import { getAuth } from 'firebase-admin/auth'
 import { S3Client } from '@aws-sdk/client-s3'
+import Pusher from 'pusher'
 import { readConfig } from './config.js'
 import { createApp } from './http/app.js'
 import { createModels } from './infrastructure/models.js'
@@ -14,23 +16,25 @@ import { createS3Storage } from './infrastructure/s3.js'
 import { createFirebaseVerifier } from './infrastructure/firebase.js'
 import { createSigningService } from './application/media.js'
 import { createPostCreationService } from './application/posts.js'
+import { createPusherGateway } from './infrastructure/pusher.js'
+import { drainAndClose } from './http/shutdown.js'
 
 export async function main(): Promise<void> {
   let connection: Connection | undefined
   let firebase: App | undefined
   let s3: S3Client | undefined
   let server: Server | undefined
+  let pusherAgent: Agent | undefined
   let closing = false
   async function close() {
     if (closing) return
     closing = true
-    if (server) {
-      const current = server
-      await new Promise<void>((resolveClose) => { current.close(() => resolveClose()); current.closeIdleConnections() })
-    }
-    s3?.destroy()
-    await connection?.close()
-    if (firebase) await deleteApp(firebase)
+    await drainAndClose(server, async () => {
+      s3?.destroy()
+      pusherAgent?.destroy()
+      await connection?.close()
+      if (firebase) await deleteApp(firebase)
+    })
   }
   try {
     const config = readConfig(process.env)
@@ -43,9 +47,14 @@ export async function main(): Promise<void> {
     s3 = new S3Client({ region: config.AWS_REGION })
     const storage = createS3Storage(s3, config.S3_BUCKET, config.CDN_BASE_URL)
     const posts = createPostRepository(connection, models)
+    pusherAgent = new Agent({ keepAlive: true, maxSockets: 10 })
+    const realtime = createPusherGateway(new Pusher({
+      appId: config.PUSHER_APP_ID, key: config.PUSHER_KEY, secret: config.PUSHER_SECRET,
+      cluster: config.PUSHER_CLUSTER, useTLS: true, timeout: 5000, agent: pusherAgent,
+    }))
     const app = createApp({
       verifyToken: createFirebaseVerifier(getAuth(firebase)), clientOrigin: config.CLIENT_ORIGIN, posts,
-      signing: createSigningService(uploads, storage), creation: createPostCreationService(posts, uploads, storage),
+      signing: createSigningService(uploads, storage), creation: createPostCreationService(posts, uploads, storage, realtime), realtime,
     })
     await new Promise<void>((resolveListen, reject) => {
       server = app.listen(config.PORT, config.HOST, () => resolveListen())

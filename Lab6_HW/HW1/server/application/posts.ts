@@ -27,7 +27,8 @@ export function createPostCreationService(
   publisher?: PostPublisher, now = () => new Date(),
 ): PostCreationService {
   async function acknowledge(result: PersistedPost): Promise<CreatedPostResponse> {
-    const event = postEventSchema.parse({ type: 'post.created', post: result.post })
+    const { _id, revision, clientMutationId } = result.post
+    const event = postEventSchema.parse({ type: 'post.created', post: { _id, revision, clientMutationId } })
     if (publisher) {
       try {
         await publisher.publish(event)

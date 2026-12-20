@@ -143,9 +143,10 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 5.1 Publish and authorize feed events
 
-- **Status:** Not started.
+- **Status:** Done.
 - **Dependencies:** 2.1, 2.2, 3.2.
-- **Acceptance criteria:** Implement agreed channel scope and schema-validated minimal post deltas with `_id`, ordering/version information, and optimistic correlation data. Server alone publishes committed records. Authenticate private-channel authorization and enforce channel allowlists. Keep secrets server-only and handle publication failures with recovery via delta reads. Close publisher resources and any MongoDB Change Streams at shutdown; do not add Change Streams without documenting their deployment needs.
+- **Acceptance criteria:** Implement agreed channel scope and schema-validated minimal post notifications (actual deltas come from REST) with `_id`, ordering/version information, and optimistic correlation data. Server alone publishes committed records. Authenticate private-channel authorization and enforce channel allowlists. Keep secrets server-only and handle publication failures with recovery via delta reads. Close publisher resources and any MongoDB Change Streams at shutdown; do not add Change Streams without documenting their deployment needs.
+- **Evidence:** TLS/timeout-bounded Pusher SDK composition, allowlisted private-channel authorization, bounded identity/revision/correlation notifications, and HTTP-drain-before-provider-close behavior implemented. Typecheck/lint/build and 30/30 backend tests passed. No Change Streams or browser subscriptions are created; live delivery remains 6.1.
 - **Tests:** Unauthorized channel auth returns 401, disallowed scope returns 403, forged client data cannot publish as another actor, payload excludes secrets, and failed publishing leaves a recoverable stored post. Test event schema, persistence-to-event mapping, and shutdown cleanup with injected dependencies; reserve live delivery for 6.1.
 
 ### 5.2 Synchronize deltas, reconnect, and dispose safely
@@ -184,14 +185,14 @@ Paths in this table are relative to the repository root. Inspection identifies c
 | --- | --- |
 | Follow requirements, inspect/reuse compatible prior code, respect homework boundaries | 0.1, 1.1, all scoped tasks |
 | WBS before implementation; incremental verification, status updates, per-task commits | 0.1; execution rules above |
-| React 19 `createRoot`, clean architecture, strict TypeScript, Zod for all inputs | 1.2, 1.3 |
+| React 19 `createRoot`, clean architecture, strict TypeScript, Zod for all inputs | 1.2, 1.3, 1.4 |
 | Interactive incident Stories and newsfeed | 2.2, 4.1, 4.2 |
 | WCAG 2.2 AA, semantic buttons, `aria-pressed`, stable `_id` keys | 4.1, 4.2, 6.2 |
 | Native FormData upload, real progress, optimistic updates | 3.1-3.3, 4.2 |
 | Pusher delta-sync, cleanup, duplicate prevention | 5.1, 5.2, 6.1 |
 | Express 5, Mongoose 8 Post, `timestamps: true`, descending createdAt index | 1.2, 2.2 |
 | Exact `POST /api/v2/media/sign`, short-lived allowed-provider signing | 1.1, 3.1 |
-| Firebase v10+ Bearer authentication, all mutations protected, HTTP 401 | 2.1, 3.1, 3.2, 5.1, 6.1 |
+| Firebase v10+ Bearer authentication, all mutations protected, HTTP 401 | 2.1, 2.3, 3.1, 3.2, 5.1, 6.1 |
 | No GridFS libraries or dead herokuapp endpoints; no hardcoded secrets | 1.2, 3.1, 6.2, 6.3 |
 | Check Part 2 Slide 30 if available | 0.1, 1.1; unresolved source noted above |
 | Responsive UI, zero console warnings, Lighthouse 100/100/100/100 target | 4.1, 6.2 |
@@ -218,3 +219,5 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **WBS 3.1:** `npm run typecheck`, lint, and 19/19 then-existing backend tests passed; final targeted `node --import tsx --test tests/media.test.ts` passed 3/3 after adding version/404/403 adapter coverage. SDK policy checks use explicit test-only credentials without network storage; metadata checks use a fake HTTP transport; issued metadata persistence uses real MongoDB. External S3 CORS/versioning and actual uploads remain for 6.1.
 
 - **WBS 3.2:** Typecheck, lint, build, and `npm test` passed (27/27). Real MongoDB HTTP journey: six concurrent create requests produced one 201 and five 200 responses, one persisted post, pending status during injected publisher failure, delta recovery, and publication on identical retry. Port tests cover ownership/expiry/MIME/size, immutable URL identity, write failure/no event, and invalid HTTP payloads before side effects. Startup failure is sanitized. Live providers remain unverified.
+
+- **WBS 5.1:** Final typecheck, lint, `npm test` (30/30) and build passed. Tests cover unauthorized/forbidden channels, JSON/form parsing and limits, schema-validated bounded publishing, sanitized provider failures, persisted delta recovery and HTTP draining before resource release. A test initially used a newer Promise API than the declared TS library; it was corrected and verification rerun. No live realtime delivery was tested. Source/manifest/lockfile scan found no GridFS references, dead herokuapp endpoints, explicit `any`, or TypeScript suppression directives. Tracked environment example contains placeholders; no local secret files are tracked.

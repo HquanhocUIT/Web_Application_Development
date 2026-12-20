@@ -23,3 +23,9 @@ The initial browser smoke check timed out on the development server: its trace s
 The first post-creation verification run passed 25/26 tests; the configuration test failed because the selected Zod release treats a missing `z.undefined()` object property as nonoptional. The forbidden-emulator field is now explicitly optional while still rejecting any configured string. A startup test checks the entrypoint's sanitized failure behavior. An integration review also found that auth ran before CORS, preventing an allowed cross-origin browser from reading a 401 JSON response. CORS now precedes auth; authentication remains before mutation parsing and side effects. A regression assertion covers the 401 origin header.
 
 One editing attempt was rejected atomically because a patch tried to delete and add the same file. No partial implementation was applied; it was retried as a normal update.
+
+## Realtime payload review
+
+The initial local contract embedded full posts in Pusher events. Reviewing Pusher's documented 10 KB payload limit showed that valid long Unicode captions could exceed it. Before transport completion, the event contract was revised to carry only `_id`, committed `revision`, and `clientMutationId`; clients retrieve the actual records through delta reads. Existing post-service tests and new publisher tests verify the revised contract, including bounded serialization. No live Pusher throughput or delivery result is inferred.
+
+The shutdown regression test initially used `Promise.withResolvers`, which runs on Node 24 but is outside this project's declared ES2022 TypeScript library. Typecheck caught it; the test now uses ordinary Promise construction. The production target was not relaxed to hide the mismatch.

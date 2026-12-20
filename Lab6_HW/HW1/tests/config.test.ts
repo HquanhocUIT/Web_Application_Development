@@ -6,6 +6,7 @@ import { spawnSync } from 'node:child_process'
 const configured = {
   CLIENT_ORIGIN: 'http://127.0.0.1:5173', MONGODB_URI: 'mongodb://127.0.0.1:27017/test?replicaSet=rs0',
   FIREBASE_PROJECT_ID: 'test-project', AWS_REGION: 'us-east-1', S3_BUCKET: 'test-bucket', CDN_BASE_URL: 'https://cdn.example.test/',
+  PUSHER_APP_ID: 'test-app-id', PUSHER_KEY: 'test-public-key', PUSHER_SECRET: 'test-only-placeholder', PUSHER_CLUSTER: 'ap1',
 }
 test('runtime configuration requires explicit services and safe origins without leaking environment data', () => {
   const result = readConfig({ ...configured, UNRELATED_SECRET: 'not-real-test-value' })

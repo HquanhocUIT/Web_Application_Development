@@ -11,6 +11,8 @@ import { registerPostReads } from './post-reads.js'
 import type { SigningService } from '../application/media.js'
 import { registerMedia } from './media.js'
 import { registerPostCreation } from './post-create.js'
+import type { FeedRealtime } from '../application/realtime.js'
+import { registerRealtime } from './realtime.js'
 
 export interface AppDependencies {
   verifyToken?: VerifyToken
@@ -19,6 +21,7 @@ export interface AppDependencies {
   posts?: PostRepository
   signing?: SigningService
   creation?: PostCreationService
+  realtime?: FeedRealtime
 }
 
 export function createApp(deps: AppDependencies = {}) {
@@ -48,6 +51,7 @@ export function createApp(deps: AppDependencies = {}) {
   if (deps.posts) registerPostReads(app, deps.posts)
   if (deps.signing) registerMedia(app, deps.signing)
   if (deps.creation) registerPostCreation(app, deps.creation)
+  if (deps.realtime) registerRealtime(app, deps.realtime)
   deps.registerRoutes?.(app)
   app.use((_req, _res, next) => { next(new AppError(404, 'NOT_FOUND', 'Resource not found.')) })
   app.use(handleError)

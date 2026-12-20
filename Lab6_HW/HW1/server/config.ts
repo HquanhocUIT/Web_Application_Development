@@ -16,6 +16,10 @@ const runtimeSchema = z.object({
   AWS_REGION: z.string().min(1).max(64).regex(/^[a-z0-9-]+$/),
   S3_BUCKET: z.string().min(3).max(63).regex(/^[a-z0-9][a-z0-9.-]+[a-z0-9]$/),
   CDN_BASE_URL: httpsUrlSchema.refine((value) => !new URL(value).search),
+  PUSHER_APP_ID: z.string().min(1).max(128),
+  PUSHER_KEY: z.string().min(1).max(128),
+  PUSHER_SECRET: z.string().min(1).max(256),
+  PUSHER_CLUSTER: z.string().min(1).max(64).regex(/^[a-z0-9-]+$/),
 })
 export type RuntimeConfig = z.infer<typeof runtimeSchema>
 export function readConfig(env: NodeJS.ProcessEnv): RuntimeConfig { return runtimeSchema.parse(env) }

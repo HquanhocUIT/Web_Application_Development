@@ -17,7 +17,7 @@ export const handleError: ErrorRequestHandler = (error: unknown, _req, res, next
   }
   const parsed = parserError.safeParse(error)
   if (parsed.success) {
-    if (parsed.data.type === 'entity.too.large') {
+    if (['entity.too.large', 'parameters.too.many'].includes(parsed.data.type)) {
       res.status(413).json({ error: { code: 'PAYLOAD_TOO_LARGE', message: 'Request body is too large.' } })
       return
     }
