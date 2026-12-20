@@ -8,12 +8,15 @@ import { requireBearer } from './auth.js'
 import { handleError } from './errors.js'
 import type { PostRepository } from '../application/posts.js'
 import { registerPostReads } from './post-reads.js'
+import type { SigningService } from '../application/media.js'
+import { registerMedia } from './media.js'
 
 export interface AppDependencies {
   verifyToken?: VerifyToken
   clientOrigin?: string
   registerRoutes?: (app: Express) => void
   posts?: PostRepository
+  signing?: SigningService
 }
 
 export function createApp(deps: AppDependencies = {}) {
@@ -39,6 +42,7 @@ export function createApp(deps: AppDependencies = {}) {
   }))
   app.get('/api/v2/health', (_req, res) => { res.json({ status: 'ok' } satisfies HealthResponse) })
   if (deps.posts) registerPostReads(app, deps.posts)
+  if (deps.signing) registerMedia(app, deps.signing)
   deps.registerRoutes?.(app)
   app.use((_req, _res, next) => { next(new AppError(404, 'NOT_FOUND', 'Resource not found.')) })
   app.use(handleError)

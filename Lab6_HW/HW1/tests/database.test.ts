@@ -8,6 +8,7 @@ import { createModels, type Models } from '../server/infrastructure/models.js'
 import { createPostRepository, preparePostModels } from '../server/infrastructure/post-repository.js'
 import type { PostRepository, StoredPostInput } from '../server/application/posts.js'
 import { createApp } from '../server/http/app.js'
+import { createUploadRepository } from '../server/infrastructure/uploads.js'
 
 let repl: MongoMemoryReplSet
 let connection: Connection
@@ -118,4 +119,13 @@ test('feed HTTP routes reject malformed queries/IDs/cursors and return canonical
   const page = await request(app).get('/api/v2/posts?limit=2').expect(200)
   assert.equal(page.body.items.length, 2)
   assert.equal(typeof page.body.syncCursor, 'string')
+})
+
+test('issued-upload metadata persists with server ownership and unique object keys', async () => {
+  const uploads = await createUploadRepository(connection)
+  const upload = { uploadId: randomUUID(), ownerUid: 'verified-user', key: `uploads/test/${randomUUID()}`, contentType: 'image/png' as const, size: 123, completionExpiresAt: new Date('2026-12-21T01:00:00Z') }
+  await uploads.issue(upload)
+  assert.deepEqual(await uploads.get(upload.uploadId), upload)
+  assert.equal(await uploads.get(randomUUID()), null)
+  await assert.rejects(uploads.issue({ ...upload, uploadId: randomUUID() }))
 })

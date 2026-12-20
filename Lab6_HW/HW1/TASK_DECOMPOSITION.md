@@ -102,9 +102,10 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 3.1 Implement authenticated short-lived media signing
 
-- **Status:** Not started.
+- **Status:** Done.
 - **Dependencies:** 2.1, 2.2.
 - **Acceptance criteria:** Exact `POST /api/v2/media/sign` issues short-lived Cloudinary signatures or S3/R2 presigned uploads using supported SDKs. Prefer the compatible S3 FormData POST candidate, subject to 1.1. Bind server-generated object identifiers to the authenticated UID, restrict type/size and destination, return expiry and validated upload instructions, and apply body/rate limits and allowed origins. Credentials remain server-only; configure storage CORS for the actual browser transport. No media upload through GridFS.
+- **Evidence:** Exact signing route, native FormData-compatible S3 SDK policy, issued-upload persistence, 120-second expiry, UID/body/rate/origin boundaries, immutable-version metadata adapter. Typecheck/lint and 19-test backend suite passed; after strengthening the signing tests, targeted media tests passed 3/3. No live bucket configuration was changed or claimed.
 - **Tests:** HTTP 401 without valid auth; invalid metadata rejected; allowed request gets the documented expiry and destination; policy fields enforce size/type/ownership; credential values absent from responses/logs. Check SDK policy interoperability locally without changing signing algorithms. External bucket CORS/versioning and live upload acceptance are separate prerequisites in 6.1; do not claim them from local tests.
 
 ### 3.2 Persist only verified uploads and publish committed posts
@@ -212,3 +213,5 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **WBS 2.1:** Typecheck/lint and `npm test` passed (11/11). Parameterized HTTP checks cover all planned mutation URLs, missing/malformed/invalid/expired tokens before parsing/side effects, revoked/disabled credentials, 503 outages, verified identity, restricted origins and sanitized async errors. Live Firebase and client lifecycle remain unverified.
 
 - **WBS 2.2:** Typecheck/lint and `npm test` passed (16/16). Database tests launched a real isolated mongod 8.2.6 Replica Set using the existing executable through `MONGOMS_SYSTEM_BINARY`; no previous-lab code or database was modified. Transactions, physical indexes, canonical DTOs, HTTP query validation, persistence and delta ordering were verified. Production still requires a configured Replica Set/Atlas.
+
+- **WBS 3.1:** `npm run typecheck`, lint, and 19/19 then-existing backend tests passed; final targeted `node --import tsx --test tests/media.test.ts` passed 3/3 after adding version/404/403 adapter coverage. SDK policy checks use explicit test-only credentials without network storage; metadata checks use a fake HTTP transport; issued metadata persistence uses real MongoDB. External S3 CORS/versioning and actual uploads remain for 6.1.
