@@ -85,9 +85,10 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 2.2 Implement Post model and deterministic feed/delta reads
 
-- **Status:** Not started.
+- **Status:** Done.
 - **Dependencies:** 1.3, 2.1.
 - **Acceptance criteria:** Mongoose 8 Post schema matches 1.1, uses `timestamps: true`, validates required fields, and serializes canonical `_id`. Create a main-feed index beginning with `{ createdAt: -1 }`, with `_id` tie-breaking as appropriate; list newest first. Define delta/version ordering separately where needed so equal timestamps, pagination boundaries, and concurrent arrivals are handled without gaps. Persist idempotency/correlation data and media ownership metadata without storing media binaries in MongoDB. Expose bounded, validated feed/delta reads with the agreed access policy.
+- **Evidence:** Mongoose model/repository and public read routes implemented. Actual mongod 8.2.6 disposable Replica Set tests verify schema/indexes/timestamps, cross-connection reload, snapshot/tie ordering, 8 concurrent retries -> one post/one revision, and complete delta paging. Typecheck/lint and 16/16 backend tests passed.
 - **Tests:** Real disposable MongoDB integration tests for persistence after reload, generated timestamps, actual indexes, newest-first order, equal timestamps, pagination overlap, cursor validation, delta recovery, and retry uniqueness. Record any Replica Set requirement rather than silently using an in-memory substitute as MongoDB evidence.
 
 ### 2.3 Integrate future client Firebase lifecycle
@@ -209,3 +210,5 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **WBS 1.3:** Shared strict Zod input/output/event schemas and canonical cursor codec completed. Typecheck, lint and `npm test` passed (7/7); no browser form validation claim.
 
 - **WBS 2.1:** Typecheck/lint and `npm test` passed (11/11). Parameterized HTTP checks cover all planned mutation URLs, missing/malformed/invalid/expired tokens before parsing/side effects, revoked/disabled credentials, 503 outages, verified identity, restricted origins and sanitized async errors. Live Firebase and client lifecycle remain unverified.
+
+- **WBS 2.2:** Typecheck/lint and `npm test` passed (16/16). Database tests launched a real isolated mongod 8.2.6 Replica Set using the existing executable through `MONGOMS_SYSTEM_BINARY`; no previous-lab code or database was modified. Transactions, physical indexes, canonical DTOs, HTTP query validation, persistence and delta ordering were verified. Production still requires a configured Replica Set/Atlas.
