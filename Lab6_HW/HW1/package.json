@@ -1,0 +1,57 @@
+{
+  "name": "lab6-hw1-media-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "dev:server": "node --env-file-if-exists=.env --import tsx --watch server/index.ts",
+    "start": "node --env-file-if-exists=.env dist/server/index.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.server.json",
+    "lint": "eslint client server shared tests vite.config.ts playwright.config.ts",
+    "test": "node --import tsx --test --test-concurrency=1 tests/*.test.ts",
+    "test:client": "vitest run",
+    "test:e2e": "playwright test",
+    "build": "npm run typecheck && vite build && tsc -p tsconfig.build.json",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1194.0",
+    "@aws-sdk/s3-presigned-post": "^3.1194.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "firebase": "^13.5.1",
+    "firebase-admin": "^14.7.0",
+    "helmet": "^9.0.0",
+    "mongoose": "^8.24.15",
+    "pusher": "^5.3.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.66.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/supertest": "^7.2.1",
+    "@vitejs/plugin-react": "6",
+    "eslint": "^9.39.5",
+    "jsdom": "^26.1.0",
+    "mongodb-memory-server": "11",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "8",
+    "vite": "8",
+    "vitest": "4"
+  }
+}

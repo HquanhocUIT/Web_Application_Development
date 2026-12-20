@@ -6,4 +6,25 @@ See [TASK_DECOMPOSITION.md](TASK_DECOMPOSITION.md) for statuses and actual verif
 
 Reusable source is adapted locally from Lab6 Ex0 (`createRoot`), Lab6 Ex1 (injected Express/auth, S3 presigned POST and owned-upload verification), and Lab5 HW3 (Pusher channel authorization). Strict TypeScript, Zod, transactional sequence ordering, and HW1 DTOs replace incompatible legacy behavior. Previous labs are not modified.
 
-Development prerequisites: Node.js 22.12+, npm, and a MongoDB Replica Set/Atlas for transactional writes. Service credentials belong in ignored local environment files or runtime configuration. Setup commands will be documented with the implementing task.
+Development prerequisites: Node.js 24.12+, npm 11, and a MongoDB Replica Set/Atlas for transactional writes. The selected maintained Firebase packages require this newer runtime; repository-wide Node 22.12 is insufficient for this package. Service credentials belong in ignored local environment files or runtime configuration.
+
+Run these commands inside `Lab6_HW/HW1`:
+
+```powershell
+npm ci
+Copy-Item .env.example .env
+# Replace placeholders in ignored .env with your own configuration.
+npm run dev
+# In another terminal, when backend configuration is available:
+npm run dev:server
+```
+
+The frontend uses port 5173 and proxies `/api` to port 4001. `npm run build` emits the frontend under `dist/client` and the compiled server under `dist/server`; `npm start` runs the compiled backend. `npm run preview` serves only the built frontend, so configure a reverse proxy for `/api` in production. No production hosting is configured.
+
+Checks are `npm run typecheck`, `npm run lint`, `npm test` (backend), `npm run test:client` (component smoke check), and `npm run test:e2e` (browser setup smoke check). Playwright needs its Chromium install: `npx playwright install chromium`. Browser checks currently cover setup only, not the pending social UI. Backend database tests will start an isolated real MongoDB Replica Set; optionally set `MONGOMS_SYSTEM_BINARY` to an existing mongod binary to avoid a download.
+
+Architecture: `client/` owns presentation, `shared/` owns Zod contracts, `server/application/` owns use cases/ports, `server/domain/` owns application errors, `server/infrastructure/` owns provider and Mongoose adapters, and `server/http/` owns HTTP wiring. Only the composition root (`server/index.ts`) reads runtime provider configuration. Domain/use-case code does not depend on Express or provider SDKs.
+
+Implementation references: [Express 5 migration](https://expressjs.com/en/guide/migrating-5/), [Mongoose 8 schemas](https://mongoosejs.com/docs/8.x/docs/guide.html), [Firebase Admin ID token verification](https://firebase.google.com/docs/auth/admin/verify-id-tokens), [AWS S3 presigned POST SDK](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-s3-presigned-post/), and [Zod schema API](https://zod.dev/api). These references supplement the assignment; they do not supply the missing slide contract.
+
+Dependency limitation: the setup production audit reports two critical entries (`mongoose` and its `mongodb` dependency) on the required Mongoose 8 line. The suggested audit fix changes the Mongoose major and is not applied. This package does not claim a clean dependency audit or production readiness. Reassess a compatible upstream fix before deployment; keep database credentials scoped and the database private.

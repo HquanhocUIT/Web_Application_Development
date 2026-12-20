@@ -52,26 +52,34 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 1.2 Establish strict application boundaries and tooling
 
-- **Status:** Not started.
+- **Status:** Done.
 - **Dependencies:** 1.1.
 - **Acceptance criteria:** Create HW1-local React 19/Vite and Express 5/Mongoose 8 packages or clearly separated package areas, with Firebase client v10+ and Zod. Use `createRoot`; enable strict TypeScript for frontend, backend, and shared contracts. Separate presentation, use cases, domain, and injected persistence/storage/realtime adapters. Declare lockfile-backed scripts for typecheck, lint, unit/API tests, browser tests, build, and development; ignore local credentials/build artifacts.
+- **Evidence:** Node 24.12/npm 11 isolated runtime; `npm ci`, typecheck, lint, build, 1 HTTP test, 1 component test and 1 production-browser root/console test passed. React 19, Express 5, Mongoose 8 and strict configs inspected. Production audit: 2 critical entries on required Mongoose/driver line (README limitation). Initial tool/runtime install failures and dev-browser timeout are recorded in `AI_Failure_Audit.md`.
 - **Tests:** Clean lockfile install with `npm ci`; actual typecheck, lint, initial build, and a root-render smoke check. Inspect dependency graph for required major versions and absence of GridFS packages. Do not treat an empty test suite as functional coverage.
 
-### 1.3 Define runtime validation and shared DTOs
+### 1.3 Define shared runtime validation and backend DTOs
 
 - **Status:** Not started.
 - **Dependencies:** 1.1, 1.2.
-- **Acceptance criteria:** Zod covers every exposed user input: auth fields, composer text, files and media metadata/alternative text, query/filter/navigation values, signing requests, post mutations, and channel authorization. Validate on the client and again at the server trust boundary; validate external responses and realtime events before use. Reject unsupported fields and unsafe URLs; infer types from schemas where practical. Never log passwords/tokens.
-- **Tests:** Boundary cases for whitespace, lengths, malformed URLs/IDs/cursors, unsupported MIME, zero/oversized files, unexpected properties, and forged author fields. Verify accessible field-level feedback and that invalid inputs trigger no mutation or signing call.
+- **Acceptance criteria:** Zod covers every exposed user input: auth fields, composer text, files and media metadata/alternative text, query/filter/navigation values, signing requests, post mutations, and channel authorization. Define client-reusable schemas and enforce them at the server trust boundary; define response/event schemas for both adapters and the later client. Client form feedback and wiring are tracked in 1.4. Reject unsupported fields and unsafe URLs; infer types from schemas where practical. Never log passwords/tokens.
+- **Tests:** Boundary cases for whitespace, lengths, malformed URLs/IDs/cursors, unsupported MIME, zero/oversized files, unexpected properties, and forged author fields. Verify backend validation prevents mutation/signing side effects. Accessible client field feedback is verified in 1.4.
+
+### 1.4 Wire shared validation into future client forms
+
+- **Status:** Not started.
+- **Dependencies:** 1.3, 2.3; future UI authorization.
+- **Acceptance criteria:** Every exposed client form/filter/file input uses shared schemas and accessible field feedback; invalid input makes no signing or mutation call.
+- **Tests:** Browser/component validation boundary, field association, and no-side-effect checks.
 
 ## 2. Authentication and persistence
 
-### 2.1 Integrate Firebase and protect every mutation
+### 2.1 Integrate server Firebase verification and protect every mutation
 
 - **Status:** Not started.
 - **Dependencies:** 1.3.
-- **Acceptance criteria:** Firebase modular client v10+ supplies current ID tokens in Bearer headers to the application API. Server verifies tokens using the established Admin SDK, derives actor UID from verified identity, and rejects missing/malformed/invalid/expired credentials with HTTP 401 before side effects. Cover signing, post creation, any other implemented mutation, and Pusher authorization. Enforce ownership/channel permissions, with 403 for an authenticated actor lacking permission. Dispose auth listeners and clear user-scoped state on logout.
-- **Tests:** Parameterized HTTP tests against every mutation for missing, malformed, invalid, and expired tokens; valid-token success; forged identity rejection; no writes/signatures/events on rejection; token refresh and logout cleanup. Label injected verifier tests separately from later live Firebase checks.
+- **Acceptance criteria:** Install Firebase client v10+ for later client wiring (2.3). Server requires Bearer ID tokens and verifies them using the established Admin SDK, derives actor UID from verified identity, and rejects missing/malformed/invalid/expired credentials with HTTP 401 before side effects. Cover signing, post creation, any other implemented mutation, and Pusher authorization. Enforce ownership/channel permissions, with 403 for an authenticated actor lacking permission. Client auth lifecycle and user-state cleanup are tracked in 2.3.
+- **Tests:** Parameterized HTTP tests against every mutation for missing, malformed, invalid, and expired tokens; valid-token success; forged identity rejection; no writes/signatures/events on rejection; server credential-error classification. Token refresh/logout are tested in 2.3. Label injected verifier tests separately from later live Firebase checks.
 
 ### 2.2 Implement Post model and deterministic feed/delta reads
 
@@ -80,6 +88,13 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **Acceptance criteria:** Mongoose 8 Post schema matches 1.1, uses `timestamps: true`, validates required fields, and serializes canonical `_id`. Create a main-feed index beginning with `{ createdAt: -1 }`, with `_id` tie-breaking as appropriate; list newest first. Define delta/version ordering separately where needed so equal timestamps, pagination boundaries, and concurrent arrivals are handled without gaps. Persist idempotency/correlation data and media ownership metadata without storing media binaries in MongoDB. Expose bounded, validated feed/delta reads with the agreed access policy.
 - **Tests:** Real disposable MongoDB integration tests for persistence after reload, generated timestamps, actual indexes, newest-first order, equal timestamps, pagination overlap, cursor validation, delta recovery, and retry uniqueness. Record any Replica Set requirement rather than silently using an in-memory substitute as MongoDB evidence.
 
+### 2.3 Integrate future client Firebase lifecycle
+
+- **Status:** Not started.
+- **Dependencies:** 2.1; future UI authorization.
+- **Acceptance criteria:** Wire modular client sign-in, current-token Bearer requests, auth listener disposal, refresh, and logout clearing of user state.
+- **Tests:** Client auth lifecycle, refresh, listener cleanup and logout; live sign-in belongs to 6.1.
+
 ## 3. Media and post creation
 
 ### 3.1 Implement authenticated short-lived media signing
@@ -87,7 +102,7 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **Status:** Not started.
 - **Dependencies:** 2.1, 2.2.
 - **Acceptance criteria:** Exact `POST /api/v2/media/sign` issues short-lived Cloudinary signatures or S3/R2 presigned uploads using supported SDKs. Prefer the compatible S3 FormData POST candidate, subject to 1.1. Bind server-generated object identifiers to the authenticated UID, restrict type/size and destination, return expiry and validated upload instructions, and apply body/rate limits and allowed origins. Credentials remain server-only; configure storage CORS for the actual browser transport. No media upload through GridFS.
-- **Tests:** HTTP 401 without valid auth; invalid metadata rejected; allowed request gets the documented expiry and destination; policy fields enforce size/type/ownership; credential values absent from responses/logs. In live-provider testing, confirm successful upload and expired/tampered-policy rejection without changing signing algorithms. Mark provider checks blocked when configuration is unavailable.
+- **Tests:** HTTP 401 without valid auth; invalid metadata rejected; allowed request gets the documented expiry and destination; policy fields enforce size/type/ownership; credential values absent from responses/logs. Check SDK policy interoperability locally without changing signing algorithms. External bucket CORS/versioning and live upload acceptance are separate prerequisites in 6.1; do not claim them from local tests.
 
 ### 3.2 Persist only verified uploads and publish committed posts
 
@@ -180,7 +195,11 @@ Paths in this table are relative to the repository root. Inspection identifies c
 ## Verification ledger
 
 - **Planning step:** Rules and reusable source inspected; local slide/reference searches completed with the limitations stated in 0.1. Content and staged file review completed. An ad hoc document-structure check passed for all 16 task sections, required fields, valid dependency IDs, and all 15 implementation statuses remaining `Not started`; two preliminary checker attempts failed because of the checker's parsing/count assumptions, which were corrected. `git diff --cached --check` passed. These checks concern this document only.
-- **Application tests/builds/audits/live services:** Not run. No implementation exists under HW1 in this planning step.
+- **Original planning step:** Application tests/builds/audits/live services were not run then. Later execution results follow below.
 - Append actual commands, outcomes, evidence paths, limitations, and completed task IDs here or in linked verification notes during authorized implementation. Record commit references in subsequent entries or use `git log` by WBS ID; never invent commit hashes in advance.
 
 - **WBS 1.1:** Local contracts and README scope reviewed against the supplied requirements; no slide conformance claim. Documentation diff check passed before commit.
+
+- **Scope refinement:** Split shared/backend validation (1.3) from client wiring (1.4), and server Firebase verification (2.1) from client lifecycle (2.3). External S3 policy/CORS/versioning acceptance is tracked with live services in 6.1. These changes preserve all original criteria while allowing backend-only task completion.
+
+- **WBS 1.2 (2026-12-21):** Clean `npm ci --no-audit --no-fund`, `npm run typecheck`, `npm run lint`, `npm test` (1/1), `npm run test:client` (1/1), `npm run build`, and production `npm run test:e2e` (1/1) passed with Node 24.12/npm 11.21.3. Runner emitted environment NO_COLOR/FORCE_COLOR warnings; browser warning/error collection was empty. Production `npm audit --omit=dev` reported 2 critical entries, disclosed in README. No full UI or live service acceptance claimed.

@@ -1,0 +1,19 @@
+# AI failure audit
+
+Only observed failures are recorded here. Pending tests, live services, UI behavior, and Lighthouse targets are not results.
+
+- Planning: an ad hoc WBS checker initially parsed headings incorrectly and assumed an incorrect task count. The checker was corrected; the resulting 16 task sections and dependency references passed. No application behavior was involved.
+
+Implementation findings and verification will be appended when observed.
+
+## Setup dependency selection
+
+The initial reuse-based selection of Firebase client 11 and Admin 13 produced npm audit findings in transitive packages. Those versions are not mandatory, so compatible maintained releases will replace them before setup completion. The requested Mongoose 8 line also pulls a MongoDB driver with audit findings; upgrading Mongoose to another major would violate the requested stack. Record the final audit and any remaining limitation explicitly rather than overriding the driver to an unverified major or claiming zero vulnerabilities. The first tooling install also reported that a transitive eslint-visitor-keys release requires a newer Node patch than the available Node 22.12; pin compatible tooling or use a compatible runtime before verification.
+
+The replacement Firebase root package advertised Node >=22, but its selected transitive packages require Node >=24.12. The initial replacement install therefore produced engine warnings on Node 22.12. Corrective action: require Node 24.12 for HW1, verify with an isolated ignored runtime, and leave the system Node installation unchanged. The final clean install and checks must use the supported runtime.
+
+A combined Vite/plugin/Vitest upgrade encountered npm's existing peer-resolution conflict. The setup manifest was reconciled as a unit and the newly generated bootstrap dependency directory was moved into the ignored cache before generating a fresh lockfile; no `--force` or peer-dependency bypass was used. Only HW1-generated files were involved.
+
+The clean dependency resolution also exposed an npm 10 Arborist `edgesOut` crash. Switching to an isolated npm 11 with Node 24 resolved dependency-tree construction without bypassing peer constraints.
+
+The initial browser smoke check timed out on the development server: its trace showed the document and source responses arriving while dependency transformation requests remained incomplete after 30 seconds. Typecheck, lint, backend/component smoke checks, and the production build had passed. The reproducible browser smoke server now builds and serves production assets, avoiding first-use dependency optimization during the test. This does not establish development-console or full UI conformance; those remain later checks.
