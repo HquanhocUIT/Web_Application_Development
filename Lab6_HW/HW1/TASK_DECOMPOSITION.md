@@ -1,0 +1,183 @@
+# HW1 WBS: #JusticeForHimassTanVuu Media Social Platform
+
+## Scope and execution rules
+
+- Governing rules: `../../AGENTS.md` and `../project_rules.md`.
+- Current authorization: inspect previous labs, write this plan, and commit it. No homework implementation, scaffolding, dependency installation, service configuration, or application testing is authorized in this step.
+- All implementation tasks below are **Not started**. Tests and commands below are planned, not executed; no application behavior, service integration, accessibility result, or Lighthouse score is claimed.
+- On future implementation authorization, execute one ready leaf task at a time: mark `In progress`, implement, run its checks, record actual outcomes and evidence, update status, inspect the staged diff, then commit with its WBS ID before beginning the next task. Use `Blocked` with a reason when acceptance cannot be verified; never mark it `Done` on mock-only evidence for a live-service criterion.
+- Keep all changes within `Lab6_HW/HW1`. Adapt reusable code locally; do not modify previous labs, unrelated homeworks, or existing unrelated working-tree changes.
+
+## 0. Planning baseline
+
+### 0.1 Repository inspection and WBS
+
+- **Status:** Done (documentation and source inspection only).
+- **Dependencies:** None.
+- **Acceptance criteria:** Read repository instructions and Lab6_HW rules; inspect reusable source; map every supplied requirement to tasks with dependencies, acceptance criteria, and tests; identify missing contract material without inventing it.
+- **Verification performed:** Read the rules and source files listed below. Searched repository Markdown and extracted text from available DOCX reports for `Part 2`, `Slide 30`, and `media/sign`; searched the repository and workspace for presentation files and slide filenames. No Part 2 Slide 30 source or matching contract reference was found. Available repository PDFs are Lab2 homework reports, not a Part 2 slide deck. Review this document and run a staged whitespace/diff check before committing.
+
+## Inspected reuse candidates and required adaptations
+
+Paths in this table are relative to the repository root. Inspection identifies candidates; it does not certify them for HW1.
+
+| Existing source | Reusable behavior | Required adaptation or gap |
+| --- | --- | --- |
+| `Lab6_Ex/Ex0/src/main.tsx`, `src/auth/AuthContext.tsx`, `src/components/AuthForm.tsx` | React `createRoot`, Firebase modular auth, auth listener disposal, semantic auth form/dialog | Ex0 configuration lacks `strict: true`; add strict typing, Zod for every auth input, accessible validation, and token refresh handling. |
+| `Lab6_Ex/Ex2/tsconfig.json`; `Lab5_HW/hw2/src/lib/webMcpTools.ts` | Strict TypeScript configuration pattern and typed Zod schemas | Separate browser/server settings; create HW1-specific schemas rather than reuse unrelated tool schemas. |
+| `Lab6_Ex/Ex1/src/upload.js`, `src/app.js`, `test/uploads.test.js` | Short-lived S3 presigned POST, MIME/size policy, Firebase Bearer verification, injected dependencies | Convert JavaScript to strict TypeScript, add Zod, expose exact `/api/v2/media/sign`, preserve server-only signing secrets, and verify provider configuration. No signature algorithm changes are needed. |
+| `Lab6_Ex/Ex1/frontend/upload.js` | Native `FormData` fields plus file, direct-to-storage upload | Existing fetch upload has no byte progress. Adapt to `XMLHttpRequest.upload` progress; do not manually set multipart Content-Type or send Firebase tokens to storage. |
+| `Lab6_Ex/Ex1/src/posts.js`, `test/posts.test.js` | Mongoose timestamps, ownership of issued uploads, storage verification, idempotent persistence | Strict TypeScript/Zod; canonical `_id` in responses; community feed contract; descending createdAt index without an author prefix for the main feed. Avoid copying legacy aliases/migrations without need. |
+| `Lab6_Ex/Ex1/frontend/posts.js`; `Lab6_Ex/Ex3/tests/unit/feed.test.js` | Map-based deduplication and duplicate-delivery regression | Replace DOM rendering with React, require `_id`, sort deterministically, reconcile temporary optimistic entries, and reject stale versions. |
+| `Lab5_HW/hw3/src/hooks/useRealtimeRoom.js`, `src/lib/pusherClient.js` | Shared Pusher client, subscription cleanup, async disposal guard, `_id` merging | Convert to strict TypeScript and feed events. Existing hook loads history and merges inserts; it does not provide reconnect delta recovery or optimistic post reconciliation. |
+| `Lab5_HW/hw3/server/middleware/verifyFirebaseToken.js`, `server/routes/pusherAuth.js`, `server/services/messageChangeStream.js` | Firebase verification, private-channel authorization, persisted-event publishing | Define HW1 channels/events and validation; handle publish failure and reconnection. If retaining Change Streams, document Replica Set/Atlas dependency and close streams at shutdown. |
+| `Lab4_HW/hw1/src/components/PhotoGalleryLayout.jsx`; `Lab5_HW/hw1/src/components/ReelCard.jsx` | Media navigation/dialog focus patterns and incident media card structure | Build an actual accessible Stories carousel and social post cards; adapt controls, IDs, responsive layout, and reduced motion. Existing components are not complete HW1 features. |
+| `Lab6_Ex/Ex3/tests/unit/auth.test.jsx`, `tests/e2e/lab6.spec.js`; `Lab5_HW/hw1/test/browser/a11y.spec.js` | Listener cleanup, keyboard/upload journey, accessibility test patterns | Create HW1-local tests and services. Existing Lab6 E2E uses mock Firebase, in-memory persistence, and local storage fixtures; distinguish these from live integration evidence. |
+
+## Open contract and service dependencies
+
+1. **Part 2 Slide 30:** Not located in the inspected materials. The supplied homework requirements remain authoritative. Task 1.1 must document this gap and reconcile the slide if it becomes available. Do not claim compliance with an unseen slide or invent its field names, statuses, or routes. If a material contract conflict remains, block the affected task pending clarification.
+2. **Upload provider:** Prefer the inspected S3 presigned POST approach because it supports native FormData. This is a proposed local design choice, not a slide requirement. Confirm the selected provider supports the exact transport; do not send multipart FormData to an endpoint expecting a raw PUT body. Cloudinary is an allowed alternative. Implement one provider, not all three.
+3. **Live verification:** Firebase project/auth provider, MongoDB URI, Pusher configuration, storage/CDN configuration, allowed origins, and relevant credentials are not validated by this planning task. Check them only after implementation authorization. Never read or copy another homework's secrets into tracked files.
+
+## 1. Contracts and foundation
+
+### 1.1 Freeze the HW1 contracts
+
+- **Status:** Not started.
+- **Dependencies:** 0.1; Part 2 Slide 30 availability as described above.
+- **Acceptance criteria:** Document every input, DTO, error response, media type/size limit, auth boundary, channel/event shape, pagination and delta cursor, optimistic correlation ID, and retry/idempotency behavior. Require `POST /api/v2/media/sign`. Record other proposed routes as local contracts until reconciled with any available slide. Define which controls are local UI toggles versus persisted mutations, and Stories content/source without adding an unrequested Stories authoring feature.
+- **Tests:** Review requirement-to-task coverage and request/response examples; include invalid-input and 401 examples. Review the missing-slide note and any later differences. No assertion of slide compliance without the source.
+
+### 1.2 Establish strict application boundaries and tooling
+
+- **Status:** Not started.
+- **Dependencies:** 1.1.
+- **Acceptance criteria:** Create HW1-local React 19/Vite and Express 5/Mongoose 8 packages or clearly separated package areas, with Firebase client v10+ and Zod. Use `createRoot`; enable strict TypeScript for frontend, backend, and shared contracts. Separate presentation, use cases, domain, and injected persistence/storage/realtime adapters. Declare lockfile-backed scripts for typecheck, lint, unit/API tests, browser tests, build, and development; ignore local credentials/build artifacts.
+- **Tests:** Clean lockfile install with `npm ci`; actual typecheck, lint, initial build, and a root-render smoke check. Inspect dependency graph for required major versions and absence of GridFS packages. Do not treat an empty test suite as functional coverage.
+
+### 1.3 Define runtime validation and shared DTOs
+
+- **Status:** Not started.
+- **Dependencies:** 1.1, 1.2.
+- **Acceptance criteria:** Zod covers every exposed user input: auth fields, composer text, files and media metadata/alternative text, query/filter/navigation values, signing requests, post mutations, and channel authorization. Validate on the client and again at the server trust boundary; validate external responses and realtime events before use. Reject unsupported fields and unsafe URLs; infer types from schemas where practical. Never log passwords/tokens.
+- **Tests:** Boundary cases for whitespace, lengths, malformed URLs/IDs/cursors, unsupported MIME, zero/oversized files, unexpected properties, and forged author fields. Verify accessible field-level feedback and that invalid inputs trigger no mutation or signing call.
+
+## 2. Authentication and persistence
+
+### 2.1 Integrate Firebase and protect every mutation
+
+- **Status:** Not started.
+- **Dependencies:** 1.3.
+- **Acceptance criteria:** Firebase modular client v10+ supplies current ID tokens in Bearer headers to the application API. Server verifies tokens using the established Admin SDK, derives actor UID from verified identity, and rejects missing/malformed/invalid/expired credentials with HTTP 401 before side effects. Cover signing, post creation, any other implemented mutation, and Pusher authorization. Enforce ownership/channel permissions, with 403 for an authenticated actor lacking permission. Dispose auth listeners and clear user-scoped state on logout.
+- **Tests:** Parameterized HTTP tests against every mutation for missing, malformed, invalid, and expired tokens; valid-token success; forged identity rejection; no writes/signatures/events on rejection; token refresh and logout cleanup. Label injected verifier tests separately from later live Firebase checks.
+
+### 2.2 Implement Post model and deterministic feed/delta reads
+
+- **Status:** Not started.
+- **Dependencies:** 1.3, 2.1.
+- **Acceptance criteria:** Mongoose 8 Post schema matches 1.1, uses `timestamps: true`, validates required fields, and serializes canonical `_id`. Create a main-feed index beginning with `{ createdAt: -1 }`, with `_id` tie-breaking as appropriate; list newest first. Define delta/version ordering separately where needed so equal timestamps, pagination boundaries, and concurrent arrivals are handled without gaps. Persist idempotency/correlation data and media ownership metadata without storing media binaries in MongoDB. Expose bounded, validated feed/delta reads with the agreed access policy.
+- **Tests:** Real disposable MongoDB integration tests for persistence after reload, generated timestamps, actual indexes, newest-first order, equal timestamps, pagination overlap, cursor validation, delta recovery, and retry uniqueness. Record any Replica Set requirement rather than silently using an in-memory substitute as MongoDB evidence.
+
+## 3. Media and post creation
+
+### 3.1 Implement authenticated short-lived media signing
+
+- **Status:** Not started.
+- **Dependencies:** 2.1, 2.2.
+- **Acceptance criteria:** Exact `POST /api/v2/media/sign` issues short-lived Cloudinary signatures or S3/R2 presigned uploads using supported SDKs. Prefer the compatible S3 FormData POST candidate, subject to 1.1. Bind server-generated object identifiers to the authenticated UID, restrict type/size and destination, return expiry and validated upload instructions, and apply body/rate limits and allowed origins. Credentials remain server-only; configure storage CORS for the actual browser transport. No media upload through GridFS.
+- **Tests:** HTTP 401 without valid auth; invalid metadata rejected; allowed request gets the documented expiry and destination; policy fields enforce size/type/ownership; credential values absent from responses/logs. In live-provider testing, confirm successful upload and expired/tampered-policy rejection without changing signing algorithms. Mark provider checks blocked when configuration is unavailable.
+
+### 3.2 Persist only verified uploads and publish committed posts
+
+- **Status:** Not started.
+- **Dependencies:** 2.2, 3.1.
+- **Acceptance criteria:** Post creation validates text and upload reference, verifies uploaded object existence/type/size and actor ownership, and persists metadata with server identity/timestamps. Return canonical `_id` and correlation data. Repeated/concurrent retries create one post. Publish only persisted posts; a realtime publication failure must not cause duplicate writes on retry. Choose a recoverable publication strategy and expose sync failure honestly.
+- **Tests:** Reject foreign/unissued URLs, incomplete/missing objects, mismatched metadata, forged author/timestamps, malformed payloads, and duplicate concurrent writes. Verify one stored post and no event before persistence; simulate storage/database/Pusher failures and retries. Test actual database adapter separately from fake storage/publisher tests.
+
+### 3.3 Build FormData upload with real progress and cancellation
+
+- **Status:** Not started.
+- **Dependencies:** 1.3, 2.1, 3.1, 3.2.
+- **Acceptance criteria:** Composer validates inputs, requests signing, builds native `FormData`, and sends the file directly to the approved provider. Use actual upload byte events, for example `XMLHttpRequest.upload.onprogress`, to expose accessible progress; use an indeterminate state when total bytes are unknown. Do not fake progress with timers or equate transferred bytes with successful post persistence. Handle expiry, storage failure, cancel/retry, file replacement, and logout; dispose listeners/requests and revoke preview object URLs. Never forward the Firebase Bearer token to the storage origin.
+- **Tests:** Unit tests for FormData fields/file, byte-to-progress mapping, unknown totals, and abort/error cleanup. Browser tests inspect the multipart request and header boundary, throttle an actual local upload transport to observe intermediate progress, and verify cancellation/retry. Report local transport evidence separately from live-provider progress.
+
+## 4. Interactive social interface
+
+### 4.1 Create the incident Stories carousel and responsive shell
+
+- **Status:** Not started.
+- **Dependencies:** 1.3, 2.1, 2.2.
+- **Acceptance criteria:** Display an interactive incident Stories carousel and newsfeed shell for #JusticeForHimassTanVuu with explicit loading/empty/error states. Provide semantic previous/next/select controls, an announced current item, keyboard navigation, touch support, and preserved focus. Avoid automatic motion, or supply pause and reduced-motion behavior if introduced. Label illustrative incident content accurately. Support narrow/mobile/tablet/desktop screens.
+- **Tests:** Keyboard and pointer interaction tests for selection and boundaries, focus return for any viewer dialog, accessible names/states, reduced motion, empty/error data, and overflow at 320, 390, 768, and 1440 CSS pixels.
+
+### 4.2 Build accessible post cards and optimistic feed state
+
+- **Status:** Not started.
+- **Dependencies:** 2.2, 3.2, 3.3, 4.1.
+- **Acceptance criteria:** Render semantic article cards with meaningful media alternatives, author/time/content, semantic buttons, and `aria-pressed` on actual toggle controls. Use stable `_id` React keys for canonical posts, with a stable client-generated temporary `_id` and correlation ID for pending entries; never use array indices. Display optimistic posts immediately with pending/uploading/saving states, then reconcile into exactly one canonical post. Failures roll back or expose an accessible failed/retry state without losing the draft or duplicating posts. Keep newest-first order and local interactions coherent across updates.
+- **Tests:** Delayed creation shows a pending card before completion; API success replaces it once; failure/abort/retry preserves defined state. Test acknowledgement-before-event and event-before-acknowledgement, concurrent drafts, repeated responses, and keyboard `aria-pressed` changes. Fail tests on React key warnings and unintended console warnings/errors.
+
+## 5. Pusher delta synchronization
+
+### 5.1 Publish and authorize feed events
+
+- **Status:** Not started.
+- **Dependencies:** 2.1, 2.2, 3.2.
+- **Acceptance criteria:** Implement agreed channel scope and schema-validated minimal post deltas with `_id`, ordering/version information, and optimistic correlation data. Server alone publishes committed records. Authenticate private-channel authorization and enforce channel allowlists. Keep secrets server-only and handle publication failures with recovery via delta reads. Close publisher resources and any MongoDB Change Streams at shutdown; do not add Change Streams without documenting their deployment needs.
+- **Tests:** Unauthorized channel auth returns 401, disallowed scope returns 403, forged client data cannot publish as another actor, payload excludes secrets, and failed publishing leaves a recoverable stored post. Test event schema, persistence-to-event mapping, and shutdown cleanup with injected dependencies; reserve live delivery for 6.1.
+
+### 5.2 Synchronize deltas, reconnect, and dispose safely
+
+- **Status:** Not started.
+- **Dependencies:** 2.2, 4.2, 5.1.
+- **Acceptance criteria:** Reuse and adapt the shared Pusher lifecycle; subscribe/buffer and read with an explicit watermark strategy to close initial-load races. Merge deltas rather than refetching the whole feed on each event. On reconnect, request missed changes using the agreed cursor; define a bounded reset path when the cursor is no longer valid. Deduplicate by canonical `_id`, reconcile pending correlation IDs, reject stale versions, preserve ordering, and prevent concurrent sync races. Unbind handlers, unsubscribe, release connections, and abort reads on unmount/logout; survive React StrictMode effect replay without duplicate subscriptions.
+- **Tests:** Duplicate/out-of-order/stale events; event during initial read; equal timestamps; API/event races; disconnect with missed posts; reconnect recovery and expired-cursor reset; malformed events; StrictMode mount/unmount/remount; late asynchronous acquisition after disposal; logout. Assert one visible canonical card per `_id`, no leaked listeners, and no stale state updates.
+
+## 6. Verification and handoff
+
+### 6.1 Validate full user journeys and live services
+
+- **Status:** Not started.
+- **Dependencies:** 3.3, 4.1, 4.2, 5.2.
+- **Acceptance criteria:** Complete the sign-in -> Stories interaction -> validated media upload with progress -> optimistic post -> persisted feed -> second-client Pusher delivery journey. Reload to confirm MongoDB persistence; disconnect and reconnect to confirm delta recovery; logout to confirm cleanup and denied mutations. Maintain a clear matrix of automated fixtures, disposable databases, and actual Firebase/storage/Pusher checks. No cloud deployment is implied by this task.
+- **Tests:** Planned local commands: `npm run typecheck`, `npm run lint`, `npm test`, `npm run test:e2e`, and `npm run build`, to be declared in 1.2 before use. Run meaningful unit/API/browser suites, then two-browser live integration checks when configured. Capture actual commands, dates, service mode, results, and redacted evidence; record missing external access as blocked, not passed.
+
+### 6.2 Audit security, WCAG, responsiveness, console, and performance
+
+- **Status:** Not started.
+- **Dependencies:** 6.1.
+- **Acceptance criteria:** Meet WCAG 2.2 AA through automated and manual checks, responsive layout, and zero console warnings/errors in normal verified flows in development and production. Inspect expected failure flows for accessible error handling and no unhandled exceptions; record intentional network rejection diagnostics explicitly. Target production Lighthouse 100/100/100/100 for Performance/Accessibility/Best Practices/SEO on applicable pages and mobile/desktop; record real scores and outstanding gaps. No hardcoded secrets, GridFS libraries, or dead `herokuapp.com` endpoints in HW1 application/configuration/dependency artifacts.
+- **Tests:** Axe WCAG 2.2 AA scans plus keyboard, focus, contrast, zoom/reflow, target-size, and reduced-motion review. Responsive checks at 320/390/768/1440 pixels. Console/pageerror monitoring during real interactions without suppressing diagnostics. Inspect source, manifest and lockfile for prohibited libraries/endpoints and secret exposure; review auth and input boundary coverage. Preserve Lighthouse HTML/JSON with URL, configuration, tool version, and date; do not infer a score or WCAG conformance from build success.
+
+### 6.3 Finalize required documentation and evidence
+
+- **Status:** Not started.
+- **Dependencies:** 6.1, 6.2.
+- **Acceptance criteria:** Include `README.md`, `.env.example`, and exactly named `AI_Failure_Audit.md`. README records architecture, local reuse sources/adaptations, contracts and slide availability, actual setup/run/test commands, environment prerequisites, test modes, results and limitations. Environment example documents every public/server-only variable with placeholders; real credentials remain ignored. Audit records only observed AI failures, fixes, and verification, or states none observed. Update WBS statuses with actual evidence and blockers; retain honest unmet targets.
+- **Tests:** Follow the documented clean setup and commands in HW1 when services are available; verify placeholder-only environment example, correct file names, evidence links, and no unsupported completion claims. Final scoped diff review and commit; do not rerun unrelated homework suites for this local task.
+
+## Requirement coverage
+
+| Mandatory requirement | WBS tasks |
+| --- | --- |
+| Follow requirements, inspect/reuse compatible prior code, respect homework boundaries | 0.1, 1.1, all scoped tasks |
+| WBS before implementation; incremental verification, status updates, per-task commits | 0.1; execution rules above |
+| React 19 `createRoot`, clean architecture, strict TypeScript, Zod for all inputs | 1.2, 1.3 |
+| Interactive incident Stories and newsfeed | 2.2, 4.1, 4.2 |
+| WCAG 2.2 AA, semantic buttons, `aria-pressed`, stable `_id` keys | 4.1, 4.2, 6.2 |
+| Native FormData upload, real progress, optimistic updates | 3.1-3.3, 4.2 |
+| Pusher delta-sync, cleanup, duplicate prevention | 5.1, 5.2, 6.1 |
+| Express 5, Mongoose 8 Post, `timestamps: true`, descending createdAt index | 1.2, 2.2 |
+| Exact `POST /api/v2/media/sign`, short-lived allowed-provider signing | 1.1, 3.1 |
+| Firebase v10+ Bearer authentication, all mutations protected, HTTP 401 | 2.1, 3.1, 3.2, 5.1, 6.1 |
+| No GridFS libraries or dead herokuapp endpoints; no hardcoded secrets | 1.2, 3.1, 6.2, 6.3 |
+| Check Part 2 Slide 30 if available | 0.1, 1.1; unresolved source noted above |
+| Responsive UI, zero console warnings, Lighthouse 100/100/100/100 target | 4.1, 6.2 |
+| README, environment example, AI failure audit; never fabricate evidence | 6.1-6.3; execution rules above |
+
+## Verification ledger
+
+- **Planning step:** Rules and reusable source inspected; local slide/reference searches completed with the limitations stated in 0.1. Content and staged file review completed. An ad hoc document-structure check passed for all 16 task sections, required fields, valid dependency IDs, and all 15 implementation statuses remaining `Not started`; two preliminary checker attempts failed because of the checker's parsing/count assumptions, which were corrected. `git diff --cached --check` passed. These checks concern this document only.
+- **Application tests/builds/audits/live services:** Not run. No implementation exists under HW1 in this planning step.
+- Append actual commands, outcomes, evidence paths, limitations, and completed task IDs here or in linked verification notes during authorized implementation. Record commit references in subsequent entries or use `git log` by WBS ID; never invent commit hashes in advance.
