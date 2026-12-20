@@ -77,9 +77,10 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 2.1 Integrate server Firebase verification and protect every mutation
 
-- **Status:** Not started.
+- **Status:** Done.
 - **Dependencies:** 1.3.
 - **Acceptance criteria:** Install Firebase client v10+ for later client wiring (2.3). Server requires Bearer ID tokens and verifies them using the established Admin SDK, derives actor UID from verified identity, and rejects missing/malformed/invalid/expired credentials with HTTP 401 before side effects. Cover signing, post creation, any other implemented mutation, and Pusher authorization. Enforce ownership/channel permissions, with 403 for an authenticated actor lacking permission. Client auth lifecycle and user-state cleanup are tracked in 2.3.
+- **Evidence:** `server/http/auth.ts`, `server/infrastructure/firebase.ts`, centralized errors/CORS/security headers, and `tests/auth.test.ts`. Typecheck/lint and 11/11 backend tests passed. Every `/api/v2` mutation is guarded before body parsing; test SDK verifier is injected, not live Firebase. Production Admin composition is wired with backend startup in 3.2.
 - **Tests:** Parameterized HTTP tests against every mutation for missing, malformed, invalid, and expired tokens; valid-token success; forged identity rejection; no writes/signatures/events on rejection; server credential-error classification. Token refresh/logout are tested in 2.3. Label injected verifier tests separately from later live Firebase checks.
 
 ### 2.2 Implement Post model and deterministic feed/delta reads
@@ -206,3 +207,5 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **WBS 1.2 (2026-12-21):** Clean `npm ci --no-audit --no-fund`, `npm run typecheck`, `npm run lint`, `npm test` (1/1), `npm run test:client` (1/1), `npm run build`, and production `npm run test:e2e` (1/1) passed with Node 24.12/npm 11.21.3. Runner emitted environment NO_COLOR/FORCE_COLOR warnings; browser warning/error collection was empty. Production `npm audit --omit=dev` reported 2 critical entries, disclosed in README. No full UI or live service acceptance claimed.
 
 - **WBS 1.3:** Shared strict Zod input/output/event schemas and canonical cursor codec completed. Typecheck, lint and `npm test` passed (7/7); no browser form validation claim.
+
+- **WBS 2.1:** Typecheck/lint and `npm test` passed (11/11). Parameterized HTTP checks cover all planned mutation URLs, missing/malformed/invalid/expired tokens before parsing/side effects, revoked/disabled credentials, 503 outages, verified identity, restricted origins and sanitized async errors. Live Firebase and client lifecycle remain unverified.
