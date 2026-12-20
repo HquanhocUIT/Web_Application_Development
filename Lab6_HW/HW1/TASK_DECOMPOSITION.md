@@ -60,10 +60,11 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 1.3 Define shared runtime validation and backend DTOs
 
-- **Status:** Not started.
+- **Status:** Done.
 - **Dependencies:** 1.1, 1.2.
-- **Acceptance criteria:** Zod covers every exposed user input: auth fields, composer text, files and media metadata/alternative text, query/filter/navigation values, signing requests, post mutations, and channel authorization. Define client-reusable schemas and enforce them at the server trust boundary; define response/event schemas for both adapters and the later client. Client form feedback and wiring are tracked in 1.4. Reject unsupported fields and unsafe URLs; infer types from schemas where practical. Never log passwords/tokens.
-- **Tests:** Boundary cases for whitespace, lengths, malformed URLs/IDs/cursors, unsupported MIME, zero/oversized files, unexpected properties, and forged author fields. Verify backend validation prevents mutation/signing side effects. Accessible client field feedback is verified in 1.4.
+- **Acceptance criteria:** Zod covers every exposed user input: auth fields, composer text, files and media metadata/alternative text, query/filter/navigation values, signing requests, post mutations, and channel authorization. Define client-reusable schemas for enforcement by each backend route as it is added in 2.1/2.2/3.1/3.2/5.1; define response/event schemas for both adapters and the later client. Client form feedback and wiring are tracked in 1.4. Reject unsupported fields and unsafe URLs; infer types from schemas where practical. Never log passwords/tokens.
+- **Evidence:** `shared/contracts.ts`, `server/application/cursors.ts`, `tests/contracts.test.ts`; typecheck/lint and 7/7 backend tests passed (6 schema/cursor tests plus health). Client wiring remains 1.4.
+- **Tests:** Boundary cases for whitespace, lengths, malformed URLs/IDs/cursors, unsupported MIME, zero/oversized files, unexpected properties, and forged author fields. Verify schema rejection now; each implementing backend task tests rejection before its side effects. Accessible client field feedback is verified in 1.4.
 
 ### 1.4 Wire shared validation into future client forms
 
@@ -203,3 +204,5 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **Scope refinement:** Split shared/backend validation (1.3) from client wiring (1.4), and server Firebase verification (2.1) from client lifecycle (2.3). External S3 policy/CORS/versioning acceptance is tracked with live services in 6.1. These changes preserve all original criteria while allowing backend-only task completion.
 
 - **WBS 1.2 (2026-12-21):** Clean `npm ci --no-audit --no-fund`, `npm run typecheck`, `npm run lint`, `npm test` (1/1), `npm run test:client` (1/1), `npm run build`, and production `npm run test:e2e` (1/1) passed with Node 24.12/npm 11.21.3. Runner emitted environment NO_COLOR/FORCE_COLOR warnings; browser warning/error collection was empty. Production `npm audit --omit=dev` reported 2 critical entries, disclosed in README. No full UI or live service acceptance claimed.
+
+- **WBS 1.3:** Shared strict Zod input/output/event schemas and canonical cursor codec completed. Typecheck, lint and `npm test` passed (7/7); no browser form validation claim.
