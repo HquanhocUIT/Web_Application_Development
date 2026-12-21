@@ -159,7 +159,7 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - **Dependencies:** 3.2, 4.2, 5.2.
 - **Scope / acceptance:** Configure native `ToolLoopAgent` with `stopWhen: isStepCount(15)` and `toolApproval: { propose_a11y_patch: 'user-approval' }`; expose SDK-executed typed MCP wrappers. Inject a compatible model adapter; offline deterministic tests require no credentials. Treat scan/page/source content as untrusted, retain evidence provenance and redact before model input. Track total model steps across approval resumes, plus bounded tool/retry/elapsed budgets so resuming cannot reset a run indefinitely.
 - **Tests:** Deterministic model cases for scan/audit/proposal workflow, native approval request before tool execution, explicit approve/deny resume, read-only autonomous calls, tool errors, cancellation, hostile page/source instructions and attempted 16th model step. Assert no file writes and cleanup on every exit; distinguish model steps from potentially multiple parallel tool calls.
-- **Status:** Not started.
+- **Status:** Done.
 
 #### 6.2 — Provide operator workflow and optional live-provider verification
 
@@ -283,3 +283,9 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 
 - Implemented strict proposal schema, verified recent audit-finding lookup, bounded canonical source reads, unique-fragment edits, secret/control rejection, source-version revalidation and approval-gated unified diff generation. Registered readOnlyHint:false; direct stdio has no approval channel and cannot generate a proposal. No source writer, formatter, shell, apply or artifact-save tool exists.
 - Typecheck/lint/build and focused proposal/approval/transport suite passed 6/6. Tests validate an exact CRLF-preserving diff against an in-memory copy and unchanged tree/index, approval/denial/headless/stale source, out-of-scope/no-op/missing evidence/fragment/secret source and forged approval fields. Modern MCP discovery lists all three exact tools. Full approved IPC wire flow follows in 7.1.
+
+### 6.1 - Native agent policy and cumulative budget, 2026-12-21
+
+- Integrated AI SDK 7.1.16 ToolLoopAgent with native isStepCount(15), exact per-tool user-approval policy, sequential execution, 45-tool-call/60s budgets, private conversation history, safe structured MCP wrappers and denial memoization. Read-only tools remain autonomous; no model-provided history/approval response is accepted by the session API. Approved continuations cannot reset the total 15-model-step budget or execute a pending proposal at the exhausted boundary.
+- Typecheck/lint/build and deterministic AI SDK V4 model tests passed 4/4, covering 15 autonomous steps, approval before tool invocation, denial/approval, 14 approval resumes + pending fifteenth request with no sixteenth call, and no repeated prompts/execution after denial. Synthetic models are not live-provider verification.
+- Compatibility finding: AI SDK declarations fail exactOptionalPropertyTypes:true. Retained strict:true and skipLibCheck:false in all configs; SDK integration uses supported optional-property semantics, while a second tsconfig.core.json check retains exact optional checking for server/domain/application/infrastructure core. Corrected SDK toolCallConcurrency option and explicit content narrowing after compile errors. No any casts or suppression directives added.

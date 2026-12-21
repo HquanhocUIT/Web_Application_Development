@@ -7,7 +7,7 @@
     "node": ">=24.12.0"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --project tsconfig.core.json --noEmit",
     "lint": "eslint src test",
     "build": "tsc",
     "test": "npm run build && node --test --test-concurrency=1 dist/test/*.test.js",
@@ -16,6 +16,7 @@
   "dependencies": {
     "@axe-core/playwright": "4.14.1",
     "@modelcontextprotocol/server": "2.6.0",
+    "ai": "7.1.16",
     "diff": "9.0.0",
     "playwright": "1.66.1",
     "typescript": "5.9.3",
