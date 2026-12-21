@@ -56,6 +56,20 @@ test('community feed loads more without duplicates, merges upload acknowledgemen
   expect(list.mock.calls.map(([cursor]) => cursor)).toEqual([null, 'abc'])
 })
 
+test('refresh preserves local Like state for a backend-only card while replacing the snapshot', async () => {
+  const list = vi.fn<FeedApi['list']>().mockResolvedValue({ items: [post(1)], nextCursor: null, syncCursor: '1' })
+  renderFeed({ list })
+  fireEvent.click(screen.getByRole('button', { name: 'Community feed' }))
+  const card = await screen.findByRole('article')
+  const like = within(card).getByRole('button', { name: 'Like post by Community member' })
+  fireEvent.click(like)
+  fireEvent.click(screen.getByRole('button', { name: 'Refresh feed' }))
+  await waitFor(() => expect(list).toHaveBeenCalledTimes(2))
+  await waitFor(() => expect(screen.queryByText(/Loading community posts/)).toBeNull())
+  expect(screen.getByRole('article')).toBe(card)
+  expect(like.getAttribute('aria-pressed')).toBe('true')
+})
+
 test('failed community read has explicit retry and does not substitute demo posts', async () => {
   const list = vi.fn<FeedApi['list']>().mockRejectedValueOnce(new Error('private server detail'))
     .mockResolvedValueOnce({ items: [], nextCursor: null, syncCursor: '0' })

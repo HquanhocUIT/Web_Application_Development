@@ -238,10 +238,12 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 6.1.1 Run the complete local regression suite
 
-- **Status:** Not started.
+- **Status:** Done.
 - **Dependencies:** 5.2.3.
 - **Acceptance criteria:** Clean lockfile install; all client, real-MongoDB backend and Playwright suites pass across auth, posts, uploads, Stories, real-SDK local WebSocket updates and accessibility. Verify build/typecheck/lint and capture exact service modes and counts.
 - **Tests:** npm ci, typecheck, lint, client/backend/E2E suites and production build with isolated runtime/test databases. No live-service pass is inferred.
+
+- **Evidence (6.1.1):** Clean npm ci installed 666 locked packages; typecheck/lint, 45 client tests, 30 real-MongoDB backend tests, 25 Playwright tests and production build passed. The first full browser run exposed the refresh/Like regression; fixed and the entire browser suite rerun successfully. Captured UTF-8 terminal transcripts (whitespace normalized only), including the failed run, are in `verification/realtime/*.txt`. Browser rejection diagnostics remain asserted. Live providers remain blocked by the user-confirmed lack of configuration.
 
 ### 6.2 Audit security, WCAG, responsiveness, console, and performance
 

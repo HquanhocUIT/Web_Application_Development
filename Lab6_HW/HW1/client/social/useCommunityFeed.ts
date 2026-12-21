@@ -16,7 +16,8 @@ export function useCommunityFeed(api: FeedApi | null, enabled: boolean, onPosts?
   useEffect(() => {
     if (!enabled) { setState(emptyFeed); setSession(null); return }
     if (!api) { setState({ ...emptyFeed, status: 'error', error: 'The community feed is not configured for this environment.' }); return }
-    const next = startFeedSync({ api, onChange: setState, onReset,
+    const next = startFeedSync({ api, onChange: (snapshot) => setState((previous) => snapshot.status === 'loading'
+      ? { ...snapshot, items: previous.items, cursor: previous.cursor } : snapshot), onReset,
       connect: uid && api.delta ? (callbacks) => connect({ ...callbacks, uid, getToken }) : undefined,
     })
     setSession(next)

@@ -1,0 +1,42 @@
+
+> lab6-hw1-media-platform@0.1.0 test
+> node --import tsx --test --test-concurrency=1 tests/*.test.ts
+
+✔ all mutation endpoints reject bad credentials with 401 before parsing or side effects (187.949ms)
+✔ revoked and disabled credentials are 401; verifier outages fail closed with 503 (7.8123ms)
+✔ read health is public, unknown mutations fail closed, origins are restricted (22.731ms)
+✔ unexpected route errors return sanitized JSON through Express 5 async handling (6.2944ms)
+✔ runtime configuration requires explicit services and safe origins without leaking environment data (11.0683ms)
+✔ server entry fails clearly without required configuration and does not print input secrets (2342.0308ms)
+✔ media validation enforces exact types and numeric byte boundaries (4.5483ms)
+✔ post input trims text and rejects forged authority fields and invalid IDs (2.8707ms)
+✔ queries have bounded limits and safe integer cursors without permissive coercion (3.5523ms)
+✔ feed cursor round trips and rejects malformed encoding/shape/date/object ID (3.6924ms)
+✔ HTTPS destinations reject credential-bearing and unsafe URLs (0.7018ms)
+✔ auth, file, channel and external-event schemas reject malformed data (3.6724ms)
+✔ Post timestamps, required fields and indexes exist in real MongoDB; reload persists data (3009.2574ms)
+✔ snapshot pagination is descending, deterministic at equal timestamps and excludes concurrent inserts (161.3658ms)
+✔ concurrent identical retries store one post, one revision and reject conflicting reuse (149.5063ms)
+✔ delta paging recovers every committed concurrent insert without gaps or timestamp dependence (162.7452ms)
+✔ feed HTTP routes reject malformed queries/IDs/cursors and return canonical public posts (107.7287ms)
+✔ issued-upload metadata persists with server ownership and unique object keys (110.4958ms)
+✔ HTTP signing-to-persistence journey uses real MongoDB and concurrent retries converge after publish failure (169.9896ms)
+✔ health responds without leaking the framework header (55.4306ms)
+✔ S3 SDK policy uses UID-scoped key, exact MIME/size and 120-second expiry without exposing secret (28.1792ms)
+✔ signing validates HTTP inputs before storage/recording, binds identity, limits requests and hides errors (239.1153ms)
+✔ S3 metadata adapter requires immutable versions and treats only 404 as an absent object (29.2057ms)
+✔ post service rejects unissued/foreign/expired uploads and missing/mismatched stored media (3.8898ms)
+✔ successful creation uses immutable storage URL/server identity and identical retry republishes without reinspection (5.0505ms)
+✔ publication failure returns pending after commit; identical retry republishes and database failure emits nothing (1.0169ms)
+✔ HTTP creation rejects forged fields/invalid content before side effects and returns 201 then 200 on retry (142.0154ms)
+✔ Pusher channel authorization is authenticated, schema validated and restricted to the community channel (133.0303ms)
+✔ shutdown drains in-flight HTTP work before releasing publisher and database resources (3035.0751ms)
+✔ Pusher adapter publishes bounded schema-validated notifications and sanitizes provider failures (21.9794ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17922.2536

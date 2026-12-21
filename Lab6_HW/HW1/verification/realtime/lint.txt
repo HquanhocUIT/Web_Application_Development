@@ -1,0 +1,3 @@
+
+> lab6-hw1-media-platform@0.1.0 lint
+> eslint client server shared tests vite.config.ts playwright.config.ts

@@ -1,0 +1,84 @@
+
+> lab6-hw1-media-platform@0.1.0 test:e2e
+> playwright test
+
+node : [WebServer] (node:24984) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:16 char:2
++  node .cache/npm/node_modules/npm/bin/npm-cli.js run $check 2>&1 | Te ...
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 25 tests using 1 worker
+
+(node:3920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\browser\accessibility.spec.ts:12:1 › WCAG AA scans cover desktop/mobile demo, native story dialog and validation feedback (9.9s)
+  ok  2 tests\browser\accessibility.spec.ts:37:1 › AA scans cover signed-in composer errors, selected media preview and backend image post (3.3s)
+  ok  3 tests\browser\accessibility.spec.ts:55:1 › skip link, 200 percent text resize, 320px reflow and target sizes remain usable (2.8s)
+  ok  4 tests\browser\realtime.spec.ts:27:1 › real Pusher SDK delivers to two clients, reconciles event-before-ack, deduplicates hints and cleans up on logout (3.6s)
+  ok  5 tests\browser\realtime.spec.ts:73:1 › WebSocket disconnect with missed posts catches up on resubscription using delta reads (4.2s)
+  ok  6 tests\browser\realtime.spec.ts:91:1 › periodic delta polling recovers a committed post when its notification is never published (16.8s)
+  ok  7 tests\browser\realtime.spec.ts:105:1 › notification during a delayed initial snapshot is recovered without losing the watermark (3.0s)
+  ok  8 tests\browser\realtime.spec.ts:123:1 › invalid delta cursor performs one bounded snapshot reset and retains explicit rejection diagnostics (830ms)
+  ok  9 tests\browser\setup.spec.ts:3:1 › createRoot mounts the setup screen without console warnings (520ms)
+  ok 10 tests\browser\social.spec.ts:6:1 › fictional feed has working Like/Save, category and search controls with no API impersonation (792ms)
+  x  11 tests\browser\social.spec.ts:29:1 › community feed reads real paginated API posts, keeps local pressed state and refreshes without duplicates (6.7s)
+(node:3784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 12 tests\browser\social.spec.ts:55:1 › community errors are explicit and retry recovers an empty feed without substituting demo posts (980ms)
+  ok 13 tests\browser\social.spec.ts:70:1 › file preview can be removed before upload and a new post appears in backend reads after reload (1.7s)
+  ok 14 tests\browser\stories.spec.ts:3:1 › Stories viewer has native modal focus, keyboard navigation and returns focus on Escape (1.5s)
+  ok 15 tests\browser\stories.spec.ts:25:1 › story strip works at narrow widths and respects reduced motion without page overflow (1.4s)
+  ok 16 tests\browser\upload.spec.ts:46:1 › native multipart upload has intermediate byte progress, one optimistic post and no storage credentials (10.7s)
+  ok 17 tests\browser\upload.spec.ts:74:1 › invalid files and blank input stop before signing; signing without Firebase Bearer is 401 (2.1s)
+  ok 18 tests\browser\upload.spec.ts:91:1 › expired instructions are renewed before bytes are sent (921ms)
+  ok 19 tests\browser\upload.spec.ts:103:3 › expiredStorageOnce: error rolls optimism back and retry persists one post (939ms)
+  ok 20 tests\browser\upload.spec.ts:103:3 › failStorageOnce: error rolls optimism back and retry persists one post (1.2s)
+  ok 21 tests\browser\upload.spec.ts:103:3 › failSaveAfterCommitOnce: error rolls optimism back and retry persists one post (1.2s)
+  ok 22 tests\browser\upload.spec.ts:127:1 › unauthorized signing refreshes once, rolls back without upload and can be retried after sign-in recovers (1.1s)
+  ok 23 tests\browser\upload.spec.ts:142:1 › cancelling an active upload rolls it back; retry sends fresh FormData (9.9s)
+  ok 24 tests\browser\upload.spec.ts:158:1 › logout aborts an active upload and clears private drafts before a new session (1.7s)
+  ok 25 tests\browser\upload.spec.ts:174:1 › composer is keyboard reachable and responsive at narrow/mobile/tablet/desktop widths (951ms)
+
+
+  1) tests\browser\social.spec.ts:29:1 › community feed reads real paginated API posts, keeps local pressed state and refreshes without duplicates
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByRole('region', { name: 'Newsfeed' }).getByRole('article').first().getByRole('button', { name: 'Like post by Community member' })
+    Expected: "true"
+    Received: "false"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('region', { name: 'Newsfeed' }).getByRole('article').first().getByRole('button', { name: 'Like post by Community member' }) with timeout 5000ms
+      - waiting for getByRole('region', { name: 'Newsfeed' }).getByRole('article').first().getByRole('button', { name: 'Like post by Community member' })
+        14 × locator resolved to <button type="button" aria-pressed="false" class="action-button" aria-label="Like post by Community member">…</button>
+           - unexpected value "false"
+
+
+      49 |   await feed.getByRole('button', { name: 'Refresh feed' }).click()
+      50 |   await expect(feed.getByRole('article')).toHaveCount(5)
+    > 51 |   await expect(like).toHaveAttribute('aria-pressed', 'true')
+         |                      ^
+      52 |   expect(diagnostics).toEqual([])
+      53 | })
+      54 |
+        at D:\CODING\Web_Application_Development\Lab6_HW\HW1\tests\browser\social.spec.ts:51:22
+
+    Error Context: test-results\social-community-feed-read-a7b30-efreshes-without-duplicates\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\social-community-feed-read-a7b30-efreshes-without-duplicates\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\social-community-feed-read-a7b30-efreshes-without-duplicates\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\browser\social.spec.ts:29:1 › community feed reads real paginated API posts, keeps local pressed state and refreshes without duplicates
+  24 passed (1.7m)

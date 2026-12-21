@@ -2,6 +2,9 @@
 
 ## Realtime completion
 
+The first complete regression run found that creating a fresh sync engine on Refresh temporarily emptied rendered cards, unmounting them and losing local Like state. The hook now retains rendered records during the loading transition, then applies the fresh snapshot. A component regression checks DOM/card identity and pressed state after refresh; the full browser suite is rerun.
+
+
 The first real-SDK WebSocket browser run passed reconnect and initial-snapshot races, but logout emitted ?WebSocket is already in CLOSING or CLOSED state.? Inspection showed the SDK queues unsubscribe sends. Disposal now removes listeners/aborts auth immediately, unsubscribes, then disconnects on the next timer turn so its queued send finishes; diagnostics are still asserted, not suppressed. The polling test also initially advanced virtual time after observing an optimistic card, before the server commit. Trace requests proved its delta ran just before POST completed. The helper now waits for the canonical published card, and polling is tested with real elapsed time.
 
 

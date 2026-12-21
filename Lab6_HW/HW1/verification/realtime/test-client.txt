@@ -1,0 +1,12 @@
+
+> lab6-hw1-media-platform@0.1.0 test:client
+> vitest run
+
+
+ RUN  v4.1.12 D:/CODING/Web_Application_Development/Lab6_HW/HW1
+
+
+ Test Files  11 passed (11)
+      Tests  45 passed (45)
+   Start at  11:08:49
+   Duration  5.36s (transform 2.64s, setup 0ms, import 13.66s, tests 5.64s, environment 21.32s)
