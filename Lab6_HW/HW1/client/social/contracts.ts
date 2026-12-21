@@ -1,23 +1,23 @@
-import { z } from 'zod'
+import * as z from 'zod/mini'
 import { objectIdSchema, storySelectionSchema } from '../../shared/contracts.js'
 
 export const feedModeSchema = z.enum(['demo', 'community'])
 export const topicSchema = z.enum(['all', 'arena', 'community', 'creativity'])
 export const feedControlsSchema = z.strictObject({
-  mode: feedModeSchema, topic: topicSchema, savedOnly: z.boolean(), search: z.string().trim().max(100),
+  mode: feedModeSchema, topic: topicSchema, savedOnly: z.boolean(), search: z.string().check(z.trim(), z.maxLength(100)),
 })
 const authorSchema = z.strictObject({
-  name: z.string().min(1).max(60), initials: z.string().regex(/^[A-Z]{2}$/),
-  role: z.string().min(1).max(80), tone: z.enum(['sage', 'peach', 'lavender', 'sky']),
+  name: z.string().check(z.minLength(1), z.maxLength(60)), initials: z.string().check(z.regex(/^[A-Z]{2}$/)),
+  role: z.string().check(z.minLength(1), z.maxLength(80)), tone: z.enum(['sage', 'peach', 'lavender', 'sky']),
 })
 export const demoMediaSchema = z.enum(['/demo/arena.svg', '/demo/studio.svg', '/demo/meetup.svg', '/demo/night.svg'])
 export const demoPostSchema = z.strictObject({
-  _id: objectIdSchema, author: authorSchema, caption: z.string().min(1).max(5000),
-  description: z.string().min(1).max(1000), media: demoMediaSchema, topic: topicSchema.exclude(['all']), createdAt: z.iso.datetime(),
+  _id: objectIdSchema, author: authorSchema, caption: z.string().check(z.minLength(1), z.maxLength(5000)),
+  description: z.string().check(z.minLength(1), z.maxLength(1000)), media: demoMediaSchema, topic: z.enum(['arena', 'community', 'creativity']), createdAt: z.iso.datetime(),
 })
 export const storySchema = z.strictObject({
-  _id: storySelectionSchema, author: authorSchema, title: z.string().min(1).max(80),
-  body: z.string().min(1).max(1500), media: demoMediaSchema, description: z.string().min(1).max(500),
+  _id: storySelectionSchema, author: authorSchema, title: z.string().check(z.minLength(1), z.maxLength(80)),
+  body: z.string().check(z.minLength(1), z.maxLength(1500)), media: demoMediaSchema, description: z.string().check(z.minLength(1), z.maxLength(500)),
 })
 export type FeedMode = z.infer<typeof feedModeSchema>
 export type FeedControls = z.infer<typeof feedControlsSchema>

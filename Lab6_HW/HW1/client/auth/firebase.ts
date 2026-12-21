@@ -1,10 +1,10 @@
-import { z } from 'zod'
+import * as z from 'zod/mini'
 import type { LoadAuthAdapter } from './adapter.js'
 
 const publicConfig = z.strictObject({
-  apiKey: z.string().min(1).max(256),
-  authDomain: z.string().min(1).max(253).regex(/^[a-z0-9.-]+$/i),
-  projectId: z.string().min(1).max(128),
+  apiKey: z.string().check(z.minLength(1), z.maxLength(256)),
+  authDomain: z.string().check(z.minLength(1), z.maxLength(253), z.regex(/^[a-z0-9.-]+$/i)),
+  projectId: z.string().check(z.minLength(1), z.maxLength(128)),
 })
 let loaded: ReturnType<LoadAuthAdapter> | undefined
 

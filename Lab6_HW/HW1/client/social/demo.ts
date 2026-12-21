@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import * as z from 'zod/mini'
 import { demoPostSchema, storySchema } from './contracts.js'
 
 // Invented people, events and artwork. Never used to seed or impersonate backend posts.

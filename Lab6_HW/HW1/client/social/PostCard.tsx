@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Post } from '../../shared/contracts.js'
 import { useAuth } from '../auth/AuthProvider.js'
-import { Media } from '../upload/UploadView.js'
+import { Media } from '../upload/Media.js'
 import type { DemoPost } from './contracts.js'
 import { Icon } from './Icon.js'
 

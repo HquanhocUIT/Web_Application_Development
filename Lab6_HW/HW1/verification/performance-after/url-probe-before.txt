@@ -1,0 +1,3 @@
+{"input":"not a URL","threw":"TypeError"}
+{"input":"https://","threw":"TypeError"}
+{"input":"","threw":"TypeError"}

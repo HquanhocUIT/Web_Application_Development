@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readConfig } from '../server/config.js'
 import { spawnSync } from 'node:child_process'
+import { $ZodError } from 'zod/v4/core'
 
 const configured = {
   CLIENT_ORIGIN: 'http://127.0.0.1:5173', MONGODB_URI: 'mongodb://127.0.0.1:27017/test?replicaSet=rs0',
@@ -25,4 +26,10 @@ test('server entry fails clearly without required configuration and does not pri
   assert.equal(result.status, 1)
   assert.match(result.stderr, /HW1 startup failed/)
   assert.equal(result.stderr.includes('test-private-configuration-value'), false)
+})
+
+test('malformed origin and CDN URLs fail as validation errors without escaping URL parser exceptions', () => {
+  for (const field of ['CLIENT_ORIGIN', 'CDN_BASE_URL']) for (const value of ['', 'not a URL', 'https://']) {
+    assert.throws(() => readConfig({ ...configured, [field]: value }), (error) => error instanceof $ZodError)
+  }
 })

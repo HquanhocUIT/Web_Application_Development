@@ -2,8 +2,10 @@ import { z } from 'zod'
 import { httpsUrlSchema } from '../shared/contracts.js'
 
 const originSchema = z.string().url().refine((value) => {
-  const url = new URL(value)
-  return url.origin === value && (url.protocol === 'https:' || (url.protocol === 'http:' && ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)))
+  try {
+    const url = new URL(value)
+    return url.origin === value && (url.protocol === 'https:' || (url.protocol === 'http:' && ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)))
+  } catch { return false }
 }, 'Use an exact HTTPS origin or a local HTTP origin.')
 const runtimeSchema = z.object({
   PORT: z.string().regex(/^[1-9]\d{0,4}$/).transform(Number).pipe(z.number().int().max(65535)).default(4001),
@@ -15,7 +17,9 @@ const runtimeSchema = z.object({
   FIREBASE_AUTH_EMULATOR_HOST: z.undefined().optional(),
   AWS_REGION: z.string().min(1).max(64).regex(/^[a-z0-9-]+$/),
   S3_BUCKET: z.string().min(3).max(63).regex(/^[a-z0-9][a-z0-9.-]+[a-z0-9]$/),
-  CDN_BASE_URL: httpsUrlSchema.refine((value) => !new URL(value).search),
+  CDN_BASE_URL: httpsUrlSchema.check(z.refine((value) => {
+    try { return !new URL(value).search } catch { return false }
+  })),
   PUSHER_APP_ID: z.string().min(1).max(128),
   PUSHER_KEY: z.string().min(1).max(128),
   PUSHER_SECRET: z.string().min(1).max(256),

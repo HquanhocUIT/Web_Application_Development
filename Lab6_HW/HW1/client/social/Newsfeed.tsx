@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useState, type FormEvent } from 'react'
 import { useAuth } from '../auth/AuthProvider.js'
-import { DraftCard } from '../upload/UploadView.js'
+import { DraftCard } from '../upload/DraftCard.js'
 import type { UploadController, UploadSnapshot } from '../upload/controller.js'
 import { demoPosts } from './demo.js'
 import { feedControlsSchema, feedModeSchema, filterDemoPosts, topicSchema, type FeedMode } from './contracts.js'

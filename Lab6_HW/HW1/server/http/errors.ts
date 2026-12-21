@@ -1,5 +1,6 @@
 import type { ErrorRequestHandler } from 'express'
-import { z, ZodError } from 'zod'
+import { z } from 'zod'
+import { $ZodError } from 'zod/v4/core'
 import { AppError } from '../domain/errors.js'
 
 const parserError = z.object({ type: z.string() })
@@ -11,7 +12,7 @@ export const handleError: ErrorRequestHandler = (error: unknown, _req, res, next
     res.status(error.status).json({ error: { code: error.code, message: error.message } })
     return
   }
-  if (error instanceof ZodError) {
+  if (error instanceof $ZodError) {
     res.status(400).json({ error: { code: 'VALIDATION_ERROR', message: 'Invalid input.' } })
     return
   }

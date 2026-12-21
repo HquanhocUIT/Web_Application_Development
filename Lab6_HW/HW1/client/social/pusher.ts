@@ -1,5 +1,5 @@
 import type Pusher from 'pusher-js'
-import { z } from 'zod'
+import * as z from 'zod/mini'
 import { FEED_CHANNEL, pusherAuthSchema } from '../../shared/contracts.js'
 import { apiOrigin } from '../upload/api.js'
 import type { ConnectRealtime } from './sync.js'
@@ -16,8 +16,8 @@ const loadPusher: LoadPusher = async () => {
   const { default: Client } = await import('pusher-js')
   return (key, options) => new Client(key, options)
 }
-const configSchema = z.strictObject({ key: z.string().min(1).max(256).regex(/^[a-zA-Z0-9]+$/), cluster: z.string().min(2).max(20).regex(/^[a-z0-9]+$/) })
-const authorizationSchema = z.strictObject({ auth: z.string().min(1).max(2048) })
+const configSchema = z.strictObject({ key: z.string().check(z.minLength(1), z.maxLength(256), z.regex(/^[a-zA-Z0-9]+$/)), cluster: z.string().check(z.minLength(2), z.maxLength(20), z.regex(/^[a-z0-9]+$/)) })
+const authorizationSchema = z.strictObject({ auth: z.string().check(z.minLength(1), z.maxLength(2048)) })
 
 // Auth-aware local lease adapted from Lab5 HW3; one owning feed per signed-in session.
 export function createPusherConnector({ key, cluster, baseUrl = '', loadClient = loadPusher, fetcher = fetch }: {

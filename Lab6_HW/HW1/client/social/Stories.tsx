@@ -51,7 +51,7 @@ export function Stories({ stories = demoStories }: { stories?: readonly Story[] 
         <button type="button" className="story-tile" aria-haspopup="dialog" aria-pressed={active?._id === story._id}
           ref={(node) => { if (node) buttons.current.set(story._id, node); else buttons.current.delete(story._id) }}
           onClick={(event) => { choose(story._id); opener.current = event.currentTarget; setOpen(true) }}>
-          <img src={story.media} alt="" width="300" height="400" />
+          <img src={story.media} alt="" width="300" height="400" fetchPriority={story === stories[0] || story === stories[1] ? 'high' : 'auto'} />
           <span className={`avatar avatar--${story.author.tone}`}>{story.author.initials}</span>{' '}
           <span className="story-label"><strong>{story.title}</strong>{' '}<span>{story.author.name}</span></span>
         </button>

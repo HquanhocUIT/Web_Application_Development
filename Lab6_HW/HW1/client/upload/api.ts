@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import * as z from 'zod/mini'
 import { createdPostResponseSchema, createPostSchema, mediaFileSchema, signedMediaSchema, signMediaSchema, type CreatePostInput, type CreatedPostResponse, type SignedMedia } from '../../shared/contracts.js'
 import { UploadFailure, abortError } from './errors.js'
 
@@ -7,7 +7,7 @@ export interface UploadApi {
   save(input: CreatePostInput, signal: AbortSignal): Promise<CreatedPostResponse>
 }
 export type GetToken = (forceRefresh?: boolean, expectedUid?: string) => Promise<string>
-const errorCodeSchema = z.object({ error: z.object({ code: z.string().max(80) }) })
+const errorCodeSchema = z.object({ error: z.object({ code: z.string().check(z.maxLength(80)) }) })
 
 export function apiOrigin(value: string): string {
   if (!value) return ''

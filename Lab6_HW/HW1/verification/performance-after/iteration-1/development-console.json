@@ -1,0 +1,12 @@
+{
+  "observedAt": "2026-12-21T07:28:47.817Z",
+  "mode": "development",
+  "url": "http://127.0.0.1:4176",
+  "flows": [
+    "demo load",
+    "story open/navigation/Escape",
+    "like",
+    "save/filter"
+  ],
+  "diagnostics": []
+}

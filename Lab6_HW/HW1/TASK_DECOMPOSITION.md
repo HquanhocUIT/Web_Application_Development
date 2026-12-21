@@ -356,7 +356,7 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 6.4.2 Optimize actionable frontend bottlenecks
 
-- **Status:** Not started.
+- **Status:** Done (optimizations and regressions complete; performance target remains unmet and recorded).
 - **Dependencies:** 6.4.1.
 - **Acceptance criteria:** Reduce measured critical-path work and fix actionable audit issues without dropping React 19 createRoot, strict Zod validation, auth/upload/realtime/Stories functionality or accessibility. Preserve any unmet target honestly.
 - **Tests:** Fresh production Lighthouse both devices, typecheck/lint/build and meaningful complete client/backend/Playwright regression; retain before/after artifacts and actual counts.
@@ -369,3 +369,5 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **Tests:** Security/dependency/source review, evidence/link consistency, Git scope/history/status and final checks appropriate to changes; commit only HW1.
 
 - **WBS 6.4.1:** Production build/typecheck and fresh Lighthouse 13.9.1 desktop/mobile runs completed. Both scored 70/100/100/100; TBT was 2130ms desktop and 9370ms mobile, predominantly unattributed Other work, unlike earlier historical runs. Main entry is 359.10KB (109.50KB gzip). Reports also identify 59KiB unused JavaScript and undiscoverable/non-prioritized Story LCP assets. JSON/HTML and empty demo console observations are retained under `verification/performance-before`. The audit helper now accepts validated before/after output names so historical evidence is not overwritten. Attribution is a measurement finding, not an invented application root cause.
+
+- **WBS 6.4.2:** Retained Zod Mini with full runtime constraints, lazy signed-in upload tools and separate media/draft views, production-only high-priority Story preloads, small inline critical stylesheet and generated CSP hashes. Entry reduced 359105 -> 290672 bytes (19.06%). LCP discovery, image delivery and render-blocking audits pass. Final strict typecheck/lint/build, 45 client, 31 backend and 25 Playwright tests passed, including new malformed-URL non-throwing validation cases; eight axe scans have zero violations. Default Chromium 161 final scores: desktop 84/100/100/100, mobile 69/100/100/100. Standard target is not achieved; large native/GPU-correlated stalls persist. Separate intermediate controls (Chrome 159: 100/73 Performance; software-renderer mobile: 99) are not substituted for final default scores. Rejected raster/gradient and encoding candidates, preload warnings, trace and all before/after reports are preserved; no repeated best score is selected. Final reports, logs and build/CSP verification: `verification/performance-after`; diagnostic controls have separately named directories. Detailed incident/root-cause and remaining-acceptance handoff follows in 6.4.3.

@@ -1,12 +1,9 @@
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react'
 import { composerSchema, mediaFileSchema, type Post } from '../../shared/contracts.js'
-import type { UploadController, UploadDraft, UploadSnapshot } from './controller.js'
+import type { UploadController, UploadSnapshot } from './controller.js'
+import { Media } from './Media.js'
+import { DraftCard } from './DraftCard.js'
 
-export function Media({ source, contentType, description }: { source: string; contentType: string; description: string }) {
-  return contentType === 'video/mp4'
-    ? <video controls preload="metadata" src={source} aria-label={description} />
-    : <img src={source} alt={description} width={960} height={600} />
-}
 function PublishedCard({ post }: { post: Post }) {
   return <article className="post-card" aria-label={`Published post: ${post.caption}`}>
     <div className="card-meta"><span className="badge">Published</span><time dateTime={post.createdAt}>{new Date(post.createdAt).toLocaleString()}</time></div>
@@ -14,29 +11,6 @@ function PublishedCard({ post }: { post: Post }) {
     <figure><Media source={post.mediaUrl} contentType={post.contentType} description={post.altText} /><figcaption>{post.altText}</figcaption></figure>
   </article>
 }
-const statusText = { signing: 'Requesting upload permission…', uploading: 'Uploading media…', saving: 'Media uploaded. Publishing post…', failed: 'Upload could not complete.', cancelled: 'Upload cancelled.' }
-
-export function DraftCard({ draft, controller, failed }: { draft: UploadDraft; controller: UploadController; failed: boolean }) {
-  return <article className={`post-card ${failed ? 'failed-card' : 'pending-card'}`} aria-label={`${failed ? 'Retryable draft' : 'Pending post'}: ${draft.fileName}`}>
-    <div className="card-meta"><span className="badge">{failed ? 'Not confirmed' : 'Pending'}</span><span>{draft.fileName}</span></div>
-    <p className="post-caption">{draft.caption}</p>
-    <figure><Media source={draft.previewUrl} contentType={draft.contentType} description={draft.altText} /></figure>
-    <p role="status">{statusText[draft.status]}</p>
-    {draft.status === 'uploading' && <div className="upload-progress">
-      <progress max={100} value={draft.progress?.percent ?? undefined} aria-label={`Upload progress for ${draft.fileName}`} />
-      <span>{draft.progress?.percent === null || !draft.progress ? 'Transferring media…' : `${draft.progress.percent}% transferred`}</span>
-    </div>}
-    {failed ? <>
-      <p role="alert">{draft.error}</p>
-      {draft.saveMayHaveSucceeded && <p>The post may already be saved. Retry checks the same post; uploading again could create another.</p>}
-      <div className="button-row">
-        <button type="button" onClick={() => controller.retry(draft.clientMutationId)}>Retry upload</button>
-        <button type="button" className="secondary" onClick={() => controller.discard(draft.clientMutationId)}>Discard draft</button>
-      </div>
-    </> : <button type="button" className="secondary" onClick={() => controller.cancel(draft.clientMutationId)}>Cancel upload</button>}
-  </article>
-}
-
 export function UploadView({ controller, onSubmitted, renderFeed }: { controller: UploadController; onSubmitted?: () => void; renderFeed?: (snapshot: UploadSnapshot) => ReactNode }) {
   const snapshot = useSyncExternalStore(controller.subscribe, controller.getSnapshot)
   const id = useId()

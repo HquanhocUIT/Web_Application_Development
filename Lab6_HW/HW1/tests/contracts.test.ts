@@ -51,7 +51,7 @@ test('feed cursor round trips and rejects malformed encoding/shape/date/object I
 })
 
 test('HTTPS destinations reject credential-bearing and unsafe URLs', () => {
-  for (const value of ['javascript:alert(1)', 'http://example.test/', 'https://a:b@example.test/', 'https://example.test/#fragment']) {
+  for (const value of ['', 'not a URL', 'https://', 'javascript:alert(1)', 'http://example.test/', 'https://a:b@example.test/', 'https://example.test/#fragment']) {
     assert.equal(httpsUrlSchema.safeParse(value).success, false)
   }
   assert.equal(httpsUrlSchema.safeParse('https://cdn.example.test/media?versionId=123').success, true)

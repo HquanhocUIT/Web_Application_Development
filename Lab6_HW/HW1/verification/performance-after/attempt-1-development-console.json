@@ -1,0 +1,15 @@
+{
+  "observedAt": "2026-12-21T07:27:31.950Z",
+  "mode": "development",
+  "url": "http://127.0.0.1:4176",
+  "flows": [
+    "demo load",
+    "story open/navigation/Escape",
+    "like",
+    "save/filter"
+  ],
+  "diagnostics": [
+    "The resource http://127.0.0.1:4176/demo/arena.svg was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "The resource http://127.0.0.1:4176/demo/studio.svg was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+  ]
+}

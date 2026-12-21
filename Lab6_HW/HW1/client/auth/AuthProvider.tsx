@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { z } from 'zod'
+import * as z from 'zod/mini'
 import { signInSchema } from '../../shared/contracts.js'
 import { SessionError, type AuthAdapter, type AuthUser, type LoadAuthAdapter } from './adapter.js'
 import { loadFirebaseAuth } from './firebase.js'
@@ -14,7 +14,7 @@ export interface AuthContextValue extends SessionState {
   signIn(email: string, password: string): Promise<void>
   signOut(): Promise<void>
 }
-const tokenSchema = z.string().min(1).max(8192).regex(/^[^\s,]+$/)
+const tokenSchema = z.string().check(z.minLength(1), z.maxLength(8192), z.regex(/^[^\s,]+$/))
 const AuthContext = createContext<AuthContextValue | null>(null)
 
 export function AuthProvider({ children, loadAdapter = loadFirebaseAuth }: { children: ReactNode; loadAdapter?: LoadAuthAdapter }) {
