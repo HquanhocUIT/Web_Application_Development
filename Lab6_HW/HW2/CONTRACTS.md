@@ -1,0 +1,26 @@
+# HW2 tool contracts
+
+## Implemented increment: read-only scanner and stdio
+
+The operator sets `HW2_PROJECT_ROOTS` to a JSON object mapping public project IDs to absolute directories. There is no default root. Each root authorizes bounded reading, including ignored `.env` files inside it; only configure directories you are permitted to inspect. Tool callers can select an existing ID and a relative subdirectory; they cannot provide or widen absolute roots. Startup validates and canonicalizes each root. Do not configure a filesystem volume root.
+
+`scan_env_secrets({ projectId, directory?: '.', includeIgnoredEnv?: false })` uses a strict Zod object. Directory segments must be ordinary relative names; traversal, absolute paths, Windows alternate streams/device names and symlink/junction targets are rejected. Ignore dependency/build/VCS directories. Do not execute source, import scanned modules, load `.env` into process environment, contact providers, write files, or mutate Git. Reading ignored env contents requires the explicit per-call opt-in; filenames/Git states may still be reported.
+
+Output is a strict structured report: project ID; findings with rule ID, engine, severity, confidence, relative location and constant `[REDACTED]` value; `.env` configuration states; files/bytes inspected; bounded skip reasons; truncation/coverage and known limitations. No snippets, variable values, matched credential fragments, source excerpts or raw exception text are returned. Paths are project-relative and have secret-like segments masked. Zod rejects unknown arguments; failures use fixed safe messages. `.env.example`/`.env.sample`/`.env.template` are examples, but real-looking secret values inside examples still get detected.
+
+AST checks cover literal assignments, object properties and direct public env references in JS/TS/JSX/TSX. Regex checks cover supported config/text files, common credential prefixes, credential assignments and unmasked Bearer values. Placeholders and masked values are filtered. This is heuristic detection: dynamic values, encrypted/encoded credentials, unknown formats and excluded/binary/oversized files can be missed. Findings are not proof that a credential is valid. Syntax errors, Git failures, skips and limits must be visible; no findings is not a security certification.
+
+Git inspection uses fixed read-only argument arrays, no shell and `GIT_OPTIONAL_LOCKS=0`. Report staged/unstaged/untracked/ignored/clean/unknown states, including deleted or renamed env paths when Git reports them. A configured nested project must not receive paths outside its authorized root. Use disposable repositories and synthetic values in tests; never test by scanning actual local secret files.
+
+Default server-enforced limits: 2,000 visited entries, 256 KiB per file, 4 MiB total read, 500 findings, 200 reported skips, 10 seconds per scan; callers cannot raise these limits. Cancellation stops further work and closes handles. Filesystem operations reject links and recheck canonical identity around reads. Concurrent hostile filesystem replacement is a documented residual risk of portable Node filesystem APIs; do not scan directories concurrently controlled by an untrusted writer.
+
+Serve only the modern `2026-07-28` era through `serveStdio(..., { legacy: 'reject' })`; use an explicitly pinned official test client. Register only ready tools, with `scan_env_secrets` marked `readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: false`. stdout is exclusively SDK protocol framing. Fixed diagnostics go to stderr, never raw errors, source or secrets. Launch the compiled executable directly or use `npm start --silent` to avoid npm banners on protocol stdout. No HTTP listener.
+
+## Reserved future contracts (not registered or implemented)
+
+- `audit_wcag_route`: strict project/allowed-route selection, restricted local Playwright context, evidence-backed tree/axe findings with incomplete/manual items; no arbitrary browser script, submissions or external navigation. Concrete schemas and tests belong to WBS 4.1/4.2.
+- `propose_a11y_patch`: strict project/path/expected-source-version/finding/edit input; conservatively mutating, approval required before execution; returns a unified diff in memory without applying it. No writer or automatic artifact persistence. SDK policy must be exactly `toolApproval: { propose_a11y_patch: 'user-approval' }`.
+- Trust human consent from a separate local operator channel, never tool arguments, page text, model assertions or a reply on protocol stdin. Bind it to exact call, arguments, target and source version with expiry and single use. Pending, denied, timed out, cancelled, changed/stale, replayed or headless calls have no effects. Direct MCP calls must also fail closed without trusted approval; AI SDK policy alone is insufficient. Select the concrete trusted host mechanism and validate these cases in 5.1 before exposing this tool. No approval mechanism is needed or advertised by the read-only scanner.
+- Agent uses native `ToolLoopAgent` and `stopWhen: isStepCount(15)`, with cumulative resume budget. No agent/model provider is part of this increment.
+
+The source Part 2 Slide 31 remains unavailable; the assignment and WBS are the available contract. Future implementation must reconcile additional material if supplied.

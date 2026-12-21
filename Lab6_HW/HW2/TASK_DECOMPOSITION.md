@@ -2,7 +2,7 @@
 
 ## Scope and execution rules
 
-Planning baseline: 2026-12-21. Governing documents: [project_rules.md](../project_rules.md) and [repository AGENTS.md](../../AGENTS.md). This document authorizes no implementation. Only WBS 0.1 is complete; all software, runtime tests, root instruction changes, and final deliverables remain planned.
+Planning baseline: 2026-12-21. Governing documents: [project_rules.md](../project_rules.md) and [repository AGENTS.md](../../AGENTS.md). The follow-up request authorizes the typed stdio server and read-only scanner. Agent, browser audit and mutation implementation remain outside this increment.
 
 Implement an independent strict TypeScript package inside `Lab6_HW/HW2` after implementation is authorized. Use clean boundaries between MCP/agent presentation, application use cases, domain findings/approval policy, and injected filesystem, Git, browser, model, and transport adapters. Validate untrusted inputs and structured outputs with Zod. Do not edit HW1, other homeworks, previous labs, or unrelated worktree changes. The assignment's repository-root `AGENTS.md` enhancement is a specifically required future documentation change; preserve its existing instructions.
 
@@ -72,12 +72,12 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - **Dependencies:** 0.1.
 - **Scope / acceptance:** Define input/output/error schemas for the three exact tool names, findings and scan coverage; roots/routes/budgets; approval-before-proposal behavior and trusted direct-MCP approval path. Specify human preview, pending/deny/cancel/timeout behavior, stale-call rejection and no writer. Reconcile Slide 31 if available; record unavailable material honestly. Resolve approval-channel design before exposing mutation.
 - **Tests:** Contract examples for valid/invalid inputs, unknown fields, masked results, no approval channel, changed target/source, direct calls, and prompt-injection strings; review requirement mapping against assignment.
-- **Status:** Not started.
+- **Status:** Done.
 
 #### 1.2 — Create isolated strict TypeScript package and verify SDK compatibility
 
 - **Dependencies:** 1.1.
-- **Scope / acceptance:** Add HW2-owned manifest/lockfile, strict TS configuration, lint/build/test scripts and ignore rules. Pin compatible MCP v2, AI SDK 7, Zod, diff, AST compiler and Playwright dependencies. Validate configured env at startup. Separate domain/use cases from injected adapters; require no live model key for local tests. Compile native agent options, modern stdio imports/client pin and ARIA snapshot API without aliases or suppression casts.
+- **Scope / acceptance:** Add HW2-owned manifest/lockfile, strict TS configuration, lint/build/test scripts and ignore rules. Pin compatible MCP v2, Zod and AST compiler dependencies for this increment. Defer AI SDK/diff dependencies to 6.1/5.2 and Playwright dependencies to 4.1. Validate configured env at startup. Separate domain/use cases from injected adapters; require no live model key for local tests. Compile modern stdio imports/client pin without aliases or suppression casts. Native agent options and ARIA API compile gates remain required in 6.1 and 4.1 respectively.
 - **Tests:** Clean `npm ci`, explicit typecheck, lint, build and offline import/constructor smoke checks; record Node/npm/package versions and peer resolution. Verify no legacy v1 imports or AI SDK 6 aliases and no console output during module import.
 - **Status:** Not started.
 
@@ -220,3 +220,8 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - Retrieved official documentation and npm package metadata/archives over HTTPS; inspected metadata, exports/declarations and protocol strings in memory without installing packages or running package scripts. Compatibility conclusions and their limits are recorded above.
 - Documentation validation: a Python document check passed for 17 unique numbered leaves, dependency existence/order, required status/acceptance/test fields, correct planning statuses, local Markdown links, the exact agent settings and a planning-only HW2 directory. Reviewed the requirement coverage map and source references. `git diff --check`, staged-file/diff review and `git diff --cached --check` passed; only this WBS was staged. These are document checks, not implementation tests.
 - Implementation, scanner runs, MCP wire tests, model calls, browser audits, security tests and Lighthouse measurements: **not run for HW2**. No implementation files or root instruction changes are part of WBS 0.1.
+
+### 1.1 ? Scoped contract review, 2026-12-21
+
+- Added `CONTRACTS.md`: scanner schemas/limits, root authorization, masking, Git states, stdio framing and reserved future approval behavior. Reviewed valid/invalid input examples and fail-closed mutation cases against the assignment. Browser/mutating tools are not exposed.
+- Narrowed 1.2 dependency installation to the authorized server/scanner increment; retained agent and browser compile gates in their owning future tasks. Documentation-only review and scoped diff check passed; no executable tests claimed.
