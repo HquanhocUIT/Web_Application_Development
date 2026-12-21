@@ -29,7 +29,7 @@ try {
     channel?.close()
     void handle.close().catch(() => { diagnostic('shutdown'); process.exitCode = 1 })
   })
-  process.stdin.once('end', () => channel?.close())
+  process.stdin.once('end', () => { channel?.close(); if (process.connected) process.disconnect() })
   diagnostic('ready')
 } catch {
   diagnostic('startup')

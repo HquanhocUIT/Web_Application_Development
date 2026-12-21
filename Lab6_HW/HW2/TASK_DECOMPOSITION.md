@@ -166,7 +166,7 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - **Dependencies:** 1.3, 6.1.
 - **Scope / acceptance:** Provide usable local host/CLI configuration and explicit human review through a separate trusted channel. Document allowed roots/routes and supported provider setup; no embedded key, automatic consent, unrestricted shell or source-apply tool. Keyboard-readable approval text must identify the edit and support denial. Live runs are optional evidence and need explicit scoped configuration; absence of credentials is recorded separately from offline success.
 - **Tests:** Scripted host/CLI approve/deny/noninteractive tests and manual keyboard/consent review with synthetic local fixtures. Check redacted stderr and protocol stdout separately. If a live model is configured, run a bounded fixture-only smoke and retain redacted evidence; otherwise label that verification unavailable, without blocking unrelated local checks.
-- **Status:** Not started.
+- **Status:** Done.
 
 ### 7. Integrated verification and delivery documentation
 
@@ -289,3 +289,9 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - Integrated AI SDK 7.1.16 ToolLoopAgent with native isStepCount(15), exact per-tool user-approval policy, sequential execution, 45-tool-call/60s budgets, private conversation history, safe structured MCP wrappers and denial memoization. Read-only tools remain autonomous; no model-provided history/approval response is accepted by the session API. Approved continuations cannot reset the total 15-model-step budget or execute a pending proposal at the exhausted boundary.
 - Typecheck/lint/build and deterministic AI SDK V4 model tests passed 4/4, covering 15 autonomous steps, approval before tool invocation, denial/approval, 14 approval resumes + pending fifteenth request with no sixteenth call, and no repeated prompts/execution after denial. Synthetic models are not live-provider verification.
 - Compatibility finding: AI SDK declarations fail exactOptionalPropertyTypes:true. Retained strict:true and skipLibCheck:false in all configs; SDK integration uses supported optional-property semantics, while a second tsconfig.core.json check retains exact optional checking for server/domain/application/infrastructure core. Corrected SDK toolCallConcurrency option and explicit content narrowing after compile errors. No any casts or suppression directives added.
+
+### 6.2 - Local operator workflow and explicit synthetic demo, 2026-12-21
+
+- Added strict modern-client host transport with separate Node IPC approval channel, UTF-8 framing/buffer limit and filtered child environment (provider keys are not forwarded). Added keyboard-readable exact APPROVE-id prompts, 30s denial timeout/noninteractive denial, standalone qa CLI, optional AI Gateway model configuration and deterministic demo with controlled local HTTP/source fixtures. Native invocation consent and source-bound server execution consent are separate explicit review stages.
+- Dual typecheck/lint/build and operator/demo tests passed 2/2. Scripted typed-decision tests cover approve/deny/errors/noninteractive; actual headless CLI demo exits after real scan/audit without invoking proposal, and fixture bytes remain unchanged. Prompt text reviewed for explicit target/edit/denial behavior. This is scripted consent testing, not a live external human session.
+- Live-provider configuration presence check returned false; no HW2_MODEL + AI_GATEWAY_API_KEY combination supplied. Live provider verification is unavailable, while synthetic SDK and real MCP/browser tests ran. Windows ForkOptions did not support windowsHide in installed types; used typed spawn with an IPC channel and windowsHide:true instead.
