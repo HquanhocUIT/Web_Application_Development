@@ -1,13 +1,15 @@
 import { McpServer } from '@modelcontextprotocol/server'
 import { scanInputSchema, scanReportSchema, ScanError } from '../domain/report.js'
 import type { ScanInput, ScanReport } from '../domain/report.js'
+import { auditInputSchema, auditReportSchema } from '../domain/audit.js'
+import type { AuditInput, AuditReport } from '../domain/audit.js'
 
 export type Scanner = (input: ScanInput, signal?: AbortSignal) => Promise<ScanReport>
 export function diagnostic(event: 'ready' | 'startup' | 'transport' | 'shutdown'): void {
   process.stderr.write(`HW2 MCP: ${event}\n`)
 }
 
-export function createServer(scanner?: Scanner): McpServer {
+export function createServer(scanner?: Scanner, auditor?: (input: AuditInput, signal?: AbortSignal) => Promise<AuditReport>): McpServer {
   const server = new McpServer({ name: 'hw2-webdev-qa', version: '0.1.0' }, {
     logger: { debug: () => diagnostic('transport'), warn: () => diagnostic('transport') },
   })
@@ -25,6 +27,14 @@ export function createServer(scanner?: Scanner): McpServer {
       const message = error instanceof ScanError ? error.message : 'Scan unavailable.'
       return { isError: true, content: [{ type: 'text', text: message }] }
     }
+  })
+  if (auditor) server.registerTool('audit_wcag_route', {
+    description: 'Read-only headless accessibility-tree and WCAG AA audit of an operator-authorized local static route. No full conformance claim.',
+    inputSchema: auditInputSchema, outputSchema: auditReportSchema,
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  }, async (input, context) => {
+    try { const report = auditReportSchema.parse(await auditor(input, context.mcpReq.signal)); return { structuredContent: report, content: [{ type: 'text', text: JSON.stringify(report) }] } }
+    catch { return { isError: true, content: [{ type: 'text', text: 'Audit unavailable or route unauthorized.' }] } }
   })
   return server
 }

@@ -134,7 +134,7 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - **Dependencies:** 4.1.
 - **Scope / acceptance:** Implement tree-based accessible-name/role/state/structure checks and axe A/AA checks with WCAG criterion references. Add safe focused keyboard/focus and responsive/reflow checks on owned fixtures. Include viewport, rule, selector/location, sanitized observation, confidence and limitations. Separate verified violations from warnings, incomplete rules and manual follow-up; never claim full conformance from automation alone.
 - **Tests:** Known-bad and corrected fixture pairs for names/labels, role/state, headings/landmarks, contrast, focus/keyboard, target size and 320px/mobile/tablet/desktop behavior. Check expected findings and clean-fixture false positives; preserve actual tree/axe results, console warnings/errors and manual observations. Expose validated results through `audit_wcag_route`.
-- **Status:** Not started.
+- **Status:** Done.
 
 ### 5. Human-approved proposal tool
 
@@ -266,3 +266,9 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 
 - Installed Playwright 1.66.1 and matching Chromium; exact literal-loopback route configuration, fresh script-disabled contexts, blocked subresources/redirects, supported locator.ariaSnapshot structural evidence, cancellation/deadline and finally cleanup. No private labels/text/values returned.
 - Typecheck/lint/build passed; full suite passed 19/19, then focused browser rerun passed 2/2 after review improved heading-level extraction and launch-time cancellation. Actual browser fixtures cover good/bad/empty/redirect pages, invalid URL forms, callback failure and zero retained browser/context counts. Dynamic script-driven application states are intentionally outside this static fixture audit and will be documented.
+
+### 4.2 - WCAG findings, 2026-12-21
+
+- Added structured ARIA/axe/DOM findings, criterion references, bounded private-text-free evidence, responsive/Tab checks and expiring audit evidence registry. Registered read-only audit tool. Heading order, reflow and target-size exceptions are review items; incomplete axe checks are not passes.
+- Typecheck/lint/build and combined focused audit/browser/transport suite passed 6/6. Bad fixture detects missing names/labels/image alt/language and heading-order review; good fixture has no detected violations at 320/768/1440px, no overflow/console issues. Real browser/context counters return to zero.
+- First axe run failed with Frame cannot run scripts under javaScriptEnabled:false. Corrected to JS-enabled context with additional restrictive CSP preserving original policy; target scripts/resources remain blocked, trusted axe can execute. Lazy-loaded browser/axe dependencies and serialized browser tests after resource contention exceeded an old transport-test timeout. No rules were disabled to obtain passing results.

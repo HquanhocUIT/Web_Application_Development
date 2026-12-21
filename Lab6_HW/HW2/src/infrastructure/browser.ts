@@ -1,4 +1,3 @@
-import { chromium } from 'playwright'
 import type { Browser, Page } from 'playwright'
 import { authorizedUrl, summarizeTree } from '../domain/audit.js'
 import type { AuditInput, TreeNode } from '../domain/audit.js'
@@ -9,7 +8,7 @@ export class RouteBrowser {
   activeContexts = 0
   activeBrowsers = 0
   private busy = false
-  constructor(private readonly routes: ReadonlyMap<string, string>, private readonly launch: () => Promise<Browser> = () => chromium.launch({ headless: true })) {}
+  constructor(private readonly routes: ReadonlyMap<string, string>, private readonly launch: () => Promise<Browser> = async () => (await import('playwright')).chromium.launch({ headless: true })) {}
 
   async inspect<T>(input: AuditInput, inspect: PageInspector<T>, signal?: AbortSignal): Promise<T> {
     const configured = this.routes.get(input.routeId)
@@ -28,12 +27,17 @@ export class RouteBrowser {
       this.activeBrowsers++
       if (signal?.aborted || expired) throw new Error()
       const width = { mobile: 320, tablet: 768, desktop: 1440 }[input.viewport]
-      context = await browser.newContext({ viewport: { width, height: 1000 }, javaScriptEnabled: false, serviceWorkers: 'block', acceptDownloads: false, reducedMotion: 'reduce' })
+      context = await browser.newContext({ viewport: { width, height: 1000 }, serviceWorkers: 'block', acceptDownloads: false, reducedMotion: 'reduce' })
       this.activeContexts++
       let blockedRequests = 0, consoleIssues = 0
       await context.route('**/*', async (route) => {
         const request = route.request()
-        if (request.method() === 'GET' && request.isNavigationRequest() && request.redirectedFrom() === null && request.url() === url && request.frame().parentFrame() === null) await route.continue()
+        if (request.method() === 'GET' && request.isNavigationRequest() && request.redirectedFrom() === null && request.url() === url && request.frame().parentFrame() === null) {
+          const response = await route.fetch({ maxRedirects: 0, timeout: 8000 })
+          const policy = "script-src 'none'; object-src 'none'; frame-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+          const existing = response.headers()['content-security-policy']
+          await route.fulfill({ response, headers: { ...response.headers(), 'content-security-policy': existing ? `${existing}, ${policy}` : policy } })
+        }
         else { blockedRequests++; await route.abort() }
       })
       const page = await context.newPage()

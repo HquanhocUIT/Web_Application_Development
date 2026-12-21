@@ -12,7 +12,7 @@ import { scanReportSchema } from '../src/domain/report.js'
 
 const executable = fileURLToPath(new URL('../src/server.js', import.meta.url))
 
-test('official client pins modern stdio, discovers server and closes cleanly', { timeout: 10000 }, async (t) => {
+test('official client pins modern stdio, discovers server and closes cleanly', { timeout: 25000 }, async (t) => {
   const root = await mkdtemp(join(tmpdir(), 'hw2-wire-'))
   t.after(() => rm(root, { recursive: true, force: true }))
   const fake = 'ghp_' + 'ProtocolFixtureOnly'.repeat(2)
@@ -28,7 +28,7 @@ test('official client pins modern stdio, discovers server and closes cleanly', {
   assert.equal(client.getNegotiatedProtocolVersion(), '2026-07-28')
   assert.equal(client.getServerVersion()?.name, 'hw2-webdev-qa')
   const { tools } = await client.listTools()
-  assert.deepEqual(tools.map((tool) => tool.name), ['scan_env_secrets'])
+  assert.deepEqual(tools.map((tool) => tool.name), ['scan_env_secrets', 'audit_wcag_route'])
   assert.equal(tools[0]?.annotations?.readOnlyHint, true)
   const result = await client.callTool({ name: 'scan_env_secrets', arguments: { projectId: 'fixture' } })
   assert.ok(!result.isError)
@@ -53,7 +53,7 @@ test('official client pins modern stdio, discovers server and closes cleanly', {
   await client.close()
 })
 
-test('raw stdio rejects legacy requests and emits only JSON-RPC stdout', { timeout: 10000 }, async (t) => {
+test('raw stdio rejects legacy requests and emits only JSON-RPC stdout', { timeout: 25000 }, async (t) => {
   const root = await mkdtemp(join(tmpdir(), 'hw2-framing-'))
   t.after(() => rm(root, { recursive: true, force: true }))
   const child = spawn(process.execPath, [executable], {
@@ -77,7 +77,7 @@ test('raw stdio rejects legacy requests and emits only JSON-RPC stdout', { timeo
   assert.match(stderr, /HW2 MCP: ready/)
 })
 
-test('startup failure returns no stdout or sensitive error details', { timeout: 10000 }, async () => {
+test('startup failure returns no stdout or sensitive error details', { timeout: 25000 }, async () => {
   const child = spawn(process.execPath, [executable], {
     env: { ...process.env, HW2_PROJECT_ROOTS: 'synthetic-private-value' }, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'],
   })
