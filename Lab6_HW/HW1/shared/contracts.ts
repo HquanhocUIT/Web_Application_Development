@@ -69,6 +69,12 @@ export const signedMediaSchema = z.strictObject({
   fields: z.record(z.string().max(256), z.string().max(8192)),
   expiresIn: z.literal(120), expiresAt: z.iso.datetime(),
 })
+export const createdPostResponseSchema = z.strictObject({
+  post: postSchema, created: z.boolean(), realtime: z.enum(['published', 'pending']),
+})
+export const composerSchema = z.strictObject({
+  caption: createPostSchema.shape.caption, altText: createPostSchema.shape.altText,
+})
 
 export const signInSchema = z.strictObject({ email: z.email().max(254), password: z.string().min(1).max(128) })
 export const signUpSchema = signInSchema.extend({
@@ -90,3 +96,4 @@ export type DeltaQuery = z.infer<typeof deltaQuerySchema>
 export type FeedResponse = z.infer<typeof feedResponseSchema>
 export type DeltaResponse = z.infer<typeof deltaResponseSchema>
 export type FeedCursor = z.infer<typeof feedCursorSchema>
+export type CreatedPostResponse = z.infer<typeof createdPostResponseSchema>

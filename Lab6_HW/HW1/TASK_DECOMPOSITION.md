@@ -119,16 +119,17 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 3.3 Build FormData upload with real progress and cancellation
 
-- **Status:** Not started.
+- **Status:** In progress.
 - **Dependencies:** 1.3, 2.1, 3.1, 3.2.
 - **Acceptance criteria:** Composer validates inputs, requests signing, builds native `FormData`, and sends the file directly to the approved provider. Use actual upload byte events, for example `XMLHttpRequest.upload.onprogress`, to expose accessible progress; use an indeterminate state when total bytes are unknown. Do not fake progress with timers or equate transferred bytes with successful post persistence. Handle expiry, storage failure, cancel/retry, file replacement, and logout; dispose listeners/requests and revoke preview object URLs. Never forward the Firebase Bearer token to the storage origin.
 - **Tests:** Unit tests for FormData fields/file, byte-to-progress mapping, unknown totals, and abort/error cleanup. Browser tests inspect the multipart request and header boundary, throttle an actual local upload transport to observe intermediate progress, and verify cancellation/retry. Report local transport evidence separately from live-provider progress.
 
 ### 3.3.1 Implement authenticated direct-upload transport and expiry checks
 
-- **Status:** Not started.
+- **Status:** Done.
 - **Dependencies:** 2.3, 3.1, 3.2.
 - **Acceptance criteria:** Validate files and responses; obtain a current Firebase token only for the fixed application API; send native FormData by XHR directly to an allowlisted HTTPS storage origin without authorization/cookie headers; report real byte progress and indeterminate totals; reject expired policies before sending; clean up on every terminal path. Retain SDK signing and existing server guards unchanged unless a functional issue is found.
+- **Evidence:** `client/upload/api.ts`, `direct.ts`, and transport tests implement fixed authenticated API paths, one forced-refresh retry, strict file/response validation, HTTPS storage allowlist, native FormData, real/indeterminate progress, expiry renewal and terminal cleanup. Typecheck/lint and 13/13 component/transport tests passed. Native browser transport follows in 3.3.3.
 - **Tests:** Unit tests cover valid/invalid files, multipart fields, origin restrictions, expiry and refreshed signing, 401 handling/token refresh, byte/unknown-total progress, success/error/timeout/abort, and no Firebase token on storage requests. SDK expiry and unauthorized backend tests remain required.
 
 ### 3.3.2 Implement optimistic upload state, rollback and idempotent retry
@@ -247,3 +248,5 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **Upload scope refinement:** 3.3 is divided into transport (3.3.1), optimistic state (3.3.2), and composer/browser verification (3.3.3), each tested and committed separately. Auth prerequisite 2.3 is now authorized. Remaining Stories/filter validation (1.4), full newsfeed integration (4.2), and browser Pusher (5.2) remain pending; no features are dropped.
 
 - **WBS 2.3 (direct-upload prerequisite):** Strict typecheck, lint, `npm run test:client` (4/4), and build passed on the existing isolated Node 24.12/npm 11 runtime. Tests verify credential rejection before SDK calls, refresh, late-token rejection, StrictMode subscription disposal and late adapter acquisition. No live Firebase account was used.
+
+- **WBS 3.3.1:** Typecheck, lint and `npm run test:client` passed (13/13). New transport checks use a fake XHR event target and injected fetch: no storage API tokens/headers are set, policy expiry is checked before send, expired instructions are renewed once, invalid files/destinations send nothing, and success/failure/abort listeners clean up. Actual network byte progress and external provider acceptance are not inferred from those unit tests.
