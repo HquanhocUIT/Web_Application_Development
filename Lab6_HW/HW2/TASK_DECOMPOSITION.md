@@ -127,7 +127,7 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - **Dependencies:** 2.1, 2.2.
 - **Scope / acceptance:** Validate exact allowed local origins/routes and HTTP(S) URLs; use fresh isolated contexts with restricted requests/redirects/popups/downloads and bounded waits. Capture real ARIA accessibility-tree evidence through the supported API. No arbitrary agent-supplied JavaScript, form submission, persistent profile reuse or interaction with mutation controls. Close contexts/browser on success, failure and cancellation.
 - **Tests:** Local synthetic route fixtures: allowed route, invalid scheme/userinfo, lookalike host, unapproved port, cross-origin redirect/subresource, popup, failed navigation, empty snapshot, timeout/cancel and process cleanup. Verify no external requests or state-changing requests/interactions occur.
-- **Status:** Not started.
+- **Status:** Done.
 
 #### 4.2 — Produce evidence-backed WCAG 2.2 AA findings
 
@@ -261,3 +261,8 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 ### 1.3 - Repository instructions, 2026-12-21
 
 - Appended scoped HW2 architecture, commands, authorization/redaction, browser/approval/agent/transport policy and evidence guidance to root AGENTS.md, preserving existing instructions. Reviewed commands against package scripts; browser install is explicitly conditional on its upcoming dependency. Documentation diff check passed.
+
+### 4.1 - Restricted Playwright browser, 2026-12-21
+
+- Installed Playwright 1.66.1 and matching Chromium; exact literal-loopback route configuration, fresh script-disabled contexts, blocked subresources/redirects, supported locator.ariaSnapshot structural evidence, cancellation/deadline and finally cleanup. No private labels/text/values returned.
+- Typecheck/lint/build passed; full suite passed 19/19, then focused browser rerun passed 2/2 after review improved heading-level extraction and launch-time cancellation. Actual browser fixtures cover good/bad/empty/redirect pages, invalid URL forms, callback failure and zero retained browser/context counts. Dynamic script-driven application states are intentionally outside this static fixture audit and will be documented.

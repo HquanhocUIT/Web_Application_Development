@@ -1,0 +1,25 @@
+import { createServer } from 'node:http'
+import { once } from 'node:events'
+import type { TestContext } from 'node:test'
+
+export const goodPage = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Accessible fixture</title><style>body{font:18px system-ui;color:#111;background:#fff;margin:20px}button,input{min-height:44px;min-width:44px}*:focus-visible{outline:3px solid #000;outline-offset:3px}</style></head><body><main><h1>Controlled fixture</h1><h2>Message</h2><label for="message">Message</label><input id="message"><button type="button">Send message</button></main></body></html>'
+export const badPage = '<!doctype html><html><head><title>Inaccessible fixture</title></head><body><main><h1>Fixture</h1><h3>Skipped heading</h3><button></button><input><img src="/blocked.png"><p style="color:#ddd;background:#fff">Low contrast text</p></main></body></html>'
+
+export async function pages(t?: TestContext) {
+  const requests: string[] = []
+  const server = createServer((req, res) => {
+    requests.push(`${req.method} ${req.url}`)
+    if (req.url === '/redirect') { res.writeHead(302, { Location: '/good' }); res.end(); return }
+    if (req.url === '/empty') { res.end('<html><body></body></html>'); return }
+    res.setHeader('Content-Type', 'text/html; charset=utf-8')
+    res.end(req.url === '/bad' ? badPage : goodPage)
+  })
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  const address = server.address()
+  if (!address || typeof address === 'string') throw new Error('Fixture address unavailable')
+  const origin = `http://127.0.0.1:${address.port}`
+  const close = () => new Promise<void>((resolve) => { server.closeAllConnections(); server.close(() => resolve()) })
+  t?.after(close)
+  return { origin, requests, close }
+}
