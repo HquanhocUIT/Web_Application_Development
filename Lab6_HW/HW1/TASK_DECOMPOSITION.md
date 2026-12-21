@@ -344,3 +344,28 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **WBS 6.2.1:** Strict typecheck/lint/build, 33 client, 30 backend and 20 browser tests passed on Node 24.12/npm 11. Seven axe scans found no violations after accessible-name corrections; no rules were disabled. Desktop/mobile screenshots reviewed. Development and production demo interactions recorded no console warnings/errors. Lighthouse 13.9.1 production desktop 100/100/100/100, mobile 99/100/100/100; mobile performance target remains unmet and raw before/final evidence is retained. Source/manifest/lockfile review found no GridFS or dead Heroku endpoints, explicit `any` types or TS suppression directives; tracked environment example remains placeholders. No live cloud, Pusher browser sync or whole-platform WCAG certification is claimed. Full evidence and reproduction: `verification/frontend.md`.
 
 - **WBS 6.3:** README rewritten for the completed realtime architecture, exact setup/environment/proxy/provider requirements, fresh 45/30/25 results, actual SDK fixture boundaries, measured 100/100/100/100 desktop and 97/100/100/100 mobile scores, critical dependency findings and user-confirmed live blockers. Required filenames, relative evidence links, placeholder-only environment tracking and transcript/axe counts were checked; scoped diff/whitespace review passed. All implementation/local verification tasks are Done. Only full live/content acceptance parents 6.1 and 6.2 remain Blocked with explicit reasons; no result was fabricated.
+
+## 6.4 Final Lighthouse optimization and independent review
+
+### 6.4.1 Capture fresh production baseline
+
+- **Status:** Done.
+- **Dependencies:** 6.3.
+- **Acceptance criteria:** Read governing rules/current requirements/history; build production and capture new unfiltered desktop/mobile Lighthouse JSON/HTML and console results without overwriting prior evidence; inspect actual actionable diagnostics and bundle composition.
+- **Tests:** Typecheck/build, real desktop/mobile audits and report consistency; record tool/version/device/scope and any failures.
+
+### 6.4.2 Optimize actionable frontend bottlenecks
+
+- **Status:** Not started.
+- **Dependencies:** 6.4.1.
+- **Acceptance criteria:** Reduce measured critical-path work and fix actionable audit issues without dropping React 19 createRoot, strict Zod validation, auth/upload/realtime/Stories functionality or accessibility. Preserve any unmet target honestly.
+- **Tests:** Fresh production Lighthouse both devices, typecheck/lint/build and meaningful complete client/backend/Playwright regression; retain before/after artifacts and actual counts.
+
+### 6.4.3 Final rules, requirement, security and history audit
+
+- **Status:** Not started.
+- **Dependencies:** 6.4.2.
+- **Acceptance criteria:** Review all requirements and Git task history; finalize README/WBS and AI_Failure_Audit.md with observed failures, causes, affected paths, corrections, executed verification and actual scores/limits. Keep live-service/content/slide/dependency blockers explicit.
+- **Tests:** Security/dependency/source review, evidence/link consistency, Git scope/history/status and final checks appropriate to changes; commit only HW1.
+
+- **WBS 6.4.1:** Production build/typecheck and fresh Lighthouse 13.9.1 desktop/mobile runs completed. Both scored 70/100/100/100; TBT was 2130ms desktop and 9370ms mobile, predominantly unattributed Other work, unlike earlier historical runs. Main entry is 359.10KB (109.50KB gzip). Reports also identify 59KiB unused JavaScript and undiscoverable/non-prioritized Story LCP assets. JSON/HTML and empty demo console observations are retained under `verification/performance-before`. The audit helper now accepts validated before/after output names so historical evidence is not overwritten. Attribution is a measurement finding, not an invented application root cause.

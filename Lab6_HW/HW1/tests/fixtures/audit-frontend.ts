@@ -7,7 +7,8 @@ import { chromium, expect } from '@playwright/test'
 import { z } from 'zod'
 
 // Observes the actual production/development demo entry, not the identity/storage fixture.
-const directory = resolve('verification/realtime')
+const run = z.enum(['performance-before', 'performance-after']).parse(process.argv[2] ?? 'performance-after')
+const directory = resolve('verification', run)
 await mkdir(`${directory}/lighthouse`, { recursive: true })
 async function start(mode: 'dev' | 'preview', port: number) {
   const child = spawn(process.execPath, ['node_modules/vite/bin/vite.js', mode === 'dev' ? '--host' : 'preview', ...(mode === 'dev' ? ['127.0.0.1'] : ['--host', '127.0.0.1']), '--port', String(port), '--strictPort'], { stdio: 'ignore', windowsHide: true })
