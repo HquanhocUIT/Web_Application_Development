@@ -33,3 +33,5 @@ The shutdown regression test initially used `Promise.withResolvers`, which runs 
 ## Direct-upload client work
 
 The first auth-client lint run rejected an unused mock parameter. The mock now returns distinct normal/refreshed tokens, strengthening the refresh assertion; lint, strict typecheck, four component tests and build then passed. Client auth tests inject an adapter and do not prove live Firebase sign-in.
+
+The controller test fixture repeated the unused-parameter pattern and lint rejected it before tests ran. The fixture now builds its canonical response from the actual mutation input. Typecheck, lint and all 20 client tests then passed, including ambiguous-save retry and late-response races. These controller tests do not claim browser or cloud upload success.

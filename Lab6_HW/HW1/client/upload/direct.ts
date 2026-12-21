@@ -17,6 +17,7 @@ export interface DirectOptions {
   signal: AbortSignal
   origins: readonly string[]
   onProgress(progress: UploadProgress): void
+  onStart?(): void
   createRequest?: () => UploadRequest
   now?: () => number
 }
@@ -85,6 +86,7 @@ export async function uploadDirect(file: File, instructions: SignedMedia, option
       xhr.withCredentials = false
       xhr.timeout = 120_000
       // Do not set headers: the browser supplies multipart boundaries. No API token reaches storage.
+      options.onStart?.()
       xhr.send(form)
     } catch { finish(new UploadFailure('NETWORK', 'The media upload could not start. Retry after checking the connection.')) }
   })

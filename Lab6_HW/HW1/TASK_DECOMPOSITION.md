@@ -134,9 +134,10 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 3.3.2 Implement optimistic upload state, rollback and idempotent retry
 
-- **Status:** Not started.
+- **Status:** Done.
 - **Dependencies:** 3.3.1.
 - **Acceptance criteria:** Insert a stable temporary post immediately; reconcile by mutation ID/canonical `_id`; remove failed optimism from the feed while retaining an explicit failed draft for retry. Retry storage failures with a new signing policy; retry ambiguous post saves with the same upload/mutation IDs and frozen text. Cancel/logout/unmount abort requests and revoke previews; late completions cannot revive cleared state or overwrite an acknowledged post.
+- **Evidence:** `client/upload/controller.ts` and seven controller tests implement immutable retry drafts, stable temporary IDs, transfer/save checkpoints, canonical deduplication, rollback, cancellation and preview/request disposal. Typecheck/lint and 20/20 client tests passed. Composer and actual network verification remain 3.3.3.
 - **Tests:** Deterministic controller tests cover upload/save failure, lost acknowledgement, retries, repeated or early canonical deliveries, cancellation, account switch, cleanup and invalid input without side effects.
 
 ### 3.3.3 Integrate accessible composer/cards and verify browser uploads
@@ -250,3 +251,5 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **WBS 2.3 (direct-upload prerequisite):** Strict typecheck, lint, `npm run test:client` (4/4), and build passed on the existing isolated Node 24.12/npm 11 runtime. Tests verify credential rejection before SDK calls, refresh, late-token rejection, StrictMode subscription disposal and late adapter acquisition. No live Firebase account was used.
 
 - **WBS 3.3.1:** Typecheck, lint and `npm run test:client` passed (13/13). New transport checks use a fake XHR event target and injected fetch: no storage API tokens/headers are set, policy expiry is checked before send, expired instructions are renewed once, invalid files/destinations send nothing, and success/failure/abort listeners clean up. Actual network byte progress and external provider acceptance are not inferred from those unit tests.
+
+- **WBS 3.3.2:** Typecheck, lint and `npm run test:client` passed (20/20). Controller tests verify immediate stable optimism, failed-transfer rollback/retry, lost-save acknowledgement with no re-upload and unchanged IDs/text, acknowledgement/event ordering, cancellation, stale completion/progress rejection, validation before side effects and disposal/revocation. A lint-only fixture issue was corrected and recorded in the AI audit.
