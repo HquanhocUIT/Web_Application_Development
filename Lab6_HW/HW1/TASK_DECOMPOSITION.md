@@ -3,9 +3,9 @@
 ## Scope and execution rules
 
 - Governing rules: `../../AGENTS.md` and `../project_rules.md`.
-- Current authorization: complete browser Pusher synchronization, remaining HW1 local verification and final documentation; preserve live-service blockers when external access is absent. Previous authorization: implement the responsive social frontend: fictional Stories/demo content, newsfeed/post cards, validated controls, existing auth/creation/media preview/progress integration, REST feed integration, accessibility/responsive/console verification and per-task commits. Browser Pusher and live cloud verification remain separate pending tasks.
-- Statuses and the verification ledger distinguish implemented behavior and measured frontend results from pending browser Pusher and live-service verification. Only executed checks are claimed, within their recorded limits.
-- On future implementation authorization, execute one ready leaf task at a time: mark `In progress`, implement, run its checks, record actual outcomes and evidence, update status, inspect the staged diff, then commit with its WBS ID before beginning the next task. Use `Blocked` with a reason when acceptance cannot be verified; never mark it `Done` on mock-only evidence for a live-service criterion.
+- Current authorization: finish HW1 realtime synchronization, all local verification and final documentation. The user explicitly confirmed unavailable live-service configuration and requested live verification remain blocked.
+- Statuses and the verification ledger distinguish implemented/measured local results from blocked live-service/content acceptance. Only executed checks are claimed, within recorded limits.
+- Execute one ready authorized leaf task at a time: mark `In progress`, implement, run its checks, record actual outcomes and evidence, update status, inspect the staged diff, then commit with its WBS ID before beginning the next task. Use `Blocked` with a reason when acceptance cannot be verified; never mark it `Done` on mock-only evidence for a live-service criterion.
 - Keep all changes within `Lab6_HW/HW1`. Adapt reusable code locally; do not modify previous labs, unrelated homeworks, or existing unrelated working-tree changes.
 
 ## 0. Planning baseline
@@ -258,7 +258,7 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **Dependencies:** 1.4, 4.1, 4.2.
 - **Acceptance criteria:** Check WCAG 2.2 AA interface semantics, keyboard/focus/dialog behavior, contrast, touch targets, reduced motion and responsive reflow on implemented views; verify actual backend feed integration and auth/upload regression. Collect console diagnostics without suppression. Measure applicable production/demo Lighthouse categories toward 100/100/100/100 and record real results/limitations. User-authored time-based media and live provider content require separate content audits.
 - **Tests:** Axe WCAG AA scans, actual browser keyboard and 320/390/768/1440px checks, initial/feed/error/empty/pagination/save/reconciliation workflows, production and development console observation, screenshots and preserved Lighthouse reports when run. Do not infer live cloud results or whole-platform conformance from fixture tests.
-- **Evidence:** Typecheck/lint/build, 33/33 client tests, 30/30 backend tests and 20/20 Chromium browser tests passed. Seven axe scans report zero violations. Keyboard/focus, reduced motion, text resize/reflow/targets and normal-flow console checks passed. Production/demo Lighthouse: desktop 100/100/100/100; mobile 99/100/100/100, with remaining main-thread blocking disclosed. Before/final raw reports and screenshots are preserved; see `verification/frontend.md`. Broader task 6.2 remains pending for browser Pusher/live/content review.
+- **Evidence:** Typecheck/lint/build, 33/33 client tests, 30/30 backend tests and 20/20 Chromium browser tests passed. Seven axe scans report zero violations. Keyboard/focus, reduced motion, text resize/reflow/targets and normal-flow console checks passed. Production/demo Lighthouse: desktop 100/100/100/100; mobile 99/100/100/100, with remaining main-thread blocking disclosed. Before/final raw reports and screenshots are preserved; see `verification/frontend.md`. Broader task 6.2 remains blocked for live/content acceptance; browser Pusher is completed in 5.2.
 
 ### 6.2.2 Review final local requirements and production metrics
 
@@ -271,8 +271,8 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 6.3 Finalize required documentation and evidence
 
-- **Status:** Not started.
-- **Dependencies:** 6.1, 6.2.
+- **Status:** Done.
+- **Dependencies:** 6.1/6.2 outcomes recorded, including user-confirmed live blockers; completed local leaves 6.1.1 and 6.2.2.
 - **Acceptance criteria:** Include `README.md`, `.env.example`, and exactly named `AI_Failure_Audit.md`. README records architecture, local reuse sources/adaptations, contracts and slide availability, actual setup/run/test commands, environment prerequisites, test modes, results and limitations. Environment example documents every public/server-only variable with placeholders; real credentials remain ignored. Audit records only observed AI failures, fixes, and verification, or states none observed. Update WBS statuses with actual evidence and blockers; retain honest unmet targets.
 - **Tests:** Follow the documented clean setup and commands in HW1 when services are available; verify placeholder-only environment example, correct file names, evidence links, and no unsupported completion claims. Final scoped diff review and commit; do not rerun unrelated homework suites for this local task.
 
@@ -342,3 +342,5 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **WBS 1.4.2 / parent 1.4:** Validated control wiring reviewed; typecheck/lint and 33/33 client tests passed. Inputs beyond native maxlength are rejected by Zod with associated field feedback and no read/mutation effect. Auth/composer checks remain reused; local boolean actions and strict data/response parsing do not introduce unvalidated server writes.
 
 - **WBS 6.2.1:** Strict typecheck/lint/build, 33 client, 30 backend and 20 browser tests passed on Node 24.12/npm 11. Seven axe scans found no violations after accessible-name corrections; no rules were disabled. Desktop/mobile screenshots reviewed. Development and production demo interactions recorded no console warnings/errors. Lighthouse 13.9.1 production desktop 100/100/100/100, mobile 99/100/100/100; mobile performance target remains unmet and raw before/final evidence is retained. Source/manifest/lockfile review found no GridFS or dead Heroku endpoints, explicit `any` types or TS suppression directives; tracked environment example remains placeholders. No live cloud, Pusher browser sync or whole-platform WCAG certification is claimed. Full evidence and reproduction: `verification/frontend.md`.
+
+- **WBS 6.3:** README rewritten for the completed realtime architecture, exact setup/environment/proxy/provider requirements, fresh 45/30/25 results, actual SDK fixture boundaries, measured 100/100/100/100 desktop and 97/100/100/100 mobile scores, critical dependency findings and user-confirmed live blockers. Required filenames, relative evidence links, placeholder-only environment tracking and transcript/axe counts were checked; scoped diff/whitespace review passed. All implementation/local verification tasks are Done. Only full live/content acceptance parents 6.1 and 6.2 remain Blocked with explicit reasons; no result was fabricated.

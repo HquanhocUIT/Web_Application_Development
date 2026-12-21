@@ -1,5 +1,7 @@
 # HW1 frontend verification — 2026-12-21
 
+Historical snapshot before Pusher completion; see [final requirement review](requirements.md) for current results. The audit helper now writes current reports to `verification/realtime`, preserving the files linked here.
+
 Implemented WBS 1.4, 4.1, 4.2 and frontend-quality leaf 6.2.1. Only HW1 was changed. Compatible previous-lab auth/upload/dialog/deduplication patterns are adapted locally; the reuse table and remaining tasks are in [the WBS](../TASK_DECOMPOSITION.md).
 
 ## Observed checks

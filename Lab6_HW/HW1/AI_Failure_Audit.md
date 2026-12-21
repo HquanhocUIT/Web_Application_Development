@@ -2,13 +2,11 @@
 
 ## Realtime completion
 
-The first complete regression run found that creating a fresh sync engine on Refresh temporarily emptied rendered cards, unmounting them and losing local Like state. The hook now retains rendered records during the loading transition, then applies the fresh snapshot. A component regression checks DOM/card identity and pressed state after refresh; the full browser suite is rerun.
+The first complete regression run found that creating a fresh sync engine on Refresh temporarily emptied rendered cards, unmounting them and losing local Like state. The hook now retains rendered records during the loading transition, then applies the fresh snapshot. A component regression checks DOM/card identity and pressed state after refresh; the final full browser rerun passed 25/25; client tests passed 45/45.
 
+The first real-SDK WebSocket browser run passed reconnect and initial-snapshot races, but logout emitted `WebSocket is already in CLOSING or CLOSED state.` Inspection showed the SDK queues unsubscribe sends. Disposal now removes listeners/aborts auth immediately, unsubscribes, then disconnects on the next timer turn so its queued send finishes; diagnostics are still asserted, not suppressed. The polling test also initially advanced virtual time after observing an optimistic card, before the server commit. Trace requests proved its delta ran just before POST completed. The helper now waits for the canonical published card, and polling is tested with real elapsed time.
 
-The first real-SDK WebSocket browser run passed reconnect and initial-snapshot races, but logout emitted ?WebSocket is already in CLOSING or CLOSED state.? Inspection showed the SDK queues unsubscribe sends. Disposal now removes listeners/aborts auth immediately, unsubscribes, then disconnects on the next timer turn so its queued send finishes; diagnostics are still asserted, not suppressed. The polling test also initially advanced virtual time after observing an optimistic card, before the server commit. Trace requests proved its delta ran just before POST completed. The helper now waits for the canonical published card, and polling is tested with real elapsed time.
-
-
-The first lifecycle-test typecheck rejected an unconstrained Vitest mock return type because it could describe a constructor instead of a callable disposer. The fixture now declares the actual `() => void` lifecycle contract; no application typing was weakened. Verification is rerun after correction.
+The first lifecycle-test typecheck rejected an unconstrained Vitest mock return type because it could describe a constructor instead of a callable disposer. The fixture now declares the actual `() => void` lifecycle contract; no application typing was weakened. After correction, typecheck/lint/build and the final client/backend/browser suites passed (45/30/25).
 
 ## Social frontend work
 
