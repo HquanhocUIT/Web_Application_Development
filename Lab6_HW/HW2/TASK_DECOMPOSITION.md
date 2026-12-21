@@ -79,7 +79,7 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - **Dependencies:** 1.1.
 - **Scope / acceptance:** Add HW2-owned manifest/lockfile, strict TS configuration, lint/build/test scripts and ignore rules. Pin compatible MCP v2, Zod and AST compiler dependencies for this increment. Defer AI SDK/diff dependencies to 6.1/5.2 and Playwright dependencies to 4.1. Validate configured env at startup. Separate domain/use cases from injected adapters; require no live model key for local tests. Compile modern stdio imports/client pin without aliases or suppression casts. Native agent options and ARIA API compile gates remain required in 6.1 and 4.1 respectively.
 - **Tests:** Clean `npm ci`, explicit typecheck, lint, build and offline import/constructor smoke checks; record Node/npm/package versions and peer resolution. Verify no legacy v1 imports or AI SDK 6 aliases and no console output during module import.
-- **Status:** Not started.
+- **Status:** Done.
 
 #### 1.3 — Extend comprehensive repository-root AGENTS.md for HW2
 
@@ -225,3 +225,10 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 
 - Added `CONTRACTS.md`: scanner schemas/limits, root authorization, masking, Git states, stdio framing and reserved future approval behavior. Reviewed valid/invalid input examples and fail-closed mutation cases against the assignment. Browser/mutating tools are not exposed.
 - Narrowed 1.2 dependency installation to the authorized server/scanner increment; retained agent and browser compile gates in their owning future tasks. Documentation-only review and scoped diff check passed; no executable tests claimed.
+
+### 1.2 ? Package setup, 2026-12-21
+
+- Added isolated npm lockfile, strict TypeScript (`skipLibCheck: false`), ESLint 10, typed project-root configuration, setup tests, README, env example and incremental AI audit. Agent/browser dependencies remain deferred as documented.
+- Verified on Node 24.12.0 using only the existing ignored HW1 Node executable on PATH and `node D:/node/node_modules/npm/bin/npm-cli.js` (npm 10.9.0), without modifying HW1. Explicit CLI invocation avoids the system npm launcher selecting Node 22.12.
+- `npm ci --ignore-scripts --no-fund`: passed, 107 packages installed, audit 0 vulnerabilities. `npm run typecheck`, `npm run lint`, `npm test` (including build): passed, 2 tests, 0 failures. Typed modern SDK imports/client pin passed; runtime wire tests belong to 2.2.
+- Initial dependency advisory/engine and launcher failures are recorded in `AI_Failure_Audit.md`; final checks used the supported runtime.
