@@ -47,4 +47,10 @@ Only the server publishes `post.created` to `private-justice-feed` after commit.
 
 ## Verification boundaries
 
+## Frontend source and interaction behavior
+
+The initial Demo feed and Stories are explicitly fictional and use only validated local artwork/data. The Community feed reads `GET /api/v2/posts?limit=5` and follows the returned opaque cursor for older posts. It does not replace errors with fictional posts. Refresh restarts snapshot pagination; no browser realtime subscription is claimed. Canonical reads and completed upload results merge by `_id`/revision, and matching mutation IDs reconcile pending uploads. Demo and backend records are never mixed into one source.
+
+Category, source, saved and search controls use strict frontend Zod contracts; search is local to loaded posts and bounded to 100 characters. Like/Save are local UI toggles with `aria-pressed`, not server counts. Newly submitted drafts switch to Community feed; failed uploads remain separate and retryable. Preview object URLs are released on replacement, removal and unmount as well as upload-controller lifecycle cleanup.
+
 Automated HTTP tests may inject Firebase/storage/Pusher adapters; database integration tests must use a real disposable mongod Replica Set. Live Firebase, S3 bucket policy/CORS/versioning, and two-client Pusher delivery require external configuration and are tracked separately in WBS 6.1. Provider SDK output tests establish functional interoperability shape only. Backend implementation does not complete browser validation, optimistic UI, or WCAG/Lighthouse acceptance.

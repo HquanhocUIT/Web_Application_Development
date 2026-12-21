@@ -176,9 +176,10 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 4.2 Build accessible post cards and optimistic feed state
 
-- **Status:** Not started.
+- **Status:** Done.
 - **Dependencies:** 2.2, 3.2, 3.3, 4.1.
 - **Acceptance criteria:** Integrate the upload optimism/cards supplied by 3.3.2/3.3.3 into the full newsfeed. Render semantic article cards with meaningful media alternatives, author/time/content, semantic buttons, and `aria-pressed` on actual toggle controls. Use stable `_id` React keys for canonical posts, with a stable client-generated temporary `_id` and correlation ID for pending entries; never use array indices. Display optimistic posts immediately with pending/uploading/saving states, then reconcile into exactly one canonical post. Failures roll back or expose an accessible failed/retry state without losing the draft or duplicating posts. Keep newest-first order and local interactions coherent across updates.
+- **Evidence:** Validated public feed adapter, cancellable snapshot-pagination hook, stable keyed post cards with local Like/Save, separate fictional/backend sources, pre-upload media preview and upload-controller reconciliation integrated. Typecheck/lint, 32/32 client tests and 17/17 browser tests passed. Browser cases verified real backend pagination, reload persistence, failure/retry and existing upload regression with isolated MongoDB and explicit identity/storage fixtures.
 - **Tests:** Delayed creation shows a pending card before completion; API success replaces it once; failure/abort/retry preserves defined state. Test acknowledgement-before-event and event-before-acknowledgement, concurrent drafts, repeated responses, and keyboard `aria-pressed` changes. Fail tests on React key warnings and unintended console warnings/errors.
 
 ## 5. Pusher delta synchronization
@@ -288,3 +289,5 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **WBS 1.4.1:** Split validation contracts/data from their feature wiring (1.4.2) so each leaf can be verified incrementally. Typecheck, lint and the client suite passed (25/25); no interface or live backend behavior is claimed for schemas alone. Parent 1.4 remains in progress until wiring is verified.
 
 - **WBS 4.1:** Typecheck/lint and 27/27 client tests passed. Final Stories/setup browser rerun passed 3/3: native open/close, Arrow navigation, Tab/Shift+Tab wrapping, Escape/focus return, reduced-motion layouts and 320/390/768/1440px overflow checks. First browser run exposed a focus-boundary failure; it was fixed rather than weakening the assertion. Source data and artwork are fictional and local; no story API is invented.
+
+- **WBS 4.2:** Typecheck/lint, 32/32 client and 17/17 browser tests passed. Demo interactions make no API read; community GET reads use real cursor pagination, refresh without duplicates, preserve pressed state and show explicit errors/empty states. Preview removal makes no signing call; a newly created post appears once after refresh and remains readable after page reload. Existing progress/expiry/auth/rollback/cancel/logout tests passed against the integrated frontend. Expected failure-resource diagnostics remain recorded; successful interaction collections were empty.

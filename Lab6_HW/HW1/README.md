@@ -1,6 +1,8 @@
 # HW1: #JusticeForHimassTanVuu
 
-Secure direct media upload is implemented through `POST /api/v2/media/sign`, with a validated composer, native FormData transfer, real byte progress, optimistic post cards, rollback, cancellation and idempotent retry. Interactive Stories, full community-feed integration and browser Pusher synchronization remain pending.
+The responsive social frontend now includes fictional Stories with a keyboard-accessible viewer, separate demo/community feeds, searchable/filterable post cards, local Like/Save controls, Firebase sign-in, media preview and creation with real upload progress. The community feed uses the paginated backend GET API and merges upload acknowledgements by canonical `_id`. Browser Pusher synchronization remains pending; Refresh feed explicitly checks for new backend posts.
+
+The default Demo feed uses invented people, events and original local SVG artwork. It makes no API reads and never seeds the application database. Community feed is a separate source with loading, empty, error/retry and Load more states. Submitting media switches to Community feed and clears local filters so the new post is visible. Like and Save are local view state, not invented backend mutations or engagement counts.
 
 Client Firebase session support is implemented for the direct-upload work. Enable Email/Password sign-in in your Firebase project, provision an account through your normal account-management process, and supply the public `VITE_FIREBASE_*` settings. The modular SDK manages session persistence and token renewal; this app does not copy tokens into custom storage. Only API requests receive Bearer tokens. An unconfigured build shows an unavailable-sign-in message. Local adapter tests are separate from live Firebase verification.
 

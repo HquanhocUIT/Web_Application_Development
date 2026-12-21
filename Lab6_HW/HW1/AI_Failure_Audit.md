@@ -4,6 +4,8 @@
 
 The first Stories browser run passed setup and responsive checks but found Shift+Tab did not wrap from the initial close control to the final dialog control. The viewer now explicitly handles Tab/Shift+Tab at its control boundaries while retaining native dialog inertness, Escape and focus restoration. This was an observed keyboard issue; final verification is recorded in the WBS.
 
+The first feed-test typecheck rejected Playwright's `exact` option in Testing Library queries. Those tests now use Testing Library's exact-by-default role names; no production typing was weakened. The final feed run passed strict typecheck/lint, 32 client tests and 17 browser tests, including real MongoDB-backed pagination and upload/read reconciliation.
+
 Only observed failures are recorded here. Pending tests, live services, UI behavior, and Lighthouse targets are not results.
 
 - Planning: an ad hoc WBS checker initially parsed headings incorrectly and assumed an incorrect task count. The checker was corrected; the resulting 16 task sections and dependency references passed. No application behavior was involved.

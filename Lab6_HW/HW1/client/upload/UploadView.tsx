@@ -1,8 +1,8 @@
-import { useId, useRef, useState, useSyncExternalStore, type FormEvent } from 'react'
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react'
 import { composerSchema, mediaFileSchema, type Post } from '../../shared/contracts.js'
-import type { UploadController, UploadDraft } from './controller.js'
+import type { UploadController, UploadDraft, UploadSnapshot } from './controller.js'
 
-function Media({ source, contentType, description }: { source: string; contentType: string; description: string }) {
+export function Media({ source, contentType, description }: { source: string; contentType: string; description: string }) {
   return contentType === 'video/mp4'
     ? <video controls preload="metadata" src={source} aria-label={description} />
     : <img src={source} alt={description} />
@@ -16,7 +16,7 @@ function PublishedCard({ post }: { post: Post }) {
 }
 const statusText = { signing: 'Requesting upload permission…', uploading: 'Uploading media…', saving: 'Media uploaded. Publishing post…', failed: 'Upload could not complete.', cancelled: 'Upload cancelled.' }
 
-function DraftCard({ draft, controller, failed }: { draft: UploadDraft; controller: UploadController; failed: boolean }) {
+export function DraftCard({ draft, controller, failed }: { draft: UploadDraft; controller: UploadController; failed: boolean }) {
   return <article className={`post-card ${failed ? 'failed-card' : 'pending-card'}`} aria-label={`${failed ? 'Retryable draft' : 'Pending post'}: ${draft.fileName}`}>
     <div className="card-meta"><span className="badge">{failed ? 'Not confirmed' : 'Pending'}</span><span>{draft.fileName}</span></div>
     <p className="post-caption">{draft.caption}</p>
@@ -37,7 +37,7 @@ function DraftCard({ draft, controller, failed }: { draft: UploadDraft; controll
   </article>
 }
 
-export function UploadView({ controller }: { controller: UploadController }) {
+export function UploadView({ controller, onSubmitted, renderFeed }: { controller: UploadController; onSubmitted?: () => void; renderFeed?: (snapshot: UploadSnapshot) => ReactNode }) {
   const snapshot = useSyncExternalStore(controller.subscribe, controller.getSnapshot)
   const id = useId()
   const input = useRef<HTMLInputElement>(null)
@@ -48,6 +48,13 @@ export function UploadView({ controller }: { controller: UploadController }) {
   const [altText, setAltText] = useState('')
   const [error, setError] = useState('')
   const [fields, setFields] = useState<{ file?: string; caption?: string; altText?: string }>({})
+  const [preview, setPreview] = useState<string | null>(null)
+  useEffect(() => {
+    if (!file || !mediaFileSchema.safeParse(file).success || typeof URL.createObjectURL !== 'function') { setPreview(null); return }
+    const url = URL.createObjectURL(file)
+    setPreview(url)
+    return () => URL.revokeObjectURL(url)
+  }, [file])
   function submit(event: FormEvent) {
     event.preventDefault()
     const media = mediaFileSchema.safeParse(file)
@@ -66,6 +73,7 @@ export function UploadView({ controller }: { controller: UploadController }) {
     }
     try {
       controller.submit(media.data, text.data)
+      onSubmitted?.()
       setFile(null); setCaption(''); setAltText(''); setFields({}); setError('')
       if (input.current) input.current.value = ''
     } catch { setError('The draft could not start. Finish or discard an existing draft, then try again.') }
@@ -76,6 +84,7 @@ export function UploadView({ controller }: { controller: UploadController }) {
     <section id="create-post" className="composer" aria-labelledby={`${id}-heading`}>
       <p className="eyebrow">Add your perspective</p>
       <h2 id={`${id}-heading`}>Share media</h2>
+      <p className="field-help">New uploads go to the community feed, separate from the fictional demo.</p>
       <form onSubmit={submit} noValidate>
         <label htmlFor={`${id}-file`}>Media file</label>
         <input ref={input} id={`${id}-file`} type="file" accept="image/jpeg,image/png,image/webp,video/mp4" required
@@ -83,6 +92,7 @@ export function UploadView({ controller }: { controller: UploadController }) {
           aria-describedby={`${id}-file-help${fields.file ? ` ${id}-file-error` : ''}`} />
         <p id={`${id}-file-help`} className="field-help">JPEG, PNG, WebP or MP4 · Up to 10 MiB</p>
         {fields.file && <p id={`${id}-file-error`} className="field-error">{fields.file}</p>}
+        {preview && file && <figure className="selected-preview"><Media source={preview} contentType={file.type} description={altText.trim() || 'Selected media preview'} /><figcaption>{file.name}</figcaption><button type="button" className="secondary" onClick={() => { setFile(null); if (input.current) input.current.value = '' }}>Remove selected media</button></figure>}
         <label htmlFor={`${id}-caption`}>Caption</label>
         <textarea ref={captionInput} id={`${id}-caption`} value={caption} onChange={(event) => setCaption(event.target.value)} rows={3} maxLength={5000} required
           aria-invalid={Boolean(fields.caption)} aria-describedby={fields.caption ? `${id}-caption-error` : undefined} />
@@ -96,12 +106,12 @@ export function UploadView({ controller }: { controller: UploadController }) {
         <button type="submit">Share media</button>
       </form>
     </section>
-    <section className="upload-feed" aria-labelledby={`${id}-feed`}>
+    {renderFeed ? renderFeed(snapshot) : <section className="upload-feed" aria-labelledby={`${id}-feed`}>
       <div className="section-heading"><h2 id={`${id}-feed`}>Upload feed</h2><span>Posts from this session</span></div>
       {pending.length === 0 && snapshot.posts.length === 0 && <p className="empty-state">Posts you publish here will appear below.</p>}
       {pending.map((draft) => <DraftCard key={draft._id} draft={draft} controller={controller} failed={false} />)}
       {snapshot.posts.map((post) => <PublishedCard key={post._id} post={post} />)}
-    </section>
+    </section>}
     {failed.length > 0 && <section aria-labelledby={`${id}-retry`}>
       <h2 id={`${id}-retry`}>Drafts to retry</h2>
       <p>Retries keep the original file and text. To change them, discard the draft and start again.</p>

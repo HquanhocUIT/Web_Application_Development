@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { createServer, type Server } from 'node:https'
 import { once } from 'node:events'
+import { randomUUID } from 'node:crypto'
 import express from 'express'
 import cors from 'cors'
 import { z } from 'zod'
@@ -34,11 +35,14 @@ const scenarioSchema = z.strictObject({
   expiredInstructionsOnce: z.boolean().default(false), expiredStorageOnce: z.boolean().default(false),
   failStorageOnce: z.boolean().default(false), failSaveAfterCommitOnce: z.boolean().default(false),
   unauthorized: z.boolean().default(false), saveDelayMs: z.number().int().min(0).max(3000).default(0),
+  seedPosts: z.number().int().min(0).max(12).default(0), failFeedOnce: z.boolean().default(false), feedDelayMs: z.number().int().min(0).max(3000).default(0),
 })
 let scenario = scenarioSchema.parse({})
 let signRequests = 0
 let signCalls = 0
 let saveRequests = 0
+let feedReads = 0
+const feedQueries: string[] = []
 const transfers: Array<{ authorization: string | null; cookie: string | null; contentType: string; fieldNames: string[]; fileName: string; fileSize: number; accepted: boolean }> = []
 const records = new Map<string, { uploadId: string; key: string; type: string; size: number; expires: number; bytes?: Uint8Array<ArrayBuffer> }>()
 const storage: MediaStorage = {
@@ -78,9 +82,15 @@ site.post('/__fixture/reset', express.json(), async (req, res) => {
   await models.Counter.updateOne({ _id: 'posts' }, { $set: { value: 0 } })
   await connection.model('IssuedUpload').deleteMany({})
   signRequests = 0; signCalls = 0; saveRequests = 0; transfers.length = 0; records.clear()
+  feedReads = 0; feedQueries.length = 0
+  for (let number = 1; number <= scenario.seedPosts; number++) await posts.create({
+    authorUid: 'fixture-member', uploadId: randomUUID(), clientMutationId: randomUUID(), caption: `Fixture community post ${number}`,
+    altText: 'A fictional tiny red marker', mediaUrl: `${APP_ORIGIN}/__fixture/seed-media`, contentType: 'image/png', size: 70,
+  })
   res.json({ reset: true })
 })
-site.get('/__fixture/stats', async (_req, res) => { res.json({ signRequests, signCalls, saveRequests, transfers, posts: await models.Post.countDocuments({}) }) })
+site.get('/__fixture/stats', async (_req, res) => { res.json({ signRequests, signCalls, saveRequests, transfers, feedReads, feedQueries, posts: await models.Post.countDocuments({}) }) })
+site.get('/__fixture/seed-media', (_req, res) => { res.type('png').send(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==', 'base64')) })
 site.get('/__fixture/health', (_req, res) => { res.json({ ready: true, mode: 'isolated-local-fixture' }) })
 site.get('/__fixture/media/:id', (req, res) => {
   const row = [...records.values()].find((entry) => entry.uploadId === req.params.id)
@@ -88,9 +98,14 @@ site.get('/__fixture/media/:id', (req, res) => {
   res.set('Content-Type', row.type).set('X-Content-Type-Options', 'nosniff').send(Buffer.from(row.bytes))
 })
 site.get('/favicon.ico', (_req, res) => { res.sendStatus(204) })
-site.use((req, res, next) => {
+site.use(async (req, res, next) => {
   if (req.method === 'POST' && req.path === '/api/v2/media/sign') signRequests++
   if (req.method === 'POST' && req.path === '/api/v2/posts') saveRequests++
+  if (req.method === 'GET' && req.path === '/api/v2/posts') {
+    feedReads++; feedQueries.push(req.originalUrl)
+    if (scenario.failFeedOnce) { scenario.failFeedOnce = false; res.status(503).json({ error: { code: 'FIXTURE_READ_FAILURE', message: 'Local fixture read failure.' } }); return }
+    if (scenario.feedDelayMs) await new Promise((done) => setTimeout(done, scenario.feedDelayMs))
+  }
   if (req.path.startsWith('/api/v2/')) { api(req, res, next); return }
   next()
 })
