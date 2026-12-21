@@ -1,0 +1,37 @@
+{
+  "observedAt": "2026-12-21T07:53:51.577Z",
+  "version": "161.0.8219.4",
+  "devices": [
+    {
+      "vendorId": 32902,
+      "deviceId": 16027,
+      "subSysId": 142348328,
+      "revision": 0,
+      "vendorString": "",
+      "deviceString": "Intel(R) UHD Graphics 630",
+      "driverVendor": "Intel",
+      "driverVersion": "27.20.100.9664"
+    },
+    {
+      "vendorId": 4318,
+      "deviceId": 7308,
+      "subSysId": 142348328,
+      "revision": 161,
+      "vendorString": "",
+      "deviceString": "NVIDIA GeForce GTX 1050 Ti with Max-Q Design",
+      "driverVendor": "NVIDIA",
+      "driverVersion": "31.0.15.2879"
+    },
+    {
+      "vendorId": 5140,
+      "deviceId": 140,
+      "subSysId": 0,
+      "revision": 0,
+      "vendorString": "",
+      "deviceString": "Microsoft Basic Render Driver",
+      "driverVendor": "Microsoft",
+      "driverVersion": "10.0.26100.10248"
+    }
+  ],
+  "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00003E9B) Direct3D11 vs_5_0 ps_5_0, D3D11-27.20.100.9664)"
+}

@@ -1,0 +1,1 @@
+e3f0cba 2026-12-20T23:39:36+07:00 docs(lab6-hw): define mandatory HW1-HW6 project rules

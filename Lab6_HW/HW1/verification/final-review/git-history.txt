@@ -1,0 +1,26 @@
+51b9489 2026-12-20T23:46:13+07:00 docs(lab6-hw1): WBS 0.1 plan social media homework
+d6c8fb7 2026-12-20T23:50:43+07:00 docs(hw1): WBS 1.1 define backend and synchronization contracts
+c07f21b 2026-12-21T00:05:58+07:00 feat(hw1): WBS 1.2 establish strict React and backend setup
+dc7d3ad 2026-12-21T00:07:18+07:00 feat(hw1): WBS 1.3 add strict Zod input and API contracts
+16d5fd5 2026-12-21T00:08:44+07:00 feat(hw1): WBS 2.1 enforce Firebase Bearer authentication
+d81fde2 2026-12-21T00:10:49+07:00 feat(hw1): WBS 2.2 persist indexed posts and deterministic feed deltas
+efd9264 2026-12-21T00:13:25+07:00 feat(hw1): WBS 3.1 add authenticated short-lived S3 upload signing
+b256797 2026-12-21T00:19:06+07:00 feat(hw1): WBS 3.2 create verified media posts with retry-safe persistence
+0bc9943 2026-12-21T00:24:05+07:00 feat(hw1): WBS 5.1 authorize and publish bounded Pusher feed events
+f7ab4ab 2026-12-21T09:36:43+07:00 feat(hw1): WBS 2.3 add validated Firebase client session lifecycle
+d9d6f9c 2026-12-21T09:39:50+07:00 feat(hw1): WBS 3.3.1 upload signed FormData with byte progress and expiry checks
+63e3694 2026-12-21T09:43:25+07:00 feat(hw1): WBS 3.3.2 reconcile optimistic uploads with rollback and safe retry
+1579432 2026-12-21T09:58:07+07:00 feat(hw1): WBS 3.3.3 integrate media composer and verify native upload journeys
+4d4762b 2026-12-21T10:04:13+07:00 feat(hw1): WBS 1.4.1 define fictional social content and validated controls
+0c58cbc 2026-12-21T10:09:26+07:00 feat(hw1): WBS 4.1 build responsive social shell and accessible Stories
+f97748f 2026-12-21T10:19:00+07:00 feat(hw1): WBS 4.2 integrate social post cards and paginated backend newsfeed
+adae824 2026-12-21T10:19:54+07:00 test(hw1): WBS 1.4.2 verify validated frontend control boundaries
+250fcdb 2026-12-21T10:38:23+07:00 test(hw1): WBS 6.2.1 verify responsive frontend accessibility and quality
+1947c1a 2026-12-21T10:53:44+07:00 feat(hw1): WBS 5.2.1 implement durable delta synchronization engine
+aa6e019 2026-12-21T10:56:37+07:00 feat(hw1): WBS 5.2.2 integrate authenticated Pusher lifecycle and reconciliation
+c32a4e3 2026-12-21T11:02:46+07:00 test(hw1): WBS 5.2.3 verify two-client Pusher SDK delta journeys
+9f969b5 2026-12-21T11:10:59+07:00 test(hw1): WBS 6.1.1 complete clean-install regression and preserve feed state
+c157b32 2026-12-21T11:14:19+07:00 test(hw1): WBS 6.2.2 audit final requirements accessibility and production metrics
+c2c49be 2026-12-21T11:17:36+07:00 docs(hw1): WBS 6.3 finalize setup requirements and honest verification handoff
+ae83e51 2026-12-21T14:24:34+07:00 test(hw1): WBS 6.4.1 capture fresh mobile and desktop production baseline
+8b805db 2026-12-21T14:52:46+07:00 perf(hw1): WBS 6.4.2 reduce startup work and verify optimization limits

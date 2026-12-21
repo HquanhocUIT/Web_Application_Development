@@ -1,5 +1,7 @@
 # Final HW1 requirement review — 2026-12-21
 
+Historical snapshot before the final optimization/security review; current results are in [final-review.md](final-review.md).
+
 All implementation and locally executable checks are complete. Live Firebase/S3/Pusher acceptance remains blocked: the user confirmed that no HW1 service configuration is available. The missing slide and content/performance/dependency limits below are not represented as passes.
 
 ## Requirement matrix
