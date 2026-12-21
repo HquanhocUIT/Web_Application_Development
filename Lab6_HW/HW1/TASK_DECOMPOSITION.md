@@ -68,7 +68,7 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 1.4 Wire shared validation into future client forms
 
-- **Status:** In progress.
+- **Status:** Done.
 - **Dependencies:** 1.3, 2.3; current frontend authorization.
 - **Acceptance criteria:** Remaining Stories/filter client inputs use shared schemas and accessible field feedback; invalid input makes no signing or mutation call. Auth and upload-composer inputs are implemented/verified in 2.3 and 3.3.3 so this remaining task does not block the authorized upload work.
 - **Tests:** Browser/component validation boundary, field association, and no-side-effect checks.
@@ -83,9 +83,10 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 1.4.2 Wire validated social controls
 
-- **Status:** Not started.
+- **Status:** Done.
 - **Dependencies:** 1.4.1, 4.1, 4.2.
 - **Acceptance criteria:** Ensure Stories selection and feed source/category/search/saved controls use the shared validated contracts, with accessible feedback and no mutation/signing side effects for invalid input. Auth/composer validation remains reused from completed upload tasks.
+- **Evidence:** Reviewed validated Story lookup, source/category buttons, saved booleans, bounded search, cursor responses and reused auth/file/caption inputs. Added an oversized programmatic-search regression: accessible error feedback, unchanged results and no API call. Typecheck/lint and 33/33 client tests passed; the feature browser suite had passed 17/17.
 - **Tests:** Feature component/browser tests and final input-boundary review.
 
 ## 2. Authentication and persistence
@@ -291,3 +292,5 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **WBS 4.1:** Typecheck/lint and 27/27 client tests passed. Final Stories/setup browser rerun passed 3/3: native open/close, Arrow navigation, Tab/Shift+Tab wrapping, Escape/focus return, reduced-motion layouts and 320/390/768/1440px overflow checks. First browser run exposed a focus-boundary failure; it was fixed rather than weakening the assertion. Source data and artwork are fictional and local; no story API is invented.
 
 - **WBS 4.2:** Typecheck/lint, 32/32 client and 17/17 browser tests passed. Demo interactions make no API read; community GET reads use real cursor pagination, refresh without duplicates, preserve pressed state and show explicit errors/empty states. Preview removal makes no signing call; a newly created post appears once after refresh and remains readable after page reload. Existing progress/expiry/auth/rollback/cancel/logout tests passed against the integrated frontend. Expected failure-resource diagnostics remain recorded; successful interaction collections were empty.
+
+- **WBS 1.4.2 / parent 1.4:** Validated control wiring reviewed; typecheck/lint and 33/33 client tests passed. Inputs beyond native maxlength are rejected by Zod with associated field feedback and no read/mutation effect. Auth/composer checks remain reused; local boolean actions and strict data/response parsing do not introduce unvalidated server writes.

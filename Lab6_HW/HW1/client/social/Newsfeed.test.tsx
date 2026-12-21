@@ -96,3 +96,17 @@ test('feed adapter encodes bounded cursors, omits credentials and rejects malfor
   expect(fetcher).toHaveBeenCalledTimes(2)
   expect(mergeFeedPosts([post(1)], [post(2), { ...post(1), revision: 4 }], [post(1)]).map((entry) => entry.revision)).toEqual([2, 4])
 })
+
+test('oversized programmatic search is rejected with associated feedback and no API call', async () => {
+  const list = vi.fn<FeedApi['list']>()
+  renderFeed({ list })
+  const input = screen.getByRole('searchbox')
+  fireEvent.change(input, { target: { value: 'x'.repeat(101) } })
+  fireEvent.click(screen.getByRole('button', { name: 'Search posts' }))
+  expect(screen.getByRole('alert').textContent).toContain('100 characters')
+  expect(input.getAttribute('aria-invalid')).toBe('true')
+  expect(input.getAttribute('aria-describedby')).toBeTruthy()
+  expect(screen.getAllByRole('article')).toHaveLength(3)
+  expect(list).not.toHaveBeenCalled()
+  await act(async () => {})
+})
