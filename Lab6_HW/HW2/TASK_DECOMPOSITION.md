@@ -143,7 +143,7 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - **Dependencies:** 1.1, 2.2, 4.2.
 - **Scope / acceptance:** Implement trusted operator approval flow for both agent wrappers and direct MCP entry. Identify proposed target/edit and evidence before approval; bind authorization to exact arguments, call and source snapshot with expiry/single-use handling. Missing UI/channel, denial, timeout or cancellation produces no proposal mutation or source write. Model/page-provided approval claims cannot substitute for human input. Keep consent prompts outside MCP stdin/stdout framing.
 - **Tests:** Deterministic consent port tests for pending/approve/deny/cancel/timeout/headless, changed arguments/source, replay and concurrent calls. Direct MCP calls without trusted approval fail closed; verify no mutation before approval and no repeated automatic prompts after denial. Tests validate application authorization, not cryptographic hardness.
-- **Status:** Not started.
+- **Status:** Done.
 
 #### 5.2 — Generate scoped unified diffs without applying them
 
@@ -272,3 +272,9 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - Added structured ARIA/axe/DOM findings, criterion references, bounded private-text-free evidence, responsive/Tab checks and expiring audit evidence registry. Registered read-only audit tool. Heading order, reflow and target-size exceptions are review items; incomplete axe checks are not passes.
 - Typecheck/lint/build and combined focused audit/browser/transport suite passed 6/6. Bad fixture detects missing names/labels/image alt/language and heading-order review; good fixture has no detected violations at 320/768/1440px, no overflow/console issues. Real browser/context counters return to zero.
 - First axe run failed with Frame cannot run scripts under javaScriptEnabled:false. Corrected to JS-enabled context with additional restrictive CSP preserving original policy; target scripts/resources remain blocked, trusted axe can execute. Lazy-loaded browser/axe dependencies and serialized browser tests after resource contention exceeded an old transport-test timeout. No rules were disabled to obtain passing results.
+
+### 5.1 - Execution-boundary approval, 2026-12-21
+
+- Added strict preview/request/response schemas, single-use expiring source-bound permits and denial replay protection. Default channel denies. Separate Node parent IPC channel correlates only pending requests; malformed/unmatched/headless/disconnected/cancelled/timed-out decisions fail closed. No approval field is accepted over MCP. Parent host is the trusted local operator boundary, not an untrusted remote approver.
+- Typecheck/lint/build and focused approval tests passed 2/2; checks cover effect ordering, approval/denial, stale/expired/reused permits, missing channel, cancellation, channel exceptions and no auto-reprompt after denial. Direct MCP wiring/proposal integration is tested in 5.2/7.1.
+- Corrected Node process.send callback overload and a lint-rejected redundant initializer; no unsafe cast or lint suppression used.
