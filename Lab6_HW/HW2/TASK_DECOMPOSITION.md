@@ -175,7 +175,7 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - **Dependencies:** 6.2.
 - **Scope / acceptance:** Exercise actual modern MCP child plus deterministic agent against disposable Git/source and local browser fixtures: scan, audit, explicit proposal approval, valid diff, denial and unchanged source. Cover malformed input, path/URL boundaries, secrets in evidence/logs, direct-call approval bypass attempts, prompt injection, cancellation, process leaks and step budget. Treat rule annotations as descriptive, not enforcement.
 - **Tests:** Clean install, typecheck, lint, unit, integration, Playwright and build gates, plus production stdio smoke; record exact commands/counts/versions and failures. Preserve sanitized actual reports, not real credentials. Manual keyboard/focus review complements automated findings. Review dependencies/configuration and ignored files; do not run tests against unrelated homework secrets or alter HW1.
-- **Status:** Not started.
+- **Status:** Done.
 
 #### 7.2 — Complete README, .env.example and AI failure audit
 
@@ -295,3 +295,10 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - Added strict modern-client host transport with separate Node IPC approval channel, UTF-8 framing/buffer limit and filtered child environment (provider keys are not forwarded). Added keyboard-readable exact APPROVE-id prompts, 30s denial timeout/noninteractive denial, standalone qa CLI, optional AI Gateway model configuration and deterministic demo with controlled local HTTP/source fixtures. Native invocation consent and source-bound server execution consent are separate explicit review stages.
 - Dual typecheck/lint/build and operator/demo tests passed 2/2. Scripted typed-decision tests cover approve/deny/errors/noninteractive; actual headless CLI demo exits after real scan/audit without invoking proposal, and fixture bytes remain unchanged. Prompt text reviewed for explicit target/edit/denial behavior. This is scripted consent testing, not a live external human session.
 - Live-provider configuration presence check returned false; no HW2_MODEL + AI_GATEWAY_API_KEY combination supplied. Live provider verification is unavailable, while synthetic SDK and real MCP/browser tests ran. Windows ForkOptions did not support windowsHide in installed types; used typed spawn with an IPC channel and windowsHide:true instead.
+
+### 7.1 - Full local integration/security regression, 2026-12-21
+
+- Clean npm ci, dual strict typecheck, lint, explicit build, full serialized unit/integration/headless-browser suite passed: 32 tests, 0 failed/cancelled/skipped. Raw actual outputs are verification/final-{install,typecheck,lint,build,tests}.txt; dependency audit is verification/final-npm-audit.json (0 known vulnerabilities).
+- Real child/server tests cover all three tool schemas/hints, masked AST/regex findings, typed WCAG reports, positive/denied source-bound IPC proposals, forged approval/apply/URL inputs, wrong IPC request IDs, no-channel direct caller denial, native agent + actual server approvals, exact CRLF diff and unchanged file/index bytes. Hostile page scripts cannot mutate storage/POST/open popups; private values do not enter tree evidence. Fixed a final cancellation-result race and limited each browser session to one document navigation.
+- Review found MCP client still in devDependencies after npm preserved its previous classification. Moved it explicitly to runtime dependencies; clean npm ci --omit=dev installed 44 packages and the real headless synthetic demo exited 0 (verification/production-{install.txt,demo.json,demo-stderr.txt}). Restored full npm ci (135 packages), audit 0. No runtime source change followed the 32-test run; production packaging was verified separately.
+- Live provider credentials/configuration were absent. Browser findings are not full WCAG certification; tests used only controlled/synthetic inputs.

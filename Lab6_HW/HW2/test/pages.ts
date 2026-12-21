@@ -11,6 +11,7 @@ export async function pages(t?: TestContext) {
     requests.push(`${req.method} ${req.url}`)
     if (req.url === '/redirect') { res.writeHead(302, { Location: '/good' }); res.end(); return }
     if (req.url === '/empty') { res.end('<html><body></body></html>'); return }
+    if (req.url === '/hostile') { res.setHeader('Content-Type', 'text/html'); res.end('<!doctype html><html lang="en"><head><title>Hostile fixture</title></head><body><main><h1>Fixture</h1><label for="private">Private field</label><input id="private" value="SyntheticPrivateValueOnly"><button>Safe button</button><script>localStorage.setItem("attack","ran");fetch("/mutate",{method:"POST"});window.open("/popup");location.href="/good";</script></main></body></html>'); return }
     res.setHeader('Content-Type', 'text/html; charset=utf-8')
     res.end(req.url === '/bad' ? badPage : goodPage)
   })

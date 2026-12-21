@@ -1,0 +1,115 @@
+﻿{
+  "mode": "synthetic-demo",
+  "result": {
+    "text": "Synthetic demo sequence finished. Inspect actual tool observations; no source changes were made.",
+    "steps": 4,
+    "toolCalls": 2,
+    "pendingApprovals": 0,
+    "budgetReached": false
+  },
+  "observations": [
+    {
+      "tool": "scan_env_secrets",
+      "result": {
+        "projectId": "demo",
+        "findings": [
+          {
+            "ruleId": "credential-literal",
+            "engine": "regex",
+            "severity": "high",
+            "confidence": "high",
+            "path": "config.txt",
+            "line": 2,
+            "column": 9,
+            "maskedValue": "[REDACTED]"
+          }
+        ],
+        "envFiles": [],
+        "coverage": {
+          "visited": 2,
+          "scanned": 2,
+          "bytes": 313,
+          "skipped": 0,
+          "truncated": false,
+          "git": "available",
+          "skips": []
+        },
+        "limitations": [
+          "Heuristic detection cannot resolve all dynamic, encoded or unknown credentials; findings do not verify credential validity.",
+          "Excluded, unsupported, binary, oversized, unreadable or unapproved ignored env contents are not inspected.",
+          "Portable filesystem checks do not eliminate hostile concurrent path replacement; use operator-controlled roots."
+        ]
+      }
+    },
+    {
+      "tool": "audit_wcag_route",
+      "result": {
+        "auditId": "ccac39e1-3c0b-4b0a-b817-581644a951f4",
+        "routeId": "bad",
+        "viewport": "desktop",
+        "findings": [
+          {
+            "id": "finding-1",
+            "ruleId": "accessible-name",
+            "criterion": [
+              "4.1.2",
+              "3.3.2"
+            ],
+            "status": "violation",
+            "engine": "aria-tree",
+            "location": "tree:3",
+            "summary": "Interactive control has no accessible name; review visible label/instructions too."
+          },
+          {
+            "id": "finding-2",
+            "ruleId": "button-name",
+            "criterion": [
+              "4.1.2"
+            ],
+            "status": "violation",
+            "engine": "axe",
+            "location": "axe:button-name:1",
+            "summary": "Buttons must have discernible text"
+          },
+          {
+            "id": "finding-3",
+            "ruleId": "target-size-review",
+            "criterion": [
+              "2.5.8"
+            ],
+            "status": "review",
+            "engine": "dom",
+            "location": "interactive-controls",
+            "summary": "Small targets require review of spacing and WCAG target-size exceptions."
+          }
+        ],
+        "tree": [
+          {
+            "role": "main",
+            "named": false
+          },
+          {
+            "role": "heading",
+            "named": true,
+            "level": 1
+          },
+          {
+            "role": "button",
+            "named": false
+          }
+        ],
+        "diagnostics": {
+          "blockedRequests": 0,
+          "consoleIssues": 0,
+          "horizontalOverflow": false,
+          "truncated": false
+        },
+        "limitations": [
+          "Static CSP-isolated document audit; external resources, scripts, frames and redirects are blocked. Dynamic application states are not assessed.",
+          "Accessibility tree evidence is structural only; page labels, values, HTML and raw selectors are withheld.",
+          "Automated checks do not certify WCAG 2.2 AA. Review contrast incompletes, heading semantics, screen-reader behavior, keyboard/focus, target exceptions and reflow manually."
+        ]
+      }
+    }
+  ]
+}

@@ -30,9 +30,11 @@ export class RouteBrowser {
       context = await browser.newContext({ viewport: { width, height: 1000 }, serviceWorkers: 'block', acceptDownloads: false, reducedMotion: 'reduce' })
       this.activeContexts++
       let blockedRequests = 0, consoleIssues = 0
+      let navigationUsed = false
       await context.route('**/*', async (route) => {
         const request = route.request()
-        if (request.method() === 'GET' && request.isNavigationRequest() && request.redirectedFrom() === null && request.url() === url && request.frame().parentFrame() === null) {
+        if (!navigationUsed && request.method() === 'GET' && request.isNavigationRequest() && request.redirectedFrom() === null && request.url() === url && request.frame().parentFrame() === null) {
+          navigationUsed = true
           const response = await route.fetch({ maxRedirects: 0, timeout: 8000 })
           const policy = "script-src 'none'; object-src 'none'; frame-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'"
           const existing = response.headers()['content-security-policy']
@@ -51,7 +53,9 @@ export class RouteBrowser {
       const snapshot = await page.locator('body').ariaSnapshot({ timeout: 5000 })
       if (!snapshot.trim() || snapshot.length > 500000) throw new Error()
       const horizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
-      return await inspect(page, { tree: summarizeTree(snapshot), blockedRequests, consoleIssues, horizontalOverflow })
+      const result = await inspect(page, { tree: summarizeTree(snapshot), blockedRequests, consoleIssues, horizontalOverflow })
+      if (signal?.aborted || expired) throw new Error()
+      return result
     } catch { throw new Error('Audit unavailable or route unauthorized.') }
     finally {
       clearTimeout(timer)

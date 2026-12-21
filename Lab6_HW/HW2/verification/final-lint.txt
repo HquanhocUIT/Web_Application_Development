@@ -1,0 +1,3 @@
+﻿
+> lab6-hw2-webdev-mcp@0.1.0 lint
+> eslint src test

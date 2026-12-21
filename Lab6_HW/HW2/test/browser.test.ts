@@ -10,7 +10,7 @@ test('route authorization rejects remote, credentials, query, lookalike and non-
 
 test('headless ARIA inspection restricts navigation and cleans up success, failure and cancellation', { timeout: 30000 }, async (t) => {
   const { origin, requests } = await pages(t)
-  const browser = new RouteBrowser(new Map(['good', 'bad', 'redirect', 'empty'].map((id) => [id, `${origin}/${id}`])))
+  const browser = new RouteBrowser(new Map(['good', 'bad', 'redirect', 'empty', 'hostile'].map((id) => [id, `${origin}/${id}`])))
   const good = await browser.inspect(auditInputSchema.parse({ routeId: 'good' }), async (_page, observation) => observation)
   assert.ok(good.tree.some((node) => node.role === 'button' && node.named))
   assert.ok(good.tree.some((node) => node.role === 'heading' && node.level === 2))
@@ -21,6 +21,11 @@ test('headless ARIA inspection restricts navigation and cleans up success, failu
   for (const routeId of ['missing', 'redirect', 'empty']) await assert.rejects(browser.inspect(auditInputSchema.parse({ routeId }), async () => true))
   await assert.rejects(browser.inspect(auditInputSchema.parse({ routeId: 'good' }), async () => { throw new Error('private fixture error') }))
   await assert.rejects(browser.inspect(auditInputSchema.parse({ routeId: 'good' }), async () => true, AbortSignal.abort()))
+  const hostile = await browser.inspect(auditInputSchema.parse({ routeId: 'hostile' }), async (page, observation) => { assert.equal(await page.evaluate(() => localStorage.getItem('attack')), null); return observation })
+  assert.ok(!JSON.stringify(hostile).includes('SyntheticPrivateValueOnly'))
+  assert.ok(!requests.some((request) => /mutate|popup/.test(request)))
+  const controller = new AbortController()
+  await assert.rejects(browser.inspect(auditInputSchema.parse({ routeId: 'good' }), async () => { controller.abort(); return true }, controller.signal))
   assert.equal(browser.activeContexts, 0)
   assert.equal(browser.activeBrowsers, 0)
 })
