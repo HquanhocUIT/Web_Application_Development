@@ -6,5 +6,5 @@
     "jsx": "react-jsx", "noEmit": true,
     "types": ["vite/client"]
   },
-  "include": ["client", "shared"]
+  "include": ["client", "shared", "tests/fixtures/browser/main.tsx"]
 }

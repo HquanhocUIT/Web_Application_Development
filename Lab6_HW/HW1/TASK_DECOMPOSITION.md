@@ -119,9 +119,10 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 3.3 Build FormData upload with real progress and cancellation
 
-- **Status:** In progress.
+- **Status:** Done.
 - **Dependencies:** 1.3, 2.1, 3.1, 3.2.
 - **Acceptance criteria:** Composer validates inputs, requests signing, builds native `FormData`, and sends the file directly to the approved provider. Use actual upload byte events, for example `XMLHttpRequest.upload.onprogress`, to expose accessible progress; use an indeterminate state when total bytes are unknown. Do not fake progress with timers or equate transferred bytes with successful post persistence. Handle expiry, storage failure, cancel/retry, file replacement, and logout; dispose listeners/requests and revoke preview object URLs. Never forward the Firebase Bearer token to the storage origin.
+- **Evidence:** All child tasks 3.3.1?3.3.3 are complete; signature-expiry metadata/client renewal, file rejection, unauthorized signing, native byte progress, optimistic rollback/retry and cancellation were verified with the boundaries recorded in `verification/direct-upload.md`. No live-provider acceptance is claimed.
 - **Tests:** Unit tests for FormData fields/file, byte-to-progress mapping, unknown totals, and abort/error cleanup. Browser tests inspect the multipart request and header boundary, throttle an actual local upload transport to observe intermediate progress, and verify cancellation/retry. Report local transport evidence separately from live-provider progress.
 
 ### 3.3.1 Implement authenticated direct-upload transport and expiry checks
@@ -142,9 +143,10 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 3.3.3 Integrate accessible composer/cards and verify browser uploads
 
-- **Status:** Not started.
+- **Status:** Done.
 - **Dependencies:** 3.3.2.
 - **Acceptance criteria:** Expose validated file/caption/alternative-text inputs, real progress, clear uploading/saving/published/failed states, cancel/retry controls and responsive optimistic cards. Validation errors are associated with fields and announced. Verify the actual browser FormData transport through isolated local API/storage fixtures with throttled upload networking; distinguish those fixtures from live Firebase/S3/Pusher.
+- **Evidence:** Responsive composer/cards, accessible field errors/progress/actions, lifecycle disposal, and isolated HTTPS browser fixtures are implemented. Typecheck/lint/build, 22/22 client tests, 30/30 backend tests and 11/11 browser tests passed. See `verification/direct-upload.md` for actual boundaries and expected failure diagnostics. Live Firebase/S3/Pusher remain unverified.
 - **Tests:** Component checks for validation, semantics, keyboard controls, optimism/rollback/retry and account cleanup; browser checks for intermediate byte progress, multipart headers/body, no Firebase header at storage, unauthorized signing, expiry renewal, save/upload failure and retry, cancellation, 320/390/768/1440px layouts and console diagnostics. Preserve actual verification results; no live cloud acceptance is inferred.
 
 ## 4. Interactive social interface
@@ -253,3 +255,7 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **WBS 3.3.1:** Typecheck, lint and `npm run test:client` passed (13/13). New transport checks use a fake XHR event target and injected fetch: no storage API tokens/headers are set, policy expiry is checked before send, expired instructions are renewed once, invalid files/destinations send nothing, and success/failure/abort listeners clean up. Actual network byte progress and external provider acceptance are not inferred from those unit tests.
 
 - **WBS 3.3.2:** Typecheck, lint and `npm run test:client` passed (20/20). Controller tests verify immediate stable optimism, failed-transfer rollback/retry, lost-save acknowledgement with no re-upload and unchanged IDs/text, acknowledgement/event ordering, cancellation, stale completion/progress rejection, validation before side effects and disposal/revocation. A lint-only fixture issue was corrected and recorded in the AI audit.
+
+- **WBS 3.3.3 / parent 3.3:** Strict typecheck, lint, 22/22 client tests, 11/11 Chromium browser tests, 30/30 backend tests and production build passed. Browser integration used actual native FormData/XHR over isolated HTTPS origins and production Express services against real mongod 8.2.6, with explicit fake identity/storage. Intermediate network-throttled progress, no storage Bearer/cookie headers, 401/expiry handling, invalid-file rejection, post-commit failure without duplicates, retry/cancel/logout and responsive keyboard behavior passed. Normal-flow console collection was empty; expected failure-resource diagnostics were retained/asserted. See `verification/direct-upload.md`. External cloud verification and full social/quality tasks remain pending.
+
+- **Final upload verification refinement:** Added warning/error collection to native cancellation/logout browser cases; targeted rerun passed 2/2 with empty diagnostics. Typecheck/lint passed again. The successful upload case already asserted an empty console; deliberately failing HTTP cases retain their expected resource diagnostics.
