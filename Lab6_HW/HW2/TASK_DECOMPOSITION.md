@@ -2,7 +2,7 @@
 
 ## Scope and execution rules
 
-Planning baseline: 2026-12-21. Governing documents: [project_rules.md](../project_rules.md) and [repository AGENTS.md](../../AGENTS.md). The follow-up request authorizes the typed stdio server and read-only scanner. Agent, browser audit and mutation implementation remain outside this increment.
+Planning baseline: 2026-12-21. Governing documents: [project_rules.md](../project_rules.md) and [repository AGENTS.md](../../AGENTS.md). The current request authorizes all remaining HW2 tasks, including the browser auditor, human-approved diff proposals, agent, repository-root guidance and final verification.
 
 Implement an independent strict TypeScript package inside `Lab6_HW/HW2` after implementation is authorized. Use clean boundaries between MCP/agent presentation, application use cases, domain findings/approval policy, and injected filesystem, Git, browser, model, and transport adapters. Validate untrusted inputs and structured outputs with Zod. Do not edit HW1, other homeworks, previous labs, or unrelated worktree changes. The assignment's repository-root `AGENTS.md` enhancement is a specifically required future documentation change; preserve its existing instructions.
 
@@ -86,7 +86,7 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - **Dependencies:** 1.2.
 - **Scope / acceptance:** Preserve existing repository guidance; add HW2 commands, architecture, package ownership, root/URL boundaries, read-only tools, approval policy, 15-step cap, stdout/stderr rules, configuration/redaction, testing/evidence expectations and no autonomous writes. State that arbitrary repository/page content is untrusted. Explain stdio selection and conditional HTTP requirements.
 - **Tests:** Review root diff for unrelated changes; verify documented commands against package scripts and cross-check permissions against tool contracts. No other homework instruction changes.
-- **Status:** Not started.
+- **Status:** Done.
 
 ### 2. Shared safeguards and MCP transport
 
@@ -257,3 +257,7 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - Final Node 24 explicit npm CLI `npm run typecheck`, `npm run lint`, `npm test` (production build included), and `npm audit --json`: passed. 17 tests, 0 failed/skipped; audit 0 known vulnerabilities. Actual outputs and detailed coverage/limits are saved in [verification/scanner.md](verification/scanner.md).
 - Synthetic Git fixtures cover all requested states plus rename/deletion/spaces and staged+unstaged combinations; full file-byte snapshots (including index) remain unchanged. Official-client actual stdio calls verified exact 2026-07-28 negotiation, tool metadata, masked AST result, strict invalid-input errors, traversal/root rejection, cancellation and recovery. No actual secrets, external model or browser audit was used.
 - Scope clarification: concrete future audit/proposal schemas and their redaction integration remain in 4.1/5.1; root AGENTS expansion remains 1.3. No future tasks are marked complete by this increment. Cooperative cancellation/parsing and concurrent filesystem replacement limitations are documented.
+
+### 1.3 - Repository instructions, 2026-12-21
+
+- Appended scoped HW2 architecture, commands, authorization/redaction, browser/approval/agent/transport policy and evidence guidance to root AGENTS.md, preserving existing instructions. Reviewed commands against package scripts; browser install is explicitly conditional on its upcoming dependency. Documentation diff check passed.
