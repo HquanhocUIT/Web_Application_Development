@@ -3,7 +3,7 @@
 ## Scope and execution rules
 
 - Governing rules: `../../AGENTS.md` and `../project_rules.md`.
-- Current authorization: complete the secure direct-upload browser flow through the existing signing API, including Firebase session/token handling, file validation, real byte progress, optimistic state, rollback/retry, verification and per-task commits. Stories and Pusher browser subscriptions remain outside this step.
+- Current authorization: implement the responsive social frontend: fictional Stories/demo content, newsfeed/post cards, validated controls, existing auth/creation/media preview/progress integration, REST feed integration, accessibility/responsive/console verification and per-task commits. Browser Pusher and live cloud verification remain separate pending tasks.
 - Statuses and the verification ledger distinguish implemented backend behavior from pending frontend and live-service verification. No accessibility result, Lighthouse score, or unexecuted service integration is claimed.
 - On future implementation authorization, execute one ready leaf task at a time: mark `In progress`, implement, run its checks, record actual outcomes and evidence, update status, inspect the staged diff, then commit with its WBS ID before beginning the next task. Use `Blocked` with a reason when acceptance cannot be verified; never mark it `Done` on mock-only evidence for a live-service criterion.
 - Keep all changes within `Lab6_HW/HW1`. Adapt reusable code locally; do not modify previous labs, unrelated homeworks, or existing unrelated working-tree changes.
@@ -68,10 +68,25 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 1.4 Wire shared validation into future client forms
 
-- **Status:** Not started.
-- **Dependencies:** 1.3, 2.3; future UI authorization.
+- **Status:** In progress.
+- **Dependencies:** 1.3, 2.3; current frontend authorization.
 - **Acceptance criteria:** Remaining Stories/filter client inputs use shared schemas and accessible field feedback; invalid input makes no signing or mutation call. Auth and upload-composer inputs are implemented/verified in 2.3 and 3.3.3 so this remaining task does not block the authorized upload work.
 - **Tests:** Browser/component validation boundary, field association, and no-side-effect checks.
+
+### 1.4.1 Define fictional data and frontend control contracts
+
+- **Status:** Done.
+- **Dependencies:** 1.3.
+- **Acceptance criteria:** Define strict Zod schemas for demo stories/posts, local assets, source/category/saved/search controls and safe story lookup. Keep stable unique `_id` values and explicitly fictional people/events separate from backend DTOs.
+- **Tests:** Schema rejection, unknown selections/fields, unique IDs and combined pure filtering; strict typecheck/lint and client suite.
+- **Evidence:** `client/social/contracts.ts`, `demo.ts`, and three contract tests. Typecheck/lint and 25/25 client tests passed. Control wiring is tracked in 1.4.2 and feature tasks.
+
+### 1.4.2 Wire validated social controls
+
+- **Status:** Not started.
+- **Dependencies:** 1.4.1, 4.1, 4.2.
+- **Acceptance criteria:** Ensure Stories selection and feed source/category/search/saved controls use the shared validated contracts, with accessible feedback and no mutation/signing side effects for invalid input. Auth/composer validation remains reused from completed upload tasks.
+- **Tests:** Feature component/browser tests and final input-boundary review.
 
 ## 2. Authentication and persistence
 
@@ -198,6 +213,13 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **Acceptance criteria:** Meet WCAG 2.2 AA through automated and manual checks, responsive layout, and zero console warnings/errors in normal verified flows in development and production. Inspect expected failure flows for accessible error handling and no unhandled exceptions; record intentional network rejection diagnostics explicitly. Target production Lighthouse 100/100/100/100 for Performance/Accessibility/Best Practices/SEO on applicable pages and mobile/desktop; record real scores and outstanding gaps. No hardcoded secrets, GridFS libraries, or dead `herokuapp.com` endpoints in HW1 application/configuration/dependency artifacts.
 - **Tests:** Axe WCAG 2.2 AA scans plus keyboard, focus, contrast, zoom/reflow, target-size, and reduced-motion review. Responsive checks at 320/390/768/1440 pixels. Console/pageerror monitoring during real interactions without suppressing diagnostics. Inspect source, manifest and lockfile for prohibited libraries/endpoints and secret exposure; review auth and input boundary coverage. Preserve Lighthouse HTML/JSON with URL, configuration, tool version, and date; do not infer a score or WCAG conformance from build success.
 
+### 6.2.1 Verify the implemented frontend
+
+- **Status:** Not started.
+- **Dependencies:** 1.4, 4.1, 4.2.
+- **Acceptance criteria:** Check WCAG 2.2 AA interface semantics, keyboard/focus/dialog behavior, contrast, touch targets, reduced motion and responsive reflow on implemented views; verify actual backend feed integration and auth/upload regression. Collect console diagnostics without suppression. Measure applicable production/demo Lighthouse categories toward 100/100/100/100 and record real results/limitations. User-authored time-based media and live provider content require separate content audits.
+- **Tests:** Axe WCAG AA scans, actual browser keyboard and 320/390/768/1440px checks, initial/feed/error/empty/pagination/save/reconciliation workflows, production and development console observation, screenshots and preserved Lighthouse reports when run. Do not infer live cloud results or whole-platform conformance from fixture tests.
+
 ### 6.3 Finalize required documentation and evidence
 
 - **Status:** Not started.
@@ -259,3 +281,7 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **WBS 3.3.3 / parent 3.3:** Strict typecheck, lint, 22/22 client tests, 11/11 Chromium browser tests, 30/30 backend tests and production build passed. Browser integration used actual native FormData/XHR over isolated HTTPS origins and production Express services against real mongod 8.2.6, with explicit fake identity/storage. Intermediate network-throttled progress, no storage Bearer/cookie headers, 401/expiry handling, invalid-file rejection, post-commit failure without duplicates, retry/cancel/logout and responsive keyboard behavior passed. Normal-flow console collection was empty; expected failure-resource diagnostics were retained/asserted. See `verification/direct-upload.md`. External cloud verification and full social/quality tasks remain pending.
 
 - **Final upload verification refinement:** Added warning/error collection to native cancellation/logout browser cases; targeted rerun passed 2/2 with empty diagnostics. Typecheck/lint passed again. The successful upload case already asserted an empty console; deliberately failing HTTP cases retain their expected resource diagnostics.
+
+- **Frontend scope refinement:** Remaining control/demo validation is 1.4; Stories/shell is 4.1; post cards and REST feed integration reuse the upload controller in 4.2; frontend-specific quality evidence is 6.2.1. Parent 6.2 and live/Pusher tasks remain pending where their wider criteria are not verified. Demo and backend feeds will remain explicitly separated; local Like/Save actions do not invent server mutation APIs.
+
+- **WBS 1.4.1:** Split validation contracts/data from their feature wiring (1.4.2) so each leaf can be verified incrementally. Typecheck, lint and the client suite passed (25/25); no interface or live backend behavior is claimed for schemas alone. Parent 1.4 remains in progress until wiring is verified.
