@@ -2,6 +2,9 @@
 
 ## Realtime completion
 
+The first real-SDK WebSocket browser run passed reconnect and initial-snapshot races, but logout emitted ?WebSocket is already in CLOSING or CLOSED state.? Inspection showed the SDK queues unsubscribe sends. Disposal now removes listeners/aborts auth immediately, unsubscribes, then disconnects on the next timer turn so its queued send finishes; diagnostics are still asserted, not suppressed. The polling test also initially advanced virtual time after observing an optimistic card, before the server commit. Trace requests proved its delta ran just before POST completed. The helper now waits for the canonical published card, and polling is tested with real elapsed time.
+
+
 The first lifecycle-test typecheck rejected an unconstrained Vitest mock return type because it could describe a constructor instead of a callable disposer. The fixture now declares the actual `() => void` lifecycle contract; no application typing was weakened. Verification is rerun after correction.
 
 ## Social frontend work

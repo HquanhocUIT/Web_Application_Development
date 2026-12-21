@@ -78,7 +78,9 @@ export function createPusherConnector({ key, cluster, baseUrl = '', loadClient =
       channel.unbind('pusher:subscription_error', failed)
       client.connection.unbind('state_change', changed)
       client.connection.unbind('error', failed)
-      client.unsubscribe(FEED_CHANNEL); client.disconnect()
+      client.unsubscribe(FEED_CHANNEL)
+      // The SDK defers WebSocket sends; let its queued unsubscribe run before closing.
+      setTimeout(() => client.disconnect(), 0)
     }
     signal.addEventListener('abort', dispose, { once: true })
     if (signal.aborted) dispose()

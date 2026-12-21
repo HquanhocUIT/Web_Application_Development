@@ -195,7 +195,7 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 5.2 Synchronize deltas, reconnect, and dispose safely
 
-- **Status:** In progress.
+- **Status:** Done (local implementation and verification; live provider checks remain blocked in 6.1).
 - **Dependencies:** 2.2, 4.2, 5.1.
 - **Acceptance criteria:** Reuse and adapt the shared Pusher lifecycle; subscribe/buffer and read with an explicit watermark strategy to close initial-load races. Merge deltas rather than refetching the whole feed on each event. On reconnect, request missed changes using the agreed cursor; define a bounded reset path when the cursor is no longer valid. Deduplicate by canonical `_id`, reconcile pending correlation IDs, reject stale versions, preserve ordering, and prevent concurrent sync races. Unbind handlers, unsubscribe, release connections, and abort reads on unmount/logout; survive React StrictMode effect replay without duplicate subscriptions.
 - **Tests:** Duplicate/out-of-order/stale events; event during initial read; equal timestamps; API/event races; disconnect with missed posts; reconnect recovery and expired-cursor reset; malformed events; StrictMode mount/unmount/remount; late asynchronous acquisition after disposal; logout. Assert one visible canonical card per `_id`, no leaked listeners, and no stale state updates.
@@ -220,19 +220,28 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 5.2.3 Verify two-browser realtime journeys locally
 
-- **Status:** Not started.
+- **Status:** Done.
 - **Dependencies:** 5.2.2.
 - **Acceptance criteria:** Test-only realtime transport drives the production sync engine against real REST/MongoDB; test second-client delivery, repeated/out-of-order hints, reconnect, missed publication, initial-read race and logout disposal. Do not label fixture transport as live Pusher.
 - **Tests:** Playwright plus existing auth/post/upload/Stories/accessibility suite and backend tests; preserve actual results and limits.
+
+- **Evidence (5.2.3 / parent 5.2):** Typecheck/lint and 44 client tests passed; all 5 targeted Playwright realtime tests passed. Actual Pusher 8.6 SDK used a TLS local protocol fixture and production Firebase-guarded auth routes with fake identity/authorization, plus real REST/MongoDB. Verified two-context delivery, pre-ack optimistic reconciliation, duplicate hints without full refetch, subscription cleanup/logout, reconnect, real elapsed-time polling, initial-read race and one cursor reset. Realtime axe scan had zero violations; normal console collection was empty. The deliberate invalid-cursor 400 was retained/asserted. SDK queued-send cleanup and premature optimistic-test wait were corrected as recorded in the AI audit. No live Pusher result claimed.
 
 ## 6. Verification and handoff
 
 ### 6.1 Validate full user journeys and live services
 
-- **Status:** Not started.
+- **Status:** Blocked for live services: user confirmed no HW1 Firebase/S3/Pusher configuration is available. Local verification is tracked in 6.1.1; no credentials or cloud acceptance are invented.
 - **Dependencies:** 3.3, 4.1, 4.2, 5.2.
 - **Acceptance criteria:** Complete the sign-in -> Stories interaction -> validated media upload with progress -> optimistic post -> persisted feed -> second-client Pusher delivery journey. Reload to confirm MongoDB persistence; disconnect and reconnect to confirm delta recovery; logout to confirm cleanup and denied mutations. Maintain a clear matrix of automated fixtures, disposable databases, and actual Firebase/storage/Pusher checks. No cloud deployment is implied by this task.
 - **Tests:** Planned local commands: `npm run typecheck`, `npm run lint`, `npm test`, `npm run test:e2e`, and `npm run build`, to be declared in 1.2 before use. Run meaningful unit/API/browser suites, then two-browser live integration checks when configured. Capture actual commands, dates, service mode, results, and redacted evidence; record missing external access as blocked, not passed.
+
+### 6.1.1 Run the complete local regression suite
+
+- **Status:** Not started.
+- **Dependencies:** 5.2.3.
+- **Acceptance criteria:** Clean lockfile install; all client, real-MongoDB backend and Playwright suites pass across auth, posts, uploads, Stories, real-SDK local WebSocket updates and accessibility. Verify build/typecheck/lint and capture exact service modes and counts.
+- **Tests:** npm ci, typecheck, lint, client/backend/E2E suites and production build with isolated runtime/test databases. No live-service pass is inferred.
 
 ### 6.2 Audit security, WCAG, responsiveness, console, and performance
 
@@ -248,6 +257,13 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **Acceptance criteria:** Check WCAG 2.2 AA interface semantics, keyboard/focus/dialog behavior, contrast, touch targets, reduced motion and responsive reflow on implemented views; verify actual backend feed integration and auth/upload regression. Collect console diagnostics without suppression. Measure applicable production/demo Lighthouse categories toward 100/100/100/100 and record real results/limitations. User-authored time-based media and live provider content require separate content audits.
 - **Tests:** Axe WCAG AA scans, actual browser keyboard and 320/390/768/1440px checks, initial/feed/error/empty/pagination/save/reconciliation workflows, production and development console observation, screenshots and preserved Lighthouse reports when run. Do not infer live cloud results or whole-platform conformance from fixture tests.
 - **Evidence:** Typecheck/lint/build, 33/33 client tests, 30/30 backend tests and 20/20 Chromium browser tests passed. Seven axe scans report zero violations. Keyboard/focus, reduced motion, text resize/reflow/targets and normal-flow console checks passed. Production/demo Lighthouse: desktop 100/100/100/100; mobile 99/100/100/100, with remaining main-thread blocking disclosed. Before/final raw reports and screenshots are preserved; see `verification/frontend.md`. Broader task 6.2 remains pending for browser Pusher/live/content review.
+
+### 6.2.2 Review final local requirements and production metrics
+
+- **Status:** Not started.
+- **Dependencies:** 6.1.1.
+- **Acceptance criteria:** Review every assignment requirement and source/dependency/configuration boundaries, rerun final production/demo console and Lighthouse audits, preserve fresh axe/screenshots, record unmet targets and unavailable slide/live/content evidence honestly.
+- **Tests:** Automated evidence consistency, source/environment review, scoped diff, actual Lighthouse HTML/JSON and browser diagnostics; no universal content certification.
 
 ### 6.3 Finalize required documentation and evidence
 

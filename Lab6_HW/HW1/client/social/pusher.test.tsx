@@ -39,7 +39,7 @@ test('private authorization uses current/forced Firebase tokens and bounded nati
   lease?.dispose(); lease?.dispose()
   expect(run.channel.handlers.size + run.connection.handlers.size).toBe(0)
   expect(run.client.unsubscribe).toHaveBeenCalledExactlyOnceWith(FEED_CHANNEL)
-  expect(run.client.disconnect).toHaveBeenCalledOnce()
+  await vi.waitFor(() => expect(run.client.disconnect).toHaveBeenCalledOnce())
 })
 
 test('cleanup aborts pending auth and blocks late callbacks, including late SDK acquisition', async () => {
@@ -56,7 +56,7 @@ test('cleanup aborts pending auth and blocks late callbacks, including late SDK 
   complete(new Response(JSON.stringify({ auth: 'test-only-late-result' })))
   await new Promise((done) => setTimeout(done, 0))
   expect(callback).not.toHaveBeenCalled()
-  expect(run.client.disconnect).toHaveBeenCalledOnce()
+  await vi.waitFor(() => expect(run.client.disconnect).toHaveBeenCalledOnce())
   const load = vi.fn<LoadPusher>(async () => run.make)
   await createPusherConnector({ key: 'fixturekey', cluster: 'ap1', loadClient: load })({ ...run.options, signal: abort.signal })
   expect(run.make).toHaveBeenCalledOnce()
