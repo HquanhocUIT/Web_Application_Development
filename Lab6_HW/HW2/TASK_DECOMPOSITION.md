@@ -70,7 +70,7 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 #### 1.1 — Freeze schemas, threat boundaries and approval flow
 
 - **Dependencies:** 0.1.
-- **Scope / acceptance:** Define input/output/error schemas for the three exact tool names, findings and scan coverage; roots/routes/budgets; approval-before-proposal behavior and trusted direct-MCP approval path. Specify human preview, pending/deny/cancel/timeout behavior, stale-call rejection and no writer. Reconcile Slide 31 if available; record unavailable material honestly. Resolve approval-channel design before exposing mutation.
+- **Scope / acceptance:** Define concrete scanner input/output/error contracts, findings and scan coverage; reserve the other two exact tool names and their route/approval constraints for concrete schemas in 4.1/5.1. Specify roots/routes/budgets, approval-before-proposal behavior and the trusted direct-MCP approval boundary. Specify human preview, pending/deny/cancel/timeout behavior, stale-call rejection and no writer. Reconcile Slide 31 if available; record unavailable material honestly. Resolve approval-channel design before exposing mutation.
 - **Tests:** Contract examples for valid/invalid inputs, unknown fields, masked results, no approval channel, changed target/source, direct calls, and prompt-injection strings; review requirement mapping against assignment.
 - **Status:** Done.
 
@@ -93,7 +93,7 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 #### 2.1 — Implement scoped read-only adapters, redaction and bounded execution
 
 - **Dependencies:** 1.2.
-- **Scope / acceptance:** Implement canonical filesystem containment, bounded traversal/read, safe Git invocation without shell interpolation, synthetic-fixture handling, cancellation/timeouts and secret-safe structured errors/logging. Share redaction across findings, browser evidence, model inputs, diffs and stderr. No filesystem-write capability in scanner/auditor ports.
+- **Scope / acceptance:** Implement canonical filesystem containment, bounded traversal/read, safe Git invocation without shell interpolation, synthetic-fixture handling, cancellation/timeouts and secret-safe structured errors/logging. Provide shared finding/path redaction and secret-safe stderr/errors; future browser evidence, model inputs and diffs must adopt this policy in their owning tasks. No filesystem-write capability in scanner/auditor ports.
 - **Tests:** Unit tests for Windows/POSIX traversal, absolute/UNC paths, symlink/junction escapes and cycles, binary/large files, malformed text, inaccessible files, cancellation and masked exceptions. Disposable fixture hashes/content/Git state remain unchanged by reads; assert fake key values never appear in serialized results/logs.
 - **Status:** Done.
 
@@ -118,7 +118,7 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - **Dependencies:** 3.1.
 - **Scope / acceptance:** Report staged, unstaged, untracked and ignored `.env`/`.env.*` states using safe Git adapters; distinguish safe example files from real configuration and secret findings. Include relevant ignored env paths only within explicitly configured scan scope. Non-Git/unavailable Git states are explicit unknowns. Return validated, bounded reports via `scan_env_secrets` without raw env content.
 - **Tests:** Disposable Git repositories with each state, filenames with spaces, nested roots, safe examples and non-Git roots; MCP integration assertions on schemas, coverage and redaction. Compare fixture working-tree contents/status before/after.
-- **Status:** Not started.
+- **Status:** Done.
 
 ### 4. Playwright WCAG route audit
 
@@ -250,3 +250,10 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - Added non-executing TypeScript AST analysis for literal declarations/properties/assignments/binding defaults and public secret-like env references; bounded regex checks cover config assignments, known credential formats, private-key headers and Bearer values. Findings have constant masked values, locations, confidence and deduplicated overlapping ranges; parse errors and result truncation are explicit.
 - Node 24 explicit npm CLI typecheck/lint/test (build included): passed, 12 tests, 0 failures. Synthetic tests cover both engines, typed multiline source, public refs, placeholders, ordinary safe values, deduplication, malformed syntax, 500-finding limit and no credential fragments in serialization. No source evaluation, live credentials or remote provider verification.
 - Fixed an unnecessary regex escape flagged by lint; final rerun passed.
+
+### 3.2 ? Integrated scanner and Git-state verification, 2026-12-21
+
+- Wired `scan_env_secrets` into the production modern stdio entry with strict Zod arguments/results and `readOnlyHint: true`. Added injected scan orchestration, ignored-env opt-in, safe read-only Git status parsing and nested-root filtering; default scopes never come from tool callers. Added global scan concurrency and byte/result/entry limits, hard-link rejection and filename masking.
+- Final Node 24 explicit npm CLI `npm run typecheck`, `npm run lint`, `npm test` (production build included), and `npm audit --json`: passed. 17 tests, 0 failed/skipped; audit 0 known vulnerabilities. Actual outputs and detailed coverage/limits are saved in [verification/scanner.md](verification/scanner.md).
+- Synthetic Git fixtures cover all requested states plus rename/deletion/spaces and staged+unstaged combinations; full file-byte snapshots (including index) remain unchanged. Official-client actual stdio calls verified exact 2026-07-28 negotiation, tool metadata, masked AST result, strict invalid-input errors, traversal/root rejection, cancellation and recovery. No actual secrets, external model or browser audit was used.
+- Scope clarification: concrete future audit/proposal schemas and their redaction integration remain in 4.1/5.1; root AGENTS expansion remains 1.3. No future tasks are marked complete by this increment. Cooperative cancellation/parsing and concurrent filesystem replacement limitations are documented.

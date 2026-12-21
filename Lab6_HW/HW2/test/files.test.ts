@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtemp, mkdir, writeFile, readFile, rm, symlink } from 'node:fs/promises'
+import { mkdtemp, mkdir, writeFile, readFile, rm, symlink, link } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
@@ -22,10 +22,13 @@ test('bounded reads and walk reject links and preserve fixture contents', async 
   await writeFile(join(root, 'src', 'sample.ts'), 'export const value = 1')
   await writeFile(join(root, 'big.txt'), Buffer.alloc(limits.fileBytes + 1))
   await symlink(outside, join(root, 'escape'), process.platform === 'win32' ? 'junction' : 'dir')
+  await writeFile(join(outside, 'private.txt'), 'synthetic-outside-value')
+  await link(join(outside, 'private.txt'), join(root, 'hardlink.txt'))
   assert.equal(await scopedDirectory(root, 'src'), join(root, 'src'))
   await assert.rejects(scopedDirectory(root, 'escape'))
   await assert.rejects(readScoped(root, join(root, 'big.txt')), RangeError)
   await assert.rejects(readScoped(root, join(outside, 'anything')))
+  await assert.rejects(readScoped(root, join(root, 'hardlink.txt')))
   const contents = await readFile(join(root, 'src', 'sample.ts'))
   assert.deepEqual(await readScoped(root, join(root, 'src', 'sample.ts')), contents)
   const entries = []

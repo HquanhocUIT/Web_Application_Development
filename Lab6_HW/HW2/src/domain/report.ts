@@ -51,7 +51,7 @@ export function checkBudget(signal: AbortSignal | undefined, started: number): v
 }
 
 export function safePath(path: string): string {
-  return path.split('/').map((part) => hasControl(part) || /(?:sk-|gh[pousr]_|github_pat_|AKIA|AIza)|[A-Za-z0-9_=-]{32}/i.test(part) ? '[REDACTED]' : part).join('/')
+  return path.split('/').map((part) => hasControl(part) || /(?:sk-|gh[pousr]_|github_pat_|AKIA|AIza)|[A-Za-z0-9_=-]{32}|(?:token|password|secret|api[_-]?key)[=:_-].{8}/i.test(part) ? '[REDACTED]' : part).join('/')
 }
 
 export function hasControl(value: string): boolean { return [...value].some((char) => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127) }

@@ -19,3 +19,9 @@ See the WBS execution ledger for each task's actual checks. Scanner detection is
 - WBS 2.2: used an obsolete `context.signal` property; strict SDK types rejected it. Inspected installed declarations and corrected to `context.mcpReq.signal`. A client test also assumed the SDK transport stderr stream was immediately observable; protocol connection passed but its duplicate stderr assertion saw an empty capture. Retained deterministic raw-process stdout/stderr assertions and kept the client test focused on modern negotiation. Final typecheck/lint/build and 8/8 tests passed.
 
 - WBS 3.1: a redundant slash escape in the Bearer regex failed ESLint. Removed the escape without changing matches. Final typecheck/lint/build and 12/12 tests passed, including masked synthetic detection.
+
+## Scanner increment result
+
+WBS 3.2 final checks passed: typecheck, lint, production build through `npm test`, 17/17 tests with no skips, and npm audit with zero known advisories. See [saved actual evidence](verification/scanner.md). Final review added hard-link rejection and credential-like filename masking, tested alongside real Windows junction rejection. The initial contract described a 10-second deadline too strongly: the implementation checks a cooperative elapsed budget and cannot preempt synchronous parsing. Corrected `CONTRACTS.md`, README/evidence limitations, without claiming a hard wall-clock guarantee. Browser, mutation, agent and full-homework acceptance remain unimplemented.
+
+Final staged diff checking reported trailing blank lines in two captured command outputs. The shell command sequence did not stop the initial commit on that failed check. Removed only trailing blank lines, added explicit exit-code gating, reran the staged check and amended the task commit; no test result was changed.

@@ -1,0 +1,33 @@
+﻿
+> lab6-hw2-webdev-mcp@0.1.0 test
+> npm run build && node --test dist/test/*.test.js
+
+
+> lab6-hw2-webdev-mcp@0.1.0 build
+> tsc
+
+✔ AST handles typed multiline literals, object properties, assignments and binding defaults (24.5784ms)
+✔ regex detects env/JSON credentials, unmasked Bearer and known prefixes without execution (0.7554ms)
+✔ filters placeholders, ordinary values and public non-secret identifiers (3.0654ms)
+✔ reports public secret-like references, parse failures, and bounded findings honestly (9.6542ms)
+✔ rejects traversal, cross-platform absolute/alternate paths and excluded scopes (5.0047ms)
+✔ bounded reads and walk reject links and preserve fixture contents (52.5244ms)
+✔ cancellation and elapsed budget use fixed safe errors (0.7577ms)
+✔ scanner reports Git env states, masks values, and leaves worktree and index unchanged (1563.6964ms)
+✔ partial scans report unknown Git, binary/unsupported/oversized/syntax skips and restrict subtrees (210.3904ms)
+✔ Git paths remain scoped when the authorized project is nested in a larger repo (310.9608ms)
+✔ total-byte budget is enforced with explicit partial results (257.4131ms)
+✔ entry budget bounds traversal and skip output (1678.1575ms)
+✔ typed modern SDK imports and explicit client pin are available (10.2131ms)
+✔ configuration requires explicit bounded absolute project roots and sanitizes errors (18.6741ms)
+✔ official client pins modern stdio, discovers server and closes cleanly (2778.5764ms)
+✔ raw stdio rejects legacy requests and emits only JSON-RPC stdout (1233.0557ms)
+✔ startup failure returns no stdout or sensitive error details (1057.5782ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5647.7848

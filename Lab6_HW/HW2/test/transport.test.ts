@@ -1,19 +1,22 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
-import { mkdtemp, rm } from 'node:fs/promises'
+import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 import { Client } from '@modelcontextprotocol/client'
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio'
+import { scanReportSchema } from '../src/domain/report.js'
 
 const executable = fileURLToPath(new URL('../src/server.js', import.meta.url))
 
 test('official client pins modern stdio, discovers server and closes cleanly', { timeout: 10000 }, async (t) => {
   const root = await mkdtemp(join(tmpdir(), 'hw2-wire-'))
   t.after(() => rm(root, { recursive: true, force: true }))
+  const fake = 'ghp_' + 'ProtocolFixtureOnly'.repeat(2)
+  await writeFile(join(root, 'fixture.ts'), `const apiKey: string = '${fake}';`)
   const transport = new StdioClientTransport({ command: process.execPath, args: [executable],
     env: { HW2_PROJECT_ROOTS: JSON.stringify({ fixture: root }) }, stderr: 'pipe' })
   const client = new Client({ name: 'hw2-test', version: '1.0.0' }, { versionNegotiation: { mode: { pin: '2026-07-28' } } })
@@ -22,7 +25,30 @@ test('official client pins modern stdio, discovers server and closes cleanly', {
   client.onerror = (error) => errors.push(error)
   await client.connect(transport)
   assert.equal(client.getProtocolEra(), 'modern')
+  assert.equal(client.getNegotiatedProtocolVersion(), '2026-07-28')
   assert.equal(client.getServerVersion()?.name, 'hw2-webdev-qa')
+  const { tools } = await client.listTools()
+  assert.deepEqual(tools.map((tool) => tool.name), ['scan_env_secrets'])
+  assert.equal(tools[0]?.annotations?.readOnlyHint, true)
+  const result = await client.callTool({ name: 'scan_env_secrets', arguments: { projectId: 'fixture' } })
+  assert.ok(!result.isError)
+  assert.equal(scanReportSchema.parse(result.structuredContent).findings.length, 1)
+  assert.ok(!JSON.stringify(result).includes(fake))
+  const traversal = await client.callTool({ name: 'scan_env_secrets', arguments: { projectId: 'fixture', directory: '../outside' } })
+  assert.equal(traversal.isError, true)
+  const unauthorized = await client.callTool({ name: 'scan_env_secrets', arguments: { projectId: 'outside' } })
+  assert.equal(unauthorized.isError, true)
+  const invalid = await client.callTool({ name: 'scan_env_secrets', arguments: { projectId: 'fixture', includeIgnoredEnv: 'yes' } })
+  assert.equal(invalid.isError, true)
+  const unknownArgument = await client.callTool({ name: 'scan_env_secrets', arguments: { projectId: 'fixture', absoluteRoot: 'outside' } })
+  assert.equal(unknownArgument.isError, true)
+  const controller = new AbortController()
+  const pending = client.callTool({ name: 'scan_env_secrets', arguments: { projectId: 'fixture' } }, { signal: controller.signal })
+  controller.abort()
+  await assert.rejects(pending)
+  await new Promise((resolve) => setTimeout(resolve, 100))
+  const recovered = await client.callTool({ name: 'scan_env_secrets', arguments: { projectId: 'fixture' } })
+  assert.ok(!recovered.isError)
   assert.deepEqual(errors, [])
   await client.close()
 })

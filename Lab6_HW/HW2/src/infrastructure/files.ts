@@ -57,26 +57,27 @@ export async function* walk(root: string, directory: string, signal: AbortSignal
   yield* descend(directory, 0)
 }
 
-export async function readScoped(root: string, absolute: string): Promise<Buffer> {
+export async function readScoped(root: string, absolute: string, maxBytes: number = limits.fileBytes): Promise<Buffer> {
+  maxBytes = Math.min(maxBytes, limits.fileBytes)
   const canonical = await realpath(absolute)
   const path = relative(root, absolute).split(sep).join('/')
   const parts = segments(path)
   await scopedDirectory(root, parts.slice(0, -1).join('/') || '.')
   const before = await lstat(absolute)
-  if (!within(root, canonical) || before.isSymbolicLink() || !before.isFile()) throw new ScanError('scope')
-  if (before.size > limits.fileBytes) throw new RangeError('oversized')
+  if (!within(root, canonical) || before.isSymbolicLink() || !before.isFile() || before.nlink > 1) throw new ScanError('scope')
+  if (before.size > maxBytes) throw new RangeError('oversized')
   const file = await open(absolute, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0))
   try {
     const info = await file.stat()
     if (!info.isFile() || info.ino !== before.ino || info.dev !== before.dev) throw new ScanError('scope')
-    const buffer = Buffer.alloc(limits.fileBytes + 1)
+    const buffer = Buffer.alloc(maxBytes + 1)
     let offset = 0
     while (offset < buffer.length) {
       const { bytesRead } = await file.read(buffer, offset, buffer.length - offset, offset)
       if (!bytesRead) break
       offset += bytesRead
     }
-    if (offset > limits.fileBytes) throw new RangeError('oversized')
+    if (offset > maxBytes) throw new RangeError('oversized')
     if (await realpath(absolute) !== canonical || (await lstat(absolute)).isSymbolicLink()) throw new ScanError('scope')
     return buffer.subarray(0, offset)
   } finally { await file.close() }
