@@ -1,5 +1,9 @@
 # AI failure audit
 
+## Realtime completion
+
+The first lifecycle-test typecheck rejected an unconstrained Vitest mock return type because it could describe a constructor instead of a callable disposer. The fixture now declares the actual `() => void` lifecycle contract; no application typing was weakened. Verification is rerun after correction.
+
 ## Social frontend work
 
 The first Stories browser run passed setup and responsive checks but found Shift+Tab did not wrap from the initial close control to the final dialog control. The viewer now explicitly handles Tab/Shift+Tab at its control boundaries while retaining native dialog inertness, Escape and focus restoration. This was an observed keyboard issue; final verification is recorded in the WBS.

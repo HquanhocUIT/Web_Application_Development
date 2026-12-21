@@ -23,7 +23,7 @@ export function Newsfeed({ mode, setMode, snapshot = emptyUploads, controller, a
   const [error, setError] = useState('')
   useEffect(() => { setTopic('all'); setSavedOnly(false); setSearch(''); setSearchDraft(''); setError('') }, [mode, publication])
   const api = useMemo(() => { try { return suppliedApi ?? createFeedApi(import.meta.env.VITE_API_BASE_URL ?? '') } catch { return null } }, [suppliedApi])
-  const feed = useCommunityFeed(api, mode === 'community', controller?.receive)
+  const feed = useCommunityFeed(api, mode === 'community', controller?.receive, controller?.clearPublished)
   const controls = feedControlsSchema.parse({ mode, topic, savedOnly, search })
   const community = mergeFeedPosts(feed.items, snapshot.posts)
   const visible: CardPost[] = mode === 'demo'
@@ -40,7 +40,8 @@ export function Newsfeed({ mode, setMode, snapshot = emptyUploads, controller, a
   return <section id="newsfeed" className="newsfeed" aria-labelledby={`${id}-heading`}>
     <div className="section-heading"><div><p className="eyebrow">From the community</p><h2 id={`${id}-heading`}>Newsfeed</h2></div>{mode === 'community' && <button type="button" className="secondary" onClick={feed.refresh} disabled={feed.status === 'loading'}><Icon name="refresh" />Refresh feed</button>}</div>
     <div className="feed-sources" role="group" aria-label="Feed source"><button type="button" aria-pressed={mode === 'demo'} onClick={() => source('demo')}>Demo feed</button><button type="button" aria-pressed={mode === 'community'} onClick={() => source('community')}>Community feed</button></div>
-    <p className="source-notice">{mode === 'demo' ? 'These posts and people are fictional. New uploads are published to the separate community feed.' : 'Posts loaded from the community API. Use Refresh feed to check for new posts.'}</p>
+    <p className="source-notice">{mode === 'demo' ? 'These posts and people are fictional. New uploads are published to the separate community feed.' : 'Posts loaded from the community API. Changes are checked automatically; Refresh feed starts a fresh snapshot.'}</p>
+    {mode === 'community' && <p className="fiction-note" role="status">{feed.realtime === 'connected' ? 'Live updates connected.' : feed.realtime === 'connecting' ? 'Connecting live updates. Changes are also checked periodically.' : 'Live connection unavailable. Changes are checked periodically.'}</p>}
     <form className="feed-search" onSubmit={submitSearch} noValidate><label htmlFor={`${id}-search`} className="sr-only">Search posts</label><input id={`${id}-search`} type="search" placeholder="Search posts or people" maxLength={100} value={searchDraft} onChange={(event) => setSearchDraft(event.target.value)} aria-invalid={Boolean(error)} aria-describedby={error ? `${id}-error` : undefined} /><button type="submit" className="secondary" aria-label="Search posts"><Icon name="search" /></button></form>
     {error && <p id={`${id}-error`} role="alert">{error}</p>}
     <div className="feed-filters" role="group" aria-label="Filter posts">

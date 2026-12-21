@@ -211,10 +211,12 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 5.2.2 Integrate authenticated Pusher lifecycle and feed
 
-- **Status:** Not started.
+- **Status:** Done.
 - **Dependencies:** 5.2.1.
 - **Acceptance criteria:** Lazy SDK, TLS private-channel auth with current Firebase token and one refresh, abort authorization on cleanup, unbind/unsubscribe/disconnect, StrictMode-safe session scope, accessible status, canonical optimistic reconciliation.
 - **Tests:** Adapter auth/cleanup and StrictMode lifecycle tests; existing frontend regression, typecheck/lint/build.
+
+- **Evidence (5.2.2):** Strict typecheck/lint, 44/44 client tests and build passed. Lazy Pusher SDK, current/forced Firebase authorization, aborted auth, complete handler/connection cleanup and StrictMode/source/logout lifecycle are covered by four additional tests. Feed canonical arrivals reconcile pending drafts; a reset clears obsolete published cache while preserving retry drafts. Live provider access is unavailable by user confirmation.
 
 ### 5.2.3 Verify two-browser realtime journeys locally
 

@@ -30,6 +30,7 @@ export interface UploadController {
   cancel(id: string): void
   discard(id: string): void
   receive(posts: readonly Post[]): void
+  clearPublished(): void
   dispose(): void
 }
 interface Job { view: UploadDraft; file: File; uploadId: string | null; generation: number; abort: AbortController | null }
@@ -138,6 +139,7 @@ export function createUploadController({ uid, api, transfer, previews = URL, new
     },
     discard(id) { const job = jobs.get(id); if (job && !disposed) { remove(job); notify() } },
     receive,
+    clearPublished() { if (!disposed) { posts.clear(); notify() } },
     dispose() {
       if (disposed) return
       disposed = true
