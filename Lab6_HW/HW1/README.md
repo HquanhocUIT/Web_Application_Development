@@ -2,6 +2,8 @@
 
 Work in progress. The current authorized scope is project setup and backend implementation. Interactive Stories, upload UI, optimistic rendering, and browser Pusher synchronization remain pending.
 
+Client Firebase session support is implemented for the direct-upload work. Enable Email/Password sign-in in your Firebase project, provision an account through your normal account-management process, and supply the public `VITE_FIREBASE_*` settings. The modular SDK manages session persistence and token renewal; this app does not copy tokens into custom storage. Only API requests receive Bearer tokens. An unconfigured build shows an unavailable-sign-in message. Local adapter tests are separate from live Firebase verification.
+
 Implemented backend routes and payloads are listed in [CONTRACTS.md](CONTRACTS.md). Public reads expose the shared community feed and individual posts. Mutations use Firebase Bearer authentication and strict Zod parsing; unsigned media and client-supplied authors/URLs are rejected. Post creation is idempotent per verified user/mutation ID and per issued upload, with transactional revisions for snapshot pagination and delta recovery.
 
 See [TASK_DECOMPOSITION.md](TASK_DECOMPOSITION.md) for statuses and actual verification, and [CONTRACTS.md](CONTRACTS.md) for the local API design and missing Part 2 Slide 30 reference. No live service or UI quality result is implied by this setup.

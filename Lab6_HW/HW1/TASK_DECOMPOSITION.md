@@ -3,7 +3,7 @@
 ## Scope and execution rules
 
 - Governing rules: `../../AGENTS.md` and `../project_rules.md`.
-- Current authorization: implement project setup and backend tasks, add backend tests and environment examples, and verify/update/commit each completed task. Interactive UI and browser realtime implementation remain outside this step.
+- Current authorization: complete the secure direct-upload browser flow through the existing signing API, including Firebase session/token handling, file validation, real byte progress, optimistic state, rollback/retry, verification and per-task commits. Stories and Pusher browser subscriptions remain outside this step.
 - Statuses and the verification ledger distinguish implemented backend behavior from pending frontend and live-service verification. No accessibility result, Lighthouse score, or unexecuted service integration is claimed.
 - On future implementation authorization, execute one ready leaf task at a time: mark `In progress`, implement, run its checks, record actual outcomes and evidence, update status, inspect the staged diff, then commit with its WBS ID before beginning the next task. Use `Blocked` with a reason when acceptance cannot be verified; never mark it `Done` on mock-only evidence for a live-service criterion.
 - Keep all changes within `Lab6_HW/HW1`. Adapt reusable code locally; do not modify previous labs, unrelated homeworks, or existing unrelated working-tree changes.
@@ -70,7 +70,7 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 - **Status:** Not started.
 - **Dependencies:** 1.3, 2.3; future UI authorization.
-- **Acceptance criteria:** Every exposed client form/filter/file input uses shared schemas and accessible field feedback; invalid input makes no signing or mutation call.
+- **Acceptance criteria:** Remaining Stories/filter client inputs use shared schemas and accessible field feedback; invalid input makes no signing or mutation call. Auth and upload-composer inputs are implemented/verified in 2.3 and 3.3.3 so this remaining task does not block the authorized upload work.
 - **Tests:** Browser/component validation boundary, field association, and no-side-effect checks.
 
 ## 2. Authentication and persistence
@@ -91,11 +91,12 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **Evidence:** Mongoose model/repository and public read routes implemented. Actual mongod 8.2.6 disposable Replica Set tests verify schema/indexes/timestamps, cross-connection reload, snapshot/tie ordering, 8 concurrent retries -> one post/one revision, and complete delta paging. Typecheck/lint and 16/16 backend tests passed.
 - **Tests:** Real disposable MongoDB integration tests for persistence after reload, generated timestamps, actual indexes, newest-first order, equal timestamps, pagination overlap, cursor validation, delta recovery, and retry uniqueness. Record any Replica Set requirement rather than silently using an in-memory substitute as MongoDB evidence.
 
-### 2.3 Integrate future client Firebase lifecycle
+### 2.3 Integrate client Firebase lifecycle
 
-- **Status:** Not started.
-- **Dependencies:** 2.1; future UI authorization.
+- **Status:** Done.
+- **Dependencies:** 2.1; upload UI authorization now provided.
 - **Acceptance criteria:** Wire modular client sign-in, current-token Bearer requests, auth listener disposal, refresh, and logout clearing of user state.
+- **Evidence:** Lazy modular Firebase adapter, validated sign-in panel, generation-bound current/forced-refresh token access, immediate local logout invalidation and listener cleanup. Typecheck/lint/build and four component tests passed. Tokens are never copied to custom storage. Live Firebase sign-in remains unverified.
 - **Tests:** Client auth lifecycle, refresh, listener cleanup and logout; live sign-in belongs to 6.1.
 
 ## 3. Media and post creation
@@ -123,6 +124,27 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **Acceptance criteria:** Composer validates inputs, requests signing, builds native `FormData`, and sends the file directly to the approved provider. Use actual upload byte events, for example `XMLHttpRequest.upload.onprogress`, to expose accessible progress; use an indeterminate state when total bytes are unknown. Do not fake progress with timers or equate transferred bytes with successful post persistence. Handle expiry, storage failure, cancel/retry, file replacement, and logout; dispose listeners/requests and revoke preview object URLs. Never forward the Firebase Bearer token to the storage origin.
 - **Tests:** Unit tests for FormData fields/file, byte-to-progress mapping, unknown totals, and abort/error cleanup. Browser tests inspect the multipart request and header boundary, throttle an actual local upload transport to observe intermediate progress, and verify cancellation/retry. Report local transport evidence separately from live-provider progress.
 
+### 3.3.1 Implement authenticated direct-upload transport and expiry checks
+
+- **Status:** Not started.
+- **Dependencies:** 2.3, 3.1, 3.2.
+- **Acceptance criteria:** Validate files and responses; obtain a current Firebase token only for the fixed application API; send native FormData by XHR directly to an allowlisted HTTPS storage origin without authorization/cookie headers; report real byte progress and indeterminate totals; reject expired policies before sending; clean up on every terminal path. Retain SDK signing and existing server guards unchanged unless a functional issue is found.
+- **Tests:** Unit tests cover valid/invalid files, multipart fields, origin restrictions, expiry and refreshed signing, 401 handling/token refresh, byte/unknown-total progress, success/error/timeout/abort, and no Firebase token on storage requests. SDK expiry and unauthorized backend tests remain required.
+
+### 3.3.2 Implement optimistic upload state, rollback and idempotent retry
+
+- **Status:** Not started.
+- **Dependencies:** 3.3.1.
+- **Acceptance criteria:** Insert a stable temporary post immediately; reconcile by mutation ID/canonical `_id`; remove failed optimism from the feed while retaining an explicit failed draft for retry. Retry storage failures with a new signing policy; retry ambiguous post saves with the same upload/mutation IDs and frozen text. Cancel/logout/unmount abort requests and revoke previews; late completions cannot revive cleared state or overwrite an acknowledged post.
+- **Tests:** Deterministic controller tests cover upload/save failure, lost acknowledgement, retries, repeated or early canonical deliveries, cancellation, account switch, cleanup and invalid input without side effects.
+
+### 3.3.3 Integrate accessible composer/cards and verify browser uploads
+
+- **Status:** Not started.
+- **Dependencies:** 3.3.2.
+- **Acceptance criteria:** Expose validated file/caption/alternative-text inputs, real progress, clear uploading/saving/published/failed states, cancel/retry controls and responsive optimistic cards. Validation errors are associated with fields and announced. Verify the actual browser FormData transport through isolated local API/storage fixtures with throttled upload networking; distinguish those fixtures from live Firebase/S3/Pusher.
+- **Tests:** Component checks for validation, semantics, keyboard controls, optimism/rollback/retry and account cleanup; browser checks for intermediate byte progress, multipart headers/body, no Firebase header at storage, unauthorized signing, expiry renewal, save/upload failure and retry, cancellation, 320/390/768/1440px layouts and console diagnostics. Preserve actual verification results; no live cloud acceptance is inferred.
+
 ## 4. Interactive social interface
 
 ### 4.1 Create the incident Stories carousel and responsive shell
@@ -136,7 +158,7 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 - **Status:** Not started.
 - **Dependencies:** 2.2, 3.2, 3.3, 4.1.
-- **Acceptance criteria:** Render semantic article cards with meaningful media alternatives, author/time/content, semantic buttons, and `aria-pressed` on actual toggle controls. Use stable `_id` React keys for canonical posts, with a stable client-generated temporary `_id` and correlation ID for pending entries; never use array indices. Display optimistic posts immediately with pending/uploading/saving states, then reconcile into exactly one canonical post. Failures roll back or expose an accessible failed/retry state without losing the draft or duplicating posts. Keep newest-first order and local interactions coherent across updates.
+- **Acceptance criteria:** Integrate the upload optimism/cards supplied by 3.3.2/3.3.3 into the full newsfeed. Render semantic article cards with meaningful media alternatives, author/time/content, semantic buttons, and `aria-pressed` on actual toggle controls. Use stable `_id` React keys for canonical posts, with a stable client-generated temporary `_id` and correlation ID for pending entries; never use array indices. Display optimistic posts immediately with pending/uploading/saving states, then reconcile into exactly one canonical post. Failures roll back or expose an accessible failed/retry state without losing the draft or duplicating posts. Keep newest-first order and local interactions coherent across updates.
 - **Tests:** Delayed creation shows a pending card before completion; API success replaces it once; failure/abort/retry preserves defined state. Test acknowledgement-before-event and event-before-acknowledgement, concurrent drafts, repeated responses, and keyboard `aria-pressed` changes. Fail tests on React key warnings and unintended console warnings/errors.
 
 ## 5. Pusher delta synchronization
@@ -221,3 +243,7 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **WBS 3.2:** Typecheck, lint, build, and `npm test` passed (27/27). Real MongoDB HTTP journey: six concurrent create requests produced one 201 and five 200 responses, one persisted post, pending status during injected publisher failure, delta recovery, and publication on identical retry. Port tests cover ownership/expiry/MIME/size, immutable URL identity, write failure/no event, and invalid HTTP payloads before side effects. Startup failure is sanitized. Live providers remain unverified.
 
 - **WBS 5.1:** Final typecheck, lint, `npm test` (30/30) and build passed. Tests cover unauthorized/forbidden channels, JSON/form parsing and limits, schema-validated bounded publishing, sanitized provider failures, persisted delta recovery and HTTP draining before resource release. A test initially used a newer Promise API than the declared TS library; it was corrected and verification rerun. No live realtime delivery was tested. Source/manifest/lockfile scan found no GridFS references, dead herokuapp endpoints, explicit `any`, or TypeScript suppression directives. Tracked environment example contains placeholders; no local secret files are tracked.
+
+- **Upload scope refinement:** 3.3 is divided into transport (3.3.1), optimistic state (3.3.2), and composer/browser verification (3.3.3), each tested and committed separately. Auth prerequisite 2.3 is now authorized. Remaining Stories/filter validation (1.4), full newsfeed integration (4.2), and browser Pusher (5.2) remain pending; no features are dropped.
+
+- **WBS 2.3 (direct-upload prerequisite):** Strict typecheck, lint, `npm run test:client` (4/4), and build passed on the existing isolated Node 24.12/npm 11 runtime. Tests verify credential rejection before SDK calls, refresh, late-token rejection, StrictMode subscription disposal and late adapter acquisition. No live Firebase account was used.

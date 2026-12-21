@@ -29,3 +29,7 @@ One editing attempt was rejected atomically because a patch tried to delete and 
 The initial local contract embedded full posts in Pusher events. Reviewing Pusher's documented 10 KB payload limit showed that valid long Unicode captions could exceed it. Before transport completion, the event contract was revised to carry only `_id`, committed `revision`, and `clientMutationId`; clients retrieve the actual records through delta reads. Existing post-service tests and new publisher tests verify the revised contract, including bounded serialization. No live Pusher throughput or delivery result is inferred.
 
 The shutdown regression test initially used `Promise.withResolvers`, which runs on Node 24 but is outside this project's declared ES2022 TypeScript library. Typecheck caught it; the test now uses ordinary Promise construction. The production target was not relaxed to hide the mismatch.
+
+## Direct-upload client work
+
+The first auth-client lint run rejected an unused mock parameter. The mock now returns distinct normal/refreshed tokens, strengthening the refresh assertion; lint, strict typecheck, four component tests and build then passed. Client auth tests inject an adapter and do not prove live Firebase sign-in.
