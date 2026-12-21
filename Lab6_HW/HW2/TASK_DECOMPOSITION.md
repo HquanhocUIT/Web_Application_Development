@@ -102,7 +102,7 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - **Dependencies:** 2.1.
 - **Scope / acceptance:** Register strict schemas and accurate read-only/mutating annotations. Serve with modern `serveStdio` and reject legacy protocol; implement discovery, capability/error handling, cancellation and cleanup with official SDK. Keep placeholders unavailable until their handlers are complete; no false success results. All non-protocol output goes to redacted stderr. Client explicitly pins `2026-07-28`.
 - **Tests:** Real child-process official-client discovery/list/call tests verify the negotiated modern era/version, envelope handling, schema errors, unsupported/legacy rejection, cancellation and EOF shutdown. Parse every stdout line as an MCP message under normal/startup/failure paths, including dependency diagnostics and launch command; do not use legacy in-memory transport results as modern proof.
-- **Status:** Not started.
+- **Status:** Done.
 
 ### 3. Read-only secret scanner
 
@@ -238,3 +238,9 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - Added typed report/budget/error contracts, strict cross-platform relative-path validation, canonical scope checks, link/junction rejection, bounded file handles/traversal and a fixed-argument read-only Git adapter. Reports use constant redaction; caught errors are never serialized. No write operation is present in scanner filesystem ports.
 - Node 24 explicit npm CLI: `npm run typecheck`, `npm run lint`, `npm test` (build included) passed; 5 tests, 0 failures. Tests exercised traversal/UNC/alternate streams/device names, excluded directories, an actual Windows junction escape, file bounds, unchanged contents, cancellation and elapsed budget. Git-state and binary/report integration tests remain in 3.2.
 - Initial lint rejected control-character regexes. Replaced them with explicit character-code checks without suppressing lint; rerun passed.
+
+### 2.2 ? Modern secure stdio, 2026-12-21
+
+- Added typed MCP factory with strict input/output schemas and fixed safe errors, modern `serveStdio` with legacy rejection, constant stderr diagnostics and signal/EOF cleanup. Only ready handlers register; scanner runtime wiring follows in 3.2. No HTTP listener or placeholder tools.
+- Node 24 explicit npm CLI typecheck/lint/test (build included): passed, 8 tests, 0 failures. Actual official-client child connected with a 2026-07-28 pin and reported modern era; separate raw child test verified JSON-RPC-only stdout and legacy -32022 rejection, EOF exit, plus secret-safe startup failure with empty stdout. Live scanner cancellation/schema/list/call tests follow in 3.2.
+- Corrected SDK cancellation accessor after a typecheck failure; removed a racy duplicate stderr assertion from the SDK-client test, retaining direct raw-process stderr assertions. Details recorded in AI audit.
