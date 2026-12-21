@@ -95,7 +95,7 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - **Dependencies:** 1.2.
 - **Scope / acceptance:** Implement canonical filesystem containment, bounded traversal/read, safe Git invocation without shell interpolation, synthetic-fixture handling, cancellation/timeouts and secret-safe structured errors/logging. Share redaction across findings, browser evidence, model inputs, diffs and stderr. No filesystem-write capability in scanner/auditor ports.
 - **Tests:** Unit tests for Windows/POSIX traversal, absolute/UNC paths, symlink/junction escapes and cycles, binary/large files, malformed text, inaccessible files, cancellation and masked exceptions. Disposable fixture hashes/content/Git state remain unchanged by reads; assert fake key values never appear in serialized results/logs.
-- **Status:** Not started.
+- **Status:** Done.
 
 #### 2.2 — Register and serve modern MCP tools over clean stdio
 
@@ -232,3 +232,9 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - Verified on Node 24.12.0 using only the existing ignored HW1 Node executable on PATH and `node D:/node/node_modules/npm/bin/npm-cli.js` (npm 10.9.0), without modifying HW1. Explicit CLI invocation avoids the system npm launcher selecting Node 22.12.
 - `npm ci --ignore-scripts --no-fund`: passed, 107 packages installed, audit 0 vulnerabilities. `npm run typecheck`, `npm run lint`, `npm test` (including build): passed, 2 tests, 0 failures. Typed modern SDK imports/client pin passed; runtime wire tests belong to 2.2.
 - Initial dependency advisory/engine and launcher failures are recorded in `AI_Failure_Audit.md`; final checks used the supported runtime.
+
+### 2.1 ? Read-only safeguards, 2026-12-21
+
+- Added typed report/budget/error contracts, strict cross-platform relative-path validation, canonical scope checks, link/junction rejection, bounded file handles/traversal and a fixed-argument read-only Git adapter. Reports use constant redaction; caught errors are never serialized. No write operation is present in scanner filesystem ports.
+- Node 24 explicit npm CLI: `npm run typecheck`, `npm run lint`, `npm test` (build included) passed; 5 tests, 0 failures. Tests exercised traversal/UNC/alternate streams/device names, excluded directories, an actual Windows junction escape, file bounds, unchanged contents, cancellation and elapsed budget. Git-state and binary/report integration tests remain in 3.2.
+- Initial lint rejected control-character regexes. Replaced them with explicit character-code checks without suppressing lint; rerun passed.
