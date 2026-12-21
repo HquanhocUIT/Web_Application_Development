@@ -7,7 +7,7 @@ test('createRoot mounts the setup screen without console warnings', async ({ pag
   })
   page.on('pageerror', (error) => diagnostics.push(error.message))
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('#JusticeForHimassTanVuu')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The community edit')
   await expect(page.getByRole('main')).toBeVisible()
   expect(diagnostics).toEqual([])
 })

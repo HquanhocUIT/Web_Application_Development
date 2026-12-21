@@ -168,9 +168,10 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 4.1 Create the incident Stories carousel and responsive shell
 
-- **Status:** Not started.
+- **Status:** Done.
 - **Dependencies:** 1.3, 2.1, 2.2.
 - **Acceptance criteria:** Display an interactive incident Stories carousel and newsfeed shell for #JusticeForHimassTanVuu with explicit loading/empty/error states. Provide semantic previous/next/select controls, an announced current item, keyboard navigation, touch support, and preserved focus. Avoid automatic motion, or supply pause and reduced-motion behavior if introduced. Label illustrative incident content accurately. Support narrow/mobile/tablet/desktop screens.
+- **Evidence:** Responsive three-column shell, original local SVG demo artwork, semantic story strip, native viewer with boundary focus guards, announced selection and non-autoplay navigation implemented. Typecheck/lint, 27/27 client tests and three targeted browser tests passed after correcting a keyboard boundary issue recorded in the AI audit. Backend feed states follow in 4.2.
 - **Tests:** Keyboard and pointer interaction tests for selection and boundaries, focus return for any viewer dialog, accessible names/states, reduced motion, empty/error data, and overflow at 320, 390, 768, and 1440 CSS pixels.
 
 ### 4.2 Build accessible post cards and optimistic feed state
@@ -285,3 +286,5 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **Frontend scope refinement:** Remaining control/demo validation is 1.4; Stories/shell is 4.1; post cards and REST feed integration reuse the upload controller in 4.2; frontend-specific quality evidence is 6.2.1. Parent 6.2 and live/Pusher tasks remain pending where their wider criteria are not verified. Demo and backend feeds will remain explicitly separated; local Like/Save actions do not invent server mutation APIs.
 
 - **WBS 1.4.1:** Split validation contracts/data from their feature wiring (1.4.2) so each leaf can be verified incrementally. Typecheck, lint and the client suite passed (25/25); no interface or live backend behavior is claimed for schemas alone. Parent 1.4 remains in progress until wiring is verified.
+
+- **WBS 4.1:** Typecheck/lint and 27/27 client tests passed. Final Stories/setup browser rerun passed 3/3: native open/close, Arrow navigation, Tab/Shift+Tab wrapping, Escape/focus return, reduced-motion layouts and 320/390/768/1440px overflow checks. First browser run exposed a focus-boundary failure; it was fixed rather than weakening the assertion. Source data and artwork are fictional and local; no story API is invented.

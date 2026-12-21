@@ -18,7 +18,7 @@ function SignedInUploads({ uid, getToken }: { uid: string; getToken: GetToken })
     } catch { setSetup({ controller: null, error: true }) }
     return () => controller?.dispose()
   }, [uid, getToken])
-  if (setup.error) return <section className="composer"><h2>Share media</h2><p role="status">Media uploading is unavailable in this environment.</p></section>
+  if (setup.error) return <section id="create-post" className="composer"><h2>Share media</h2><p role="status">Media uploading is unavailable in this environment.</p></section>
   if (!setup.controller) return <p role="status">Preparing your uploads…</p>
   return <UploadView controller={setup.controller} />
 }
@@ -27,5 +27,5 @@ export function UploadWorkspace() {
   const auth = useAuth()
   return auth.user
     ? <SignedInUploads key={auth.user.uid} uid={auth.user.uid} getToken={auth.getToken} />
-    : <section className="composer"><h2>Share media</h2><p>Sign in before uploading media. Your files stay on your device until you share them.</p></section>
+    : <section id="create-post" className="composer"><h2>Share media</h2><p>Sign in before uploading media. Your files stay on your device until you share them.</p></section>
 }

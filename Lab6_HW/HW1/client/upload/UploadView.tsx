@@ -73,7 +73,7 @@ export function UploadView({ controller }: { controller: UploadController }) {
   const pending = snapshot.drafts.filter((draft) => !['failed', 'cancelled'].includes(draft.status))
   const failed = snapshot.drafts.filter((draft) => ['failed', 'cancelled'].includes(draft.status))
   return <div className="media-workspace">
-    <section className="composer" aria-labelledby={`${id}-heading`}>
+    <section id="create-post" className="composer" aria-labelledby={`${id}-heading`}>
       <p className="eyebrow">Add your perspective</p>
       <h2 id={`${id}-heading`}>Share media</h2>
       <form onSubmit={submit} noValidate>
