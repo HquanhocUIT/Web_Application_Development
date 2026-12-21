@@ -28,7 +28,7 @@ test('official client pins modern stdio, discovers server and closes cleanly', {
   assert.equal(client.getNegotiatedProtocolVersion(), '2026-07-28')
   assert.equal(client.getServerVersion()?.name, 'hw2-webdev-qa')
   const { tools } = await client.listTools()
-  assert.deepEqual(tools.map((tool) => tool.name), ['scan_env_secrets', 'audit_wcag_route'])
+  assert.deepEqual(tools.map((tool) => tool.name), ['scan_env_secrets', 'audit_wcag_route', 'propose_a11y_patch'])
   assert.equal(tools[0]?.annotations?.readOnlyHint, true)
   const result = await client.callTool({ name: 'scan_env_secrets', arguments: { projectId: 'fixture' } })
   assert.ok(!result.isError)

@@ -150,7 +150,7 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - **Dependencies:** 5.1.
 - **Scope / acceptance:** Implement `propose_a11y_patch` with `readOnlyHint: false`; after approval, read approved source snapshot, require unique expected fragment and a narrow evidence-linked replacement, then return valid unified diff and proposal metadata in memory. Reject ambiguous/no-op/stale/out-of-scope changes, secret-bearing context and unsafe output. No source writer, patch execution, implicit artifact persistence or Git mutation.
 - **Tests:** Diff parse/apply check only against disposable in-memory fixture copies; verify exact expected changes and preserved line endings where supported. Test duplicates, stale snapshots, traversal, large/no-op changes, secret context and denied execution; fixture hashes/Git state remain unchanged even after an approved proposal.
-- **Status:** Not started.
+- **Status:** Done.
 
 ### 6. QA agent orchestration
 
@@ -278,3 +278,8 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - Added strict preview/request/response schemas, single-use expiring source-bound permits and denial replay protection. Default channel denies. Separate Node parent IPC channel correlates only pending requests; malformed/unmatched/headless/disconnected/cancelled/timed-out decisions fail closed. No approval field is accepted over MCP. Parent host is the trusted local operator boundary, not an untrusted remote approver.
 - Typecheck/lint/build and focused approval tests passed 2/2; checks cover effect ordering, approval/denial, stale/expired/reused permits, missing channel, cancellation, channel exceptions and no auto-reprompt after denial. Direct MCP wiring/proposal integration is tested in 5.2/7.1.
 - Corrected Node process.send callback overload and a lint-rejected redundant initializer; no unsafe cast or lint suppression used.
+
+### 5.2 - Approved in-memory unified diffs, 2026-12-21
+
+- Implemented strict proposal schema, verified recent audit-finding lookup, bounded canonical source reads, unique-fragment edits, secret/control rejection, source-version revalidation and approval-gated unified diff generation. Registered readOnlyHint:false; direct stdio has no approval channel and cannot generate a proposal. No source writer, formatter, shell, apply or artifact-save tool exists.
+- Typecheck/lint/build and focused proposal/approval/transport suite passed 6/6. Tests validate an exact CRLF-preserving diff against an in-memory copy and unchanged tree/index, approval/denial/headless/stale source, out-of-scope/no-op/missing evidence/fragment/secret source and forged approval fields. Modern MCP discovery lists all three exact tools. Full approved IPC wire flow follows in 7.1.

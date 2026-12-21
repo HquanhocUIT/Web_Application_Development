@@ -9,17 +9,27 @@ import { loadRoutes } from './domain/audit.js'
 import { RouteBrowser } from './infrastructure/browser.js'
 import { AuditStore } from './application/audit.js'
 import { createAuditor } from './infrastructure/wcag.js'
+import { ApprovalGate } from './domain/approval.js'
+import { ipcApproval } from './infrastructure/approval-ipc.js'
+import { createProposer } from './application/propose.js'
+import { unifiedDiff, unsafeSource } from './infrastructure/patch.js'
+import { segments } from './infrastructure/files.js'
 
 try {
   const projects = await loadProjects(process.env.HW2_PROJECT_ROOTS)
   const scanner = createScanner(projects, { directory: scopedDirectory, walk, read: readScoped, git: gitSnapshot, detect })
-  const auditor = createAuditor(new RouteBrowser(loadRoutes(process.env.HW2_AUDIT_ROUTES)), new AuditStore())
-  const handle = serveStdio(() => createServer(scanner, auditor), {
+  const store = new AuditStore()
+  const auditor = createAuditor(new RouteBrowser(loadRoutes(process.env.HW2_AUDIT_ROUTES)), store)
+  const channel = process.send ? ipcApproval() : undefined
+  const proposer = createProposer(projects, store, new ApprovalGate(channel?.ask), { segments, read: readScoped, unsafe: unsafeSource, diff: unifiedDiff })
+  const handle = serveStdio(() => createServer(scanner, auditor, proposer), {
     legacy: 'reject', onerror: () => diagnostic('transport'), maxSubscriptions: 0,
   })
   for (const signal of ['SIGINT', 'SIGTERM'] as const) process.once(signal, () => {
+    channel?.close()
     void handle.close().catch(() => { diagnostic('shutdown'); process.exitCode = 1 })
   })
+  process.stdin.once('end', () => channel?.close())
   diagnostic('ready')
 } catch {
   diagnostic('startup')
