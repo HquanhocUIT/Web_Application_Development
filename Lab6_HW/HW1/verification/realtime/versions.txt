@@ -1,0 +1,8 @@
+lab6-hw1-media-platform@0.1.0 D:\CODING\Web_Application_Development\Lab6_HW\HW1
+├── express@5.3.0
+├── firebase@13.5.1
+├── mongoose@8.24.15
+├── pusher-js@8.6.0
+├── react-dom@19.3.1
+├── react@19.3.1
+└── zod@4.6.7

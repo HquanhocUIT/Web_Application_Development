@@ -7,7 +7,7 @@ import { chromium, expect } from '@playwright/test'
 import { z } from 'zod'
 
 // Observes the actual production/development demo entry, not the identity/storage fixture.
-const directory = resolve('verification/frontend')
+const directory = resolve('verification/realtime')
 await mkdir(`${directory}/lighthouse`, { recursive: true })
 async function start(mode: 'dev' | 'preview', port: number) {
   const child = spawn(process.execPath, ['node_modules/vite/bin/vite.js', mode === 'dev' ? '--host' : 'preview', ...(mode === 'dev' ? ['127.0.0.1'] : ['--host', '127.0.0.1']), '--port', String(port), '--strictPort'], { stdio: 'ignore', windowsHide: true })
@@ -63,6 +63,8 @@ try {
   for (const formFactor of ['desktop', 'mobile'] as const) {
     const prefix = `${directory}/lighthouse/${formFactor}`
     await command(['node_modules/lighthouse/cli/index.js', production.url, '--quiet', '--output=json', '--output=html', `--output-path=${prefix}`, '--only-categories=performance,accessibility,best-practices,seo', '--chrome-flags=--headless=new --no-sandbox --disable-dev-shm-usage', ...(formFactor === 'desktop' ? ['--preset=desktop'] : [])])
+    const htmlPath = `${prefix}.report.html`
+    if (existsSync(htmlPath)) await writeFile(htmlPath, (await readFile(htmlPath, 'utf8')).replace(/[\t ]+$/gm, ''))
     const reportPath = existsSync(`${prefix}.report.json`) ? `${prefix}.report.json` : `${prefix}.json`
     const report = resultSchema.parse(JSON.parse(await readFile(reportPath, 'utf8')) as unknown)
     const scores = Object.fromEntries(Object.entries(report.categories).map(([name, category]) => [name, category.score === null ? null : Math.round(category.score * 100)]))
