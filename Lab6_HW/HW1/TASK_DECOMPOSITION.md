@@ -3,7 +3,7 @@
 ## Scope and execution rules
 
 - Governing rules: `../../AGENTS.md` and `../project_rules.md`.
-- Current authorization: implement the responsive social frontend: fictional Stories/demo content, newsfeed/post cards, validated controls, existing auth/creation/media preview/progress integration, REST feed integration, accessibility/responsive/console verification and per-task commits. Browser Pusher and live cloud verification remain separate pending tasks.
+- Current authorization: complete browser Pusher synchronization, remaining HW1 local verification and final documentation; preserve live-service blockers when external access is absent. Previous authorization: implement the responsive social frontend: fictional Stories/demo content, newsfeed/post cards, validated controls, existing auth/creation/media preview/progress integration, REST feed integration, accessibility/responsive/console verification and per-task commits. Browser Pusher and live cloud verification remain separate pending tasks.
 - Statuses and the verification ledger distinguish implemented behavior and measured frontend results from pending browser Pusher and live-service verification. Only executed checks are claimed, within their recorded limits.
 - On future implementation authorization, execute one ready leaf task at a time: mark `In progress`, implement, run its checks, record actual outcomes and evidence, update status, inspect the staged diff, then commit with its WBS ID before beginning the next task. Use `Blocked` with a reason when acceptance cannot be verified; never mark it `Done` on mock-only evidence for a live-service criterion.
 - Keep all changes within `Lab6_HW/HW1`. Adapt reusable code locally; do not modify previous labs, unrelated homeworks, or existing unrelated working-tree changes.
@@ -195,10 +195,33 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 5.2 Synchronize deltas, reconnect, and dispose safely
 
-- **Status:** Not started.
+- **Status:** In progress.
 - **Dependencies:** 2.2, 4.2, 5.1.
 - **Acceptance criteria:** Reuse and adapt the shared Pusher lifecycle; subscribe/buffer and read with an explicit watermark strategy to close initial-load races. Merge deltas rather than refetching the whole feed on each event. On reconnect, request missed changes using the agreed cursor; define a bounded reset path when the cursor is no longer valid. Deduplicate by canonical `_id`, reconcile pending correlation IDs, reject stale versions, preserve ordering, and prevent concurrent sync races. Unbind handlers, unsubscribe, release connections, and abort reads on unmount/logout; survive React StrictMode effect replay without duplicate subscriptions.
 - **Tests:** Duplicate/out-of-order/stale events; event during initial read; equal timestamps; API/event races; disconnect with missed posts; reconnect recovery and expired-cursor reset; malformed events; StrictMode mount/unmount/remount; late asynchronous acquisition after disposal; logout. Assert one visible canonical card per `_id`, no leaked listeners, and no stale state updates.
+
+### 5.2.1 Implement validated delta synchronization engine
+
+- **Status:** Done.
+- **Dependencies:** 2.2, 4.2, 5.1.
+- **Acceptance criteria:** Separate injected sync state machine from transport/UI; snapshot watermark followed by bounded delta pages, buffered/coalesced hints, ordered canonical merge, poll/reconnect recovery, one bounded invalid-cursor reset, cancellation and late-acquisition disposal. Do not advance from notification revisions or optimistic acknowledgements.
+- **Tests:** API validation and deterministic engine tests for initial/event races, duplicate/stale/malformed notifications, ordered paging, errors/reset, polling and cleanup.
+
+- **Evidence (5.2.1):** Typecheck, lint and 40/40 client tests passed. Seven new tests cover delta API boundaries, initial/in-flight event races, paging/order/watermarks, polling/reconnect, bounded reset, malformed batches and late-acquisition/read cleanup. Pusher 8.6.0 SDK installed for the next adapter task. No live provider used.
+
+### 5.2.2 Integrate authenticated Pusher lifecycle and feed
+
+- **Status:** Not started.
+- **Dependencies:** 5.2.1.
+- **Acceptance criteria:** Lazy SDK, TLS private-channel auth with current Firebase token and one refresh, abort authorization on cleanup, unbind/unsubscribe/disconnect, StrictMode-safe session scope, accessible status, canonical optimistic reconciliation.
+- **Tests:** Adapter auth/cleanup and StrictMode lifecycle tests; existing frontend regression, typecheck/lint/build.
+
+### 5.2.3 Verify two-browser realtime journeys locally
+
+- **Status:** Not started.
+- **Dependencies:** 5.2.2.
+- **Acceptance criteria:** Test-only realtime transport drives the production sync engine against real REST/MongoDB; test second-client delivery, repeated/out-of-order hints, reconnect, missed publication, initial-read race and logout disposal. Do not label fixture transport as live Pusher.
+- **Tests:** Playwright plus existing auth/post/upload/Stories/accessibility suite and backend tests; preserve actual results and limits.
 
 ## 6. Verification and handoff
 

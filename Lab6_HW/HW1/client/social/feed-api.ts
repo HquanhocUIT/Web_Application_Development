@@ -1,10 +1,27 @@
-import { feedQuerySchema, feedResponseSchema, type FeedResponse, type Post } from '../../shared/contracts.js'
+import { deltaQuerySchema, deltaResponseSchema, feedQuerySchema, feedResponseSchema, type DeltaResponse, type FeedResponse, type Post } from '../../shared/contracts.js'
 import { apiOrigin } from '../upload/api.js'
 
-export interface FeedApi { list(cursor: string | null, signal: AbortSignal): Promise<FeedResponse> }
+export class InvalidCursorError extends Error {}
+export interface FeedApi {
+  list(cursor: string | null, signal: AbortSignal): Promise<FeedResponse>
+  delta?(after: string, signal: AbortSignal): Promise<DeltaResponse>
+}
 export function createFeedApi(baseUrl = '', fetcher = fetch): FeedApi {
   const base = apiOrigin(baseUrl)
   return {
+    async delta(after, signal) {
+      const query = deltaQuerySchema.parse({ after, limit: '50' })
+      const response = await fetcher(`${base}/api/v2/posts/delta?${new URLSearchParams({ after: String(query.after), limit: String(query.limit) })}`, { signal, credentials: 'omit', redirect: 'error', cache: 'no-store' })
+      const data: unknown = await response.json().catch(() => null)
+      if (!response.ok) {
+        if ([400, 410].includes(response.status) && typeof data === 'object' && data !== null && 'error' in data) {
+          const error: unknown = data.error
+          if (typeof error === 'object' && error !== null && 'code' in error && error.code === 'INVALID_CURSOR') throw new InvalidCursorError('The feed cursor needs resetting.')
+        }
+        throw new Error('Changes could not be loaded.')
+      }
+      return deltaResponseSchema.parse(data)
+    },
     async list(cursor, signal) {
       const query = feedQuerySchema.parse({ limit: '5', ...(cursor ? { cursor } : {}) })
       const params = new URLSearchParams({ limit: String(query.limit) })
