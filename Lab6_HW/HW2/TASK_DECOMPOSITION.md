@@ -111,7 +111,7 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - **Dependencies:** 2.1, 2.2.
 - **Scope / acceptance:** Parse supported JS/TS/JSX/TSX with TypeScript AST; inspect assignments/object properties/literals and public-client env usage. Combine with bounded regex checks for supported text/env configuration, API key formats and unmasked Bearer/token literals. Deduplicate with stable locations/rule IDs, mask values at the boundary, distinguish placeholders and confidence, and report parse failures/skips and unsupported dynamic cases.
 - **Tests:** Synthetic fixture matrix covering both detection engines, multiline syntax, destructuring/property patterns, public env exposure, masked values, safe placeholders, duplicates, malformed syntax, false positives and redaction. Assert no source execution, external credential checks or file modifications.
-- **Status:** Not started.
+- **Status:** Done.
 
 #### 3.2 — Detect uncommitted .env configuration and integrate scanner
 
@@ -244,3 +244,9 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - Added typed MCP factory with strict input/output schemas and fixed safe errors, modern `serveStdio` with legacy rejection, constant stderr diagnostics and signal/EOF cleanup. Only ready handlers register; scanner runtime wiring follows in 3.2. No HTTP listener or placeholder tools.
 - Node 24 explicit npm CLI typecheck/lint/test (build included): passed, 8 tests, 0 failures. Actual official-client child connected with a 2026-07-28 pin and reported modern era; separate raw child test verified JSON-RPC-only stdout and legacy -32022 rejection, EOF exit, plus secret-safe startup failure with empty stdout. Live scanner cancellation/schema/list/call tests follow in 3.2.
 - Corrected SDK cancellation accessor after a typecheck failure; removed a racy duplicate stderr assertion from the SDK-client test, retaining direct raw-process stderr assertions. Details recorded in AI audit.
+
+### 3.1 ? AST and regex detector, 2026-12-21
+
+- Added non-executing TypeScript AST analysis for literal declarations/properties/assignments/binding defaults and public secret-like env references; bounded regex checks cover config assignments, known credential formats, private-key headers and Bearer values. Findings have constant masked values, locations, confidence and deduplicated overlapping ranges; parse errors and result truncation are explicit.
+- Node 24 explicit npm CLI typecheck/lint/test (build included): passed, 12 tests, 0 failures. Synthetic tests cover both engines, typed multiline source, public refs, placeholders, ordinary safe values, deduplication, malformed syntax, 500-finding limit and no credential fragments in serialization. No source evaluation, live credentials or remote provider verification.
+- Fixed an unnecessary regex escape flagged by lint; final rerun passed.

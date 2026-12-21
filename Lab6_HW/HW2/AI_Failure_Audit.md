@@ -17,3 +17,5 @@ See the WBS execution ledger for each task's actual checks. Scanner detection is
 - WBS 2.1: ESLint rejected control-character regexes in `src/domain/report.ts` and `src/infrastructure/files.ts`. Replaced regex control checks with a shared character-code predicate, retaining rejection behavior. Typecheck, lint, build and all 5 tests then passed.
 
 - WBS 2.2: used an obsolete `context.signal` property; strict SDK types rejected it. Inspected installed declarations and corrected to `context.mcpReq.signal`. A client test also assumed the SDK transport stderr stream was immediately observable; protocol connection passed but its duplicate stderr assertion saw an empty capture. Retained deterministic raw-process stdout/stderr assertions and kept the client test focused on modern negotiation. Final typecheck/lint/build and 8/8 tests passed.
+
+- WBS 3.1: a redundant slash escape in the Bearer regex failed ESLint. Removed the escape without changing matches. Final typecheck/lint/build and 12/12 tests passed, including masked synthetic detection.
