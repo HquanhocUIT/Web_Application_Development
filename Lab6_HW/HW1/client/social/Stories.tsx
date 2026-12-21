@@ -48,12 +48,12 @@ export function Stories({ stories = demoStories }: { stories?: readonly Story[] 
     <p className="sr-only" role="status">{active ? `Story ${index + 1} of ${stories.length}: ${active.title}` : 'No stories are available.'}</p>
     <ul className="story-strip" aria-label="Choose a fictional story" onKeyDown={(event) => keyboard(event, true)}>
       {stories.map((story) => <li key={story._id}>
-        <button type="button" className="story-tile" aria-label={`Open story: ${story.title}`} aria-haspopup="dialog" aria-pressed={active?._id === story._id}
+        <button type="button" className="story-tile" aria-haspopup="dialog" aria-pressed={active?._id === story._id}
           ref={(node) => { if (node) buttons.current.set(story._id, node); else buttons.current.delete(story._id) }}
           onClick={(event) => { choose(story._id); opener.current = event.currentTarget; setOpen(true) }}>
           <img src={story.media} alt="" width="300" height="400" />
-          <span className={`avatar avatar--${story.author.tone}`}>{story.author.initials}</span>
-          <span className="story-label"><strong>{story.title}</strong><span>{story.author.name}</span></span>
+          <span className={`avatar avatar--${story.author.tone}`}>{story.author.initials}</span>{' '}
+          <span className="story-label"><strong>{story.title}</strong>{' '}<span>{story.author.name}</span></span>
         </button>
       </li>)}
     </ul>

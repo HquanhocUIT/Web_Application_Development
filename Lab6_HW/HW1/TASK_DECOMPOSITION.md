@@ -4,7 +4,7 @@
 
 - Governing rules: `../../AGENTS.md` and `../project_rules.md`.
 - Current authorization: implement the responsive social frontend: fictional Stories/demo content, newsfeed/post cards, validated controls, existing auth/creation/media preview/progress integration, REST feed integration, accessibility/responsive/console verification and per-task commits. Browser Pusher and live cloud verification remain separate pending tasks.
-- Statuses and the verification ledger distinguish implemented backend behavior from pending frontend and live-service verification. No accessibility result, Lighthouse score, or unexecuted service integration is claimed.
+- Statuses and the verification ledger distinguish implemented behavior and measured frontend results from pending browser Pusher and live-service verification. Only executed checks are claimed, within their recorded limits.
 - On future implementation authorization, execute one ready leaf task at a time: mark `In progress`, implement, run its checks, record actual outcomes and evidence, update status, inspect the staged diff, then commit with its WBS ID before beginning the next task. Use `Blocked` with a reason when acceptance cannot be verified; never mark it `Done` on mock-only evidence for a live-service criterion.
 - Keep all changes within `Lab6_HW/HW1`. Adapt reusable code locally; do not modify previous labs, unrelated homeworks, or existing unrelated working-tree changes.
 
@@ -211,17 +211,18 @@ Paths in this table are relative to the repository root. Inspection identifies c
 
 ### 6.2 Audit security, WCAG, responsiveness, console, and performance
 
-- **Status:** Not started.
+- **Status:** Blocked: frontend leaf 6.2.1 is verified; whole-platform audit awaits browser Pusher (5.2), live-provider checks (6.1) and content-specific accessibility review.
 - **Dependencies:** 6.1.
 - **Acceptance criteria:** Meet WCAG 2.2 AA through automated and manual checks, responsive layout, and zero console warnings/errors in normal verified flows in development and production. Inspect expected failure flows for accessible error handling and no unhandled exceptions; record intentional network rejection diagnostics explicitly. Target production Lighthouse 100/100/100/100 for Performance/Accessibility/Best Practices/SEO on applicable pages and mobile/desktop; record real scores and outstanding gaps. No hardcoded secrets, GridFS libraries, or dead `herokuapp.com` endpoints in HW1 application/configuration/dependency artifacts.
 - **Tests:** Axe WCAG 2.2 AA scans plus keyboard, focus, contrast, zoom/reflow, target-size, and reduced-motion review. Responsive checks at 320/390/768/1440 pixels. Console/pageerror monitoring during real interactions without suppressing diagnostics. Inspect source, manifest and lockfile for prohibited libraries/endpoints and secret exposure; review auth and input boundary coverage. Preserve Lighthouse HTML/JSON with URL, configuration, tool version, and date; do not infer a score or WCAG conformance from build success.
 
 ### 6.2.1 Verify the implemented frontend
 
-- **Status:** Not started.
+- **Status:** Done.
 - **Dependencies:** 1.4, 4.1, 4.2.
 - **Acceptance criteria:** Check WCAG 2.2 AA interface semantics, keyboard/focus/dialog behavior, contrast, touch targets, reduced motion and responsive reflow on implemented views; verify actual backend feed integration and auth/upload regression. Collect console diagnostics without suppression. Measure applicable production/demo Lighthouse categories toward 100/100/100/100 and record real results/limitations. User-authored time-based media and live provider content require separate content audits.
 - **Tests:** Axe WCAG AA scans, actual browser keyboard and 320/390/768/1440px checks, initial/feed/error/empty/pagination/save/reconciliation workflows, production and development console observation, screenshots and preserved Lighthouse reports when run. Do not infer live cloud results or whole-platform conformance from fixture tests.
+- **Evidence:** Typecheck/lint/build, 33/33 client tests, 30/30 backend tests and 20/20 Chromium browser tests passed. Seven axe scans report zero violations. Keyboard/focus, reduced motion, text resize/reflow/targets and normal-flow console checks passed. Production/demo Lighthouse: desktop 100/100/100/100; mobile 99/100/100/100, with remaining main-thread blocking disclosed. Before/final raw reports and screenshots are preserved; see `verification/frontend.md`. Broader task 6.2 remains pending for browser Pusher/live/content review.
 
 ### 6.3 Finalize required documentation and evidence
 
@@ -294,3 +295,5 @@ Paths in this table are relative to the repository root. Inspection identifies c
 - **WBS 4.2:** Typecheck/lint, 32/32 client and 17/17 browser tests passed. Demo interactions make no API read; community GET reads use real cursor pagination, refresh without duplicates, preserve pressed state and show explicit errors/empty states. Preview removal makes no signing call; a newly created post appears once after refresh and remains readable after page reload. Existing progress/expiry/auth/rollback/cancel/logout tests passed against the integrated frontend. Expected failure-resource diagnostics remain recorded; successful interaction collections were empty.
 
 - **WBS 1.4.2 / parent 1.4:** Validated control wiring reviewed; typecheck/lint and 33/33 client tests passed. Inputs beyond native maxlength are rejected by Zod with associated field feedback and no read/mutation effect. Auth/composer checks remain reused; local boolean actions and strict data/response parsing do not introduce unvalidated server writes.
+
+- **WBS 6.2.1:** Strict typecheck/lint/build, 33 client, 30 backend and 20 browser tests passed on Node 24.12/npm 11. Seven axe scans found no violations after accessible-name corrections; no rules were disabled. Desktop/mobile screenshots reviewed. Development and production demo interactions recorded no console warnings/errors. Lighthouse 13.9.1 production desktop 100/100/100/100, mobile 99/100/100/100; mobile performance target remains unmet and raw before/final evidence is retained. Source/manifest/lockfile review found no GridFS or dead Heroku endpoints, explicit `any` types or TS suppression directives; tracked environment example remains placeholders. No live cloud, Pusher browser sync or whole-platform WCAG certification is claimed. Full evidence and reproduction: `verification/frontend.md`.

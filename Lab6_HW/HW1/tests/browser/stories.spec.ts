@@ -5,7 +5,7 @@ test('Stories viewer has native modal focus, keyboard navigation and returns foc
   page.on('console', (message) => { if (['warning', 'error'].includes(message.type())) diagnostics.push(message.text()) })
   page.on('pageerror', (error) => diagnostics.push(error.message))
   await page.goto('/')
-  const opener = page.getByRole('button', { name: 'Open story: A better kind of replay' })
+  const opener = page.getByRole('button', { name: /A better kind of replay/ })
   await opener.focus(); await page.keyboard.press('Enter')
   const viewer = page.getByRole('dialog')
   await expect(viewer).toBeVisible()

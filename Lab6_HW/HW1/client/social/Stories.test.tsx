@@ -6,7 +6,7 @@ import { demoStories } from './demo.js'
 afterEach(cleanup)
 test('story controls cycle selected pressed state and announce the current item without autoplay', () => {
   render(<Stories />)
-  const first = screen.getByRole('button', { name: `Open story: ${demoStories[0]?.title}` })
+  const first = screen.getByRole('button', { name: `${demoStories[0]?.author.initials} ${demoStories[0]?.title} ${demoStories[0]?.author.name}` })
   expect(first.getAttribute('aria-pressed')).toBe('true')
   fireEvent.click(screen.getByRole('button', { name: 'Next story' }))
   expect(first.getAttribute('aria-pressed')).toBe('false')
@@ -17,10 +17,10 @@ test('story controls cycle selected pressed state and announce the current item 
 })
 test('keyboard arrows/Home/End move selection and focus, while empty stories remain accessible', () => {
   const view = render(<Stories />)
-  const first = screen.getByRole('button', { name: `Open story: ${demoStories[0]?.title}` })
+  const first = screen.getByRole('button', { name: `${demoStories[0]?.author.initials} ${demoStories[0]?.title} ${demoStories[0]?.author.name}` })
   first.focus()
   fireEvent.keyDown(first, { key: 'End' })
-  expect(document.activeElement?.getAttribute('aria-label')).toBe(`Open story: ${demoStories[3]?.title}`)
+  expect(document.activeElement?.textContent?.trim()).toBe(`${demoStories[3]?.author.initials} ${demoStories[3]?.title} ${demoStories[3]?.author.name}`)
   fireEvent.keyDown(document.activeElement ?? first, { key: 'Home' })
   expect(document.activeElement).toBe(first)
   view.unmount()
