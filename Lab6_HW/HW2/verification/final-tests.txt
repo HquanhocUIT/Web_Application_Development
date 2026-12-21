@@ -6,45 +6,46 @@
 > lab6-hw2-webdev-mcp@0.1.0 build
 > tsc
 
-✔ agent permits autonomous read-only calls and stops at 15 model steps (67.349ms)
-✔ native approval suspends before mutation; explicit deny and approve are distinct (11.2148ms)
-✔ approval resumes retain the total step budget and cannot run a sixteenth step (30.2149ms)
-✔ repeated model requests cannot reprompt or execute after human denial (19.6889ms)
-✔ approval precedes effect, binds source, expires and is single use (5.1989ms)
-✔ headless/missing channel, denial replay, cancellation and channel errors fail closed (1.1472ms)
-✔ structured WCAG audit separates verified violations, heading review and incomplete checks (12135.4568ms)
-✔ route authorization rejects remote, credentials, query, lookalike and non-HTTP targets (2.1875ms)
-✔ headless ARIA inspection restricts navigation and cleans up success, failure and cancellation (8874.9908ms)
-✔ AST handles typed multiline literals, object properties, assignments and binding defaults (23.9292ms)
-✔ regex detects env/JSON credentials, unmasked Bearer and known prefixes without execution (0.8399ms)
-✔ filters placeholders, ordinary values and public non-secret identifiers (3.4264ms)
-✔ reports public secret-like references, parse failures, and bounded findings honestly (10.1728ms)
-✔ rejects traversal, cross-platform absolute/alternate paths and excluded scopes (5.0846ms)
-✔ bounded reads and walk reject links and preserve fixture contents (52.1081ms)
-✔ cancellation and elapsed budget use fixed safe errors (0.7897ms)
+✔ agent permits autonomous read-only calls and stops at 15 model steps (69.3198ms)
+✔ native approval suspends before mutation; explicit deny and approve are distinct (17.4626ms)
+✔ approval resumes retain the total step budget and cannot run a sixteenth step (22.8277ms)
+✔ repeated model requests cannot reprompt or execute after human denial (18.9209ms)
+✔ approval precedes effect, binds source, expires and is single use (5.1684ms)
+✔ headless/missing channel, denial replay, cancellation and channel errors fail closed (1.1359ms)
+✔ structured WCAG audit separates verified violations, heading review and incomplete checks (12407.3855ms)
+✔ route authorization rejects remote, credentials, query, lookalike and non-HTTP targets (2.4916ms)
+✔ headless ARIA inspection restricts navigation and cleans up success, failure and cancellation (10779.266ms)
+✔ AST handles typed multiline literals, object properties, assignments and binding defaults (25.3138ms)
+✔ regex detects env/JSON credentials, unmasked Bearer and known prefixes without execution (0.8599ms)
+✔ filters placeholders, ordinary values and public non-secret identifiers (3.407ms)
+✔ reports public secret-like references, parse failures, and bounded findings honestly (10.1339ms)
+✔ rejects traversal, cross-platform absolute/alternate paths and excluded scopes (4.997ms)
+✔ bounded reads and walk reject links and preserve fixture contents (51.0971ms)
+✔ cancellation and elapsed budget use fixed safe errors (0.7472ms)
 HW2 child diagnostic.
-✔ real MCP tools enforce parent approval, denial, schema rejection and unchanged files/index (5913.4716ms)
+✔ real MCP tools enforce parent approval, denial, schema rejection and unchanged files/index (5988.5003ms)
 HW2 child diagnostic.
-✔ native agent and real server require both explicit consent stages for a proposal (5834.7698ms)
-✔ direct stdio caller without IPC cannot approve a valid evidence-backed proposal (8101.5151ms)
-✔ operator prompt requires the exact explicit decision and denies noninteractive/error input (3.418ms)
-✔ headless synthetic demo exercises the real host and refuses proposal invocation (7628.8424ms)
-✔ approved proposals produce exact unified diffs and never alter files or Git (104.4667ms)
-✔ scanner reports Git env states, masks values, and leaves worktree and index unchanged (2204.0789ms)
-✔ partial scans report unknown Git, binary/unsupported/oversized/syntax skips and restrict subtrees (304.5454ms)
-✔ Git paths remain scoped when the authorized project is nested in a larger repo (483.5897ms)
-✔ total-byte budget is enforced with explicit partial results (269.6902ms)
-✔ entry budget bounds traversal and skip output (1318.9362ms)
-✔ typed modern SDK imports and explicit client pin are available (4.1763ms)
-✔ configuration requires explicit bounded absolute project roots and sanitizes errors (10.6771ms)
-✔ official client pins modern stdio, discovers server and closes cleanly (2376.8247ms)
-✔ raw stdio rejects legacy requests and emits only JSON-RPC stdout (754.1187ms)
-✔ startup failure returns no stdout or sensitive error details (750.9951ms)
-ℹ tests 32
+✔ native agent and real server require both explicit consent stages for a proposal (5941.9965ms)
+✔ direct stdio caller without IPC cannot approve a valid evidence-backed proposal (6733.2436ms)
+✔ operator prompt requires the exact explicit decision and denies noninteractive/error input (3.2347ms)
+✔ headless synthetic demo exercises the real host and refuses proposal invocation (6540.5491ms)
+✔ approved proposals produce exact unified diffs and never alter files or Git (87.0819ms)
+✔ scanner reports Git env states, masks values, and leaves worktree and index unchanged (2272.1996ms)
+✔ partial scans report unknown Git, binary/unsupported/oversized/syntax skips and restrict subtrees (311.3427ms)
+✔ Git paths remain scoped when the authorized project is nested in a larger repo (487.0832ms)
+✔ total-byte budget is enforced with explicit partial results (315.6585ms)
+✔ entry budget bounds traversal and skip output (1373.9505ms)
+✔ Git inspection ignores a project-local executable trap even when project is current directory (354.3986ms)
+✔ typed modern SDK imports and explicit client pin are available (6.002ms)
+✔ configuration requires explicit bounded absolute project roots and sanitizes errors (9.5382ms)
+✔ official client pins modern stdio, discovers server and closes cleanly (1857.2318ms)
+✔ raw stdio rejects legacy requests and emits only JSON-RPC stdout (736.9028ms)
+✔ startup failure returns no stdout or sensitive error details (741.1908ms)
+ℹ tests 33
 ℹ suites 0
-ℹ pass 32
+ℹ pass 33
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 67161.4618
+ℹ duration_ms 66712.6922

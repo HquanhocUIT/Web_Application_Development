@@ -26,6 +26,8 @@ Materials check: repository presentation-file search found no `.ppt`, `.pptx`, o
 
 The requested [MCP 2026-07-28 specification](https://modelcontextprotocol.io/specification/2026-07-28) exists. The official [v2 migration guide](https://ts.sdk.modelcontextprotocol.io/v2/migration/support-2026-07-28.html) requires explicit modern opt-in: use `serveStdio` from `@modelcontextprotocol/server/stdio`, reject legacy openings, and configure the official client with `versionNegotiation: { mode: { pin: '2026-07-28' } }`. A direct `server.connect(new StdioServerTransport())` remains legacy. Modern in-memory linked transports do not establish modern wire coverage; spawn the actual stdio child for that evidence.
 
+These are WBS 0.1 planning findings. Later installation, typechecks and actual modern wire verification are recorded below and in [final verification](verification/final.md).
+
 Published npm metadata and package archives were inspected read-only on 2026-12-21:
 
 | Package | Published version inspected | Compatibility evidence / planned use |
@@ -189,7 +191,7 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - **Dependencies:** 7.2.
 - **Scope / acceptance:** Recheck assignment, project rules, root instructions and requirement matrix; verify each completed leaf has its own tested WBS-referenced commit. Ensure required documents exist, no autonomous writes or committed secrets, no unrelated edits, and modern SDK behavior is proven. Update WBS with real outcomes and remaining limitations; do not mark unsupported criteria complete.
 - **Tests:** Final scoped diff/staged-path review, `git diff --check`, relevant final gates after last changes, history-to-WBS/evidence cross-check, and document link review. Commit the completed task and WBS; preserve unrelated working-tree changes.
-- **Status:** Not started.
+- **Status:** Done.
 
 ## Requirement coverage map
 
@@ -307,3 +309,10 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 
 - Completed README/setup/MCP configuration/demo/live-provider instructions, safe complete env example, implemented tool/approval contracts, actual AI-failure/root-cause/fix audit and verification/final.md evidence map. Updated root demo guidance without replacing earlier lab rules. Explicitly documented static-only WCAG, exact-optional SDK compatibility, two consent stages, no autonomous writes, no live provider/manual certification, heuristic secrets, Windows-only checks and absent Slide 31. Lighthouse is inapplicable, not a claimed score.
 - Reviewed documented commands against actual 7.1 clean setup/checks/production demo; all Markdown links and env variable names/JSON/blank credentials validated. No secrets in example. Transcoded the existing PowerShell-formatted stderr artifact from UTF-16 to UTF-8, preserving diagnostic wording, normalizing whitespace and documenting the shell metadata. Scoped documentation diff checks passed.
+
+### 7.3 - Final requirements, source and Git review, 2026-12-21
+
+- Reviewed project rules, assignment, all tool schemas/hints, actual outputs, security boundaries, modern protocol, approval/native step cap, required docs and task dependencies. [History review](verification/history-review.md) maps each earlier leaf to its focused commit; this final commit completes 7.3. Committed changes since HW2 planning are confined to HW2 and requested root AGENTS guidance. Existing unrelated dirty paths remain excluded from staging.
+- Final review corrected a WCAG criterion overclaim (absent name proves 4.1.2, not automatically visible-label criterion 3.3.2) and hardened Git to an absolute trusted PATH executable outside inspected roots. Added executable-trap-in-project-CWD regression; no exploit execution is claimed. AI visual review caught cramped good-fixture focus spacing and fixed the controlled fixture layout; retained before/after screenshots and keyboard/focus observations, not fabricated human certification.
+- After all code/fixture changes: dual typecheck, lint, explicit build and full suite passed **33 tests, 0 failed/cancelled/skipped**. Current raw outputs are in verification/final-*.txt. Dependency versions unchanged since the zero-vulnerability audit and successful production-only smoke. Review harness confirmed mobile/desktop focused INPUT with 3px visible outline, no overflow/console issues and zero retained browser/context counters. Evidence and exact limits are in verification/final.md and AI_Failure_Audit.md.
+- Final document link/env example/evidence/status/dependency/history checks and scoped Git whitespace/staged-path checks passed before commit. All 17 WBS leaves are Done for implemented/local-verifiable scope. Live provider, external human/screen-reader conformance, non-Windows checks and absent Slide 31 remain explicitly unverified; Lighthouse is inapplicable. No real credentials or unrelated homework implementation was used or changed.

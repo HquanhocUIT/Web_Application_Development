@@ -1,0 +1,29 @@
+{
+  "mode": "controlled fixture; scripted Tab and AI visual inspection",
+  "evidence": [
+    {
+      "viewport": "mobile",
+      "focus": {
+        "tag": "INPUT",
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(0, 0, 0)"
+      },
+      "horizontalOverflow": false,
+      "consoleIssues": 0
+    },
+    {
+      "viewport": "desktop",
+      "focus": {
+        "tag": "INPUT",
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(0, 0, 0)"
+      },
+      "horizontalOverflow": false,
+      "consoleIssues": 0
+    }
+  ],
+  "retainedBrowsers": 0,
+  "retainedContexts": 0
+}

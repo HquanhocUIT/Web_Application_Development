@@ -1,13 +1,28 @@
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
-import { isAbsolute, relative, resolve, sep } from 'node:path'
+import { delimiter, isAbsolute, relative, resolve, sep } from 'node:path'
+import { realpath, stat } from 'node:fs/promises'
 import type { GitState } from '../domain/report.js'
 
 const execute = promisify(execFile)
 
+async function gitExecutable(root: string): Promise<string> {
+  // Never let platform executable lookup run a git shim from the inspected project/CWD.
+  for (const entry of (process.env.PATH ?? '').split(delimiter)) {
+    if (!isAbsolute(entry)) continue
+    try {
+      const candidate = await realpath(resolve(entry, process.platform === 'win32' ? 'git.exe' : 'git'))
+      const fromRoot = relative(root, candidate)
+      if (!isAbsolute(fromRoot) && fromRoot !== '..' && !fromRoot.startsWith(`..${sep}`)) continue
+      if ((await stat(candidate)).isFile()) return candidate
+    } catch { /* Try the next operator-owned absolute PATH entry. */ }
+  }
+  throw new Error('Trusted Git executable unavailable.')
+}
+
 // No shell, no index refresh/locks, no hooks, no fsmonitor or credential helpers.
 export async function gitRead(root: string, args: readonly string[], signal?: AbortSignal): Promise<string> {
-  const result = await execute('git', ['--no-optional-locks', '-c', 'core.fsmonitor=false', '-c', 'core.hooksPath=', '-C', root, ...args], {
+  const result = await execute(await gitExecutable(root), ['--no-optional-locks', '-c', 'core.fsmonitor=false', '-c', 'core.hooksPath=', '-C', root, ...args], {
     encoding: 'utf8', timeout: 3000, maxBuffer: 1024 * 1024, windowsHide: true,
     env: { ...Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_'))), GIT_OPTIONAL_LOCKS: '0', GIT_TERMINAL_PROMPT: '0' },
     ...(signal ? { signal } : {}),

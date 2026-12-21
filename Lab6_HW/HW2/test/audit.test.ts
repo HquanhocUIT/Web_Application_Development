@@ -16,6 +16,7 @@ test('structured WCAG audit separates verified violations, heading review and in
   for (const rule of ['accessible-name', 'heading-order', 'button-name', 'label', 'image-alt', 'html-has-lang']) assert.ok(bad.findings.some((finding) => finding.ruleId === rule), rule)
   const violation = bad.findings.find((finding) => finding.status === 'violation')
   assert.ok(violation && store.finding(bad.auditId, violation.id))
+  assert.deepEqual(bad.findings.find((finding) => finding.ruleId === 'accessible-name')?.criterion, ['4.1.2'])
   assert.ok(!JSON.stringify(bad).includes('Skipped heading'))
   for (const viewport of ['mobile', 'tablet', 'desktop'] as const) {
     const good = await audit(auditInputSchema.parse({ routeId: 'good', viewport }))

@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { limits, scanInputSchema, scanReportSchema } from '../src/domain/report.js'
 import { fixture, snapshot } from './fixtures.js'
+import { gitSnapshot } from '../src/infrastructure/git.js'
 
 const fake = 'ghp_' + 'LocalSyntheticOnly'.repeat(2)
 const input = (directory = '.', includeIgnoredEnv = false) => scanInputSchema.parse({ projectId: 'fixture', directory, includeIgnoredEnv })
@@ -109,4 +110,20 @@ test('entry budget bounds traversal and skip output', async (t) => {
   assert.ok(report.coverage.visited <= limits.entries)
   assert.ok(report.coverage.skips.length <= limits.skips)
   assert.equal(report.coverage.truncated, true)
+})
+
+test('Git inspection ignores a project-local executable trap even when project is current directory', async (t) => {
+  const { root, git } = await fixture(t)
+  await git('init', '--quiet')
+  await writeFile(join(root, process.platform === 'win32' ? 'git.exe' : 'git'), 'synthetic invalid executable trap')
+  await writeFile(join(root, '.env.local'), 'TOKEN=synthetic_fixture_value')
+  const before = await snapshot(root)
+  const previous = process.cwd()
+  process.chdir(root)
+  try {
+    const state = await gitSnapshot(root)
+    assert.equal(state.available, true)
+    assert.deepEqual(state.states.get('.env.local'), ['untracked'])
+    assert.deepEqual(await snapshot(root), before)
+  } finally { process.chdir(previous) }
 })

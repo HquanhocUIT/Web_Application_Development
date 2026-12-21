@@ -12,7 +12,7 @@ export function createAuditor(browser: RouteBrowser, store: AuditStore) {
     }
     let headingLevel = 0
     observation.tree.forEach((node, index) => {
-      if (['button', 'textbox', 'combobox', 'checkbox', 'radio', 'slider'].includes(node.role) && !node.named) add('accessible-name', ['4.1.2', '3.3.2'], 'violation', 'aria-tree', `tree:${index + 1}`, 'Interactive control has no accessible name; review visible label/instructions too.')
+      if (['button', 'textbox', 'combobox', 'checkbox', 'radio', 'slider'].includes(node.role) && !node.named) add('accessible-name', ['4.1.2'], 'violation', 'aria-tree', `tree:${index + 1}`, 'Interactive control has no accessible name. Separately review visible labels/instructions under 3.3.2.')
       if (node.role === 'heading' && node.level) {
         if (node.level > headingLevel + 1) add('heading-order', ['1.3.1'], 'review', 'aria-tree', `tree:${index + 1}`, 'Heading levels skip a rank; review the intended document hierarchy.')
         headingLevel = node.level

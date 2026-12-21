@@ -12,12 +12,12 @@ Commands ran from HW2 using Node 24 with `D:/node/node_modules/npm/bin/npm-cli.j
 | `npm run typecheck` | Passed, strict whole project + exact-optional core; dependency declarations checked | [output](final-typecheck.txt) |
 | `npm run lint` | Passed, no reported warnings/errors | [output](final-lint.txt) |
 | `npm run build` | Passed | [output](final-build.txt) |
-| `npm test` | **32 passed, 0 failures/cancellations/skips**; actual duration 67,161 ms | [actual output](final-tests.txt) |
+| `npm test` | **33 passed, 0 failures/cancellations/skips**; actual duration 66,713 ms | [actual output](final-tests.txt) |
 | `npm audit --json` | 0 known vulnerabilities | [actual JSON](final-npm-audit.json) |
 | `npm ci --omit=dev --ignore-scripts --no-fund` | Passed after client moved to production dependencies; 44 installed packages | [output](production-install.txt) |
 | `node dist/src/qa.js --demo` on production-only install | Exit 0, 4 synthetic model steps, 2 actual read-only tool calls, proposal denied in headless mode | [JSON](production-demo.json), [stderr capture](production-demo-stderr.txt) |
 
-The production dependency classification correction changed no package version/application source. It followed the 32-test run; production install/demo verified that change separately. A full clean install was then restored and the final audit rerun. The stderr artifact was captured by Windows PowerShell as a formatted NativeCommandError record for benign informational stderr despite exit 0; it was transcoded from UTF-16 to UTF-8 with line endings/trailing whitespace normalized; diagnostic wording is unchanged. Other saved console output has trailing blank lines normalized only. Historical scanner-only reports remain labeled as that earlier increment.
+Clean setup and production-packaging artifacts originate in WBS 7.1. Its dependency-classification correction changed no package version; the production-only smoke ran before final-review Git lookup/WCAG reference/fixture refinements. A full clean install was restored and audit rerun. WBS 7.3 refreshed the final typecheck/lint/build and 33-test outputs after all source changes; that suite includes the real CLI demo again. The stderr artifact was captured by Windows PowerShell as a formatted NativeCommandError record for benign informational stderr despite exit 0; it was transcoded from UTF-16 to UTF-8 with line endings/trailing whitespace normalized; diagnostic wording is unchanged. Other saved console output has trailing blank lines normalized only. Historical scanner-only reports remain labeled as that earlier increment.
 
 ## Requirement coverage and actual evidence
 
@@ -33,6 +33,12 @@ The production dependency classification correction changed no package version/a
 | 15-step termination | Repetitive deterministic model makes exactly 15 calls; approval resumes share budget, pending fifteenth-step proposal does not execute, denials do not reprompt in `agent.test.ts` |
 | Local demo + configuration | Actual CLI/host headless smoke, documented exact consent phrase with scripted input; provider keys filtered from MCP child; `operator.test.ts` and production demo evidence |
 | Required docs/root guidance | README, env example, contracts, AI audit, WBS, root AGENTS; final document/history review recorded in WBS 7.2/7.3 |
+
+## Focused visual/keyboard review
+
+A standalone controlled-fixture harness pressed Tab and saved renders at mobile/desktop. AI visual review found the original inline layout crowded its 3px outside focus ring; the fixture was spaced and rerendered. Corrected [mobile](focus-mobile.png) and [desktop](focus-desktop.png) images show visible focus with clearance from label/button. [Before mobile](focus-mobile-before.png), [before desktop](focus-desktop-before.png), [before observations](focus-review-before.json) and [corrected observations](focus-review.json) are retained. Both final observations report focused INPUT, solid 3px black outline, no horizontal overflow/console issues and zero retained browser/context counters. This is AI visual inspection plus scripted keyboard input, not an external human or screen-reader conformance test. Screenshot files were written by the explicit verification harness, not by an exposed MCP tool.
+
+[WBS/Git review](history-review.md) maps all task commits and scope.
 
 ## Scope and honest limits
 

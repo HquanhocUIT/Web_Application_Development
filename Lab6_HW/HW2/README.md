@@ -4,7 +4,7 @@ A strict TypeScript/Zod MCP **2026-07-28** server with three tools, a local huma
 
 ## Setup and checks
 
-Use Node **24.12+**, npm, Git and the package lockfile. From `Lab6_HW/HW2`:
+Use Node **24.12+**, npm, Git on trusted absolute PATH entries and the package lockfile. From `Lab6_HW/HW2`:
 
 ```powershell
 npm ci --ignore-scripts
@@ -15,7 +15,7 @@ npm run build
 npm test
 ```
 
-`typecheck` checks the complete strict project plus a second exact-optional server-core configuration. AI SDK 7 declarations are incompatible with `exactOptionalPropertyTypes: true`; SDK integration uses normal optional-property semantics, while core code keeps that extra check. Both configurations use `strict: true` and `skipLibCheck: false`. The final local suite passed **32 tests, zero failures/skips**. Tests are serialized to avoid competing browser processes. [Saved outputs and limitations](verification/final.md) distinguish synthetic model testing from real browser/MCP execution.
+`typecheck` checks the complete strict project plus a second exact-optional server-core configuration. AI SDK 7 declarations are incompatible with `exactOptionalPropertyTypes: true`; SDK integration uses normal optional-property semantics, while core code keeps that extra check. Both configurations use `strict: true` and `skipLibCheck: false`. The final local suite passed **33 tests, zero failures/skips**. Tests are serialized to avoid competing browser processes. [Saved outputs and limitations](verification/final.md) distinguish synthetic model testing from real browser/MCP execution.
 
 On this Windows machine the existing ignored HW1 Node 24 binary was reused without modifying HW1. The system npm launcher still selected Node 22 after PATH changed; verification invoked npm's CLI explicitly with Node 24 (`node D:/node/node_modules/npm/bin/npm-cli.js ...`). A normal Node 24/npm installation can use the commands above.
 
@@ -66,7 +66,7 @@ Direct external stdio hosts can use the read-only tools. A direct host without t
 
 Unknown arguments are rejected. Tool callers cannot configure roots or URLs, assert approval, request application or run shell commands. All results are Zod-validated. Safe errors omit raw source, paths and exception details.
 
-The scanner combines non-executing TypeScript AST and regex analysis. It reports clean/staged/unstaged/untracked/ignored/unknown env metadata, including deleted and renamed files, without index mutation. Values are always `[REDACTED]`; filenames with recognized credential patterns are masked. Examples with real-looking literals still get flagged. Dynamic/encoded/unknown/short secrets and excluded formats may be missed; no finding means no certification and no credential is remotely validated.
+The scanner combines non-executing TypeScript AST and regex analysis. It reports clean/staged/unstaged/untracked/ignored/unknown env metadata, including deleted and renamed files, without index mutation. Git resolves to an absolute executable outside the inspected root; relative PATH entries and project-local executable traps are ignored. Values are always `[REDACTED]`; filenames with recognized credential patterns are masked. Examples with real-looking literals still get flagged. Dynamic/encoded/unknown/short secrets and excluded formats may be missed; no finding means no certification and no credential is remotely validated.
 
 The auditor uses supported `locator.ariaSnapshot()` plus axe A/AA rules and DOM/Tab observations. Configured targets must be safe read-only **exact HTTP(S) URLs on literal `127.0.0.1` or `[::1]`**, without credentials/query/fragment. Arbitrary URL arguments, DNS hosts, redirects, repeated navigation, subresources, frames, submissions and downloads are blocked. A fresh context adds restrictive CSP while preserving existing policy; target scripts cannot run. This is a **static document audit**, not a dynamic app-flow audit. Axe and trusted inspector functions execute through Playwright; the model cannot provide JavaScript. Only roles, name-presence and heading levels are returned from the tree; page text/values, raw HTML and page-derived selectors are withheld.
 
