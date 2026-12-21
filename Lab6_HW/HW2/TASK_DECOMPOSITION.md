@@ -182,7 +182,7 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - **Dependencies:** 7.1.
 - **Scope / acceptance:** Add `README.md`, `.env.example` with safe documented placeholders, and `AI_Failure_Audit.md`. Explain architecture/reuse, SDK pinning, install/build/run/test commands, MCP client setup, consent/direct-call boundaries, configuration, coverage, genuine AI failures/fixes and evidence links. Distinguish planned/executed/passed/failed/blocked checks, mocks and live services; document scanner false negatives and WCAG manual gaps.
 - **Tests:** Follow documented setup in a clean HW2 install and validate env example without secrets; compare claims to saved reports. For this service/CLI deliverable with no public UI, Lighthouse Performance/Accessibility/Best Practices/SEO scores are inapplicable, not fabricated as 100s. Audit fixture pages are test targets, not a delivered social frontend. Document responsive/browser-console checks for owned browser fixtures and any host UI actually shipped.
-- **Status:** Not started.
+- **Status:** Done.
 
 #### 7.3 — Final requirements, Git and evidence review
 
@@ -302,3 +302,8 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - Real child/server tests cover all three tool schemas/hints, masked AST/regex findings, typed WCAG reports, positive/denied source-bound IPC proposals, forged approval/apply/URL inputs, wrong IPC request IDs, no-channel direct caller denial, native agent + actual server approvals, exact CRLF diff and unchanged file/index bytes. Hostile page scripts cannot mutate storage/POST/open popups; private values do not enter tree evidence. Fixed a final cancellation-result race and limited each browser session to one document navigation.
 - Review found MCP client still in devDependencies after npm preserved its previous classification. Moved it explicitly to runtime dependencies; clean npm ci --omit=dev installed 44 packages and the real headless synthetic demo exited 0 (verification/production-{install.txt,demo.json,demo-stderr.txt}). Restored full npm ci (135 packages), audit 0. No runtime source change followed the 32-test run; production packaging was verified separately.
 - Live provider credentials/configuration were absent. Browser findings are not full WCAG certification; tests used only controlled/synthetic inputs.
+
+### 7.2 - Final documentation and honest audit, 2026-12-21
+
+- Completed README/setup/MCP configuration/demo/live-provider instructions, safe complete env example, implemented tool/approval contracts, actual AI-failure/root-cause/fix audit and verification/final.md evidence map. Updated root demo guidance without replacing earlier lab rules. Explicitly documented static-only WCAG, exact-optional SDK compatibility, two consent stages, no autonomous writes, no live provider/manual certification, heuristic secrets, Windows-only checks and absent Slide 31. Lighthouse is inapplicable, not a claimed score.
+- Reviewed documented commands against actual 7.1 clean setup/checks/production demo; all Markdown links and env variable names/JSON/blank credentials validated. No secrets in example. Transcoded the existing PowerShell-formatted stderr artifact from UTF-16 to UTF-8, preserving diagnostic wording, normalizing whitespace and documenting the shell metadata. Scoped documentation diff checks passed.

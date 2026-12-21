@@ -1,39 +1,37 @@
 # HW2 AI failure audit
 
-This is an incremental audit, not a final homework completion claim. Implementation and test failures will be recorded with actual evidence as they occur. Planning-only evidence is preserved in the WBS. No browser accessibility, Lighthouse, live provider or remaining-tool results are claimed for the scanner increment.
+Review date: 2026-12-21. This records observed implementation/tooling failures and corrections, not hypothetical incidents. Earlier failing raw transcripts were not saved as repository artifacts; their observations are documented in WBS execution notes. Final passing outputs and production smoke results are saved in [verification/final.md](verification/final.md).
 
-## Observed failures
+## Actual failures and corrections
 
-- During SDK documentation revalidation, URLs ending in `.html` returned inaccessible-page errors. Root cause: stale documentation URL forms in planning links. Retried the official extensionless stdio/migration URLs and verified them; package install/typecheck and actual wire tests provide separate compatibility evidence. No application files were affected.
+| Observed failure | Root cause / affected files | Correction and verification |
+| --- | --- | --- |
+| Revalidation links ending in `.html` failed | Stale SDK documentation URL forms in planning references | Used official extensionless documentation and installed declarations; actual modern wire tests verify runtime behavior. Final README links to current source. |
+| Initial lint dependency set reported seven moderate advisories; updated tool then warned on Node 22.12 | Older `typescript-eslint`/minimatch dependency and incompatible system runtime; `package.json`, lockfile | Updated supported ESLint 10/typescript-eslint, selected Node 24.12. Final dependency audit reports zero known vulnerabilities. |
+| PATH selected Node 24 for node but npm still ran Node 22 | Windows npm launcher chose its sibling runtime; verification command invocation | Invoked npm CLI explicitly with Node 24. Clean install/typecheck/lint/build/tests ran with the supported runtime. No HW1 source/configuration was modified. |
+| Missing TypeScript globals/libs during a setup test | A clean reinstall overlapped a still-running earlier check; node_modules was transiently incomplete | Waited, kept later dependency mutations/checks sequential, then reran successfully. This was orchestration failure, not an application diagnosis. |
+| Control-character regexes/redundant escape failed lint | `src/domain/report.ts`, `infrastructure/files.ts`, `infrastructure/detect.ts` | Used shared character-code checks and removed a redundant escape; retained all boundary assertions. Final lint and tests pass. |
+| `context.signal` failed strict compilation | Obsolete MCP API assumption; `presentation/mcp.ts` | Used installed `context.mcpReq.signal`; real cancellation/recovery tests pass. |
+| SDK-client stderr assertion raced capture | Test assumed immediately observable SDK stream state; `test/transport.test.ts` | Kept the client test focused on modern negotiation and retained separate deterministic raw-child stdout/stderr assertions. Final transport checks pass without suppressing protocol errors. |
+| Staged whitespace errors in captured logs were initially committed | Shell sequence did not stop on failed diff check; two scanner-era output files | Removed trailing blank lines only, explicitly gated subsequent commands on exit codes, amended that task commit. No result text changed. Later staged checks pass. |
+| Axe failed with `Frame cannot run scripts` | JavaScript-disabled context prevented axe's internal event check; `infrastructure/browser.ts`, `wcag.ts` | Added restrictive CSP preserving existing policy instead of disabling the JS engine. Target scripts/resources remain blocked; trusted axe executes. Known-bad/good/hostile fixture tests pass. |
+| Browser/transport run exceeded a former 10s test timeout | Competing browser work and eager dependency loading; test scripts/transport/browser modules | Lazy-loaded browser/axe, serialized test files and used a bounded 25s transport test timeout. Kept all audit rules/assertions. Final 32 tests pass. |
+| Approval callback overload and redundant initializer failed checks | Node `process.send` overload and ESLint dataflow; `approval-ipc.ts`, `domain/approval.ts` | Used correct callback position and definite boolean assignment. Approval tests verify pre-effect consent, expiry, stale source, denial and replay rejection. |
+| AI SDK declaration failures with exact optional properties; wrong agent option/content access | SDK declarations are incompatible with extra exact-optional flag; initial `maxConcurrentToolCalls` name and insufficient narrowing; agent/config files | Kept `strict:true` and `skipLibCheck:false`, used supported integration semantics plus separate exact-optional core check, corrected `toolCallConcurrency` and narrowed approval content. Deterministic tests prove native approval and cumulative 15-step termination. |
+| `windowsHide` rejected by `ForkOptions` types | Unsupported option placement in proposed local host; `presentation/host.ts` | Used typed spawn with explicit Node, hidden window and IPC. Real host/proposal and cleanup tests pass. |
+| Runtime MCP client remained classified as dev-only | npm preserved the dependency's prior save classification; manifest/lockfile | Explicit `--save-prod`, clean production-only install and successful real demo. Restored full install afterward; final audit is zero. |
+| Review found repeated document navigation and a result-after-cancel race | Browser allowed a second same-URL GET and did not recheck cancellation after callback | One initial navigation only and post-inspection cancellation check. Hostile script/network/private-value and callback-abort tests pass. |
+| Contract overstated a hard scan deadline | Cooperative main-thread parsing is not preemptive; contracts/verification docs | Corrected to a cooperative 10s budget and documented portable filesystem replacement limits. No hard wall-clock guarantee claimed. |
 
-## Remaining verification
+## Actual final verification
 
-See the WBS execution ledger for each task's actual checks. Scanner detection is heuristic; future browser/agent/approval behavior remains unimplemented. No synthetic test outcome establishes that real secrets are absent from an authorized project.
+- Clean install; complete strict + exact-optional core typechecks; lint; explicit build; all unit, actual MCP child, deterministic-agent and headless Playwright integration tests passed: **32 tests, 0 failed/cancelled/skipped**. [Raw test output](verification/final-tests.txt).
+- Actual MCP 2026-07-28 negotiation, all three schemas/structured outputs/tool hints, masked credentials, WCAG good/bad findings, source-bound IPC approval/denial/direct-caller rejection and unchanged source/index bytes verified.
+- Native SDK tests stop at 15 model calls, retain budget across 14 approval resumes, leave the exhausted pending proposal unexecuted and prevent repeated prompts after denial.
+- After runtime dependency correction, `npm ci --omit=dev --ignore-scripts` installed 44 packages and the compiled synthetic demo exited 0. Full installation was restored. [Production result](verification/production-demo.json).
+- Final npm audit: **0 known vulnerabilities**, not proof that dependencies have no vulnerabilities. [Actual JSON](verification/final-npm-audit.json).
+- Lighthouse scores: **inapplicable**. This is a CLI/MCP service with deliberately accessible/inaccessible audit fixtures, not a delivered public frontend. No score is fabricated.
 
-- Initial setup selected older lint dependencies: `npm audit` reported seven moderate development-tool advisories through minimatch. Updating typescript-eslint removed them, but its new visitor-keys dependency then reported the system Node 22.12 was unsupported. Corrected the package runtime baseline to Node 24.12 and selected supported ESLint 10; reused only the existing ignored HW1 runtime executable, without changing HW1. Setup checks are rerun under that runtime before completion.
+## Remaining limitations
 
-- Setup verification overlapped an older test process with a clean reinstall, causing temporary missing TypeScript library/type errors. Root cause: failing to await the previous command before replacing node_modules. No application defect was inferred. Waited for both processes, then completed the clean install and sequential typecheck/lint/build/test successfully (2/2 tests). Subsequent dependency mutations and checks are kept sequential.
-
-- WBS 2.1: ESLint rejected control-character regexes in `src/domain/report.ts` and `src/infrastructure/files.ts`. Replaced regex control checks with a shared character-code predicate, retaining rejection behavior. Typecheck, lint, build and all 5 tests then passed.
-
-- WBS 2.2: used an obsolete `context.signal` property; strict SDK types rejected it. Inspected installed declarations and corrected to `context.mcpReq.signal`. A client test also assumed the SDK transport stderr stream was immediately observable; protocol connection passed but its duplicate stderr assertion saw an empty capture. Retained deterministic raw-process stdout/stderr assertions and kept the client test focused on modern negotiation. Final typecheck/lint/build and 8/8 tests passed.
-
-- WBS 3.1: a redundant slash escape in the Bearer regex failed ESLint. Removed the escape without changing matches. Final typecheck/lint/build and 12/12 tests passed, including masked synthetic detection.
-
-## Scanner increment result
-
-WBS 3.2 final checks passed: typecheck, lint, production build through `npm test`, 17/17 tests with no skips, and npm audit with zero known advisories. See [saved actual evidence](verification/scanner.md). Final review added hard-link rejection and credential-like filename masking, tested alongside real Windows junction rejection. The initial contract described a 10-second deadline too strongly: the implementation checks a cooperative elapsed budget and cannot preempt synchronous parsing. Corrected `CONTRACTS.md`, README/evidence limitations, without claiming a hard wall-clock guarantee. Browser, mutation, agent and full-homework acceptance remain unimplemented.
-
-Final staged diff checking reported trailing blank lines in two captured command outputs. The shell command sequence did not stop the initial commit on that failed check. Removed only trailing blank lines, added explicit exit-code gating, reran the staged check and amended the task commit; no test result was changed.
-
-## Full HW2 implementation observations
-
-- WBS 4.2: axe failed its event-listener check under JavaScript-disabled contexts. Changed to a normal context with an additional restrictive CSP (existing policy preserved) and network blocking; target scripts remain disabled. Actual good/bad browser tests passed. Concurrent browser/transport tests also exceeded a former 10s startup timeout; lazy imports, serialized browser execution and a 25s test budget resolved contention without disabling assertions or checks. Typecheck/lint/build and the focused 6-test suite passed.
-
-- WBS 5.1: process.send callback was initially supplied in an incompatible overload position; strict Node types rejected it. Corrected to the fourth callback argument. ESLint then found a redundant initializer in the approval gate; changed to a definitely assigned boolean. Final typecheck/lint/build and 2/2 approval tests passed.
-
-- WBS 6.1: initial compile exposed AI SDK declaration failures under exactOptionalPropertyTypes:true plus incorrect concurrency option naming and approval-content narrowing. Changed only the extra optional-property setting for SDK integration, retained strict:true/skipLibCheck:false, added an independent exact-optional core check, and used installed toolCallConcurrency/native content types. Final dual typecheck, lint, build and 4/4 deterministic agent tests passed.
-
-- WBS 6.2: ForkOptions rejected windowsHide in installed Node types. Used child_process.spawn with hidden window, explicit Node executable and a separate IPC channel, preserving typed framing and cleanup. Dual typecheck/lint/build and 2/2 operator/demo tests passed; demo used no external provider.
-
-- WBS 7.1 review: npm retained the existing development-only MCP client classification even after installing the same package with default save options. Explicitly moved the host dependency to runtime dependencies, tested a clean production-only install and successful real demo, then restored the full installation. No dependency version or application logic changed. Integration review also closed a browser cancellation-result race and repeated-document-navigation allowance; hostile page/cancellation tests and all 32 full-suite tests passed.
+Live AI Gateway configuration was absent; no live provider was called. Demo/model tests are explicitly synthetic while MCP/Git/browser operations are real. Consent tests inject simulated operator choices; no external human terminal session is represented as verified. Full manual screen-reader/WCAG certification, blocked dynamic application states, non-Windows behavior and Slide 31 source contract remain unverified. Static secret detection can miss unknown/dynamic/encoded/short values; metadata and approved diff context remain sensitive. Operators must control authorized roots/safe GET routes, review source-to-finding mapping and use a real consent callback. No runtime tool applies diffs or writes project files. See [contracts](CONTRACTS.md) and [verification limits](verification/final.md).
