@@ -1,0 +1,17 @@
+{
+  "reviewedAt": "2026-12-21T13:51:52.856676+00:00",
+  "reviewedCommit": "fc840b328489f5f47e809135214948c3ed27f23c",
+  "sourceChangedSincePriorHandoff": false,
+  "trackedEnvironmentOrKeyFiles": [
+    ".env.example"
+  ],
+  "sourceScanPattern": "GridFS|gridfs|herokuapp\\.com|@ts-ignore|@ts-nocheck|:\\s*any\\b|as\\s+any\\b|dangerouslySetInnerHTML|-----BEGIN.*PRIVATE KEY|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}",
+  "sourceScanMatches": [],
+  "historyCommitCount": 27,
+  "rulesCommit": "e3f0cba",
+  "planningCommit": "51b9489",
+  "firstSetupImplementationCommit": "c07f21b",
+  "rulesPlanningContractsSetupAncestryVerified": true,
+  "planningDocumentPresentAtPlanningCommit": true,
+  "applicationWorkingTreeUnchanged": true
+}

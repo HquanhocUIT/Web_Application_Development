@@ -10,10 +10,10 @@ Errors use `{ "error": { "code": "VALIDATION_ERROR", "message": "Invalid input."
 
 ## Data and inputs
 
-- Media is JPEG, PNG, WebP, or MP4, 1 byte through 10 MiB. Signing accepts `{ "contentType": "image/png", "size": 123 }`. Video posts require a descriptive text alternative; caption/transcript support in the later UI must be verified before claiming accessibility.
+- Media is JPEG, PNG, WebP, or MP4, 1 byte through 10 MiB. Signing accepts `{ "contentType": "image/png", "size": 123 }`. Video posts require a descriptive text alternative. There is no dedicated subtitle-track authoring interface; actual video caption/audio-description content must be reviewed separately before claiming accessibility.
 - A draft is `{ "uploadId": "<UUID>", "clientMutationId": "<UUID>", "caption": "<1-5000 trimmed characters>", "altText": "<1-1000 trimmed characters>" }`. No client author, timestamp, object key, media URL, or revision fields are accepted.
 - A post is `{ "_id": "<MongoDB ObjectId string>", "authorUid": "...", "clientMutationId": "<UUID>", "caption": "...", "altText": "...", "mediaUrl": "https://...", "contentType": "image/png", "size": 123, "revision": 1, "createdAt": "<ISO timestamp>", "updatedAt": "<ISO timestamp>" }`. Stable `_id` is canonical; `revision` is a globally increasing committed sequence, not a client timestamp. Posts are immutable in this scope; edit/delete/reaction APIs are not introduced.
-- Later client-only validation covers email/password/name, selected story/filter values, and the native File object as well as the draft. Story data is explicitly illustrative static content, not an allegation or a live incident report. Carousel navigation and card selection/bookmark toggles are local UI state unless a later requirement authorizes persistence.
+- Implemented client validation covers sign-in credentials, Story/feed controls, native Files and draft fields; incoming response/event boundaries are validated as well. Story data is explicitly illustrative static content, not an allegation or a live incident report. Carousel navigation and card selection/bookmark toggles are local UI state unless a later requirement authorizes persistence.
 
 ## Routes
 

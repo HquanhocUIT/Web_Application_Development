@@ -1,0 +1,44 @@
+
+> lab6-hw1-media-platform@0.1.0 test:e2e
+> playwright test
+
+node : [WebServer] (node:26868) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:21 char:2
++  node .cache/npm/node_modules/npm/bin/npm-cli.js run $check 2>&1 | Te ...
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 25 tests using 1 worker
+
+(node:6740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\browser\accessibility.spec.ts:12:1 › WCAG AA scans cover desktop/mobile demo, native story dialog and validation feedback (8.6s)
+  ok  2 tests\browser\accessibility.spec.ts:37:1 › AA scans cover signed-in composer errors, selected media preview and backend image post (4.4s)
+  ok  3 tests\browser\accessibility.spec.ts:55:1 › skip link, 200 percent text resize, 320px reflow and target sizes remain usable (3.1s)
+  ok  4 tests\browser\realtime.spec.ts:27:1 › real Pusher SDK delivers to two clients, reconciles event-before-ack, deduplicates hints and cleans up on logout (4.0s)
+  ok  5 tests\browser\realtime.spec.ts:73:1 › WebSocket disconnect with missed posts catches up on resubscription using delta reads (4.7s)
+  ok  6 tests\browser\realtime.spec.ts:91:1 › periodic delta polling recovers a committed post when its notification is never published (17.2s)
+  ok  7 tests\browser\realtime.spec.ts:105:1 › notification during a delayed initial snapshot is recovered without losing the watermark (2.3s)
+  ok  8 tests\browser\realtime.spec.ts:123:1 › invalid delta cursor performs one bounded snapshot reset and retains explicit rejection diagnostics (1.0s)
+  ok  9 tests\browser\setup.spec.ts:3:1 › createRoot mounts the setup screen without console warnings (343ms)
+  ok 10 tests\browser\social.spec.ts:6:1 › fictional feed has working Like/Save, category and search controls with no API impersonation (660ms)
+  ok 11 tests\browser\social.spec.ts:29:1 › community feed reads real paginated API posts, keeps local pressed state and refreshes without duplicates (1.4s)
+  ok 12 tests\browser\social.spec.ts:55:1 › community errors are explicit and retry recovers an empty feed without substituting demo posts (507ms)
+  ok 13 tests\browser\social.spec.ts:70:1 › file preview can be removed before upload and a new post appears in backend reads after reload (1.5s)
+  ok 14 tests\browser\stories.spec.ts:3:1 › Stories viewer has native modal focus, keyboard navigation and returns focus on Escape (607ms)
+  ok 15 tests\browser\stories.spec.ts:25:1 › story strip works at narrow widths and respects reduced motion without page overflow (579ms)
+  ok 16 tests\browser\upload.spec.ts:46:1 › native multipart upload has intermediate byte progress, one optimistic post and no storage credentials (10.7s)
+  ok 17 tests\browser\upload.spec.ts:74:1 › invalid files and blank input stop before signing; signing without Firebase Bearer is 401 (2.3s)
+  ok 18 tests\browser\upload.spec.ts:91:1 › expired instructions are renewed before bytes are sent (1.3s)
+  ok 19 tests\browser\upload.spec.ts:103:3 › expiredStorageOnce: error rolls optimism back and retry persists one post (1.3s)
+  ok 20 tests\browser\upload.spec.ts:103:3 › failStorageOnce: error rolls optimism back and retry persists one post (1.2s)
+  ok 21 tests\browser\upload.spec.ts:103:3 › failSaveAfterCommitOnce: error rolls optimism back and retry persists one post (1.3s)
+  ok 22 tests\browser\upload.spec.ts:127:1 › unauthorized signing refreshes once, rolls back without upload and can be retried after sign-in recovers (1.4s)
+  ok 23 tests\browser\upload.spec.ts:142:1 › cancelling an active upload rolls it back; retry sends fresh FormData (9.9s)
+  ok 24 tests\browser\upload.spec.ts:158:1 › logout aborts an active upload and clears private drafts before a new session (2.4s)
+  ok 25 tests\browser\upload.spec.ts:174:1 › composer is keyboard reachable and responsive at narrow/mobile/tablet/desktop widths (1.2s)
+
+  25 passed (1.6m)

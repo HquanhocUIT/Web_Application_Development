@@ -2,6 +2,14 @@
 
 Final review: 2026-12-21. This records observed failures, rejected experiments and verified corrections. A proposed cause is labelled when it is not established. Historical narrative is preserved in [failure-audit-history.md](verification/failure-audit-history.md); some early failures have recorded working notes but no retained failing trace. Passing current tests are not presented as raw evidence of those earlier failures.
 
+## Final handoff confirmation
+
+The subsequent review of unchanged application commit `fc840b3` passed fresh typecheck, lint, build, **45 client tests, 31 backend tests and 25 Playwright tests**. [New transcripts and review](verification/revalidation.md) retain the actual outcomes. No new application failure was observed, and no incident was invented for this confirmation. The failure/root-cause tables below remain the observed historical record.
+
+Eight new axe reports again have zero violations; seven retain incomplete color-contrast results for layered Story elements/decorative branding. The [computed contrast/stacking review](verification/revalidation/contrast-review.json) checked 13 pairs with minimum 6.52:1; the [original reports](verification/revalidation/axe-reports.zip) retain axe's incomplete classifications. This follow-up does not imply all-content or screen-reader conformance. Source review also confirms video descriptions without a dedicated subtitle-track authoring interface; actual video caption/audio-description content is unverified.
+
+Git ancestry and the original WBS were verified; no application source or dependency lock changed in this confirmation. Fresh dependency audit still reports two critical Mongoose/driver entries. Lighthouse was not rerun: **84/100/100/100 desktop and 69/100/100/100 mobile** below remain retained measurements, with report/build entry identity checked. README acceptance wording now explicitly preserves the performance, provider, dependency, slide and content limitations.
+
 ## Final executed verification
 
 | Check | Actual outcome and evidence |

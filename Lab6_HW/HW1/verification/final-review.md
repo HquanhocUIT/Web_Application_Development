@@ -2,6 +2,8 @@
 
 Reviewed on 2026-12-21 against [project_rules.md](../../project_rules.md), [TASK_DECOMPOSITION.md](../TASK_DECOMPOSITION.md) and the supplied HW1 requirements. This supersedes the earlier [requirement snapshot](requirements.md). All implementation and local verification work is complete; the 100 Performance target and external acceptance limits below remain unresolved.
 
+The later [handoff confirmation](revalidation.md) rechecks unchanged source with fresh 45/31/25 test results, eight axe reports, contrast follow-up, dependency audit and Git ancestry evidence. This page retains the original Lighthouse measurements; they were not rerun in that confirmation. Completion of local review does not imply full HW1 acceptance.
+
 ## Current executed checks
 
 | Check | Result |
