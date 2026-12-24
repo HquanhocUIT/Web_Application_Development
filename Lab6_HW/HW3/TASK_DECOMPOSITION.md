@@ -85,7 +85,7 @@ These sources were read on 2026-12-24. No HW3 dependencies were installed, SDK c
 - **Dependencies:** 1.2.
 - **Scope / acceptance:** Implement pure canonicalization for stable match/team/competition/season IDs, nonnegative integral scores, finality, revision and UTC sequence. Deduplicate by identity with authoritative revision handling, separate tracked club/competition and expose invalid/ambiguous/incomplete data. Support corrected/removed matches through recomputation; never mutate provider input.
 - **Tests:** Vitest fixtures for unordered/equal-time records, duplicate/replayed IDs, conflicting revisions, timezone boundaries, home/away perspective, invalid scores/nulls/future corrupt records, different teams/seasons and coverage gaps. Deterministic results must not invent an order for an ambiguous streak boundary.
-- **Status:** Not started.
+- **Status:** Done.
 
 #### 2.2 - Implement pure consecutive-loss counter with edge tests
 
@@ -256,3 +256,7 @@ Documentation review passed: CONTRACTS.md defines match finality/order/revisions
 ### 1.2 implementation evidence - 2026-12-25
 
 Verified isolated Node 24.12.0, npm 11.7.0, pinned React 19.3.1/ReactDOM, TypeScript 5.9.3, Zod 4.6.7, Vite 8.4.6, Vitest 4.1.12 and compatible current lint/test tools. Clean npm ci passed; npm run typecheck, npm run lint, npm test (2/2), npm run build and npm run test:e2e (1/1) passed. npm audit --json reports zero vulnerabilities. Setup failures and recovery are in AI_Failure_Audit.md. Browser smoke captured zero warnings/errors; runner color-environment warnings were observed separately. No other lab dependencies imported.
+
+### 2.1 implementation evidence - 2026-12-25
+
+npm run typecheck, npm run lint and npm test passed (13 tests across 3 files). New canonicalization regressions cover highest revision, duplicate identity, input immutability, conflicting revisions, ambiguous ordering, season separation, invalid scores/dates, future final results, payload bounds and duplicate Story IDs. Full snapshots replace removed data; domain has no network/UI dependency.
