@@ -131,7 +131,7 @@ These sources were read on 2026-12-24. No HW3 dependencies were installed, SDK c
 - **Dependencies:** 2.2, 2.3, 3.2.
 - **Scope / acceptance:** Render live loss count, current club rank, second-from-bottom context and clearly signed/labeled position delta with reference period. Show loading/empty/error/offline/stale/unknown states and source/time information. Live changes are polite and concise for assistive technology, not announced on every poll. Use semantic headings/table or labeled list, stable IDs, validated controls and a consistent fictional-club presentation until real mapping is confirmed.
 - **Tests:** Component tests for each state, zero versus unavailable, delta direction/copy and unchanged repeated snapshots. Playwright replayed updates verify visible counters/ranks/latency, retry/reconnect and narrow/mobile/tablet/desktop layouts. Fixture flows are labeled simulated, not evidence of external live delivery.
-- **Status:** Not started.
+- **Status:** Done.
 
 #### 4.2 - Adapt interactive fan-reaction Stories for completed matches
 
@@ -287,3 +287,7 @@ npm run typecheck, npm run lint and npm test passed (55 tests across 6 files). A
 ### 3.2 implementation evidence - 2026-12-25
 
 npm run typecheck, npm run lint and npm test passed (64 tests across 8 files). Fake-clock tests verify 30-second polling, single flight, aborted/late response rejection, timeout even if provider ignores abort, bounded jitter/backoff/Retry-After, pause/resume, source-based staleness, version conflicts and season rollover. React hook tests verify StrictMode abort and visibility/offline listener cleanup. No real upstream latency claimed; virtual successful poll interval is 30000ms. One interrupted unstable-provider test and correction are recorded in AI_Failure_Audit.md.
+
+### 4.1 implementation evidence - 2026-12-25
+
+npm run typecheck, npm run lint, npm test (68 tests/9 files), npm run build and production npm run test:e2e (3/3) passed. Component/browser checks cover actual rank/delta/provenance, recent/all controls, loading/empty/unknown/error/stale states, refresh corrections and duplicate refresh stability. Production smoke captured zero browser warnings/errors. Responsive dashboard implemented; comprehensive WCAG/reflow review is task 4.3. Test API/encoding failures recorded and fixed in AI_Failure_Audit.md.

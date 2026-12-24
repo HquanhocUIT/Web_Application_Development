@@ -24,3 +24,11 @@ Two signed-delta tests initially returned null instead of +1/-2. The fixture bui
 ## Hook test provider identity - WBS 3.2
 
 An initial `useFootball.test.tsx` StrictMode test constructed its provider object inside the render callback. The effect depends on that object, so synchronous loading publications repeatedly recreated the effect. Interrupted that test run (no pass claimed), stabilized the provider reference, and reran typecheck/lint/Vitest: 64 tests passed across 8 files. The UI creates the provider once outside render. Cleanup and offline/visibility lifecycle tests now use stable injected adapters.
+
+## Mixed browser-test query options - WBS 4.1
+
+Typecheck caught `exact: true` on a Testing Library getByRole query in `Dashboard.test.tsx` (an option supported by Playwright, not that Testing Library API). Replaced the query with an anchored name regex. No compiler setting or type cast was used to hide the error; rerun outcomes are recorded in WBS 4.1.
+
+## Windows text encoding in a test edit - WBS 4.1
+
+Two dashboard assertions failed because a Python read/edit used the Windows default encoding and rewrote UTF-8 punctuation as mojibake. The application rendered the intended Unicode correctly. Recovered UTF-8 in `Dashboard.test.tsx`; a candidate README recovery was unnecessary and safely failed without changing the file. Subsequent Python text edits specify UTF-8. This was an editing defect in the test, not evidence of incorrect football logic. Reran checks before committing.
