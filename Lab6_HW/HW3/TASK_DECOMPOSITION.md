@@ -115,7 +115,7 @@ These sources were read on 2026-12-24. No HW3 dependencies were installed, SDK c
 - **Dependencies:** 2.2, 2.3, 3.1.
 - **Scope / acceptance:** Use bounded provider-appropriate polling or an authorized stream, with freshness/connection/as-of UI state, jitter/backoff, dedup/revision reconciliation and reconnection catch-up. Separate match and standings timestamps; do not present a stale table as a new official rank. Abort in-flight work and release timers/listeners/leases on unmount, season/team change and hidden-tab policy. Apply coalesced updates without duplicate subscriptions or UI storms.
 - **Tests:** Fake-clock and adapter integration tests for duplicate/out-of-order/corrected events, overlapping/late requests, reconnect gaps, stream loss/poll fallback if used, 429 recovery, tab return, StrictMode remount, selection change and teardown. Verify exactly one current data owner and no stale result overwrites or warnings. Measure observed update latency against the 1.1 target.
-- **Status:** Not started.
+- **Status:** Done.
 
 #### 3.3 - Verify authorized upstream live football data
 
@@ -283,3 +283,7 @@ User delegated decisions. Split external upstream verification into 3.3; tasks 3
 ### 3.1 implementation evidence - 2026-12-25
 
 npm run typecheck, npm run lint and npm test passed (55 tests across 6 files). Adapter tests cover fixed endpoints, omitted credentials, refused redirects, schema/mode/timestamp validation, streamed 2MiB bound, HTTP 401/403/500/503, bounded 429 Retry-After, aborted requests and no automatic demo substitution. Shipped fixture passes canonical/streak/table checks: eight final matches, three consecutive losses, rank 5 of 6 and delta -1. WBS explicitly separates blocked real-provider acceptance into 3.3.
+
+### 3.2 implementation evidence - 2026-12-25
+
+npm run typecheck, npm run lint and npm test passed (64 tests across 8 files). Fake-clock tests verify 30-second polling, single flight, aborted/late response rejection, timeout even if provider ignores abort, bounded jitter/backoff/Retry-After, pause/resume, source-based staleness, version conflicts and season rollover. React hook tests verify StrictMode abort and visibility/offline listener cleanup. No real upstream latency claimed; virtual successful poll interval is 30000ms. One interrupted unstable-provider test and correction are recorded in AI_Failure_Audit.md.

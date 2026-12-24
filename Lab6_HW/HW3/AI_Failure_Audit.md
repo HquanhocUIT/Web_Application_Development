@@ -20,3 +20,7 @@ Initial typecheck rejected `Array.toReversed()` in `src/domain/streak.test.ts` (
 ## Standings regression-fixture membership - WBS 2.3
 
 Two signed-delta tests initially returned null instead of +1/-2. The fixture builder changed club IDs when moving the tracked club between ranks, accidentally creating different league memberships. The domain correctly refused the comparison. Fixed `src/domain/standings.test.ts` to keep IDs stable and swap official positions. Reran the full suite before task completion; recorded outcomes are in WBS.
+
+## Hook test provider identity - WBS 3.2
+
+An initial `useFootball.test.tsx` StrictMode test constructed its provider object inside the render callback. The effect depends on that object, so synchronous loading publications repeatedly recreated the effect. Interrupted that test run (no pass claimed), stabilized the provider reference, and reran typecheck/lint/Vitest: 64 tests passed across 8 files. The UI creates the provider once outside render. Cleanup and offline/visibility lifecycle tests now use stable injected adapters.
