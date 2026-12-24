@@ -53,7 +53,7 @@ export function Stories({ stories, demo }: { stories: readonly Story[]; demo: bo
     </div>
     <p className="sr-only" role="status">{active ? `Story ${index + 1} of ${stories.length}: ${active.title}` : 'No post-match reactions yet.'}</p>
     {stories.length ? <ul className="story-strip" aria-label="Choose a post-match story" onKeyDown={(event) => keyboard(event, true)}>{stories.map((story, i) => <li key={story._id}>
-      <button type="button" className={`story-tile story-${story.tone}`} aria-label={`Read story: ${story.title}`} aria-haspopup="dialog" aria-pressed={active?._id === story._id}
+      <button type="button" className={`story-tile story-${story.tone}`} aria-haspopup="dialog" aria-pressed={active?._id === story._id}
         ref={(node) => { if (node) buttons.current.set(story._id, node); else buttons.current.delete(story._id) }}
         onClick={(event) => { choose(story._id); opener.current = event.currentTarget; setOpenId(story._id) }}>
         <span className="story-top"><span>FULL TIME / REACTION</span><span>{String(i + 1).padStart(2, '0')}</span></span>

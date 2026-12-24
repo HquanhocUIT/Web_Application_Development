@@ -3,6 +3,10 @@ import { normalizeSnapshot } from './contracts'
 import { match, snapshot } from './test-helpers'
 
 describe('canonical snapshot trust boundary', () => {
+  test('supports long-running feeds using safe integer versions', () => {
+    expect(normalizeSnapshot(snapshot({ version: 1_000_000 })).version).toBe(1_000_000)
+    expect(() => normalizeSnapshot(snapshot({ version: Number.MAX_SAFE_INTEGER + 1 }))).toThrow()
+  })
   test('deduplicates, keeps highest revision, orders results and preserves inputs', () => {
     const original = snapshot({ matches: [match({ id: 'm2', sequence: 2 }), match({ revision: 2, score: { home: 1, away: 1 } }), match(), match()] })
     const copy = structuredClone(original)

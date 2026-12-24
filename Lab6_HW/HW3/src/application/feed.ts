@@ -49,6 +49,14 @@ export function startFootballFeed(provider: FootballProvider, onChange: (state: 
         const sameScope = next.competition === state.data.competition && next.season === state.data.season && next.team.id === state.data.team.id
         if (Date.parse(next.asOf) < Date.parse(state.data.asOf) || (sameScope && next.version < state.data.version)) throw new FeedError('An older feed snapshot was ignored.')
         if (sameScope && next.version === state.data.version && JSON.stringify(next) !== JSON.stringify(state.data)) throw new FeedError('A conflicting feed revision was ignored.')
+        if (sameScope) {
+          const previous = new Map(state.data.matches.map((match) => [match.id, match]))
+          if (next.matches.some((match) => {
+            const before = previous.get(match.id)
+            return before && (match.revision < before.revision ||
+              (match.revision === before.revision && JSON.stringify(match) !== JSON.stringify(before)))
+          })) throw new FeedError('An older or conflicting match revision was ignored.')
+        }
       }
       failures = 0
       publish({ data: next, status: 'ready', refreshing: false, error: '', checkedAt: now(), retryAt: null })

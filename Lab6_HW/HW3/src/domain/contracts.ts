@@ -4,10 +4,11 @@ const id = z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9_./-]{0,79}$/)
 const text = z.string().trim().min(1).max(160)
 const timestamp = z.iso.datetime()
 const count = z.number().int().min(0).max(100_000)
+const revision = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER)
 export const teamSchema = z.object({ id, name: text, shortName: z.string().trim().min(1).max(5) }).strict()
 export const matchSchema = z.object({
   id, competition: id, season: id,
-  revision: count,
+  revision,
   sequence: count,
   kickoff: timestamp,
   home: teamSchema,
@@ -38,7 +39,7 @@ export const storySchema = z.object({
 }).strict()
 export const snapshotSchema = z.object({
   schemaVersion: z.literal(1),
-  version: count,
+  version: revision,
   mode: z.enum(['demo', 'live']),
   source: text, asOf: timestamp,
   competition: id, leagueName: text, season: id,

@@ -45,6 +45,14 @@ test('older/conflicting snapshot cannot overwrite newer state', async () => {
   expect(latest()?.data?.matches).toHaveLength(0)
   feed.dispose()
 })
+test('newer snapshot cannot regress an existing match revision', async () => {
+  const load = vi.fn<FootballProvider['load']>().mockResolvedValueOnce(snapshot({ matches: [match({ revision: 5 })] })).mockResolvedValueOnce(snapshot({ version: 2, matches: [match({ revision: 4, score: { home: 4, away: 0 } })] }))
+  const { feed, latest } = setup(load)
+  await vi.advanceTimersByTimeAsync(30_000)
+  expect(latest()?.data?.matches[0]?.revision).toBe(5)
+  expect(latest()?.error).toContain('match revision')
+  feed.dispose()
+})
 test('pause aborts and ignores late response; resume has only one active owner', async () => {
   let resolve: ((value: ReturnType<typeof snapshot>) => void) | undefined
   const load = vi.fn<FootballProvider['load']>().mockImplementationOnce(() => new Promise((done) => { resolve = done })).mockResolvedValue(snapshot({ version: 2 }))
