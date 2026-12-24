@@ -138,7 +138,7 @@ These sources were read on 2026-12-24. No HW3 dependencies were installed, SDK c
 - **Dependencies:** 1.2, 2.1, 3.2.
 - **Scope / acceptance:** Adapt HW1's tested carousel/dialog with stable Story IDs, explicit match association, accessible names/aria-pressed, keyboard navigation/focus restoration, empty/error state, responsive media and no uncontrolled autoplay. Reactions appear only for eligible final matches and reflect corrections/selection changes. Curated fictional material is labeled; real content has source/permission and safe text/URL handling.
 - **Tests:** Vitest/component tests for completion eligibility, duplicate/removed Story, empty list, keyboard/Home/End, dialog close/Escape and restored focus. Headless Playwright checks match-final transition, selecting/advancing Stories, media error, reduced motion and retained usability on mobile. Verify unauthorized markup/URLs are rejected, and record actual failures if found.
-- **Status:** Not started.
+- **Status:** Done.
 
 #### 4.3 - Verify WCAG 2.2 AA, responsiveness and console cleanliness
 
@@ -291,3 +291,7 @@ npm run typecheck, npm run lint and npm test passed (64 tests across 8 files). F
 ### 4.1 implementation evidence - 2026-12-25
 
 npm run typecheck, npm run lint, npm test (68 tests/9 files), npm run build and production npm run test:e2e (3/3) passed. Component/browser checks cover actual rank/delta/provenance, recent/all controls, loading/empty/unknown/error/stale states, refresh corrections and duplicate refresh stability. Production smoke captured zero browser warnings/errors. Responsive dashboard implemented; comprehensive WCAG/reflow review is task 4.3. Test API/encoding failures recorded and fixed in AI_Failure_Audit.md.
+
+### 4.2 implementation evidence - 2026-12-25
+
+npm run typecheck, npm run lint, npm test (72/72 across 10 files), npm run build and production Playwright (5/5) passed. Adapted HW1 stable IDs/aria-pressed, semantic controls, arrows/Home/End and native dialog focus management. Unit tests verify final-match eligibility, team/season mismatch, empty state and escaped markup. Actual Chromium tests verify Enter open, modal focus loop, navigation, Escape/focus return, and active-story removal on a polled finality correction. Stories are original fictional text, with no remote media or autoplay.
