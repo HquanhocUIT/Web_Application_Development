@@ -1,0 +1,153 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 159613341788,
+      "run_id": 51637989568,
+      "workflow_name": "HW3 CI",
+      "head_branch": "codex/hw3-observability-20261225",
+      "run_url": "https://api.github.com/repos/HquanhocUIT/Web_Application_Development/actions/runs/51637989568",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUrR1ls8AAAAlKbJQXA",
+      "head_sha": "12932f435bddaa50d6db30438c0a96c3c36ae750",
+      "url": "https://api.github.com/repos/HquanhocUIT/Web_Application_Development/actions/jobs/159613341788",
+      "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51637989568/job/159613341788",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-24T17:50:20Z",
+      "started_at": "2026-12-24T17:50:27Z",
+      "completed_at": "2026-12-24T17:51:29Z",
+      "name": "HW3 required checks",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-24T17:50:27Z",
+          "completed_at": "2026-12-24T17:50:28Z"
+        },
+        {
+          "name": "Check out reviewed source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-24T17:50:28Z",
+          "completed_at": "2026-12-24T17:50:30Z"
+        },
+        {
+          "name": "Set up Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-24T17:50:30Z",
+          "completed_at": "2026-12-24T17:50:34Z"
+        },
+        {
+          "name": "Pin npm",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-24T17:50:34Z",
+          "completed_at": "2026-12-24T17:50:37Z"
+        },
+        {
+          "name": "Install locked HW3 dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-24T17:50:37Z",
+          "completed_at": "2026-12-24T17:50:41Z"
+        },
+        {
+          "name": "TypeScript (tsc --noEmit)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-24T17:50:41Z",
+          "completed_at": "2026-12-24T17:50:44Z"
+        },
+        {
+          "name": "ESLint",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-24T17:50:44Z",
+          "completed_at": "2026-12-24T17:50:45Z"
+        },
+        {
+          "name": "Vitest streak and standings regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-24T17:50:45Z",
+          "completed_at": "2026-12-24T17:50:51Z"
+        },
+        {
+          "name": "Build production frontend",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-24T17:50:51Z",
+          "completed_at": "2026-12-24T17:50:55Z"
+        },
+        {
+          "name": "Install headless Chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-24T17:50:55Z",
+          "completed_at": "2026-12-24T17:51:12Z"
+        },
+        {
+          "name": "Playwright dashboard, Stories and accessibility",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-24T17:51:12Z",
+          "completed_at": "2026-12-24T17:51:26Z"
+        },
+        {
+          "name": "Preserve test results and failure traces",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-24T17:51:26Z",
+          "completed_at": "2026-12-24T17:51:27Z"
+        },
+        {
+          "name": "Post Set up Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-24T17:51:27Z",
+          "completed_at": "2026-12-24T17:51:28Z"
+        },
+        {
+          "name": "Post Check out reviewed source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-24T17:51:28Z",
+          "completed_at": "2026-12-24T17:51:28Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-24T17:51:28Z",
+          "completed_at": "2026-12-24T17:51:28Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/HquanhocUIT/Web_Application_Development/check-runs/159613341788",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000576,
+      "runner_name": "GitHub Actions 1000000576",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}
