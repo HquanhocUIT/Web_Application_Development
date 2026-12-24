@@ -1,0 +1,17 @@
+[
+  {
+    "name": "lcp",
+    "value": 1684,
+    "unit": "millisecond"
+  },
+  {
+    "name": "inp",
+    "value": 352,
+    "unit": "millisecond"
+  },
+  {
+    "name": "cls",
+    "value": 0,
+    "unit": "none"
+  }
+]

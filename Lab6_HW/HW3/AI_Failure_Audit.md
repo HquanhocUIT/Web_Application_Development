@@ -62,3 +62,11 @@ Lighthouse: not run, no scores claimed. Live football upstream: not verified (pa
 ## Sentry v11 compatibility failures - WBS 5.1
 
 Initial integration typecheck rejected older examples: sendDefaultPii and inboundFiltersIntegration no longer match installed SDK 11.29.0, and StreamedSpanJSON is not re-exported from @sentry/react. Exact optional-property checking also rejected a possibly undefined exception type. Inspected installed public types; used dataCollection, eventFiltersIntegration and the public BrowserOptions callback parameter type, and narrowed the exception type. Lint caught an unnecessary regex escape; corrected it. No cast/suppression bypass was used. Verification results follow in WBS; no live ingestion is inferred from config tests.
+
+## Missing LCP in initial enabled-SDK test - WBS 5.2
+
+The first two browser attempts captured INP and CLS but no LCP; the all-three assertion failed (1 failed / 1 error-capture test passed). Captured envelopes proved the missing metric rather than substituting zero. The test interacted immediately after DOM visibility, which can precede the first actual paint and prematurely terminate LCP observation. Added a buffered native LCP PerformanceObserver readiness check before interacting; no metric value is synthesized or injected into Sentry. Actual failing partial samples/envelopes are retained in verification/release-2026-12-25/monitoring-before. Rerun outcomes determine acceptance.
+
+## Generated verification bundle scanned by ESLint - WBS 5.2
+
+After the first verification build, lint traversed the new ignored dist-monitoring output and reported 2087 generated/minified-code errors. The generated bundle directory was missing from ESLint ignores (Git ignore does not configure ESLint). Added that generated output and the isolated Site packaging checkout to ignores while continuing to lint all source/scripts/tests. This is scoped generated-file configuration, not suppression of application diagnostics. Reran the gates after fixing it.

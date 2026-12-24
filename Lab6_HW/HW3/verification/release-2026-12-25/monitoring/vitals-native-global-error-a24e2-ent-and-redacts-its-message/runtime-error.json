@@ -1,0 +1,90 @@
+{
+  "scope": "Deliberately dispatched synthetic runtime ErrorEvent; native SDK global handler; local receiver only",
+  "observedPageErrors": [],
+  "items": [
+    {
+      "exception": {
+        "values": [
+          {
+            "type": "Error",
+            "value": "Application error (message redacted)",
+            "stacktrace": {
+              "frames": [
+                {
+                  "filename": "/[application]",
+                  "function": "UtilityScript.<anonymous>",
+                  "in_app": true,
+                  "lineno": 1,
+                  "colno": 47
+                },
+                {
+                  "filename": "/[application]",
+                  "function": "UtilityScript.evaluate",
+                  "in_app": true,
+                  "lineno": 379,
+                  "colno": 16
+                },
+                {
+                  "filename": "",
+                  "function": "eval",
+                  "in_app": true,
+                  "lineno": 377,
+                  "colno": 30
+                }
+              ]
+            },
+            "mechanism": {
+              "type": "auto.browser.global_handlers.onerror",
+              "handled": false
+            }
+          }
+        ]
+      },
+      "level": "error",
+      "platform": "javascript",
+      "event_id": "53d2bf2760c043439ec91f9510936fda",
+      "timestamp": 1798135299.729,
+      "environment": "verification",
+      "release": "076156761d25389b78d040a81ce9d7ed7067c6a1",
+      "sdk": {
+        "integrations": [
+          "EventFilters",
+          "GlobalHandlers",
+          "BrowserApiErrors",
+          "Dedupe",
+          "BrowserTracing",
+          "SpanStreaming",
+          "WebVitals",
+          "LongTasks",
+          "Resources",
+          "FetchTracing",
+          "XhrTracing",
+          "LinkedTraces"
+        ],
+        "name": "sentry.javascript.react",
+        "version": "11.29.0",
+        "packages": [
+          {
+            "name": "npm:@sentry/react",
+            "version": "11.29.0"
+          }
+        ],
+        "settings": {
+          "infer_ip": "never"
+        }
+      },
+      "contexts": {
+        "trace": {
+          "trace_id": "c3141cf5a2b3459bb0daac4efdee8f6a",
+          "span_id": "aac15f80a48a7dad",
+          "op": "application"
+        }
+      },
+      "transaction": "matchday",
+      "message": "Application error",
+      "tags": {
+        "application": "hw3"
+      }
+    }
+  ]
+}

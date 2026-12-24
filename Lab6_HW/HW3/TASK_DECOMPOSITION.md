@@ -161,7 +161,7 @@ These sources were read on 2026-12-24. No HW3 dependencies were installed, SDK c
 - **Dependencies:** 4.1, 4.2, 5.1.
 - **Scope / acceptance:** Verify all three named Web Vitals with the pinned SDK and supported browsers, including page-load, real interactions and finalization/visibility/navigation lifecycle. Retain units, sample counts, release/environment and missing/unsupported states. Do not accept an import/init spy, zero with no samples, FID, or Lighthouse TBT as proof of INP. Prevent double instrumentation; preserve requested integration when selecting router behavior.
 - **Tests:** Real headless browser plus SDK transport inspection for LCP/INP/CLS; perform actual Story/control interactions and finalize metrics. Test unsupported/missing values, duplicate collection and redacted low-cardinality payloads. Source-map/release attribution and genuine Sentry ingestion are additionally verified on deployment in 7.2; intercepted local envelopes are labeled local.
-- **Status:** Not started.
+- **Status:** Done.
 
 #### 5.3 - Exercise controlled matchday baseline, spike and recovery
 
@@ -307,3 +307,7 @@ Created exact repository-root ci.yml for every push and PR, no branch/path filte
 ### 5.1 implementation evidence - 2026-12-25
 
 Pinned actual @sentry/react11.29.0 with React19 compatibility. Initialized once before createRoot with native browserTracingIntegration, native global error handlers, React ErrorBoundary, bounded trace sampling, fixed optional tunnel, exact API propagation and dataCollection privacy controls. Validated DSN/release/config and scrubbed errors/streamed span names, URL/DOM/user data while preserving native vital numeric attributes. Typecheck/lint passed; 81 unit tests passed, including initialization recovery/idempotence and privacy. Production build and 13 browser regressions passed before the final small dependency-injection test addition; later 5.2 verifies actual enabled SDK delivery. Build reports a >500kB chunk warning, retained for measured optimization in 8.1, not hidden by threshold changes. Local test JSON: verification/release-2026-12-25/sentry-setup. No hosted Sentry ingestion claimed.
+
+### 5.2 implementation evidence - 2026-12-25
+
+Enabled native Sentry11 browserTracing/WebVitals tested in real Chromium against a bounded local HTTP collector and synthetic public DSN, with 100% verification sampling; no external Sentry destination. Final 2/2 monitoring E2E passed: native LCP, INP and CLS spans collected with units/support metadata after real Stories/results interactions and lifecycle finalization; native global runtime ErrorEvent captured and sensitive message/query removed. Missing/invalid metrics stay absent, including explicit genuine CLS zero handling. Typecheck/lint and 83 Vitest tests passed. Before failed 2-of-3 capture and fix are audited; actual before/after envelopes and results in verification/release-2026-12-25/monitoring*. Added monitoring browser gates to CI. Live Sentry ingestion remains a separate 7.2 gate; no project configuration supplied/verified.
