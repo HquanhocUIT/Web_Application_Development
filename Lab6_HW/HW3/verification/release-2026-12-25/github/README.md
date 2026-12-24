@@ -16,3 +16,8 @@ Raw `*-jobs.json` preserve real step names/statuses/times, proving no-emit typec
 Some superseded intermediate runs were cancelled by the declared concurrency policy; they are not called passes. `source-comparison.json` records the checked application/test/script/package/workflow source scopes matching the local implementation at this checkpoint; later changes require fresh CI results. This is actual GitHub evidence, not a local Actions emulator or an inferred badge.
 
 Fork safety was reviewed in YAML/typed regression: normal `pull_request`, no path/branch filters, contents:read, no persistent checkout credentials, no secrets or privileged deployment in PR code. A separate external-fork PR was not created/tested. Branch protection should require `HW3 required checks`; it was not changed automatically.
+
+
+## Optimized source CI
+
+Actual final runtime source189d988ba2279a8fe34c82f96a625fcb4664beb8 passed push51646128689 and PR51646134539. [Native GitHub receipts/downloaded test artifact and exact release source comparison](../deployment/README.md) are separate from earlier runs. Production source was promoted only after both were successful. Subsequent documentation-only review commits retain the runtime and remain subject to the same workflow.

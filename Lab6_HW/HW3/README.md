@@ -1,79 +1,98 @@
-# Man Dan FC · Matchday
+# Man Dan FC Matchday
 
-Responsive football dashboard using React 19 createRoot/StrictMode, strict TypeScript and Zod. Follow the consecutive loss streak, recent results, official standings, signed position changes and keyboard-accessible post-match fan Stories.
+React 19 dashboard with strict TypeScript/Zod, consecutive losing streak, official standings/position delta, recent results and keyboard-accessible fan Stories. **Default content is original fictional demo data**, not live results. A validated polling adapter is ready for an operator-owned same-origin football feed.
 
-**Default: fictional demo.** Man Dan FC and the Harbour League fixtures/reactions are original fictional material. Refreshing checks the fixture again; it does not randomly invent new results. A real football provider has **not** been verified. The live adapter is implemented and tested against controlled responses, independently of upstream live acceptance.
+Deployed with Sites: **https://man-dan-matchday-hw3.ng-khoa-3536.chatgpt.site** (owner-private). The native publish receipt confirms publication; an unauthenticated normal-TLS request returns401. Public browser access, a real football feed and hosted Sentry ingestion are not claimed. See [deployment records](verification/release-2026-12-25/deployment/) and [remaining requirements](TASK_DECOMPOSITION.md).
 
-Read [CONTRACTS.md](CONTRACTS.md) for policies and [TASK_DECOMPOSITION.md](TASK_DECOMPOSITION.md) for task status/evidence. The current user-authorized implementation covers WBS 1–4. Sentry, traffic-spike verification, hosted CI/CD, deployment and Lighthouse remain later tasks.
+## Setup and commands
 
-## Local setup
-
-Use Node >=24.12 and npm 11.7+. From this directory:
+Use Node 24.12+ and npm 11.7+ with this package's lockfile. On Windows verify the runtime used by npm as well as node; the runtime regression checks the Vitest worker version. From `Lab6_HW/HW3`:
 
 ```sh
-npm ci --ignore-scripts
-npx playwright install chromium
+npm ci
+npx --no-install playwright install chromium
 npm run dev
 ```
 
-Vite prints the local development URL. Production: `npm run build`, then `npm run preview`. Checks:
+The demo needs no credentials. Optional overrides: copy [.env.example](.env.example) to ignored `.env.local`, then restart/rebuild. For production run `npm run build` and `npm run preview`. Checks:
 
 ```sh
 npm run typecheck
 npm run lint
-npm test
+npm run test:ci
 npm run build
 npm run test:e2e
+npm run build:monitoring
+npm run test:monitoring
+npm audit
 ```
 
-Playwright starts/stops an isolated preview server at `http://127.0.0.1:4183`, using the production build. To verify development behavior too, set `HW3_BROWSER_MODE=dev` for `npm run test:e2e` (PowerShell: `$env:HW3_BROWSER_MODE='dev'`); unset it afterward. Browser reports/traces normally go to ignored `test-results/`. No real credentials or provider calls are needed for the local suites.
-
-Copy `.env.example` to `.env.local` only for local overrides; the demo default requires no credentials. Restart/rebuild after changes.
-
-| Variable | Default | Meaning |
-| --- | --- | --- |
-| `VITE_DATA_MODE` | `demo` | `demo` reads `/demo/football.json`; `live` reads `/api/football`. |
-| `VITE_REFRESH_MS` | `30000` | Poll interval in milliseconds, integer 10000–300000. |
-
-Every VITE value is public. Never place a provider API key in the browser. Configuration errors render a setup message rather than silently assuming live data or changing modes.
-
-## Connect a live feed
-
-Provide an operator-managed same-origin `GET /api/football` returning `application/json` matching the exported [Zod schema](src/domain/contracts.ts). The checked-in [fixture](public/demo/football.json) illustrates the canonical shape; it is not live evidence and must not simply be relabeled as live. Set mode to `live` and rebuild only after connecting the endpoint. Vite preview alone does not provide that API: use a host/reverse proxy supporting both the frontend and the trusted adapter. Provider-specific normalization/server hosting is not supplied without a verified source contract.
-
-The response supplies the actual club/league/season, authoritative full snapshot/version, source/as-of timestamp, bounded match history, current official table, nullable earlier reference and curated Stories. Match revisions cannot regress or conflict inside a newer snapshot. Use explicit `historyComplete: false` when earlier results are missing; use null for unavailable tables/references. Only provide original or authorized fan content. Keep provider keys/authorization/rate limits/cache in the trusted server, not public configuration. No arbitrary upstream URL is accepted by the frontend.
-
-The adapter omits credentials, refuses redirects, limits streamed responses to 2 MiB and validates payload/mode/time/table consistency. Polling has a 10-second timeout, single-flight requests, bounded jittered backoff/Retry-After, source-based 2-minute staleness, abort cleanup and offline/hidden-tab pause/resume. The UI retains prior validated results on failure and never switches failed live data to demo. A successful fetch/check time is distinct from the provider's source time. Demo source time is deliberately historical.
-
-No complete source was verified locally: an exploratory public ESPN standings read succeeded, while its team schedule returned HTTP 403. No denial was bypassed. No real club mapping, scores, data rights or refresh SLA is inferred from that partial check. WBS 3.3 remains Blocked.
+Playwright owns its headless local servers: production UI4183 and enabled-SDK verification4185. Set `HW3_BROWSER_MODE=dev` only to test development UI instead. Test outputs normally go to ignored `test-results/` and `artifacts/`. CI installs Chromium with OS dependencies. `npm run measure:spike -- unique-name` runs an80-second bounded loopback workload; `npm run measure:lighthouse -- unique-name` runs both default profiles against `dist-monitoring` on4187. Generate the monitoring build first. These measurement commands reserve fresh report folders and refuse to overwrite evidence. They do not contact a real provider or Sentry project.
 
 ## Architecture and reuse
 
-`src/domain` owns pure normalized matches, streaks and official standings. `src/application` owns injected feed lifecycle/configuration. `src/adapters` owns demo/HTTP data. `src/ui` owns React presentation. HW1's createRoot/StrictMode, strict compiler settings and Stories/dialog/cleanup patterns are adapted locally; earlier football results or measurements are not imported as evidence.
-
 ```mermaid
 flowchart LR
-  UI[React dashboard and Stories] --> App[Feed lifecycle / provider port]
-  App --> Domain[Pure streak / official standings / eligibility]
-  App --> HTTP[Validated same-origin HTTP adapter]
+  UI[React dashboard / Stories] --> App[Injected polling lifecycle]
+  App --> Domain[Pure streak / standings / eligibility]
+  App --> HTTP[Zod-validated same-origin adapter]
   HTTP --> Demo[Original fictional JSON]
-  HTTP --> Live[Operator-provided canonical live API]
+  HTTP --> Feed[Operator-managed real feed]
+  UI --> Boundary[Sentry ErrorBoundary]
+  Boundary --> SDK[Native tracing / LCP INP CLS / errors]
+  SDK --> Sink[Configured Sentry project or local verification receiver]
+  CI[Push and PR checks] --> Artifact[Hashed release candidate]
+  Artifact --> Promote[Trusted Sites promotion]
 ```
 
-Reuse: HW1 `client/social/Stories.tsx` for stable IDs, aria-pressed, arrows/Home/End, native dialog and focus restoration; `sync.ts` for revision, abort and lifecycle patterns; strict TS/createRoot configuration. Earlier leaderboard tests informed immutable pure functions, without importing PUBG ranking. HW1 accessibility checks informed AA/reflow/keyboard/browser-diagnostic checks. All adaptations live in HW3; no other homework/package was edited.
+`src/domain` has no UI/service dependencies; `application` orchestrates injected providers/clocks and lifecycle; `adapters` handles HTTP; `ui` renders derived state; `observability` validates/sanitizes telemetry. Cleanup aborts requests and removes timers/listeners. HW1 createRoot/StrictMode/strict compiler settings, Stories IDs/aria-pressed/native-dialog/focus and revision/abort patterns were adapted into HW3. Earlier leaderboard tests informed immutable functions, not football rank rules. HW1/HW2 verification patterns informed local audits; no earlier homework's results are presented as HW3 evidence. Reuse/source-material inspection is recorded in the [WBS](TASK_DECOMPOSITION.md).
 
-## Football and interaction rules
+## Football and accessibility contracts
 
-- Current streak counts final selected-club, selected-league, selected-season losses newest first. A win/draw resets it. Postponed, live, scheduled, void and abandoned matches do not count. Duplicates and revisions are reconciled before deriving counts; corrections/removals recompute state.
-- Complete empty history means zero. Incomplete all-loss history means “at least N”; incomplete empty history means unknown. Another season or competition cannot extend the run.
-- Second-from-bottom is official rank N−1 for a complete N-team league (N≥2). The tracked club keeps its actual rank when elsewhere. Official order resolves points ties. Delta = earlier position − current position, so positive means improvement. Missing/incompatible references are unavailable, never fabricated zeroes.
-- Recent/all result controls are semantic pressed buttons. Stories are eligible only for confirmed final selected-team matches, without autoplay. Use Left/Right/Home/End to select, Enter to open, Escape to close. Native modal focus returns to the opener or a surviving Story/heading if a correction removes it.
-- Mobile/tablet/desktop layouts, keyboard scrolling for the standings table, visible focus, reduced-motion support, polite updates and non-color delta labels are covered by local checks. Automated scans and scripted keyboard/visual review are not a full human assistive-technology conformance audit.
+See [CONTRACTS.md](CONTRACTS.md) and exported [schemas](src/domain/contracts.ts). Final selected-club/league/season losses count newest first; wins/draws reset. Scheduled/live/postponed/void/abandoned results do not count. Duplicate IDs reconcile by revision; invalid conflicts, cross-snapshot regressions and unsafe versions are rejected. Corrections/removals recompute, rather than incrementing per notification. Complete empty history means zero; incomplete all-loss history means at leastN; incomplete empty means unknown. Other seasons/competitions cannot extend the run.
 
-## Actual verification
+Official second-from-bottom is rankN-1 for a complete N-team table, N>=2. Actual club rank is retained elsewhere. Delta is prior official position minus current position; positive is improvement. Incompatible/missing references mean unavailable. Points ties preserve official ordering. Source time differs from fetch time; stale data is labeled after two minutes. Requests time out after10s; visible/online polling defaults30s with bounded failure backoff/Retry-After. Failed live mode retains validated data and never silently changes to demo.
 
-See [local verification and raw reports](verification/ui-2026-12-25/README.md) and [AI failure audit](AI_Failure_Audit.md). Reports distinguish historical failed/intermediate runs from the final source. No earlier homework result is reused as HW3 evidence. Remaining axe incomplete checks and manual/platform limits are reported explicitly.
+Stories are original fictional text linked only to final selected-team matches. Use arrows/Home/End, Enter to open and Escape to close; focus returns safely even if a correction removes a Story. Semantic pressed controls, stable IDs, no autoplay, reduced motion, visible focus, non-color indicators, reflow/doubled text and keyboard-scrollable tables are implemented. Automated scans plus scripted keyboard/visual/contrast review do not certify every WCAG 2.2 AA criterion. Human screen-reader and cross-browser review remain outstanding.
 
-## Current limits
+## Configuration and Sentry
 
-This is the requested data/dashboard increment, not the complete HW3 delivery. No deployed URL, Sentry ingestion, matchday traffic measurements, Lighthouse scores or hosted GitHub CI run is claimed. Source Slide 32 was unavailable in the inspected materials. Live upstream verification is Blocked; the remaining WBS 5–8 tasks are Not started. The UI and reports visibly distinguish fixtures, local mocks and genuine external services. Full manual screen-reader/cross-browser testing remains unperformed.
+Every `VITE_*` value is public; private-looking variable names are rejected before bundling. Never store provider keys or upload tokens there.
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| VITE_DATA_MODE | demo | demo fixture or live same-origin `/api/football` |
+| VITE_REFRESH_MS | 30000 | Integer10000-300000ms |
+| VITE_SENTRY_DSN | empty | Real public HTTPS project DSN; empty disables external delivery |
+| VITE_SENTRY_ENVIRONMENT | production | development/production/verification/test |
+| VITE_RELEASE | local-unreleased | Exact release/build identifier |
+| VITE_SENTRY_TRACES_SAMPLE_RATE | 0.1 | Bounded0-1; local verification uses1 |
+| VITE_SENTRY_TUNNEL | unset | Only `/monitoring/envelope`, requiring an actual operator receiver |
+
+Pinned @sentry/react11.29.0 initializes before createRoot with `browserTracingIntegration()`, native LCP/INP/CLS, global error handlers and React ErrorBoundary. It uses SDK 11 `dataCollection` privacy controls, strips URL/query/user/DOM details, scrubs error content and limits propagation to the same-origin football API. Native zero CLS stays valid; absent/unsupported vitals remain absent. No FID/TBT substitution is used for INP. Production SDK debug branches are removed; tracing/vitals are preserved. Zod jitless avoids eval probing under strict CSP. Generated security/cache headers allow the configured ingest origin or fixed tunnel and exact inline-style hashes, without unsafe-eval/unsafe-inline.
+
+A real DSN/project was unavailable, so production has no external telemetry destination. Local tests use a clearly synthetic DSN and bounded HTTP collector, never a fabricated remote ingestion receipt. Private source maps are disabled/not uploaded; symbolication is unverified. `SENTRY_AUTH_TOKEN` would be a private server/CI upload credential, not currently consumed for upload. Do not enable the local verification receiver as a production service.
+
+To connect real football data, provide an authorized same-origin `GET /api/football` with the canonical JSON/schema and provenance, then build live mode. A provider requiring a key needs a trusted BFF. This static deployment supplies neither a provider proxy nor real results. A partial exploratory standings response plus a403 schedule response did not establish a complete source. No denial was bypassed and no real club was silently substituted for Man Dan FC.
+
+## CI/CD and actual evidence
+
+Repository-root [ci.yml](../../.github/workflows/ci.yml) runs npm ci, no-emit TypeScript, ESLint, Vitest edge regressions, build, headless UI/Stories/AA and native Sentry browser checks on every push and PR, including docs-only changes. Node 24.12/npm 11.7, exact package working directories, pinned actions, read-only repository permission and credential-free PR verification are enforced. Existing lab6-pr.yml is preserved. Passing checks stage an immutable hashed release candidate; trusted Sites promotion is separate from PR execution. See [DEPLOYMENT.md](DEPLOYMENT.md) for packaging, security and rollback procedure.
+
+[Draft focused PR1](https://github.com/HquanhocUIT/Web_Application_Development/pull/1) contains only HW3 and directly required rules/CI. Optimized-source [push51646128689](https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51646128689) and [PR51646134539](https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51646134539) passed. Genuine earlier positive push/PR, docs-only triggers, isolated deliberately failing streak assertion and restored success receipts are in [GitHub evidence](verification/release-2026-12-25/github/README.md). Negative control never entered the delivery branch. External-fork execution and branch-protection changes are not claimed.
+
+| Final local check | Actual result |
+| --- | --- |
+| Typecheck / ESLint / production build | Passed |
+| Vitest | 88 passed,0 failed/pending |
+| Production Chromium UI/AA | 13 passed,0 skipped/flaky;13 empty browser diagnostic records |
+| Native SDK / security Chromium | 3 passed,0 skipped/flaky;native LCP/INP/CLS and scrubbed runtime error observed |
+| axe / contrast | 10 scans,0 violations;23 repeated incomplete nodes retained;15 computed contrast samples pass |
+| npm audit | 0 known vulnerabilities at execution |
+| Lighthouse mobile | **99/100/100/100**, LCP620.44ms, CLS0.001274, TBT147.5ms |
+| Lighthouse desktop | **100/100/100/100**, LCP164.29ms, CLS0.001291, TBT0ms |
+| Controlled final spike | 1772 requests/max16 concurrent; native LCP1312ms,INP120ms,CLS0.025544;all strict target budgets met |
+
+Raw [final regression](verification/release-2026-12-25/final-local/README.md), [all Lighthouse runs](verification/release-2026-12-25/lighthouse/README.md), [final spike](verification/release-2026-12-25/spikes/final/summary.json), [AI Failure Audit](AI_Failure_Audit.md) and [WBS](TASK_DECOMPOSITION.md) distinguish before/failure/intermediate/final evidence with hashes and actual timestamps. Native spike vitals are one synthetic session, not field p75 or hosted matchday capacity. Lighthouse navigation does not measure INP. Mobile Performance remains one point below target;147.5ms simulated blocking/retained framework-SDK code is documented, with every intermediate run preserved.
+
+Required external acceptance remains Blocked in WBS3.3/7.3: real club/feed and authorized hosted Sentry ingestion. Owner-private authentication prevents unauthenticated live UI/header verification. Source Part 2 Slide 32 was unavailable. Full human assistive-technology/cross-browser review, real-user percentiles, private source-map upload and rollback execution remain unverified. The honest final review does not declare these unavailable checks passed.
