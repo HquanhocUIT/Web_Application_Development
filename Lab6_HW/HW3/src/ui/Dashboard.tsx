@@ -15,7 +15,7 @@ function ResultList({ data }: { data: Snapshot }) {
   const results = recentResults(data, filter === 'all' ? 2000 : 5)
   return <section className="panel results-panel" id="results" aria-labelledby="results-title">
     <div className="panel-heading"><div><p className="eyebrow">THE FORM BOOK</p><h2 id="results-title">Recent results</h2></div><Icon name="ball" /></div>
-    <div className="result-toolbar"><p>Latest completed league matches</p><div className="segmented" aria-label="Results to display">
+    <div className="result-toolbar"><p>Latest completed league matches</p><div className="segmented" role="group" aria-label="Results to display">
       {(['recent', 'all'] as const).map((value) => <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(filterSchema.parse(value))}>{value === 'recent' ? 'Last 5' : 'All'}</button>)}
     </div></div>
     {results.length ? <ol className="result-list">{results.map((match) => {
@@ -61,7 +61,7 @@ function Overview({ data }: { data: Snapshot }) {
     <article className="streak-card" aria-labelledby="streak-title">
       <div className="pitch-art" aria-hidden="true"><div /><span /></div>
       <p className="eyebrow" id="streak-title"><span className="live-dot" />Current losing streak</p>
-      <div className="streak-value"><strong data-testid="streak-count">{streak.certainty === 'unknown' ? '—' : `${streak.certainty === 'lower-bound' ? '≥' : ''}${streak.count}`}</strong><span>consecutive<br />league {streak.count === 1 ? 'defeat' : 'defeats'}</span></div>
+      <div className="streak-value"><strong className={streak.count >= 100 ? 'long-count' : undefined} data-testid="streak-count">{streak.certainty === 'unknown' ? '—' : `${streak.certainty === 'lower-bound' ? '≥' : ''}${streak.count}`}</strong><span>consecutive<br />league {streak.count === 1 ? 'defeat' : 'defeats'}</span></div>
       <p className="streak-message">{streak.certainty === 'unknown' ? 'Waiting for enough match history.' : streak.count === 0 ? 'A fresh start. Make it count.' : 'Through the highs. And the other bits.'}</p>
       <div className="streak-footer"><span>{latest ? <>Last final · {latest.home.shortName} {latest.score?.home}–{latest.score?.away} {latest.away.shortName}</> : 'No completed league matches'}</span><span className="ball-mark"><Icon name="ball" /></span></div>
       {streak.certainty === 'lower-bound' && <p className="lower-bound">At least {streak.count}: earlier results are unavailable.</p>}
@@ -86,7 +86,7 @@ export function Dashboard({ state, onRefresh, refreshMs, mode, children }: {
   const data = state.data
   return <>
     <a href="#main" className="skip-link">Skip to matchday</a>
-    <header className="site-header"><a className="brand" href="#main" aria-label="Matchday home"><span className="crest" aria-hidden="true">MD<span>FC</span></span><span>THE MATCHDAY<span>Man Dan Football Club</span></span></a>
+    <header className="site-header"><a className="brand" href="#main"><span className="crest" aria-hidden="true">MD<span>FC</span></span><span>THE MATCHDAY<span>Man Dan Football Club</span></span></a>
       <nav aria-label="Main navigation"><a href="#main" aria-current="page">Overview</a><a href="#results">Results</a><a href="#standings">Standings</a>{children && <a href="#stories">Stories</a>}</nav>
       <span className={`mode-pill ${mode}`}><i aria-hidden="true" />{mode === 'demo' ? 'Fictional demo' : 'Live mode'}</span>
     </header>
@@ -94,7 +94,7 @@ export function Dashboard({ state, onRefresh, refreshMs, mode, children }: {
       <div className="masthead"><div><p className="eyebrow">FOR THE CLUB. FOR THE LONG RUN.</p><h1>{data?.team.name ?? 'Man Dan FC'}<span className="title-dot" aria-hidden="true">.</span></h1><p className="masthead-copy">Every result. Every place. Still our club.</p></div><div className="edition"><span>THE SEASON JOURNAL</span><strong>{data?.season ?? 'MATCHDAY'}</strong><span>{data?.leagueName ?? 'Football, followed closely.'}</span></div></div>
       <div className="data-notice"><Icon name="ball" /><p>{mode === 'demo' ? <><strong>Demo mode.</strong> Fictional clubs, results and fan reactions. Historical snapshot, not a live feed.</> : <><strong>Live mode.</strong> {data ? `Following ${data.team.name} via ${data.source}.` : 'Connecting to the configured feed. No demo substitution.'}</>}</p></div>
       <div className="section-bar"><h2>The season, at a glance</h2><div className="refresh-area"><span>{state.paused ? 'Refresh paused · offline or hidden' : state.refreshing ? 'Checking the feed…' : `Auto-refresh ${refreshMs / 1000}s`}</span><button type="button" className="button-outline" onClick={onRefresh} disabled={state.refreshing || state.paused} aria-label="Refresh football data"><Icon name="refresh" />Refresh</button></div></div>
-      <p className="sr-only" role="status">{state.status === 'loading' ? 'Loading football data.' : state.error ? state.error : data ? `${data.team.name} results available. ${consecutiveLosses(data).certainty === 'unknown' ? 'Loss streak unknown.' : `${consecutiveLosses(data).count} consecutive losses.`}` : 'No football data.'}</p>
+      <p className="sr-only" role="status">{state.status === 'loading' ? 'Loading football data.' : state.error ? 'Refresh delayed. See the feed status message.' : data ? `${data.team.name} results available. ${consecutiveLosses(data).certainty === 'unknown' ? 'Loss streak unknown.' : `${consecutiveLosses(data).count} consecutive losses.`}` : 'No football data.'}</p>
       {state.error && <div className="error-notice" role="alert"><strong>Refresh needs another try.</strong> {state.error}{state.retryAt && <span> Automatic retry after {new Date(state.retryAt).toLocaleTimeString('en-GB', { timeZone: 'UTC' })} UTC.</span>}{data && <span> Showing the last validated snapshot.</span>}</div>}
       {state.stale && <p className="stale-notice" role="status">Source data is over two minutes old. These results may be stale; last known values remain visible.</p>}
       {data ? <><Overview data={data} /><div className="details-grid"><ResultList data={data} /><LeagueStandings data={data} /></div>{children}

@@ -145,7 +145,7 @@ These sources were read on 2026-12-24. No HW3 dependencies were installed, SDK c
 - **Dependencies:** 4.1, 4.2.
 - **Scope / acceptance:** Fix confirmed AA failures across tracker, standings, live status/error feedback and Story dialog; provide keyboard access, focus visibility/return, non-color delta meaning, contrast, labels, reflow and accessible media alternatives. Combine axe AA with manual keyboard/interaction and visual review. Preserve functionality and all diagnostics; no warning suppression or false full-conformance claim from automation.
 - **Tests:** Headless checks at 320/390/768/1440px, 200% text resize, zoom/reflow, touch targets and reduced motion; inspect contrast/incomplete findings manually where necessary. Capture dev and production browser warnings/errors and require zero in verified app flows. Retain screenshots/axe/focus evidence and unresolved manual items distinctly.
-- **Status:** Not started.
+- **Status:** Done.
 
 ### 5. Sentry and matchday observability
 
@@ -295,3 +295,7 @@ npm run typecheck, npm run lint, npm test (68 tests/9 files), npm run build and 
 ### 4.2 implementation evidence - 2026-12-25
 
 npm run typecheck, npm run lint, npm test (72/72 across 10 files), npm run build and production Playwright (5/5) passed. Adapted HW1 stable IDs/aria-pressed, semantic controls, arrows/Home/End and native dialog focus management. Unit tests verify final-match eligibility, team/season mismatch, empty state and escaped markup. Actual Chromium tests verify Enter open, modal focus loop, navigation, Escape/focus return, and active-story removal on a polled finality correction. Stories are original fictional text, with no remote media or autoplay.
+
+### 4.3 implementation evidence - 2026-12-25
+
+Final source passes npm run typecheck, npm run lint, npm run build, 74 Vitest tests (0 failed/pending), 13 production and 13 development headless Playwright tests. All 26 browser diagnostic arrays are empty. Ten final production axe scans have zero violations; 23 contrast-incomplete node occurrences remain explicitly documented with 15 computed contrast samples (minimum 5.9197:1) and screenshot/keyboard review. Corrected label-in-name, missing group semantics, text scaling, long-value reflow and two data regressions found during review; actual failures/fixes are in AI_Failure_Audit.md. npm audit --json: zero vulnerabilities. Actual raw before/intermediate/reviewed reports, source/build hashes, versions, commands, screenshots and remaining limits: verification/ui-2026-12-25/README.md and manifest.json. README/.env.example and audit reflect current scope. Source/build hashes and documentation links checked. Full human screen-reader/cross-browser certification, real upstream feed, Sentry, CI/CD, deployment and Lighthouse remain unverified/later gates; no scores fabricated. Scoped staged-path/whitespace review required before this commit.

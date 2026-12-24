@@ -32,3 +32,29 @@ Typecheck caught `exact: true` on a Testing Library getByRole query in `Dashboar
 ## Windows text encoding in a test edit - WBS 4.1
 
 Two dashboard assertions failed because a Python read/edit used the Windows default encoding and rewrote UTF-8 punctuation as mojibake. The application rendered the intended Unicode correctly. Recovered UTF-8 in `Dashboard.test.tsx`; a candidate README recovery was unnecessary and safely failed without changing the file. Subsequent Python text edits specify UTF-8. This was an editing defect in the test, not evidence of incorrect football logic. Reran checks before committing.
+
+## Label-in-name accessibility failure - WBS 4.3
+
+The first axe AA run failed all five accessibility checks: one serious rule (`label-content-name-mismatch`) affected the brand link and all three Story tiles. Generated aria-label overrides omitted some visible text, harming speech-input matching (WCAG 2.5.3). Removed those overrides in `Dashboard.tsx` and `Stories.tsx` so native text supplies the complete accessible name; tests now select the visible story title within that name. The five non-accessibility browser tests passed in that run. Actual before reports are retained in `verification/ui-2026-12-25/before/`. Rerun results follow in the final local verification record; automation is not a full WCAG certification.
+
+## Visual review: fixture punctuation and resize - WBS 4.3
+
+Inspected actual 320px/1440px and doubled-text screenshots. A PowerShell/Python-generated demo author separator had become a literal question mark in `public/demo/football.json`; changed it to a plain comma. Replaced fixed pixel font sizing with rem units and verified that computed text size actually doubles (rather than using a root-font change that leaves pixel text unchanged). Added wrapping for provider text/large streak counts. Decorative crests are not football data. Retain final screenshots and actual tests below; no human screen-reader certification is claimed.
+
+## Cross-snapshot match revision and feed lifetime - WBS 4.3 review
+
+Final review added two targeted regressions; both failed before the fix (18 other targeted tests passed). `feed.ts` only guarded the outer snapshot version, permitting match revision 5 to regress to 4 inside a newer snapshot. Added per-match monotonic/conflict validation while retaining full-snapshot removal semantics and season resets. `contracts.ts` also reused a 100000 statistics bound for feed versions, unnecessarily rejecting version 1000000; changed version/revision to nonnegative safe integers, keeping array/byte/stat bounds. Actual failing assertions and Zod too_big were observed locally before fixes; final suite/evidence records verification. Prior successful 72-test/12-browser reports predate these two added regressions and are historical, not the final source proof.
+
+## Incomplete accessibility results require review - WBS 4.3
+
+Reviewing raw axe incomplete results found an actionable semantic issue: `.segmented` used aria-label on a generic div. Added role=group. Other incomplete results concerned contrast behind decorative pitch strokes or very short glyphs; retained them, added computed foreground/background contrast checks (including the brightest pitch overlay) and visually reviewed screenshots instead of declaring them automatic passes. Decorative crest dimensions now scale with text to prevent clipped initials at 200% text sizing. Earlier zero-violation reports still contain these incomplete results; final evidence identifies the source revision and remaining manual limits.
+
+## Missing generated report artifact - WBS 4.3
+
+`npm test -- --reporter=... --outputFile=...` executed and passed the tests, but the expected JSON was absent; the collector correctly failed with FileNotFoundError rather than fabricating a report. The observed npm script banner omitted the forwarded flags; the exact underlying Windows/npm forwarding cause is unproven. Used `node node_modules/vitest/vitest.mjs run --reporter=json --outputFile=verification/ui-2026-12-25/unit-reviewed-results.json` directly, verified the resulting file and parsed its 74 passed / 0 failed / 0 pending counts. The source hash manifest references the actual artifact.
+
+## Reviewed local outcome and remaining limits
+
+Final reviewed source: typecheck/lint/build passed, 74 Vitest tests passed, 13 production and 13 development Playwright tests passed, with empty browser warning/error records for all 26 flows. Ten production axe scans have zero violations; 23 repeated contrast-incomplete node occurrences remain documented, supplemented by 15 computed contrast checks (minimum 5.9197:1), keyboard checks and screenshot inspection. Full human screen-reader/cross-browser certification is not claimed. npm audit reports zero vulnerabilities at the recorded run. Actual reports, tool versions, source/bundle hashes and chronology: [verification record](verification/ui-2026-12-25/README.md).
+
+Lighthouse: not run, no scores claimed. Live football upstream: not verified (partial public standings access did not establish a complete source; schedule returned 403). Demo is visibly fictional. No deployment URL, hosted CI, Sentry ingestion or spike/CWV measurements are claimed. These remain separate later WBS gates, not silently completed by local tests. Every observed application/test failure above was fixed and checked locally; external acceptance remains blocked separately.

@@ -1,0 +1,152 @@
+[
+  {
+    "selector": ".streak-value > span",
+    "foreground": "rgb(244, 246, 233)",
+    "background": "rgb(24, 61, 48)",
+    "size": 17,
+    "weight": 400,
+    "pitch": true,
+    "contrastRatio": 8.37330335463574,
+    "required": 4.5
+  },
+  {
+    "selector": ".streak-footer > span:first-child",
+    "foreground": "rgb(244, 246, 233)",
+    "background": "rgb(24, 61, 48)",
+    "size": 10,
+    "weight": 400,
+    "pitch": true,
+    "contrastRatio": 8.37330335463574,
+    "required": 4.5
+  },
+  {
+    "selector": "#delta-title",
+    "foreground": "rgb(88, 103, 93)",
+    "background": "rgb(255, 254, 249)",
+    "size": 9,
+    "weight": 700,
+    "pitch": false,
+    "contrastRatio": 5.919733497724617,
+    "required": 4.5
+  },
+  {
+    "selector": "article[aria-labelledby=\"position-title\"] .metric-value strong",
+    "foreground": "rgb(24, 58, 46)",
+    "background": "rgb(255, 254, 249)",
+    "size": 65,
+    "weight": 400,
+    "pitch": false,
+    "contrastRatio": 12.353126959632169,
+    "required": 3
+  },
+  {
+    "selector": "article[aria-labelledby=\"position-title\"] .metric-detail",
+    "foreground": "rgb(88, 103, 93)",
+    "background": "rgb(255, 254, 249)",
+    "size": 10,
+    "weight": 400,
+    "pitch": false,
+    "contrastRatio": 5.919733497724617,
+    "required": 4.5
+  },
+  {
+    "selector": "#standings .eyebrow",
+    "foreground": "rgb(88, 103, 93)",
+    "background": "rgb(255, 254, 249)",
+    "size": 9,
+    "weight": 700,
+    "pitch": false,
+    "contrastRatio": 5.919733497724617,
+    "required": 4.5
+  },
+  {
+    "selector": ".crest",
+    "foreground": "rgb(214, 239, 152)",
+    "background": "rgb(24, 58, 46)",
+    "size": 19,
+    "weight": 800,
+    "pitch": false,
+    "contrastRatio": 9.895522419584793,
+    "required": 3
+  },
+  {
+    "selector": ".crest > span",
+    "foreground": "rgb(214, 239, 152)",
+    "background": "rgb(24, 58, 46)",
+    "size": 8,
+    "weight": 400,
+    "pitch": false,
+    "contrastRatio": 9.895522419584793,
+    "required": 4.5
+  },
+  {
+    "selector": ".league-mark",
+    "foreground": "rgb(58, 84, 53)",
+    "background": "rgb(255, 254, 249)",
+    "size": 12,
+    "weight": 400,
+    "pitch": false,
+    "contrastRatio": 8.320498093542097,
+    "required": 4.5
+  },
+  {
+    "selector": ".club-dot",
+    "foreground": "rgb(71, 84, 60)",
+    "background": "rgb(236, 237, 223)",
+    "size": 10,
+    "weight": 400,
+    "pitch": false,
+    "contrastRatio": 6.82190109981258,
+    "required": 4.5
+  },
+  {
+    "selector": ".club-dot",
+    "foreground": "rgb(71, 84, 60)",
+    "background": "rgb(236, 237, 223)",
+    "size": 10,
+    "weight": 400,
+    "pitch": false,
+    "contrastRatio": 6.82190109981258,
+    "required": 4.5
+  },
+  {
+    "selector": ".club-dot",
+    "foreground": "rgb(71, 84, 60)",
+    "background": "rgb(236, 237, 223)",
+    "size": 10,
+    "weight": 400,
+    "pitch": false,
+    "contrastRatio": 6.82190109981258,
+    "required": 4.5
+  },
+  {
+    "selector": ".club-dot",
+    "foreground": "rgb(71, 84, 60)",
+    "background": "rgb(236, 237, 223)",
+    "size": 10,
+    "weight": 400,
+    "pitch": false,
+    "contrastRatio": 6.82190109981258,
+    "required": 4.5
+  },
+  {
+    "selector": ".club-dot",
+    "foreground": "rgb(214, 239, 152)",
+    "background": "rgb(24, 58, 46)",
+    "size": 10,
+    "weight": 700,
+    "pitch": false,
+    "contrastRatio": 9.895522419584793,
+    "required": 4.5
+  },
+  {
+    "selector": ".club-dot",
+    "foreground": "rgb(71, 84, 60)",
+    "background": "rgb(236, 237, 223)",
+    "size": 10,
+    "weight": 400,
+    "pitch": false,
+    "contrastRatio": 6.82190109981258,
+    "required": 4.5
+  }
+]

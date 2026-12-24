@@ -422,7 +422,7 @@
       "_id": "story-1",
       "matchId": "match-8",
       "title": "Still here. Still singing.",
-      "author": "Maya ? fictional fan",
+      "author": "Maya, fictional fan",
       "body": "A difficult afternoon, but the away end never went quiet. We go again together.",
       "tone": "sage"
     },
@@ -430,7 +430,7 @@
       "_id": "story-2",
       "matchId": "match-7",
       "title": "The scarf stays on.",
-      "author": "Owen ? fictional fan",
+      "author": "Owen, fictional fan",
       "body": "Results change. The ritual does not: same seat, same friends, same hope for next week.",
       "tone": "amber"
     },
@@ -438,7 +438,7 @@
       "_id": "story-3",
       "matchId": "match-6",
       "title": "Find the small wins.",
-      "author": "Ellis ? fictional fan",
+      "author": "Ellis, fictional fan",
       "body": "The young players kept asking for the ball. Give them time, give them a voice.",
       "tone": "rose"
     }
