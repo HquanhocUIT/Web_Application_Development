@@ -1,0 +1,221 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\eb62d7a9c49ba99e\\node_modules\\node\\bin\\node.exe",
+      "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW3\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "playwright.monitoring.config.ts"
+    ],
+    "configFile": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW3\\playwright.monitoring.config.ts",
+    "rootDir": "D:/CODING/Web_Application_Development/Lab6_HW/HW3/tests/monitoring",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/CODING/Web_Application_Development/Lab6_HW/HW3/artifacts/monitoring",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/CODING/Web_Application_Development/Lab6_HW/HW3/tests/monitoring",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW3\\artifacts\\monitoring",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW3\\tests\\monitoring",
+        "snapshotDir": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW3\\tests\\monitoring",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4185",
+          "headless": true,
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "artifacts/monitoring-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node --import tsx tests/support/serve-monitoring.ts",
+      "url": "http://127.0.0.1:4185",
+      "reuseExistingServer": false
+    }
+  },
+  "suites": [
+    {
+      "title": "vitals.spec.ts",
+      "file": "vitals.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "real enabled SDK sends native LCP, INP and CLS after interaction and page lifecycle",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 12819,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m3\u001b[39m\nReceived: \u001b[31m2\u001b[39m\n\nCall Log:\n- Timeout 12000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m3\u001b[39m\nReceived: \u001b[31m2\u001b[39m\n\nCall Log:\n- Timeout 12000ms exceeded while waiting on the predicate\n    at D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW3\\tests\\monitoring\\vitals.spec.ts:23:27",
+                    "location": {
+                      "file": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW3\\tests\\monitoring\\vitals.spec.ts",
+                      "column": 27,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m     envelopes \u001b[33m=\u001b[39m envelopeList\u001b[33m.\u001b[39mparse(\u001b[36mawait\u001b[39m (\u001b[36mawait\u001b[39m request\u001b[33m.\u001b[39mget(\u001b[32m'/__verification/envelopes'\u001b[39m))\u001b[33m.\u001b[39mjson())\n \u001b[90m 22 |\u001b[39m     \u001b[36mreturn\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mSet\u001b[39m(vitalSamples(envelopeItems(envelopes))\u001b[33m.\u001b[39mmap((m) \u001b[33m=>\u001b[39m m\u001b[33m.\u001b[39mname))\u001b[33m.\u001b[39msize\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m   }\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m12_000\u001b[39m })\u001b[33m.\u001b[39mtoBe(\u001b[35m3\u001b[39m) } \u001b[36mfinally\u001b[39m {\n \u001b[90m    |\u001b[39m                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m     \u001b[36mawait\u001b[39m writeFile(info\u001b[33m.\u001b[39moutputPath(\u001b[32m'observed-envelopes.json'\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(envelopes\u001b[33m,\u001b[39m \u001b[36mnull\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m))\n \u001b[90m 25 |\u001b[39m     \u001b[36mawait\u001b[39m writeFile(info\u001b[33m.\u001b[39moutputPath(\u001b[32m'observed-vitals.json'\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(vitalSamples(envelopeItems(envelopes))\u001b[33m,\u001b[39m \u001b[36mnull\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m))\n \u001b[90m 26 |\u001b[39m   }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW3\\tests\\monitoring\\vitals.spec.ts",
+                        "column": 27,
+                        "line": 23
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m3\u001b[39m\nReceived: \u001b[31m2\u001b[39m\n\nCall Log:\n- Timeout 12000ms exceeded while waiting on the predicate\n\n  21 |     envelopes = envelopeList.parse(await (await request.get('/__verification/envelopes')).json())\n  22 |     return new Set(vitalSamples(envelopeItems(envelopes)).map((m) => m.name)).size\n> 23 |   }, { timeout: 12_000 }).toBe(3) } finally {\n     |                           ^\n  24 |     await writeFile(info.outputPath('observed-envelopes.json'), JSON.stringify(envelopes, null, 2))\n  25 |     await writeFile(info.outputPath('observed-vitals.json'), JSON.stringify(vitalSamples(envelopeItems(envelopes)), null, 2))\n  26 |   }\n    at D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW3\\tests\\monitoring\\vitals.spec.ts:23:27"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T17:59:06.238Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW3\\artifacts\\monitoring\\vitals-real-enabled-SDK-se-fafd9-eraction-and-page-lifecycle\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW3\\artifacts\\monitoring\\vitals-real-enabled-SDK-se-fafd9-eraction-and-page-lifecycle\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW3\\tests\\monitoring\\vitals.spec.ts",
+                    "column": 27,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "bc487b036a00f2afd487-f2fee0cd30fcd4790a7c",
+          "file": "vitals.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "native global error handler captures a controlled runtime ErrorEvent and redacts its message",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 555,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T17:59:20.860Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bc487b036a00f2afd487-d339da5aeef770b58a4f",
+          "file": "vitals.spec.ts",
+          "line": 35,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-24T17:59:05.084Z",
+    "duration": 16905.579,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
