@@ -1,8 +1,18 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { readConfig } from './application/config'
+import { createFootballProvider } from './adapters/football'
+import { App } from './ui/App'
+import './ui/styles.css'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Missing application root')
-const config = readConfig(import.meta.env)
-createRoot(root).render(<StrictMode><main><h1>Man Dan FC</h1><p>{config.mode === 'demo' ? 'Fictional demo' : 'Live feed configured'}</p></main></StrictMode>)
+let application
+try {
+  const config = readConfig(import.meta.env)
+  const provider = createFootballProvider(config.mode)
+  application = <App config={config} provider={provider} />
+} catch {
+  application = <main className="configuration-error"><h1>Matchday configuration needs attention</h1><p>Check VITE_DATA_MODE and VITE_REFRESH_MS against .env.example, then rebuild. No live results or demo fallback have been assumed.</p></main>
+}
+createRoot(root).render(<StrictMode>{application}</StrictMode>)
