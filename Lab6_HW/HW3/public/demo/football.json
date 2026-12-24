@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "version": 8,
+  "mode": "demo",
+  "source": "Original fictional Harbour League fixtures",
+  "asOf": "2026-11-24T18:00:00Z",
+  "competition": "harbour",
+  "leagueName": "Harbour League",
+  "season": "2026-27",
+  "team": {
+    "id": "man-dan",
+    "name": "Man Dan FC",
+    "shortName": "MDF"
+  },
+  "historyComplete": true,
+  "matches": [
+    {
+      "id": "match-1",
+      "competition": "harbour",
+      "season": "2026-27",
+      "revision": 1,
+      "sequence": 1,
+      "kickoff": "2026-10-03T15:00:00Z",
+      "home": {
+        "id": "man-dan",
+        "name": "Man Dan FC",
+        "shortName": "MDF"
+      },
+      "away": {
+        "id": "northbridge",
+        "name": "Northbridge Athletic",
+        "shortName": "NBA"
+      },
+      "status": "final",
+      "score": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": "match-2",
+      "competition": "harbour",
+      "season": "2026-27",
+      "revision": 1,
+      "sequence": 2,
+      "kickoff": "2026-10-10T15:00:00Z",
+      "home": {
+        "id": "harbour-city",
+        "name": "Harbour City",
+        "shortName": "HBC"
+      },
+      "away": {
+        "id": "man-dan",
+        "name": "Man Dan FC",
+        "shortName": "MDF"
+      },
+      "status": "final",
+      "score": {
+        "home": 1,
+        "away": 2
+      }
+    },
+    {
+      "id": "match-3",
+      "competition": "harbour",
+      "season": "2026-27",
+      "revision": 1,
+      "sequence": 3,
+      "kickoff": "2026-10-17T15:00:00Z",
+      "home": {
+        "id": "man-dan",
+        "name": "Man Dan FC",
+        "shortName": "MDF"
+      },
+      "away": {
+        "id": "eastbank",
+        "name": "Eastbank Rovers",
+        "shortName": "EBR"
+      },
+      "status": "final",
+      "score": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": "match-4",
+      "competition": "harbour",
+      "season": "2026-27",
+      "revision": 1,
+      "sequence": 4,
+      "kickoff": "2026-10-24T15:00:00Z",
+      "home": {
+        "id": "pine",
+        "name": "Pine Athletic",
+        "shortName": "PNA"
+      },
+      "away": {
+        "id": "man-dan",
+        "name": "Man Dan FC",
+        "shortName": "MDF"
+      },
+      "status": "final",
+      "score": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": "match-5",
+      "competition": "harbour",
+      "season": "2026-27",
+      "revision": 1,
+      "sequence": 5,
+      "kickoff": "2026-11-03T15:00:00Z",
+      "home": {
+        "id": "man-dan",
+        "name": "Man Dan FC",
+        "shortName": "MDF"
+      },
+      "away": {
+        "id": "westport",
+        "name": "Westport FC",
+        "shortName": "WPT"
+      },
+      "status": "final",
+      "score": {
+        "home": 2,
+        "away": 2
+      }
+    },
+    {
+      "id": "match-6",
+      "competition": "harbour",
+      "season": "2026-27",
+      "revision": 1,
+      "sequence": 6,
+      "kickoff": "2026-11-10T15:00:00Z",
+      "home": {
+        "id": "eastbank",
+        "name": "Eastbank Rovers",
+        "shortName": "EBR"
+      },
+      "away": {
+        "id": "man-dan",
+        "name": "Man Dan FC",
+        "shortName": "MDF"
+      },
+      "status": "final",
+      "score": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": "match-7",
+      "competition": "harbour",
+      "season": "2026-27",
+      "revision": 1,
+      "sequence": 7,
+      "kickoff": "2026-11-17T15:00:00Z",
+      "home": {
+        "id": "man-dan",
+        "name": "Man Dan FC",
+        "shortName": "MDF"
+      },
+      "away": {
+        "id": "harbour-city",
+        "name": "Harbour City",
+        "shortName": "HBC"
+      },
+      "status": "final",
+      "score": {
+        "home": 1,
+        "away": 2
+      }
+    },
+    {
+      "id": "match-8",
+      "competition": "harbour",
+      "season": "2026-27",
+      "revision": 1,
+      "sequence": 8,
+      "kickoff": "2026-11-24T15:00:00Z",
+      "home": {
+        "id": "northbridge",
+        "name": "Northbridge Athletic",
+        "shortName": "NBA"
+      },
+      "away": {
+        "id": "man-dan",
+        "name": "Man Dan FC",
+        "shortName": "MDF"
+      },
+      "status": "final",
+      "score": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": "match-9",
+      "competition": "harbour",
+      "season": "2026-27",
+      "revision": 1,
+      "sequence": 9,
+      "kickoff": "2026-12-26T15:00:00Z",
+      "home": {
+        "id": "pine",
+        "name": "Pine Athletic",
+        "shortName": "PNA"
+      },
+      "away": {
+        "id": "man-dan",
+        "name": "Man Dan FC",
+        "shortName": "MDF"
+      },
+      "status": "postponed",
+      "score": null
+    }
+  ],
+  "table": {
+    "competition": "harbour",
+    "season": "2026-27",
+    "asOf": "2026-11-24T18:00:00Z",
+    "label": "Round 8",
+    "complete": true,
+    "rows": [
+      {
+        "team": {
+          "id": "northbridge",
+          "name": "Northbridge Athletic",
+          "shortName": "NBA"
+        },
+        "position": 1,
+        "played": 8,
+        "won": 6,
+        "drawn": 1,
+        "lost": 1,
+        "goalsFor": 20,
+        "goalsAgainst": 6,
+        "points": 19
+      },
+      {
+        "team": {
+          "id": "harbour-city",
+          "name": "Harbour City",
+          "shortName": "HBC"
+        },
+        "position": 2,
+        "played": 8,
+        "won": 4,
+        "drawn": 2,
+        "lost": 2,
+        "goalsFor": 16,
+        "goalsAgainst": 8,
+        "points": 14
+      },
+      {
+        "team": {
+          "id": "eastbank",
+          "name": "Eastbank Rovers",
+          "shortName": "EBR"
+        },
+        "position": 3,
+        "played": 8,
+        "won": 3,
+        "drawn": 2,
+        "lost": 3,
+        "goalsFor": 12,
+        "goalsAgainst": 10,
+        "points": 11
+      },
+      {
+        "team": {
+          "id": "pine",
+          "name": "Pine Athletic",
+          "shortName": "PNA"
+        },
+        "position": 4,
+        "played": 8,
+        "won": 2,
+        "drawn": 3,
+        "lost": 3,
+        "goalsFor": 9,
+        "goalsAgainst": 11,
+        "points": 9
+      },
+      {
+        "team": {
+          "id": "man-dan",
+          "name": "Man Dan FC",
+          "shortName": "MDF"
+        },
+        "position": 5,
+        "played": 8,
+        "won": 2,
+        "drawn": 2,
+        "lost": 4,
+        "goalsFor": 8,
+        "goalsAgainst": 10,
+        "points": 8
+      },
+      {
+        "team": {
+          "id": "westport",
+          "name": "Westport FC",
+          "shortName": "WPT"
+        },
+        "position": 6,
+        "played": 8,
+        "won": 0,
+        "drawn": 4,
+        "lost": 4,
+        "goalsFor": 5,
+        "goalsAgainst": 25,
+        "points": 4
+      }
+    ]
+  },
+  "reference": {
+    "competition": "harbour",
+    "season": "2026-27",
+    "asOf": "2026-11-17T18:00:00Z",
+    "label": "Previous completed round (7)",
+    "complete": true,
+    "rows": [
+      {
+        "team": {
+          "id": "northbridge",
+          "name": "Northbridge Athletic",
+          "shortName": "NBA"
+        },
+        "position": 1,
+        "played": 7,
+        "won": 5,
+        "drawn": 1,
+        "lost": 1,
+        "goalsFor": 18,
+        "goalsAgainst": 6,
+        "points": 16
+      },
+      {
+        "team": {
+          "id": "harbour-city",
+          "name": "Harbour City",
+          "shortName": "HBC"
+        },
+        "position": 2,
+        "played": 7,
+        "won": 3,
+        "drawn": 2,
+        "lost": 2,
+        "goalsFor": 14,
+        "goalsAgainst": 8,
+        "points": 11
+      },
+      {
+        "team": {
+          "id": "eastbank",
+          "name": "Eastbank Rovers",
+          "shortName": "EBR"
+        },
+        "position": 3,
+        "played": 7,
+        "won": 3,
+        "drawn": 2,
+        "lost": 2,
+        "goalsFor": 12,
+        "goalsAgainst": 9,
+        "points": 11
+      },
+      {
+        "team": {
+          "id": "pine",
+          "name": "Pine Athletic",
+          "shortName": "PNA"
+        },
+        "position": 5,
+        "played": 7,
+        "won": 1,
+        "drawn": 3,
+        "lost": 3,
+        "goalsFor": 8,
+        "goalsAgainst": 11,
+        "points": 6
+      },
+      {
+        "team": {
+          "id": "man-dan",
+          "name": "Man Dan FC",
+          "shortName": "MDF"
+        },
+        "position": 4,
+        "played": 7,
+        "won": 2,
+        "drawn": 2,
+        "lost": 3,
+        "goalsFor": 8,
+        "goalsAgainst": 8,
+        "points": 8
+      },
+      {
+        "team": {
+          "id": "westport",
+          "name": "Westport FC",
+          "shortName": "WPT"
+        },
+        "position": 6,
+        "played": 7,
+        "won": 0,
+        "drawn": 4,
+        "lost": 3,
+        "goalsFor": 5,
+        "goalsAgainst": 23,
+        "points": 4
+      }
+    ]
+  },
+  "stories": [
+    {
+      "_id": "story-1",
+      "matchId": "match-8",
+      "title": "Still here. Still singing.",
+      "author": "Maya ? fictional fan",
+      "body": "A difficult afternoon, but the away end never went quiet. We go again together.",
+      "tone": "sage"
+    },
+    {
+      "_id": "story-2",
+      "matchId": "match-7",
+      "title": "The scarf stays on.",
+      "author": "Owen ? fictional fan",
+      "body": "Results change. The ritual does not: same seat, same friends, same hope for next week.",
+      "tone": "amber"
+    },
+    {
+      "_id": "story-3",
+      "matchId": "match-6",
+      "title": "Find the small wins.",
+      "author": "Ellis ? fictional fan",
+      "body": "The young players kept asking for the ball. Give them time, give them a voice.",
+      "tone": "rose"
+    }
+  ]
+}
