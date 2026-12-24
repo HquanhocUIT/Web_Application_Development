@@ -4,7 +4,7 @@ import type { FeedState } from '../application/feed'
 import type { Snapshot } from '../domain/contracts'
 import { consecutiveLosses, outcome, recentResults } from '../domain/streak'
 import { summarizeStandings } from '../domain/standings'
-import { matchDate, signed, sourceDate } from './format'
+import { checkedTime, matchDate, signed, sourceDate } from './format'
 import { Icon } from './Icon'
 
 const filterSchema = z.enum(['recent', 'all'])
@@ -90,15 +90,15 @@ export function Dashboard({ state, onRefresh, refreshMs, mode, children }: {
       <nav aria-label="Main navigation"><a href="#main" aria-current="page">Overview</a><a href="#results">Results</a><a href="#standings">Standings</a>{children && <a href="#stories">Stories</a>}</nav>
       <span className={`mode-pill ${mode}`}><i aria-hidden="true" />{mode === 'demo' ? 'Fictional demo' : 'Live mode'}</span>
     </header>
-    <main id="main" tabIndex={-1}>
+    <main id="main" tabIndex={-1} className={!data && state.status === 'loading' ? 'feed-pending' : undefined}>
       <div className="masthead"><div><p className="eyebrow">FOR THE CLUB. FOR THE LONG RUN.</p><h1>{data?.team.name ?? 'Man Dan FC'}<span className="title-dot" aria-hidden="true">.</span></h1><p className="masthead-copy">Every result. Every place. Still our club.</p></div><div className="edition"><span>THE SEASON JOURNAL</span><strong>{data?.season ?? 'MATCHDAY'}</strong><span>{data?.leagueName ?? 'Football, followed closely.'}</span></div></div>
       <div className="data-notice"><Icon name="ball" /><p>{mode === 'demo' ? <><strong>Demo mode.</strong> Fictional clubs, results and fan reactions. Historical snapshot, not a live feed.</> : <><strong>Live mode.</strong> {data ? `Following ${data.team.name} via ${data.source}.` : 'Connecting to the configured feed. No demo substitution.'}</>}</p></div>
       <div className="section-bar"><h2>The season, at a glance</h2><div className="refresh-area"><span>{state.paused ? 'Refresh paused · offline or hidden' : state.refreshing ? 'Checking the feed…' : `Auto-refresh ${refreshMs / 1000}s`}</span><button type="button" className="button-outline" onClick={onRefresh} disabled={state.refreshing || state.paused} aria-label="Refresh football data"><Icon name="refresh" />Refresh</button></div></div>
       <p className="sr-only" role="status">{state.status === 'loading' ? 'Loading football data.' : state.error ? 'Refresh delayed. See the feed status message.' : data ? `${data.team.name} results available. ${consecutiveLosses(data).certainty === 'unknown' ? 'Loss streak unknown.' : `${consecutiveLosses(data).count} consecutive losses.`}` : 'No football data.'}</p>
-      {state.error && <div className="error-notice" role="alert"><strong>Refresh needs another try.</strong> {state.error}{state.retryAt && <span> Automatic retry after {new Date(state.retryAt).toLocaleTimeString('en-GB', { timeZone: 'UTC' })} UTC.</span>}{data && <span> Showing the last validated snapshot.</span>}</div>}
+      {state.error && <div className="error-notice" role="alert"><strong>Refresh needs another try.</strong> {state.error}{state.retryAt && <span> Automatic retry after {checkedTime(state.retryAt)} UTC.</span>}{data && <span> Showing the last validated snapshot.</span>}</div>}
       {state.stale && <p className="stale-notice" role="status">Source data is over two minutes old. These results may be stale; last known values remain visible.</p>}
       {data ? <><Overview data={data} /><div className="details-grid"><ResultList data={data} /><LeagueStandings data={data} /></div>{children}
-        <div className="source-line"><p>Source: {data.source}</p><p>Source snapshot <time dateTime={data.asOf}>{sourceDate(data.asOf)}</time>{state.checkedAt && <> · Checked <time dateTime={new Date(state.checkedAt).toISOString()}>{new Date(state.checkedAt).toLocaleTimeString('en-GB', { timeZone: 'UTC' })} UTC</time></>}</p></div>
+        <div className="source-line"><p>Source: {data.source}</p><p>Source snapshot <time dateTime={data.asOf}>{sourceDate(data.asOf)}</time>{state.checkedAt && <> · Checked <time dateTime={new Date(state.checkedAt).toISOString()}>{checkedTime(state.checkedAt)} UTC</time></>}</p></div>
       </> : <section className="panel empty-state" aria-busy={state.status === 'loading' && !state.paused}><h2>{state.paused ? 'Waiting for a connection' : state.status === 'loading' ? 'Getting the matchday picture…' : 'The feed is taking a breather'}</h2><p>{state.paused ? 'Results will load when you are online and this page is visible.' : state.status === 'loading' ? 'Loading validated results and league standings.' : 'Retry is automatic. You can also refresh once the retry window has passed.'}</p></section>}
     </main>
     <footer className="site-footer"><span className="footer-brand">MD / MATCHDAY</span><p>A little perspective. A lot of loyalty.</p><span>{mode === 'demo' ? 'FICTIONAL DEMO · HW3' : 'SOURCE-VERIFIED VALUES ONLY'}</span></footer>

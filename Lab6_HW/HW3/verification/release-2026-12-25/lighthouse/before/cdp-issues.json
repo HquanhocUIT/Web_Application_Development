@@ -1,0 +1,20 @@
+[
+  {
+    "issue": {
+      "code": "ContentSecurityPolicyIssue",
+      "details": {
+        "contentSecurityPolicyIssueDetails": {
+          "violatedDirective": "script-src",
+          "isReportOnly": false,
+          "contentSecurityPolicyViolationType": "kEvalViolation",
+          "sourceCodeLocation": {
+            "scriptId": "4",
+            "url": "http://127.0.0.1:4188/assets/index-QXS_5H2h.js",
+            "lineNumber": 20,
+            "columnNumber": 20123
+          }
+        }
+      }
+    }
+  }
+]

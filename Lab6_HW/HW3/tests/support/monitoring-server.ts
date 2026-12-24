@@ -1,11 +1,13 @@
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { gzipSync } from 'node:zlib'
 
 export interface SimulatedFeedReply { status: number; body: unknown; delayMs?: number; retryAfter?: string }
 export async function startMonitoringServer(port = 4185, directory = 'dist-monitoring', feed?: (loadClient: boolean) => SimulatedFeedReply) {
   const envelopes: string[] = []
   let storedBytes = 0
+  const compressed = new Map<string, Buffer>()
   const headerText = await readFile(resolve(directory, '_headers'), 'utf8').catch(() => '')
   const securityHeaders = headerText.split('/assets/*')[0]?.split('\n').filter((line) => line.startsWith('  ') && line.includes(':')).map((line) => {
     const index = line.indexOf(':'); return [line.slice(0, index).trim(), line.slice(index + 1).trim()] as const
@@ -44,7 +46,16 @@ export async function startMonitoringServer(port = 4185, directory = 'dist-monit
       const name = url.pathname === '/' ? 'index.html' : url.pathname.slice(1)
       const content = await readFile(resolve(directory, name))
       const type = name.endsWith('.html') ? 'text/html; charset=utf-8' : name.endsWith('.js') ? 'text/javascript' : name.endsWith('.css') ? 'text/css' : name.endsWith('.svg') ? 'image/svg+xml' : name.endsWith('.json') ? 'application/json' : 'text/plain'
-      response.writeHead(200, { 'Content-Type': type, 'Cache-Control': name.startsWith('assets/') ? 'public, max-age=31536000, immutable' : 'no-store' }).end(content)
+      const gzip = content.length > 512 && request.headers['accept-encoding']?.includes('gzip')
+      let body: Uint8Array = content
+      if (gzip) {
+        const encoded = compressed.get(name) ?? gzipSync(content)
+        compressed.set(name, encoded)
+        body = encoded
+        response.setHeader('Content-Encoding', 'gzip')
+        response.setHeader('Vary', 'Accept-Encoding')
+      }
+      response.writeHead(200, { 'Content-Type': type, 'Cache-Control': name.startsWith('assets/') ? 'public, max-age=31536000, immutable' : name === 'demo/football.json' ? 'no-store' : 'no-cache' }).end(body)
     } catch { response.writeHead(404).end() }
   })
   await new Promise<void>((done, fail) => { server.once('error', fail); server.listen(port, '127.0.0.1', done) })

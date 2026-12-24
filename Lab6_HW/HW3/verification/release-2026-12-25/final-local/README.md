@@ -1,0 +1,7 @@
+# Final optimized source regression
+
+2026-12-25 local: verified Node24.12.0/npm11.7.0 via explicit temporary Windows shims; the runtime unit test also verifies the worker version. Executed npm run typecheck, npm run lint, npm run test:ci, npm run build, npm run test:e2e, npm run test:monitoring and npm audit --json, all exit0. The enabled monitoring build was generated immediately before Lighthouse/final checks with npm run build:monitoring.
+
+Actual JSON reports: 88/88 Vitest,0 failed/pending; 13/13 production Chromium UI/AA,0 failed/skipped/flaky; 3/3 native-SDK/security browser checks,0 failed/skipped/flaky. All13 browser diagnostics records contain empty diagnostics arrays. Ten axe scans:0 violations,23 repeated incomplete contrast node occurrences; retained computed contrast review has15 passing samples (minimum5.9197:1). Screenshot/keyboard/focus/reflow checks remain available under browser/. Automation does not certify every WCAG2.2AA criterion. Browser runner emitted a NO_COLOR/FORCE_COLOR environment notice; this is recorded separately from browser console observations.
+
+npm-audit.json:0 known vulnerabilities at execution. source-hashes.json fingerprints the tested source/scripts/tests/config; release ID differs between production and verification builds as documented. Final native interaction/spike records are in ../spikes/final; actual navigation Lighthouse reports are in ../lighthouse/final. No actual live football API or remote Sentry project was used. Hosted CI and deployment have separate genuine receipts.

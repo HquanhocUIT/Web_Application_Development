@@ -1,0 +1,231 @@
+{
+  "scope": "Local production fictional demo; real Sentry SDK enabled with synthetic DSN/local HTTP tunnel at 100% sampling; not hosted project ingestion",
+  "node": "v24.12.0",
+  "sourceCommit": "5b9df542bf1dce6c2774d77313b64d02b3611ed7",
+  "dirtySource": "M Lab6_HW/HW3/package-lock.json\n M Lab6_HW/HW3/package.json\n M Lab6_HW/HW3/src/main.tsx\n M Lab6_HW/HW3/src/ui/Dashboard.tsx\n M Lab6_HW/HW3/src/ui/format.ts\n M Lab6_HW/HW3/src/ui/styles.css\n M Lab6_HW/HW3/vite.config.ts\n?? Lab6_HW/HW3/scripts/lighthouse.ts\n?? Lab6_HW/HW3/src/validation.ts",
+  "chromeFlags": "--headless (sandbox retained)",
+  "buildHashes": {
+    "dist-monitoring/assets/index-BOGLIO59.css": "441e6d7a74444cedb2db5450439f6c2063d9e210701da4e7ba0fe6dacf310801",
+    "dist-monitoring/assets/index-DcCCi_iX.js": "e970cbcb424fcd102078619d27c81e781b9d132e2eafa549682f8878a251feb4",
+    "dist-monitoring/assets/observability-DhjFCki0.js": "95095b230d324721437c8324219c47e6b8dd89a8e3a5c4fcc73c56cb425a9bd3",
+    "dist-monitoring/assets/react-D5entB1X.js": "0b5760de050ab1f850ba0d543607dcf6bf3c0a6541b916e3f021349aac67fac1",
+    "dist-monitoring/assets/rolldown-runtime-Dl_DZoUm.js": "7a1c0346b11423c38dcbc809c9d58e8fe4ec9729b5485a68ba43b83bcbff0a89",
+    "dist-monitoring/assets/validation-BeT_BbjF.js": "72612ef5ef8244d7d305c6a2f6eadc16b521ee5b29723d06d779b1e22a68340f",
+    "dist-monitoring/demo/football.json": "fcd407d501dd4f6879c1e65f196b889bb25da970180aa929424f7868d96d83bc",
+    "dist-monitoring/favicon.svg": "be75fd54a84db27f3d852d1536cb3bfb0c13cef40af993f7dd7b3af2af8e5c3c",
+    "dist-monitoring/index.html": "173cfe1bda0e7dcbd5c71f111cbf66c2aef343aa892aa0503eb68ecb895e5b47",
+    "dist-monitoring/robots.txt": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95",
+    "dist-monitoring/_headers": "e263978aae5732058b8cc0ccadb93d74929cba9879621051dce2c97cedc3b344"
+  },
+  "summary": [
+    {
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 95,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lighthouseVersion": "13.9.1",
+      "fetchTime": "2026-12-24T18:36:15.183Z",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36",
+      "url": "http://127.0.0.1:4187/",
+      "config": {
+        "output": [
+          "json",
+          "html"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "mobile",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "metrics": {
+        "largest-contentful-paint": 620.267,
+        "cumulative-layout-shift": 0.0012741904104281,
+        "total-blocking-time": 257,
+        "first-contentful-paint": 620.267,
+        "speed-index": 998.557309236409
+      },
+      "failedAudits": [
+        {
+          "id": "total-blocking-time",
+          "score": 0.83,
+          "title": "Total Blocking Time",
+          "numericValue": 257,
+          "displayValue": "260 ms"
+        },
+        {
+          "id": "max-potential-fid",
+          "score": 0.64,
+          "title": "Max Potential First Input Delay",
+          "numericValue": 207,
+          "displayValue": "210 ms"
+        },
+        {
+          "id": "interactive",
+          "score": 0.99,
+          "title": "Time to Interactive",
+          "numericValue": 2078.634,
+          "displayValue": "2.1 s"
+        },
+        {
+          "id": "unused-javascript",
+          "score": 0.5,
+          "title": "Reduce unused JavaScript",
+          "numericValue": 0,
+          "displayValue": "Est savings of 62 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "title": "Network dependency tree"
+        }
+      ]
+    },
+    {
+      "formFactor": "desktop",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lighthouseVersion": "13.9.1",
+      "fetchTime": "2026-12-24T18:36:26.005Z",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36",
+      "url": "http://127.0.0.1:4187/",
+      "config": {
+        "output": [
+          "json",
+          "html"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "desktop",
+        "throttling": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1350,
+          "height": 940,
+          "deviceScaleFactor": 1,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "metrics": {
+        "largest-contentful-paint": 166.1106,
+        "cumulative-layout-shift": 0.001291080378772888,
+        "total-blocking-time": 14,
+        "first-contentful-paint": 166.1106,
+        "speed-index": 294.7628681369105
+      },
+      "failedAudits": [
+        {
+          "id": "unused-javascript",
+          "score": 0.5,
+          "title": "Reduce unused JavaScript",
+          "numericValue": 0,
+          "displayValue": "Est savings of 64 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "title": "Network dependency tree"
+        }
+      ]
+    }
+  ],
+  "sdkEnvelopesReceived": 10,
+  "inp": "Not measured by navigation Lighthouse. Use native browser-interaction/Sentry reports; TBT is not INP."
+}

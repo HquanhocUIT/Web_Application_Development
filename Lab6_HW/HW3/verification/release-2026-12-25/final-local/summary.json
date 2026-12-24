@@ -1,0 +1,131 @@
+{
+  "unit": {
+    "numTotalTests": 88,
+    "numPassedTests": 88,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  },
+  "browser": {
+    "startTime": "2026-12-24T18:40:10.136Z",
+    "duration": 26929.1,
+    "expected": 13,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "monitoring": {
+    "startTime": "2026-12-24T18:40:40.158Z",
+    "duration": 8000.836,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "browserDiagnostics": [
+    {
+      "url": "http://127.0.0.1:4183/",
+      "diagnostics": []
+    },
+    {
+      "url": "http://127.0.0.1:4183/",
+      "diagnostics": []
+    },
+    {
+      "url": "http://127.0.0.1:4183/",
+      "diagnostics": []
+    },
+    {
+      "url": "http://127.0.0.1:4183/",
+      "diagnostics": []
+    },
+    {
+      "url": "http://127.0.0.1:4183/",
+      "diagnostics": []
+    },
+    {
+      "url": "http://127.0.0.1:4183/",
+      "diagnostics": []
+    },
+    {
+      "url": "http://127.0.0.1:4183/#main",
+      "diagnostics": []
+    },
+    {
+      "url": "http://127.0.0.1:4183/",
+      "diagnostics": []
+    },
+    {
+      "url": "http://127.0.0.1:4183/",
+      "diagnostics": []
+    },
+    {
+      "url": "http://127.0.0.1:4183/",
+      "diagnostics": []
+    },
+    {
+      "url": "http://127.0.0.1:4183/",
+      "diagnostics": []
+    },
+    {
+      "url": "http://127.0.0.1:4183/",
+      "diagnostics": []
+    },
+    {
+      "url": "http://127.0.0.1:4183/",
+      "diagnostics": []
+    }
+  ],
+  "axe": [
+    {
+      "file": "axe-dashboard.json",
+      "violations": 0,
+      "incomplete": 1
+    },
+    {
+      "file": "axe-story-dialog.json",
+      "violations": 0,
+      "incomplete": 0
+    },
+    {
+      "file": "axe-dashboard.json",
+      "violations": 0,
+      "incomplete": 1
+    },
+    {
+      "file": "axe-story-dialog.json",
+      "violations": 0,
+      "incomplete": 0
+    },
+    {
+      "file": "axe-dashboard.json",
+      "violations": 0,
+      "incomplete": 1
+    },
+    {
+      "file": "axe-story-dialog.json",
+      "violations": 0,
+      "incomplete": 0
+    },
+    {
+      "file": "axe-dashboard.json",
+      "violations": 0,
+      "incomplete": 1
+    },
+    {
+      "file": "axe-story-dialog.json",
+      "violations": 0,
+      "incomplete": 0
+    },
+    {
+      "file": "axe-doubled-text.json",
+      "violations": 0,
+      "incomplete": 1
+    },
+    {
+      "file": "axe-feed-error.json",
+      "violations": 0,
+      "incomplete": 0
+    }
+  ],
+  "provenance": "Node24.12/npm11.7 explicitly bound via temporary Windows shims; runtime Vitest assertion passed. No real provider/Sentry service used."
+}

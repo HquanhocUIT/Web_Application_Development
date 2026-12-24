@@ -15,6 +15,10 @@ test('verification receiver restricts origins and paths and serves generated sec
 test('real enabled SDK sends native LCP, INP and CLS after interaction and page lifecycle', async ({ page, request }, info) => {
   await request.get('/__verification/clear')
   const diagnostics: string[] = []
+  const cspIssues: unknown[] = []
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('Audits.enable')
+  cdp.on('Audits.issueAdded', (event) => { if (event.issue.code === 'ContentSecurityPolicyIssue') cspIssues.push(event) })
   page.on('console', (message) => { if (['warning', 'error'].includes(message.type())) diagnostics.push(message.text()) })
   page.on('pageerror', (error) => diagnostics.push(error.message))
   await page.addInitScript(() => {
@@ -46,6 +50,7 @@ test('real enabled SDK sends native LCP, INP and CLS after interaction and page 
   expect(samples.find((m) => m.name === 'lcp')?.value).toBeGreaterThan(0)
   expect(envelopes.join('')).not.toContain('synthetic-private-value')
   expect(diagnostics).toEqual([])
+  expect(cspIssues).toEqual([])
   await writeFile(info.outputPath('native-web-vitals.json'), JSON.stringify({ scope: 'Actual Sentry SDK, synthetic DSN, local HTTP envelopes; not hosted ingestion', support, samples, diagnostics }, null, 2))
   await writeFile(info.outputPath('envelopes.json'), JSON.stringify(envelopes, null, 2))
 })
