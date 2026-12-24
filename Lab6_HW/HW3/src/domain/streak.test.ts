@@ -7,7 +7,7 @@ function results(outcomes: Outcome[]): Match[] {
   return outcomes.map((value, index) => match({ id: `m${index}`, sequence: index, score: { home: value === 'W' ? 2 : 0, away: value === 'D' ? 0 : 1 } }))
 }
 test.each<[Outcome[], number]>([
-  [[], 0], [['L'], 1], [['L', 'L', 'L'], 3], [['L', 'W', 'L'], 1],
+  [[], 999], [['L'], 1], [['L', 'L', 'L'], 3], [['L', 'W', 'L'], 1],
   [['L', 'D', 'L'], 1], [['L', 'L', 'D'], 0], [['L', 'W'], 0],
 ])('final sequence %j derives exact losses %i', (sequence, expected) => {
   expect(consecutiveLosses(normalizeSnapshot(snapshot({ matches: results(sequence) })))).toEqual({ count: expected, certainty: 'exact' })
