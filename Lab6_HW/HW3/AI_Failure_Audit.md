@@ -12,3 +12,7 @@ This records actual observed failures, not hypothetical examples. It is not the 
 ## Evidence boundary
 
 Contracts and planned acceptance examples are not executed tests. Unit/browser results will be added as their tasks run. A localhost fixture is not a verified live football provider or deployed production app. No external-club mapping, live credentials, Sentry ingestion, Lighthouse metrics or hosted GitHub run has been verified.
+
+## Test language-target mismatch - WBS 2.2
+
+Initial typecheck rejected `Array.toReversed()` in `src/domain/streak.test.ts` (TS2550): the generated test assumed ES2023 although this package targets ES2022. Replaced it with `slice().reverse()` to preserve immutability and the supported target. The error was caught before commit; verification is recorded with task 2.2.
