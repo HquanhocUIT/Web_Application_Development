@@ -333,14 +333,14 @@ The MCP server has no frontend. Measure a separate controlled copy of the demo t
 - **Dependencies:** 8.1 and explicit human approval of exact patch/source version.
 - **Scope / acceptance:** Enforce approval at the MCP proposal execution boundary; verify returned unified diff; manually apply only the approved exact edit to the controlled fixture, preserve original demo/functionality, rerun auditor/mobile+desktop Lighthouse. Save actual after reports and remaining limitations; target 100/100/100/100 without disabling audits.
 - **Tests:** Exact source-version/approval binding, unchanged original demo, actual before/after evidence and fixture regression checks. If approval is absent, mark Blocked and do not fabricate after reports.
-- **Status:** Not started.
+- **Status:** Done.
 
 #### 8.3 ? Renew full requirement/failure audit and final checks
 
 - **Dependencies:** 8.1; completion depends on 8.2 disposition.
 - **Scope / acceptance:** Recheck rules, WBS/history, MCP compatibility, scanner, Playwright, approval enforcement, agent termination and docs; update README/AI_Failure_Audit with current actual test/Lighthouse evidence and gaps. Preserve unrelated work and commit scoped tasks.
 - **Tests:** Clean install when dependencies change, typecheck, lint, build, complete regression suite, audit, document links/status/report consistency and staged diff/history review. No tests/metrics fabricated.
-- **Status:** Not started.
+- **Status:** In progress ? independent regression/review while 8.2 awaits consent.
 
 ### 8.1 - Actual controlled fixture baseline, 2026-12-24
 
@@ -348,3 +348,10 @@ The MCP server has no frontend. Measure a separate controlled copy of the demo t
 - Typecheck, lint and build passed. Actual before mobile AND desktop scores: **100 Performance / 84 Accessibility / 100 Best Practices / 82 SEO**. Raw unedited JSON/HTML, commands, source and hash, MCP findings and summaries are in verification/lighthouse-2026-12-24/before. Measurement completed without fixture changes.
 - Verified failures: button-name, meta-description, mobile viewport insight; robots audit failed because the harness CSP blocked same-origin crawler metadata loading. This last item is a measurement-harness limitation, not fabricated page content failure. No Lighthouse audit was disabled.
 - Prepared exact review-only patch/manifest (page metadata/label/spacing, safe GET robots endpoint and same-origin metadata CSP access) in verification/lighthouse-2026-12-24/review. Source SHA-256: 254528702fe71dab6f9d4850bedbc0d65e21c2097d3987c7d853be7dcf878412. No propose_a11y_patch invocation, approval or fix application has occurred. Await explicit human decision for 8.2. Report byte/whitespace attributes preserve actual generated artifacts.
+
+### 8.2 - Human-approved fixture corrections and actual after reports, 2026-12-24
+
+- User explicitly answered ?Approve this exact fixture patch and its manual application.? Saved scoped consent, manifest/patch hashes and the exact request/response evidence in review/human-approval.json and execution-approval.json. Fresh MCP audit confirmed button-name; the real propose_a11y_patch callback validated exact source version, target, edit and fresh audit/finding IDs against that consent. Returned diff matched the approved after bytes and retained applied:false.
+- Only after proposal validation and host shutdown, a separate authorized developer action applied the exact reviewed page/server/robots files. Original demo/project/page.html remains byte-identical. No runtime MCP writer/apply tool was added. Approved changes preserved controls/content and added label, viewport/description/focus/touch spacing plus valid local robots metadata and same-origin metadata CSP access; MCP navigation restrictions remain unchanged.
+- Typecheck/lint/build passed. New controlled-fixture regression passed: named button, keyboard/Space/click behavior, focus, 320/768/1440px reflow, no console issues, original demo intact, robots metadata and rejected POST/unknown paths.
+- Real after Lighthouse mobile AND desktop: **100 Performance / 100 Accessibility / 100 Best Practices / 100 SEO**. Real MCP after audit: zero detected violations. Raw unedited reports, source/hash and summaries saved under verification/lighthouse-2026-12-24/after. No audit disabled; these are observed static-fixture runs, not MCP service metrics or full WCAG certification.

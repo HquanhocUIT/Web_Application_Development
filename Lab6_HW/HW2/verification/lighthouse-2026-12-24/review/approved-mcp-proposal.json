@@ -1,0 +1,11 @@
+{
+  "proposalId": "54c0b70b-b21f-4a94-a41d-9580a892a069",
+  "projectId": "qa",
+  "path": "page.html",
+  "auditId": "264e534e-98f0-429b-9680-97b5ddb5b68e",
+  "findingId": "finding-2",
+  "sourceVersion": "254528702fe71dab6f9d4850bedbc0d65e21c2097d3987c7d853be7dcf878412",
+  "diff": "===================================================================\n--- a/page.html\n+++ b/page.html\n@@ -1,5 +1,17 @@\n <!doctype html>\n <html lang=\"en\">\n-<head><meta charset=\"utf-8\"><title>HW2 controlled inaccessible fixture</title></head>\n-<body><main><h1>Controlled demo</h1><button></button></main></body>\n+<head>\n+  <meta charset=\"utf-8\">\n+  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n+  <meta name=\"description\" content=\"A controlled local fixture for the HW2 MCP accessibility auditor and Lighthouse quality checks. No live services or personal data are used.\">\n+  <title>HW2 controlled QA fixture</title>\n+  <style>\n+    body { margin: 20px; color: #111; background: #fff; font: 18px/1.5 system-ui, sans-serif; }\n+    main { display: grid; gap: 16px; max-width: 42rem; }\n+    h1 { margin: 0; line-height: 1.2; }\n+    button { justify-self: start; min-width: 44px; min-height: 44px; padding: 8px 16px; color: #111; background: #eee; border: 1px solid #555; border-radius: 4px; font: inherit; cursor: pointer; }\n+    button:focus-visible { outline: 3px solid #111; outline-offset: 3px; }\n+  </style>\n+</head>\n+<body><main><h1>Controlled demo</h1><button type=\"button\">Send</button></main></body>\n </html>\n",
+  "approved": true,
+  "applied": false
+}

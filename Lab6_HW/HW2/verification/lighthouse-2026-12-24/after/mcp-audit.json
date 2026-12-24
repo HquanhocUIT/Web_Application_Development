@@ -1,0 +1,44 @@
+{
+  "auditId": "890d2dbf-23b5-464d-8bb4-51e5411f0802",
+  "routeId": "qa",
+  "viewport": "desktop",
+  "findings": [
+    {
+      "id": "finding-1",
+      "ruleId": "color-contrast",
+      "criterion": [
+        "1.4.3"
+      ],
+      "status": "incomplete",
+      "engine": "axe",
+      "location": "axe:color-contrast:1",
+      "summary": "Elements must meet minimum color contrast ratio thresholds"
+    }
+  ],
+  "tree": [
+    {
+      "role": "main",
+      "named": false
+    },
+    {
+      "role": "heading",
+      "named": true,
+      "level": 1
+    },
+    {
+      "role": "button",
+      "named": true
+    }
+  ],
+  "diagnostics": {
+    "blockedRequests": 0,
+    "consoleIssues": 0,
+    "horizontalOverflow": false,
+    "truncated": false
+  },
+  "limitations": [
+    "Static CSP-isolated document audit; external resources, scripts, frames and redirects are blocked. Dynamic application states are not assessed.",
+    "Accessibility tree evidence is structural only; page labels, values, HTML and raw selectors are withheld.",
+    "Automated checks do not certify WCAG 2.2 AA. Review contrast incompletes, heading semantics, screen-reader behavior, keyboard/focus, target exceptions and reflow manually."
+  ]
+}

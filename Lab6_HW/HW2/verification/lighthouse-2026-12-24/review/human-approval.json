@@ -1,0 +1,25 @@
+{
+  "recordedAt": "2026-12-24T16:07:46.030801+00:00",
+  "actor": "User in this conversation",
+  "decision": "Approve this exact fixture patch and its manual application",
+  "scope": "Only the three files/versions in the reviewed manifest; fresh MCP evidence must confirm the same issue; original demo unchanged.",
+  "manifestSha256": "2301f545b8bd45cc01558c621874ee2ab5ad3fd8bd18d1822e3a2c53b449a80f",
+  "patchSha256": "05473ba045523304bdb108da95873afd153255eb733bc11f92eafe6337773e8a",
+  "files": [
+    {
+      "path": "demo/qa-target/page.html",
+      "beforeSha256": "254528702fe71dab6f9d4850bedbc0d65e21c2097d3987c7d853be7dcf878412",
+      "afterSha256": "0887d1fc9cbdb6eb1b2be9ceb057ad8030ba7ce22c56b6a5bcc6f4df785f83c2"
+    },
+    {
+      "path": "test/fixture-server.ts",
+      "beforeSha256": "21da3037dd4d30b3037a6cd15bc8ab9413b4f97cb77c6cae98fd18938a63b6a9",
+      "afterSha256": "195e4380ee507942072dd63f2c9e874e7f2eb0bf08ecc141a29e00d74824a748"
+    },
+    {
+      "path": "demo/qa-target/robots.txt",
+      "beforeSha256": null,
+      "afterSha256": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95"
+    }
+  ]
+}

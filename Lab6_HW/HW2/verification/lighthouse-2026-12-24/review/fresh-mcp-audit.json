@@ -1,0 +1,66 @@
+{
+  "auditId": "264e534e-98f0-429b-9680-97b5ddb5b68e",
+  "routeId": "qa",
+  "viewport": "desktop",
+  "findings": [
+    {
+      "id": "finding-1",
+      "ruleId": "accessible-name",
+      "criterion": [
+        "4.1.2"
+      ],
+      "status": "violation",
+      "engine": "aria-tree",
+      "location": "tree:3",
+      "summary": "Interactive control has no accessible name. Separately review visible labels/instructions under 3.3.2."
+    },
+    {
+      "id": "finding-2",
+      "ruleId": "button-name",
+      "criterion": [
+        "4.1.2"
+      ],
+      "status": "violation",
+      "engine": "axe",
+      "location": "axe:button-name:1",
+      "summary": "Buttons must have discernible text"
+    },
+    {
+      "id": "finding-3",
+      "ruleId": "target-size-review",
+      "criterion": [
+        "2.5.8"
+      ],
+      "status": "review",
+      "engine": "dom",
+      "location": "interactive-controls",
+      "summary": "Small targets require review of spacing and WCAG target-size exceptions."
+    }
+  ],
+  "tree": [
+    {
+      "role": "main",
+      "named": false
+    },
+    {
+      "role": "heading",
+      "named": true,
+      "level": 1
+    },
+    {
+      "role": "button",
+      "named": false
+    }
+  ],
+  "diagnostics": {
+    "blockedRequests": 0,
+    "consoleIssues": 0,
+    "horizontalOverflow": false,
+    "truncated": false
+  },
+  "limitations": [
+    "Static CSP-isolated document audit; external resources, scripts, frames and redirects are blocked. Dynamic application states are not assessed.",
+    "Accessibility tree evidence is structural only; page labels, values, HTML and raw selectors are withheld.",
+    "Automated checks do not certify WCAG 2.2 AA. Review contrast incompletes, heading semantics, screen-reader behavior, keyboard/focus, target exceptions and reflow manually."
+  ]
+}
