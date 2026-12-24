@@ -92,7 +92,7 @@ These sources were read on 2026-12-24. No HW3 dependencies were installed, SDK c
 - **Dependencies:** 2.1.
 - **Scope / acceptance:** Derive current consecutive final losses from canonical results under 1.1 policy; reset on final win/draw, ignore non-final/void fixtures as specified, and distinguish zero, unknown and lower-bound history. Repeated notifications cannot add losses twice; corrections/season changes recompute accurately. Pure domain code has no React, network, storage, wall-clock or telemetry side effects.
 - **Tests:** Table-driven Vitest cases: empty complete history; all losses; loss-win-loss; loss-draw-loss; latest win/draw; ongoing/scheduled/postponed/abandoned; duplicate/out-of-order delivery; corrected score/finality; mixed competitions/home-away; incomplete prefix; season reset and long runs. Compare expected sequences/counts and immutable inputs; add regressions for every actual defect found.
-- **Status:** Not started.
+- **Status:** Done.
 
 #### 2.3 - Implement official standings, second-from-bottom and delta logic
 
@@ -260,3 +260,7 @@ Verified isolated Node 24.12.0, npm 11.7.0, pinned React 19.3.1/ReactDOM, TypeSc
 ### 2.1 implementation evidence - 2026-12-25
 
 npm run typecheck, npm run lint and npm test passed (13 tests across 3 files). New canonicalization regressions cover highest revision, duplicate identity, input immutability, conflicting revisions, ambiguous ordering, season separation, invalid scores/dates, future final results, payload bounds and duplicate Story IDs. Full snapshots replace removed data; domain has no network/UI dependency.
+
+### 2.2 implementation evidence - 2026-12-25
+
+npm run typecheck, npm run lint and npm test passed (30 tests across 4 files). Streak cases cover final W/D/L sequences, postponed/live/scheduled/abandoned/void, highest-revision corrections/removals, duplicate/reordered delivery, other teams/competitions/seasons, away perspective, complete zero versus incomplete unknown/lower bound, observed reset and 300 losses. ES2023 test-method failure and ES2022-compatible correction recorded in AI_Failure_Audit.md.
