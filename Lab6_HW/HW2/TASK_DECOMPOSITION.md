@@ -212,6 +212,7 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 | Incremental tests, WBS status and per-task Git commits | Every implementation leaf; 7.3 history review |
 | README.md, .env.example, AI_Failure_Audit.md, honest metrics | 7.2, 7.3 |
 | Do not modify unrelated homeworks | Every leaf; 7.3 staged-path review |
+| Actual fixture Lighthouse, required human approval and renewed failure review | 8.1, 8.2, 8.3 |
 
 ## Execution ledger
 
@@ -340,7 +341,7 @@ The MCP server has no frontend. Measure a separate controlled copy of the demo t
 - **Dependencies:** 8.1; completion depends on 8.2 disposition.
 - **Scope / acceptance:** Recheck rules, WBS/history, MCP compatibility, scanner, Playwright, approval enforcement, agent termination and docs; update README/AI_Failure_Audit with current actual test/Lighthouse evidence and gaps. Preserve unrelated work and commit scoped tasks.
 - **Tests:** Clean install when dependencies change, typecheck, lint, build, complete regression suite, audit, document links/status/report consistency and staged diff/history review. No tests/metrics fabricated.
-- **Status:** In progress ? independent regression/review while 8.2 awaits consent.
+- **Status:** Done.
 
 ### 8.1 - Actual controlled fixture baseline, 2026-12-24
 
@@ -355,3 +356,11 @@ The MCP server has no frontend. Measure a separate controlled copy of the demo t
 - Only after proposal validation and host shutdown, a separate authorized developer action applied the exact reviewed page/server/robots files. Original demo/project/page.html remains byte-identical. No runtime MCP writer/apply tool was added. Approved changes preserved controls/content and added label, viewport/description/focus/touch spacing plus valid local robots metadata and same-origin metadata CSP access; MCP navigation restrictions remain unchanged.
 - Typecheck/lint/build passed. New controlled-fixture regression passed: named button, keyboard/Space/click behavior, focus, 320/768/1440px reflow, no console issues, original demo intact, robots metadata and rejected POST/unknown paths.
 - Real after Lighthouse mobile AND desktop: **100 Performance / 100 Accessibility / 100 Best Practices / 100 SEO**. Real MCP after audit: zero detected violations. Raw unedited reports, source/hash and summaries saved under verification/lighthouse-2026-12-24/after. No audit disabled; these are observed static-fixture runs, not MCP service metrics or full WCAG certification.
+
+### 8.3 - Renewed final review and current evidence, 2026-12-24
+
+- Rechecked project rules, WBS/dependencies, homework contract, core architecture, strict schemas, masked secret scanner, Playwright boundaries/cleanup, actual source-bound human approval and agent termination. Repeated material search found no source Slide 31 contract; optional live provider configuration remains absent. Existing root AGENTS and safe env example remain valid. Main README and AI_Failure_Audit now distinguish current fixture scores from service inapplicability and retain prior failures/root causes/fixes.
+- After adding the approved fixture regression and preventing report-directory overwrite: full dual typecheck, lint, explicit build and **35 tests passed with 0 failed/cancelled/skipped**. Fresh clean install (201 packages) and npm audit reported **0 known vulnerabilities**. Current outputs are verification/lighthouse-2026-12-24/revalidation, not relabeled older reports.
+- Actual mobile/desktop before **100/84/100/82** and after **100/100/100/100** are preserved as unedited Lighthouse HTML/JSON with commands/versions/URL/source hashes. MCP after has zero verified violations AND one retained contrast incomplete; actual computed sRGB follow-up passed (18.88:1 heading, 16.28:1 button text, 18.88:1 focus). AI reviewed mobile/desktop focus screenshots; this is not full manual WCAG certification.
+- Report helper initially allowed existing output replacement; no report loss occurred. Added safe fresh run-ID reservation/refusal plus regression. New harness robots CSP issue and manifest newline staging error are documented as actual failures; deliberate baseline defects are not mislabeled accidental AI failures. The user's genuine exact-patch consent, validated MCP proposal and separate manual application are recorded; no runtime writer or weakened MCP navigation policy added.
+- Final source/report hashes, structured outputs, approvals, original-demo bytes, README/env links, scoped Git history and staged whitespace/paths were checked. All 20 WBS leaves are Done for implemented/local-verifiable scope. Tests remain synthetic for LLM/provider/consent simulations except this actual conversational approval; live provider, dynamic app states, full assistive-technology review, other operating systems and unavailable slide materials remain explicit limits. Changes are confined to HW2; unrelated worktree changes preserved.

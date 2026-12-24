@@ -1,4 +1,6 @@
-# HW2 final local verification
+# HW2 local verification ? historical 2026-12-21
+
+Latest follow-up: [2026-12-24 Lighthouse, actual approval and 35-test review](lighthouse-2026-12-24/README.md). This document retains the earlier run.
 
 Date: 2026-12-21. Windows, Node 24.12.0, npm 10.9.0, Playwright 1.66.1 matching headless Chromium, axe adapter 4.14.1, MCP server/client 2.6.0, AI SDK 7.1.16, TypeScript 5.9.3, Zod 4.6.7. Source targets and credentials were controlled/synthetic; no real ignored project secrets were scanned.
 

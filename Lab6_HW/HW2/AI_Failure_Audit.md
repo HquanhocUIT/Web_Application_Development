@@ -1,8 +1,8 @@
 # HW2 AI failure audit
 
-Review date: 2026-12-21. This records observed implementation/tooling failures and corrections, not hypothetical incidents. Earlier failing raw transcripts were not saved as repository artifacts; their observations are documented in WBS execution notes. Final passing outputs and production smoke results are saved in [verification/final.md](verification/final.md).
+Latest review: 2026-12-24; prior implementation observations are retained. This records observed implementation/tooling failures and corrections, not hypothetical incidents. Earlier failing raw transcripts were not saved as repository artifacts; their observations are documented in WBS execution notes. Final passing outputs and production smoke results are saved in [verification/final.md](verification/final.md).
 
-## Actual failures and corrections
+## Original observed failures and corrections (2026-12-21)
 
 | Observed failure | Root cause / affected files | Correction and verification |
 | --- | --- | --- |
@@ -25,15 +25,37 @@ Review date: 2026-12-21. This records observed implementation/tooling failures a
 | Final review found an overbroad WCAG reference and implicit Git executable lookup | Absent accessible names alone do not prove 3.3.2; bare git resolution could consult a project-local executable on Windows | Tree violation now cites 4.1.2 only with separate label review. Git resolves to an absolute trusted PATH executable outside the inspected root. Added a project-CWD executable-trap regression; all 33 tests pass. No successful malicious execution is claimed. |
 | AI visual review found focus-ring crowding not flagged by axe | Inline good-fixture label/input/button layout lacked clearance for the outside focus outline; `test/pages.ts` | Added grid spacing/inherited control font, retained before/after renders and scripted Tab evidence. AI reviewed corrected 320px/desktop images; focus is visible with no overlap/overflow. This is not external human WCAG certification. |
 
-## Actual final verification
+## 2026-12-21 verification (historical)
 
 - Clean install; complete strict + exact-optional core typechecks; lint; explicit build; all unit, actual MCP child, deterministic-agent and headless Playwright integration tests passed: **33 tests, 0 failed/cancelled/skipped**. [Raw test output](verification/final-tests.txt).
 - Actual MCP 2026-07-28 negotiation, all three schemas/structured outputs/tool hints, masked credentials, WCAG good/bad findings, source-bound IPC approval/denial/direct-caller rejection and unchanged source/index bytes verified.
 - Native SDK tests stop at 15 model calls, retain budget across 14 approval resumes, leave the exhausted pending proposal unexecuted and prevent repeated prompts after denial.
 - After runtime dependency correction, `npm ci --omit=dev --ignore-scripts` installed 44 packages and the compiled synthetic demo exited 0. Full installation was restored. [Production result](verification/production-demo.json).
 - Final npm audit: **0 known vulnerabilities**, not proof that dependencies have no vulnerabilities. [Actual JSON](verification/final-npm-audit.json).
-- Lighthouse scores: **inapplicable**. This is a CLI/MCP service with deliberately accessible/inaccessible audit fixtures, not a delivered public frontend. No score is fabricated.
+- Lighthouse was not measured in the original service-only review. It remains inapplicable to the MCP service itself; the new controlled-fixture measurements are recorded below.
 
-## Remaining limitations
+## Continuing limitations (with the follow-up below)
 
 Live AI Gateway configuration was absent; no live provider was called. Demo/model tests are explicitly synthetic while MCP/Git/browser operations are real. Consent tests inject simulated operator choices; no external human terminal session is represented as verified. [AI visual focus review](verification/focus-review.json) supplements scripted keyboard checks; it is not a human assistive-technology test. Full manual screen-reader/WCAG certification, blocked dynamic application states, non-Windows behavior and Slide 31 source contract remain unverified. Static secret detection can miss unknown/dynamic/encoded/short values; metadata and approved diff context remain sensitive. Operators must control authorized roots/safe GET routes, review source-to-finding mapping and use a real consent callback. No runtime tool applies diffs or writes project files. See [contracts](CONTRACTS.md) and [verification limits](verification/final.md).
+
+## 2026-12-24 Lighthouse and renewed final review
+
+The copied intentionally bad demo is a deliberate test input, not an invented accidental AI failure. MCP confirmed its missing button name; Lighthouse measured missing page metadata. A separate unintended AI-generated **measurement harness defect** was observed: `test/fixture-server.ts` used `default-src 'none'` without same-origin metadata access, and the raw baseline robots audit reports a CSP retrieval violation. The user-approved three-file patch added safe local robots handling and same-origin metadata access, alongside page label/viewport/description/focus spacing. Mandatory MCP navigation restrictions were not weakened. [Before/after reports and exact approval/application evidence](verification/lighthouse-2026-12-24/README.md) show actual behavior.
+
+A final code review also found the first measurement helper would overwrite an existing report directory. No report loss occurred. Added `test/report-directory.ts`, a fresh run-ID option and refusal to overwrite; `test/report-directory.test.ts` verifies preservation and path validation. Windows CRLF formatting in the generated review manifest initially failed Git whitespace checking after byte-preserving report attributes were introduced; only manifest formatting was made LF before approval, keeping Lighthouse reports unchanged. These are actual observed/reviewed defects, not fabricated test failures.
+
+| Actual current evidence | Result |
+| --- | --- |
+| Lighthouse mobile before ? after | **100/84/100/82 ? 100/100/100/100** |
+| Lighthouse desktop before ? after | **100/84/100/82 ? 100/100/100/100** |
+| MCP after fixture audit | Zero verified violations; **one color-contrast incomplete retained** |
+| Computed contrast follow-up | H1 18.88:1, button text 16.28:1, focus outline 18.88:1; source-bound rendered-color evidence saved |
+| Clean install / typecheck / lint / build | Passed on Node 24.12.0/npm 10.9.0 |
+| Full final regression | **35 passed, 0 failed/cancelled/skipped** |
+| Dependency audit | **0 known vulnerabilities** |
+
+Fresh tests revalidate MCP compatibility, structured schemas, AST/regex secret masking and Git states, traversal and trusted-executable boundaries, real Playwright accessibility/cleanup, actual IPC execution approval, denial/stale/expiry/replay rejection, native agent suspension and cumulative 15-step termination. The approved fixture regression checks preserved controls/heading/original demo, keyboard/click/focus, mobile/tablet/desktop reflow and zero console issues. Raw commands/reports/test output are linked in the latest verification document; no score or passing run is inferred from a target.
+
+This conversation supplied a real explicit human decision for the exact patch, bound to source/manifest versions; the MCP proposal was invoked only afterward and still returned applied:false. Application was a separate authorized developer action. Synthetic approval ports in regression tests remain labeled synthetic; no live interactive terminal-human session or external model call is claimed. Actual Lighthouse runs used 13.9.1 and HeadlessChrome/161.0.0.0 with default mobile/desktop categories; no audits were disabled.
+
+Lighthouse is **not applicable to the MCP server itself**. Tiny static-fixture scores cannot certify real-app performance or full WCAG 2.2 AA. The retained contrast incomplete has a focused computed check, not a fabricated automated pass. Dynamic app states, full manual assistive-technology review, live-provider verification, non-Windows behavior and the absent Slide 31 contract remain unverified; original scanner and filesystem limitations still apply.

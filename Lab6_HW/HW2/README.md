@@ -1,6 +1,6 @@
 # HW2 ? Web-Dev MCP server and QA agent
 
-A strict TypeScript/Zod MCP **2026-07-28** server with three tools, a local human-review host and a bounded AI SDK 7 `ToolLoopAgent`. Runtime tools never apply patches or modify project files. [WBS](TASK_DECOMPOSITION.md), [contracts](CONTRACTS.md), [actual verification](verification/final.md), [AI failure audit](AI_Failure_Audit.md).
+A strict TypeScript/Zod MCP **2026-07-28** server with three tools, a local human-review host and a bounded AI SDK 7 `ToolLoopAgent`. Runtime tools never apply patches or modify project files. [WBS](TASK_DECOMPOSITION.md), [contracts](CONTRACTS.md), [latest actual verification](verification/lighthouse-2026-12-24/README.md), [AI failure audit](AI_Failure_Audit.md).
 
 ## Setup and checks
 
@@ -15,7 +15,7 @@ npm run build
 npm test
 ```
 
-`typecheck` checks the complete strict project plus a second exact-optional server-core configuration. AI SDK 7 declarations are incompatible with `exactOptionalPropertyTypes: true`; SDK integration uses normal optional-property semantics, while core code keeps that extra check. Both configurations use `strict: true` and `skipLibCheck: false`. The final local suite passed **33 tests, zero failures/skips**. Tests are serialized to avoid competing browser processes. [Saved outputs and limitations](verification/final.md) distinguish synthetic model testing from real browser/MCP execution.
+`typecheck` checks the complete strict project plus a second exact-optional server-core configuration. AI SDK 7 declarations are incompatible with `exactOptionalPropertyTypes: true`; SDK integration uses normal optional-property semantics, while core code keeps that extra check. Both configurations use `strict: true` and `skipLibCheck: false`. The final local suite passed **35 tests, zero failures/skips**. Tests are serialized to avoid competing browser processes. [Saved outputs and limitations](verification/lighthouse-2026-12-24/README.md) distinguish synthetic model testing from real browser/MCP execution.
 
 On this Windows machine the existing ignored HW1 Node 24 binary was reused without modifying HW1. The system npm launcher still selected Node 22 after PATH changed; verification invoked npm's CLI explicitly with Node 24 (`node D:/node/node_modules/npm/bin/npm-cli.js ...`). A normal Node 24/npm installation can use the commands above.
 
@@ -85,3 +85,11 @@ For a live AI Gateway model, set server-only `AI_GATEWAY_API_KEY`, a supported `
 `domain` holds schemas/approval policy; `application` orchestrates scans/proposals and stores short-lived evidence; `infrastructure` implements bounded read-only filesystem/Git, Playwright/axe and diff adapters; `presentation` implements typed MCP, private agent sessions and trusted local host/operator IO. No project-write capability is injected. Source/page/tool content cannot authorize actions. Prior-lab reuse is documented in the WBS: Ex2 registration/path/diff/lifecycle patterns were adapted, replacing legacy stdio and AI SDK 6 approval behavior; HW1 strict/evidence/browser-test patterns informed validation. Previous labs and HW1 were not modified.
 
 Scan limits are 2,000 visited entries, 256 KiB/file, 4 MiB accepted bytes, 500 findings and 200 retained skips; the 10s budget is cooperative and cannot preempt synchronous parsing. Browser sessions have 20s cleanup deadlines; snapshots/reports are bounded. Filesystem canonical checks reject links/junctions and hard links but do not defeat hostile concurrent path replacement; use operator-controlled roots without untrusted writers. Browser/child resources close in finally blocks and cancellation paths. Verification ran on Windows only. Original Part 2 Slide 31 source remains unavailable; no additional contract is claimed.
+
+## Lighthouse QA target and renewed review
+
+The MCP service itself has no frontend and Lighthouse is not applicable to it. A separate `demo/qa-target/page.html` was measured and corrected only after the user approved the exact versioned patch. Both mobile and desktop improved from **100/84/100/82** to **100/100/100/100** (Performance/Accessibility/Best Practices/SEO). These are actual single-run static-fixture scores, not service or full WCAG metrics. The original intentionally inaccessible `demo/project` remains unchanged.
+
+[Actual before/after HTML/JSON, approval chain, source hashes and final checks](verification/lighthouse-2026-12-24/README.md) are saved. After MCP auditing has zero verified violations and one retained contrast incomplete; rendered-color follow-up passed, without rewriting that incomplete finding. The latest clean install/typecheck/lint/build and **35-test** regression suite pass; dependency audit reports zero known vulnerabilities. The earlier [2026-12-21 verification](verification/final.md) remains historical.
+
+To measure the current corrected fixture after build, use `node dist/test/measure-fixture.js after qa-recheck-2026-12-25`. Choose a fresh lowercase/hyphenated run ID; existing stage reports are refused rather than overwritten. Lighthouse is a pinned development QA dependency, not needed by the production MCP server. No further runtime environment variables are required for this harness.

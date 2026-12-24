@@ -1,0 +1,53 @@
+﻿
+> lab6-hw2-webdev-mcp@0.1.0 test
+> npm run build && node --test --test-concurrency=1 dist/test/*.test.js
+
+
+> lab6-hw2-webdev-mcp@0.1.0 build
+> tsc
+
+✔ agent permits autonomous read-only calls and stops at 15 model steps (67.1471ms)
+✔ native approval suspends before mutation; explicit deny and approve are distinct (16.0269ms)
+✔ approval resumes retain the total step budget and cannot run a sixteenth step (21.4895ms)
+✔ repeated model requests cannot reprompt or execute after human denial (18.5474ms)
+✔ approval precedes effect, binds source, expires and is single use (5.382ms)
+✔ headless/missing channel, denial replay, cancellation and channel errors fail closed (1.2332ms)
+✔ structured WCAG audit separates verified violations, heading review and incomplete checks (12446.3639ms)
+✔ route authorization rejects remote, credentials, query, lookalike and non-HTTP targets (2.259ms)
+✔ headless ARIA inspection restricts navigation and cleans up success, failure and cancellation (9753.5552ms)
+✔ AST handles typed multiline literals, object properties, assignments and binding defaults (33.6649ms)
+✔ regex detects env/JSON credentials, unmasked Bearer and known prefixes without execution (1.0512ms)
+✔ filters placeholders, ordinary values and public non-secret identifiers (4.303ms)
+✔ reports public secret-like references, parse failures, and bounded findings honestly (13.1242ms)
+✔ rejects traversal, cross-platform absolute/alternate paths and excluded scopes (6.072ms)
+✔ bounded reads and walk reject links and preserve fixture contents (65.0515ms)
+✔ cancellation and elapsed budget use fixed safe errors (0.9112ms)
+HW2 child diagnostic.
+✔ real MCP tools enforce parent approval, denial, schema rejection and unchanged files/index (6007.5721ms)
+HW2 child diagnostic.
+✔ native agent and real server require both explicit consent stages for a proposal (5887.1886ms)
+✔ direct stdio caller without IPC cannot approve a valid evidence-backed proposal (6644.0842ms)
+✔ approved QA fixture preserves original demo and supports named control, focus, reflow and crawler metadata (3104.4456ms)
+✔ operator prompt requires the exact explicit decision and denies noninteractive/error input (5.3396ms)
+✔ headless synthetic demo exercises the real host and refuses proposal invocation (7277.7379ms)
+✔ approved proposals produce exact unified diffs and never alter files or Git (95.2238ms)
+✔ measurement refuses to overwrite prior reports and rejects unsafe run IDs (44.4265ms)
+✔ scanner reports Git env states, masks values, and leaves worktree and index unchanged (2064.0449ms)
+✔ partial scans report unknown Git, binary/unsupported/oversized/syntax skips and restrict subtrees (177.4026ms)
+✔ Git paths remain scoped when the authorized project is nested in a larger repo (266.8929ms)
+✔ total-byte budget is enforced with explicit partial results (211.7935ms)
+✔ entry budget bounds traversal and skip output (1304.1925ms)
+✔ Git inspection ignores a project-local executable trap even when project is current directory (366.2996ms)
+✔ typed modern SDK imports and explicit client pin are available (3.8089ms)
+✔ configuration requires explicit bounded absolute project roots and sanitizes errors (9.7483ms)
+✔ official client pins modern stdio, discovers server and closes cleanly (2166.4669ms)
+✔ raw stdio rejects legacy requests and emits only JSON-RPC stdout (823.2416ms)
+✔ startup failure returns no stdout or sensitive error details (789.1883ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 72801.7752

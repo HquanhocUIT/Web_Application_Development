@@ -1,0 +1,88 @@
+{
+  "method": "Actual computed opaque sRGB foreground/background; WCAG relative-luminance formula. Programmatic follow-up, not a replacement for the retained MCP incomplete finding or full human conformance review.",
+  "sourceHash": "0887d1fc9cbdb6eb1b2be9ceb057ad8030ba7ce22c56b6a5bcc6f4df785f83c2",
+  "observations": [
+    {
+      "mode": "mobile",
+      "width": 320,
+      "url": "http://127.0.0.1:60522/qa",
+      "observedAt": "2026-12-24T16:14:41.750Z",
+      "checks": [
+        {
+          "selector": "h1",
+          "foreground": "rgb(17, 17, 17)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "36px",
+          "fontWeight": "700",
+          "focused": false,
+          "outline": "rgb(17, 17, 17)",
+          "outlineWidth": "3px",
+          "outlineStyle": "none",
+          "canvas": "rgb(255, 255, 255)",
+          "textContrast": 18.883060964594996,
+          "normalTextAAThreshold": 4.5,
+          "textContrastPass": true
+        },
+        {
+          "selector": "button",
+          "foreground": "rgb(17, 17, 17)",
+          "background": "rgb(238, 238, 238)",
+          "fontSize": "18px",
+          "fontWeight": "400",
+          "focused": true,
+          "outline": "rgb(17, 17, 17)",
+          "outlineWidth": "3px",
+          "outlineStyle": "solid",
+          "canvas": "rgb(255, 255, 255)",
+          "textContrast": 16.275267230207366,
+          "normalTextAAThreshold": 4.5,
+          "textContrastPass": true,
+          "focusContrast": 18.883060964594996,
+          "focusContrastPass": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "mode": "desktop",
+      "width": 1440,
+      "url": "http://127.0.0.1:60522/qa",
+      "observedAt": "2026-12-24T16:14:41.927Z",
+      "checks": [
+        {
+          "selector": "h1",
+          "foreground": "rgb(17, 17, 17)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "36px",
+          "fontWeight": "700",
+          "focused": false,
+          "outline": "rgb(17, 17, 17)",
+          "outlineWidth": "3px",
+          "outlineStyle": "none",
+          "canvas": "rgb(255, 255, 255)",
+          "textContrast": 18.883060964594996,
+          "normalTextAAThreshold": 4.5,
+          "textContrastPass": true
+        },
+        {
+          "selector": "button",
+          "foreground": "rgb(17, 17, 17)",
+          "background": "rgb(238, 238, 238)",
+          "fontSize": "18px",
+          "fontWeight": "400",
+          "focused": true,
+          "outline": "rgb(17, 17, 17)",
+          "outlineWidth": "3px",
+          "outlineStyle": "solid",
+          "canvas": "rgb(255, 255, 255)",
+          "textContrast": 16.275267230207366,
+          "normalTextAAThreshold": 4.5,
+          "textContrastPass": true,
+          "focusContrast": 18.883060964594996,
+          "focusContrastPass": true
+        }
+      ],
+      "diagnostics": []
+    }
+  ]
+}

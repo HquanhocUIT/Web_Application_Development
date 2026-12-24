@@ -1,18 +1,18 @@
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { createHash } from 'node:crypto'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { chromium } from 'playwright'
 import { z } from 'zod'
 import { openReviewedHost } from '../src/presentation/host.js'
 import { auditReportSchema } from '../src/domain/audit.js'
 import { fixturePath, fixtureRoot, serveQaFixture } from './fixture-server.js'
+import { reserveReportDirectory } from './report-directory.js'
 
 const execute = promisify(execFile)
 const stage = z.enum(['before', 'after']).parse(process.argv[2])
-const directory = resolve('verification/lighthouse-2026-12-24', stage)
-await mkdir(directory, { recursive: true })
+const directory = await reserveReportDirectory('verification', process.argv[3] ?? 'lighthouse-2026-12-24', stage)
 const original = await readFile(fixturePath)
 const sourceHash = createHash('sha256').update(original).digest('hex')
 await writeFile(resolve(directory, 'source.html'), original)
