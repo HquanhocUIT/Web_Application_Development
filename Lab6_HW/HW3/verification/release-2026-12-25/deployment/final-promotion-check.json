@@ -1,0 +1,173 @@
+{
+  "checkedAt": "2026-12-24T18:45:11.088509+00:00",
+  "runs": [
+    {
+      "id": 51646128689,
+      "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51646128689",
+      "event": "push",
+      "head_sha": "189d988ba2279a8fe34c82f96a625fcb4664beb8",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51646134539,
+      "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51646134539",
+      "event": "pull_request",
+      "head_sha": "189d988ba2279a8fe34c82f96a625fcb4664beb8",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "comparison": "Git text line endings normalized CRLF to LF only; every mirrored runtime/build source matches passing CI source",
+  "files": [
+    {
+      "path": "src/main.tsx",
+      "lfNormalizedSourceSha256": "430e3ef0d7c46e91469a293bdaaf5efa61fa37248dabc02244a77026b74687bc"
+    },
+    {
+      "path": "src/validation.ts",
+      "lfNormalizedSourceSha256": "eb08caeac7e08ff16c131f48d344749204ff4eca6be9b5cf9de52c6126929823"
+    },
+    {
+      "path": "src/adapters/football.ts",
+      "lfNormalizedSourceSha256": "b4dfdcf7ebf58d244d43205e2651ff37b749ca71b0a49e591836708251b89cc0"
+    },
+    {
+      "path": "src/application/config.ts",
+      "lfNormalizedSourceSha256": "c9b5b367748d68ddb43fefa377c2b203e8fb67b20163e08dd44af92c246686a7"
+    },
+    {
+      "path": "src/application/feed.ts",
+      "lfNormalizedSourceSha256": "56ecd183887e4c4f8dac4a392e5c255bad9a713f5f2e4e4705250dede0cd5fec"
+    },
+    {
+      "path": "src/application/ports.ts",
+      "lfNormalizedSourceSha256": "f128d63cb3dd3ed61eccac4a9b020433884b13198550c5208dac4a8c26d1b27b"
+    },
+    {
+      "path": "src/application/public-env.ts",
+      "lfNormalizedSourceSha256": "e9937ed9d98d597d5fb475221975419ec9c90d346d38a4c2f0b22cc6aaa179a8"
+    },
+    {
+      "path": "src/application/useFootball.ts",
+      "lfNormalizedSourceSha256": "dff4695665b1838a8d2887449de4cc3f69508b9b89dd2fa940970266382e1ccb"
+    },
+    {
+      "path": "src/domain/contracts.ts",
+      "lfNormalizedSourceSha256": "aa07762becc4ed55cbde696d067ffcc4ad4ec931ba69f949f33b28732dd05aae"
+    },
+    {
+      "path": "src/domain/standings.ts",
+      "lfNormalizedSourceSha256": "95ca04de9e3d505a375767bf835ee33287235e2b323171d37e430fbbb23c55b0"
+    },
+    {
+      "path": "src/domain/stories.ts",
+      "lfNormalizedSourceSha256": "e172eaf8da5f44819121dacc2495b558c768cdd96842eb6b5c1caee4346d3fd6"
+    },
+    {
+      "path": "src/domain/streak.ts",
+      "lfNormalizedSourceSha256": "f8c81705dfa75381892bc79138dd8ad940ffdef05907f1a436ee22f22f680553"
+    },
+    {
+      "path": "src/domain/test-helpers.ts",
+      "lfNormalizedSourceSha256": "c6486eb0ebcf912276b668f3d1440e0651bc0bd002310330f04f507a827f7187"
+    },
+    {
+      "path": "src/observability/config.ts",
+      "lfNormalizedSourceSha256": "c8f3bbf94c5f68f8bf6722fbdebf4c30b283aa5c3700ec4ed7741b042e6ef93a"
+    },
+    {
+      "path": "src/observability/instrument.ts",
+      "lfNormalizedSourceSha256": "6c378ff8bd2bdcd4ec3f683655f0d3a952b1e5363617456f8ed392bf2fdd716f"
+    },
+    {
+      "path": "src/observability/monitoring.ts",
+      "lfNormalizedSourceSha256": "e7178a0554f1995105b8cc331867af5e391e2ef1561f311d267b5b4e65fa7786"
+    },
+    {
+      "path": "src/observability/MonitoringBoundary.tsx",
+      "lfNormalizedSourceSha256": "5eeb2c9682d270ab33a642ae0888442f0ac824c3a0e0618949190dc539dc2fbf"
+    },
+    {
+      "path": "src/ui/App.tsx",
+      "lfNormalizedSourceSha256": "a134850f528546e18a1090c47879462e7923d8f3ff9a42159b345a4150975365"
+    },
+    {
+      "path": "src/ui/Dashboard.tsx",
+      "lfNormalizedSourceSha256": "73bc767ae17fa4a98d9bd5e3050b17cf44e2ba90bad3bd8af0bc847ca8658c99"
+    },
+    {
+      "path": "src/ui/format.ts",
+      "lfNormalizedSourceSha256": "dcc7523db1cb1e0a982393dbbc4f5e58539c99b4dd0fa5c7ba4431c21d996e54"
+    },
+    {
+      "path": "src/ui/Icon.tsx",
+      "lfNormalizedSourceSha256": "068980af5b96aa6b32fa13c3d423942d4dca5b002a4e00a2b3010e4298a330cf"
+    },
+    {
+      "path": "src/ui/stories.css",
+      "lfNormalizedSourceSha256": "863b2ce2f0d16415eb042af469b8a9b0adbd065a9684adb3c64b296944979aaf"
+    },
+    {
+      "path": "src/ui/Stories.tsx",
+      "lfNormalizedSourceSha256": "6b2f098d5dc49640923d2b79bdc4d12427c9b64df8264e8e78e8f3be27aa2963"
+    },
+    {
+      "path": "src/ui/styles.css",
+      "lfNormalizedSourceSha256": "8d0595909fd2b032ce6898a8f52dc1a7218ff3b2bc029f421e14c9c7eb8d8d8f"
+    },
+    {
+      "path": "public/favicon.svg",
+      "lfNormalizedSourceSha256": "be75fd54a84db27f3d852d1536cb3bfb0c13cef40af993f7dd7b3af2af8e5c3c"
+    },
+    {
+      "path": "public/robots.txt",
+      "lfNormalizedSourceSha256": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95"
+    },
+    {
+      "path": "public/demo/football.json",
+      "lfNormalizedSourceSha256": "fcd407d501dd4f6879c1e65f196b889bb25da970180aa929424f7868d96d83bc"
+    },
+    {
+      "path": "package.json",
+      "lfNormalizedSourceSha256": "4998e4deaa605bdb58228b8e5db07a09931284e7a6263759e6bcb0b69a3269f5"
+    },
+    {
+      "path": "package-lock.json",
+      "lfNormalizedSourceSha256": "891f29b3f80876c242cc3187dc3cd322722b52757668298e4eb5eb56b6f94ef5"
+    },
+    {
+      "path": "tsconfig.json",
+      "lfNormalizedSourceSha256": "0e6a515146793533eabeb75a1d6e96c19cf84044f230fa68d1f8baad79ef1cd3"
+    },
+    {
+      "path": "vite.config.ts",
+      "lfNormalizedSourceSha256": "3b85273aff54b9cea063d8739823be5a609218d1fbc5d8a8e51475d98180033e"
+    },
+    {
+      "path": "eslint.config.js",
+      "lfNormalizedSourceSha256": "9dd9a9af0e0adf7c17709c53f75aeddd89fa4292e5e9e13a58b66bce1458f610"
+    },
+    {
+      "path": ".env.example",
+      "lfNormalizedSourceSha256": "4e654fb63f7dd7284a64f379f3cc93bd0c6014e14bfbc127d27580b8b3d2b342"
+    },
+    {
+      "path": ".gitignore",
+      "lfNormalizedSourceSha256": "48f4825aafaf79925973dbe44b9b7040ffcfaa5694abaf181b149a09c1bfcf30"
+    },
+    {
+      "path": "index.html",
+      "lfNormalizedSourceSha256": "b44dbbb162f6d1a177951def5b7f046d8b2e74924b2552b35a00e34fbbbff810"
+    },
+    {
+      "path": ".openai/hosting.json",
+      "lfNormalizedSourceSha256": "c5cb62304ca671e38e0bed879e473e8194649efcafe54df054091bf370d37160"
+    },
+    {
+      "path": "scripts/secure-headers.ts",
+      "lfNormalizedSourceSha256": "9580069a0f852f3ac7359a2633a1b1b85d9038b42150f272365f460dca0f5331"
+    }
+  ],
+  "differentFiles": []
+}

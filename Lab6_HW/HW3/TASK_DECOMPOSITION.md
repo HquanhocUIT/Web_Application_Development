@@ -223,7 +223,7 @@ These sources were read on 2026-12-24. No HW3 dependencies were installed, SDK c
 - **Dependencies:** 5.3, 6.2, 7.2, 8.1.
 - **Scope / acceptance:** Produce `README.md`, `.env.example` and `AI_Failure_Audit.md` with architecture/dataflow/reuse, setup/exact commands, football policies, live versus demo modes, real deployment URL, CI run/release links, Sentry setup/sampling/privacy and spike/CWV evidence. Document every config name and public-versus-privileged boundary with safe placeholders. The 15% audit component records actual AI failures, root cause, affected files, fixes and verified results; if no error was observed in an area, state so without inventing one.
 - **Tests:** Follow clean setup and env documentation, review public bundles for secrets, check links and audit/history-to-evidence traceability. Include actual test counts, failed/skipped/blocked checks, Lighthouse scores, telemetry samples, live access limits and unresolved Slide 32 material. No screenshot, metric, deployment or AI-error example is fabricated.
-- **Status:** Not started.
+- **Status:** Done.
 
 #### 8.3 - Final requirements, regression and per-task Git review
 
@@ -342,3 +342,7 @@ Published actual owner-private Cloudflare Site using an archive built from exact
 ### 8.1 implementation evidence - 2026-12-25
 
 Measured actual instrumented production Lighthouse before/after with default mobile/desktop profiles and retained every raw JSON/HTML. Final mobile99/100/100/100 and desktop100/100/100/100; accessibility floor95 exceeded. Fixed caught Zod JIT CSP issue, delivery/layout/render costs without removing Stories or Sentry tracing. Mobile147.5ms simulated TBT and retained unused framework/SDK code explain remaining1 point. Verified Node24.12/npm11.7; typecheck/lint/build passed,88 unit/13 UI-AA/3 native-SDK-security tests passed;10 axe scans0 violations,23 contrast-incomplete nodes retained with passing contrast reviews. npm audit0 vulnerabilities. Actual final bounded80s spike1772 requests, LCP1312ms/INP120ms/CLS0.025544, all budgets met; one captured controlled error, no unexpected browser diagnostics. Evidence: verification/release-2026-12-25/lighthouse, final-local and spikes/final. These are loopback lab observations, not hosted Sentry or field p75 proof.
+
+### 8.2 implementation evidence - 2026-12-25
+
+Finalized architecture/dataflow/reuse README, complete safe env reference and actual AI failure audit with causes/affected files/fixes/evidence. Reviewed27 local Markdown links, no broken links; every public config name documented. Exact final runtime passed genuine GitHub push51646128689 and PR51646134539; downloaded artifact verifies88 unit/13 UI/3 native-SDK browser passes and actual release manifest. Compared37 runtime/build mirror files to passing source (only Git CRLF/LF normalization); packaged exact Site source5959f77b41641a9ee85b67bae6b4618d5dd23b24 and published optimized owner-private release appgdep_6b2d684d3e4c8191a969f8ad0775d40c successfully. Native receipt/archive hash and normal-TLS HTTP401 retained under verification/release-2026-12-25/deployment. README/audit retain mobile99 gap, incomplete contrast/manual accessibility, synthetic lab limits, unavailable Slide32, private-access smoke limit and Blocked real-feed/hosted-Sentry acceptance. No credentials or invented external results documented.

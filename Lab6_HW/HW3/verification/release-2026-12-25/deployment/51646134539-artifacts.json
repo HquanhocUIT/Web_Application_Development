@@ -1,0 +1,45 @@
+{
+  "total_count": 2,
+  "artifacts": [
+    {
+      "id": 17792108364,
+      "node_id": "MDg6QXJ0aWZhY3QxNzc5MjEwODM2NA==",
+      "name": "hw3-release-8addb19d3148c4f1a07c30f75a88dd9e91c07e28-1",
+      "size_in_bytes": 168409,
+      "url": "https://api.github.com/repos/HquanhocUIT/Web_Application_Development/actions/artifacts/17792108364",
+      "archive_download_url": "https://api.github.com/repos/HquanhocUIT/Web_Application_Development/actions/artifacts/17792108364/zip",
+      "expired": false,
+      "digest": "sha256:fd30738738c0f941920c9758587db4304223cb2621e2f92554472b7093fc7aa9",
+      "created_at": "2026-12-24T18:44:18Z",
+      "updated_at": "2026-12-24T18:44:18Z",
+      "expires_at": "2027-01-07T18:44:18Z",
+      "workflow_run": {
+        "id": 51646134539,
+        "repository_id": 1387558294,
+        "head_repository_id": 1387558294,
+        "head_branch": "codex/hw3-observability-20261225",
+        "head_sha": "189d988ba2279a8fe34c82f96a625fcb4664beb8"
+      }
+    },
+    {
+      "id": 17791649529,
+      "node_id": "MDg6QXJ0aWZhY3QxNzc5MTY0OTUyOQ==",
+      "name": "hw3-checks-51646134539-1",
+      "size_in_bytes": 2031875,
+      "url": "https://api.github.com/repos/HquanhocUIT/Web_Application_Development/actions/artifacts/17791649529",
+      "archive_download_url": "https://api.github.com/repos/HquanhocUIT/Web_Application_Development/actions/artifacts/17791649529/zip",
+      "expired": false,
+      "digest": "sha256:d8f54f40ff0def8083815c35a922c47e5d6424ee4363c014cfc5c577088f9148",
+      "created_at": "2026-12-24T18:44:19Z",
+      "updated_at": "2026-12-24T18:44:19Z",
+      "expires_at": "2027-01-07T18:44:18Z",
+      "workflow_run": {
+        "id": 51646134539,
+        "repository_id": 1387558294,
+        "head_repository_id": 1387558294,
+        "head_branch": "codex/hw3-observability-20261225",
+        "head_sha": "189d988ba2279a8fe34c82f96a625fcb4664beb8"
+      }
+    }
+  ]
+}

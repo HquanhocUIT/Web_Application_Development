@@ -1,0 +1,21 @@
+{
+  "nativeReceipt": {
+    "id": "appgdep_6b2d684d3e4c8191a969f8ad0775d40c",
+    "project_id": "appgprj_6b2d607187548191bae847fdd58e4d3f",
+    "title": "Man Dan FC \u00b7 Matchday",
+    "version_id": "appgprj_6b2d607187548191bae847fdd58e4d3f~appgver_3184bc2ea0548191bebc9ee398f5d2c0",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://man-dan-matchday-hw3.ng-khoa-3536.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "release---6b2d641a77d08191b12f370fcaff5c58",
+    "failure_message": null,
+    "env_set_revision": 0,
+    "updated_at": "2026-12-24T18:45:51.238436+00:00"
+  },
+  "siteSourceCommit": "5959f77b41641a9ee85b67bae6b4618d5dd23b24",
+  "archiveSha256": "b83f433d6d2791d76f65f62e5eb4b7de3f957f770e8131db910417dc2ffe7327",
+  "archiveBytes": 160635,
+  "scope": "Actual owner-private publication; no public access, real football feed or hosted Sentry ingestion claimed"
+}

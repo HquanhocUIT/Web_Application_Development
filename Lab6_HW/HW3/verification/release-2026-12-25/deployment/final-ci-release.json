@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "189d988ba2279a8fe34c82f96a625fcb4664beb8",
+  "repository": "HquanhocUIT/Web_Application_Development",
+  "event": "push",
+  "ref": "refs/heads/codex/hw3-observability-20261225",
+  "ciRun": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51646128689",
+  "preparedAt": "2026-12-24T18:44:09.148Z",
+  "checksPassedBeforePackaging": true,
+  "publication": "Candidate only. Trusted operator verifies completed CI and promotes matching source through Sites; never auto-publish PR code.",
+  "hashes": {
+    "dist/_headers": "e263978aae5732058b8cc0ccadb93d74929cba9879621051dce2c97cedc3b344",
+    "dist/assets/index-9rImUkIJ.js": "2d24997141b1607cc53e7cdc029e30c4eb6f60811db9c8180462f73a6e8e6d16",
+    "dist/assets/index-BOGLIO59.css": "441e6d7a74444cedb2db5450439f6c2063d9e210701da4e7ba0fe6dacf310801",
+    "dist/assets/observability-CqYQsH4o.js": "7ea5e8af4d8983908d78eb2c3add7564ce96ef1798fd6131e7458b40af12138f",
+    "dist/assets/react-D5entB1X.js": "0b5760de050ab1f850ba0d543607dcf6bf3c0a6541b916e3f021349aac67fac1",
+    "dist/assets/rolldown-runtime-Dl_DZoUm.js": "7a1c0346b11423c38dcbc809c9d58e8fe4ec9729b5485a68ba43b83bcbff0a89",
+    "dist/assets/validation-BeT_BbjF.js": "72612ef5ef8244d7d305c6a2f6eadc16b521ee5b29723d06d779b1e22a68340f",
+    "dist/demo/football.json": "fcd407d501dd4f6879c1e65f196b889bb25da970180aa929424f7868d96d83bc",
+    "dist/favicon.svg": "be75fd54a84db27f3d852d1536cb3bfb0c13cef40af993f7dd7b3af2af8e5c3c",
+    "dist/index.html": "58c6a648d0ea4938ff986a574e0cb16a90d42a64664dfce7b77c494044e60d92",
+    "dist/robots.txt": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95"
+  }
+}
