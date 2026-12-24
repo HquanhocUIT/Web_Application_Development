@@ -1,0 +1,4 @@
+# Preserve actual report/source bytes; generated HTML and review diffs retain their original whitespace.
+verification/lighthouse-2026-12-24/** -text
+verification/lighthouse-2026-12-24/**/*.report.html -whitespace
+verification/lighthouse-2026-12-24/review/proposed.patch -whitespace

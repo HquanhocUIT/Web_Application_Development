@@ -1,0 +1,225 @@
+{
+  "measuredAt": "2026-12-24T16:02:27.022Z",
+  "target": "controlled static fixture; MCP service Lighthouse inapplicable",
+  "sourceHash": "254528702fe71dab6f9d4850bedbc0d65e21c2097d3987c7d853be7dcf878412",
+  "mcpViolations": [
+    {
+      "id": "finding-1",
+      "ruleId": "accessible-name",
+      "criterion": [
+        "4.1.2"
+      ],
+      "status": "violation",
+      "engine": "aria-tree",
+      "location": "tree:3",
+      "summary": "Interactive control has no accessible name. Separately review visible labels/instructions under 3.3.2."
+    },
+    {
+      "id": "finding-2",
+      "ruleId": "button-name",
+      "criterion": [
+        "4.1.2"
+      ],
+      "status": "violation",
+      "engine": "axe",
+      "location": "axe:button-name:1",
+      "summary": "Buttons must have discernible text"
+    }
+  ],
+  "runs": [
+    {
+      "formFactor": "mobile",
+      "sourceHash": "254528702fe71dab6f9d4850bedbc0d65e21c2097d3987c7d853be7dcf878412",
+      "lighthouseVersion": "13.9.1",
+      "fetchTime": "2026-12-24T16:02:09.133Z",
+      "url": "http://127.0.0.1:50109/qa",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36",
+      "config": {
+        "output": [
+          "json",
+          "html"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "mobile",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "warnings": [],
+      "scores": {
+        "performance": 100,
+        "accessibility": 84,
+        "best-practices": 100,
+        "seo": 82
+      },
+      "nonPassing": [
+        {
+          "id": "button-name",
+          "score": 0,
+          "title": "Buttons do not have an accessible name",
+          "scoreDisplayMode": "binary"
+        },
+        {
+          "id": "meta-description",
+          "score": 0,
+          "title": "Document does not have a meta description",
+          "scoreDisplayMode": "binary"
+        },
+        {
+          "id": "robots-txt",
+          "score": 0,
+          "title": "robots.txt is not valid",
+          "scoreDisplayMode": "binary"
+        },
+        {
+          "id": "viewport-insight",
+          "score": 0.5,
+          "title": "Optimize viewport for mobile",
+          "scoreDisplayMode": "metricSavings"
+        }
+      ]
+    },
+    {
+      "formFactor": "desktop",
+      "sourceHash": "254528702fe71dab6f9d4850bedbc0d65e21c2097d3987c7d853be7dcf878412",
+      "lighthouseVersion": "13.9.1",
+      "fetchTime": "2026-12-24T16:02:20.851Z",
+      "url": "http://127.0.0.1:50109/qa",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36",
+      "config": {
+        "output": [
+          "json",
+          "html"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "desktop",
+        "throttling": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1350,
+          "height": 940,
+          "deviceScaleFactor": 1,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "warnings": [],
+      "scores": {
+        "performance": 100,
+        "accessibility": 84,
+        "best-practices": 100,
+        "seo": 82
+      },
+      "nonPassing": [
+        {
+          "id": "button-name",
+          "score": 0,
+          "title": "Buttons do not have an accessible name",
+          "scoreDisplayMode": "binary"
+        },
+        {
+          "id": "meta-description",
+          "score": 0,
+          "title": "Document does not have a meta description",
+          "scoreDisplayMode": "binary"
+        },
+        {
+          "id": "robots-txt",
+          "score": 0,
+          "title": "robots.txt is not valid",
+          "scoreDisplayMode": "binary"
+        }
+      ]
+    }
+  ]
+}

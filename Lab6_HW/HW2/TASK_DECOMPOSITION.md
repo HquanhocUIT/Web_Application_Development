@@ -316,3 +316,35 @@ Minimum runtime baseline from inspected package engines is Node `>=22.12.0`; sel
 - Final review corrected a WCAG criterion overclaim (absent name proves 4.1.2, not automatically visible-label criterion 3.3.2) and hardened Git to an absolute trusted PATH executable outside inspected roots. Added executable-trap-in-project-CWD regression; no exploit execution is claimed. AI visual review caught cramped good-fixture focus spacing and fixed the controlled fixture layout; retained before/after screenshots and keyboard/focus observations, not fabricated human certification.
 - After all code/fixture changes: dual typecheck, lint, explicit build and full suite passed **33 tests, 0 failed/cancelled/skipped**. Current raw outputs are in verification/final-*.txt. Dependency versions unchanged since the zero-vulnerability audit and successful production-only smoke. Review harness confirmed mobile/desktop focused INPUT with 3px visible outline, no overflow/console issues and zero retained browser/context counters. Evidence and exact limits are in verification/final.md and AI_Failure_Audit.md.
 - Final document link/env example/evidence/status/dependency/history checks and scoped Git whitespace/staged-path checks passed before commit. All 17 WBS leaves are Done for implemented/local-verifiable scope. Live provider, external human/screen-reader conformance, non-Windows checks and absent Slide 31 remain explicitly unverified; Lighthouse is inapplicable. No real credentials or unrelated homework implementation was used or changed.
+
+## 8. Lighthouse fixture and renewed final review (2026-12-24)
+
+The MCP server has no frontend. Measure a separate controlled copy of the demo target; retain the intentionally inaccessible original for regression/demo behavior. Lighthouse scores apply only to this fixture, never to MCP/agent correctness.
+
+#### 8.1 ? Establish controlled fixture and actual baseline
+
+- **Dependencies:** 7.3.
+- **Scope / acceptance:** Add reproducible loopback-only fixture harness, pin Lighthouse, run actual mobile/desktop Lighthouse and the real MCP auditor, save original source/hash/reports and prepare an exact human-review patch. Do not invoke proposal mutation or apply audited fixes before explicit human approval.
+- **Tests:** Typecheck/lint/build harness; verify report URLs, versions, category settings, source hashes and real MCP structured findings; record measured baseline without inventing scores.
+- **Status:** Done.
+
+#### 8.2 ? Apply only human-approved fixture fixes and remeasure
+
+- **Dependencies:** 8.1 and explicit human approval of exact patch/source version.
+- **Scope / acceptance:** Enforce approval at the MCP proposal execution boundary; verify returned unified diff; manually apply only the approved exact edit to the controlled fixture, preserve original demo/functionality, rerun auditor/mobile+desktop Lighthouse. Save actual after reports and remaining limitations; target 100/100/100/100 without disabling audits.
+- **Tests:** Exact source-version/approval binding, unchanged original demo, actual before/after evidence and fixture regression checks. If approval is absent, mark Blocked and do not fabricate after reports.
+- **Status:** Not started.
+
+#### 8.3 ? Renew full requirement/failure audit and final checks
+
+- **Dependencies:** 8.1; completion depends on 8.2 disposition.
+- **Scope / acceptance:** Recheck rules, WBS/history, MCP compatibility, scanner, Playwright, approval enforcement, agent termination and docs; update README/AI_Failure_Audit with current actual test/Lighthouse evidence and gaps. Preserve unrelated work and commit scoped tasks.
+- **Tests:** Clean install when dependencies change, typecheck, lint, build, complete regression suite, audit, document links/status/report consistency and staged diff/history review. No tests/metrics fabricated.
+- **Status:** Not started.
+
+### 8.1 - Actual controlled fixture baseline, 2026-12-24
+
+- HW2 has no frontend; copied the original static demo into demo/qa-target without changing demo/project or its intentionally failing semantics. Added a reproducible loopback-only measurement harness adapted from HW1's CLI methodology, with real MCP auditor and Lighthouse 13.9.1/Playwright Chromium. No service/agent Lighthouse score is claimed.
+- Typecheck, lint and build passed. Actual before mobile AND desktop scores: **100 Performance / 84 Accessibility / 100 Best Practices / 82 SEO**. Raw unedited JSON/HTML, commands, source and hash, MCP findings and summaries are in verification/lighthouse-2026-12-24/before. Measurement completed without fixture changes.
+- Verified failures: button-name, meta-description, mobile viewport insight; robots audit failed because the harness CSP blocked same-origin crawler metadata loading. This last item is a measurement-harness limitation, not fabricated page content failure. No Lighthouse audit was disabled.
+- Prepared exact review-only patch/manifest (page metadata/label/spacing, safe GET robots endpoint and same-origin metadata CSP access) in verification/lighthouse-2026-12-24/review. Source SHA-256: 254528702fe71dab6f9d4850bedbc0d65e21c2097d3987c7d853be7dcf878412. No propose_a11y_patch invocation, approval or fix application has occurred. Await explicit human decision for 8.2. Report byte/whitespace attributes preserve actual generated artifacts.
