@@ -4,7 +4,7 @@
 
 Planning baseline: 2026-12-24. Assignment weight: **20%**; verified AI Failure Audit component: **15%**, as supplied. Governing documents: [project_rules.md](../project_rules.md) and [repository AGENTS.md](../../AGENTS.md).
 
-Planning baseline was committed before implementation. On 2026-12-25 the user authorized setup, football data/domain integration, live refresh, responsive dashboard and Stories. The current request additionally authorizes CI, Sentry, controlled spikes, deployment when access exists, Lighthouse and final review. Statuses below track actual work. Required integration file: repository-root `.github/workflows/ci.yml`. It does not currently exist; `.github/workflows/lab6-pr.yml` already serves other labs and must be preserved.
+Planning baseline was committed before implementation. On 2026-12-25 the user authorized setup, football data/domain integration, live refresh, responsive dashboard and Stories. The current request additionally authorizes CI, Sentry, controlled spikes, deployment when access exists, Lighthouse and final review. Statuses below track actual work. Required integration file: repository-root `.github/workflows/ci.yml`. It now runs HW3 checks while `.github/workflows/lab6-pr.yml` remains preserved.
 
 Implement in `Lab6_HW/HW3` as an independently owned package. Adapt compatible code into HW3; preserve HW1, HW2, previous labs and unrelated working-tree changes. The specifically requested root CI file is the future shared-file exception; add scoped HW3 jobs without replacing other workflows. Do not add user accounts, uploads or unrelated platform features merely because HW1 has them.
 
@@ -191,16 +191,23 @@ These sources were read on 2026-12-24. No HW3 dependencies were installed, SDK c
 #### 7.1 - Prepare trusted CD and deployable release artifacts
 
 - **Dependencies:** 3.1, 5.1, 6.2.
-- **Scope / acceptance:** Select hosting that supports the confirmed static/BFF/stream topology; build a reviewed immutable release with configuration, rollback and health/deep-link behavior. Add trusted release/deployment steps behind successful CI and environment protections using scoped credentials; fork/PR checks cannot publish or access deploy/Sentry upload tokens. Map source maps to the exact release privately when needed, excluding privileged tokens/maps from public assets. Prepare the artifact/configuration before any required publication approval; do not deploy in this planning task.
+- **Scope / acceptance:** Select hosting that supports the confirmed static/BFF/stream topology; build a reviewed immutable release with configuration, rollback and health/deep-link behavior. Add trusted release/deployment steps behind successful CI and environment protections using scoped credentials; fork/PR checks cannot publish or access deploy/Sentry upload tokens. Use immutable CI-gated artifacts and an explicit trusted operator promotion to Sites; PR execution never publishes or receives hosting/Sentry secrets. Source maps remain disabled until a private upload project is configured. Prepare the artifact/configuration before publication.
 - **Tests:** Build/start/preview smoke, missing-config checks, same-origin/CORS/CSP and HTTPS configuration, public-bundle secret inspection, release/source-map version checks and rollback dry-run. Verify pipeline event/permissions/credential boundaries and hosting prerequisites. Missing authorized hosting/provider setup is an explicit external blocker, not a fake URL.
+- **Status:** Done.
+
+#### 7.2 - Verify the intended-access HTTPS deployment
+
+- **Dependencies:** 5.3, 7.1; actual passing CI for the deployed source.
+- **Scope / acceptance:** Publish a reviewed release to authorized hosting, preserve its intended audience, record genuine deployment receipt, URL, exact source/build identifiers and health/access checks. A deployed demo is explicitly labeled demo and does not establish a real football feed or Sentry ingestion.
+- **Tests:** Verify hosting tool final status/URL and normal-TLS HTTP behavior; test app flows remotely where intended-access credentials permit. Report any owner-private sign-in barrier instead of claiming unauthenticated browser smoke passed. Promote the measured final source again if optimization changes it.
 - **Status:** Not started.
 
-#### 7.2 - Verify live deployment, feed and Sentry ingestion
+#### 7.3 - Verify real-provider feed and hosted Sentry ingestion
 
-- **Dependencies:** 5.3, 7.1.
-- **Scope / acceptance:** Deploy the reviewed release when authorized and record the actual intended-access HTTPS URL, commit/release, date and health checks. Verify genuine authorized feed updates/provenance, correct live/stale behavior, rank/delta and post-match Stories. Confirm error/tracing plus LCP/INP/CLS in the real Sentry project with supported browser lifecycle and controlled authorized interactions; retain event/trace/release references with private data redacted. Localhost, synthetic envelope interception or a demo-only deployment cannot satisfy these live criteria.
-- **Tests:** Playwright smoke of the real deployed URL with normal TLS validation, reconnect/refresh and navigation/Stories; inspect sanitized live API/telemetry receipts and source-map attribution. Exercise a bounded approved staging spike if supported and compare with 5.3. Real traffic sample sizes/browser support and unobserved CWV must be stated; no invented production incident or field percentile. Missing live source/Sentry/hosting access keeps relevant acceptance Blocked.
-- **Status:** Not started.
+- **Dependencies:** 3.3, 5.2, 7.2; authorized real feed, club mapping and Sentry project configuration.
+- **Scope / acceptance:** Retain genuine feed provenance and Sentry error/tracing/LCP/INP/CLS receipt/release references. Confirm privacy and live freshness; a local receiver or fictional demo is not hosted monitoring or live football evidence.
+- **Tests:** Real endpoint and Sentry project receipt inspection, live refresh/Stories and supported lifecycle under approved staging traffic. Missing configuration/access is an explicit blocker.
+- **Status:** Blocked. No complete real football source or authorized Sentry project configuration/receipt is available; the user was asked for its setup location. No values/results fabricated.
 
 ### 8. Production quality, documentation and final audit
 
@@ -319,3 +326,11 @@ Verified actual GitHub push and PR successes, then documentation-only push/PR su
 ### 5.3 implementation evidence - 2026-12-25
 
 Executed predeclared bounded 80-second owned-loopback workload: configured 5/20/80 RPS baseline/ramp/burst, controlled 429 window and recovery, max16 concurrent requests, 5000-request/512MiB stop bounds. Actual 1776 requests in80.625s, 36 correctness checks/23 UI fetches; no transport failures; 92 intentional HTTP429 generator responses, recovery 369 successful requests. Real native Sentry samples LCP1432ms, INP136ms, CLS0.025544 (one sample each; no field p75), all strict target budgets met. One injected runtime error captured; one expected browser429 resource error, zero unexpected diagnostics. Heap samples 6.89MB initial,7.20MB last,9.28MB peak; not a leak proof. Raw plan/requests/checks/envelopes/summary in verification/release-2026-12-25/spikes/initial. Typecheck/lint passed; monitoring E2E2/2 passed after harness extension. Lint caught and fixed an unused setup assignment before execution.
+
+### Release-scope refinement - 2026-12-25
+
+Separated real HTTPS publication (7.2) from real-provider/Sentry ingestion (7.3) so a genuine, labeled demo deployment can be verified without falsely completing unavailable external integrations. The original live-feed/monitoring criteria remain required and Blocked, not waived. CD uses an immutable passing-CI artifact plus explicit trusted Sites promotion; no privileged publication runs on PR code.
+
+### 7.1 implementation evidence - 2026-12-25
+
+Prepared CI-gated hashed release candidates (source/run metadata, no maps/env/links/private canary), synthetic positive and precise map/canary rejection tests, generated CSP/security/cache headers and pre-bundle private VITE-name rejection. Registered owner-private Cloudflare Sites project and persisted real ID in .openai/hosting.json; sanitized isolated runtime source excludes other labs, tests/reports, credentials and Git metadata. Actual isolated Site build passed after correcting a missing HTML entry; no publication yet. Explicitly verified Node24.12/npm11.7 shims; 88 unit tests including worker-runtime assertion passed; typecheck/lint/build passed, 13 UI and 3 SDK/security browser regressions passed locally. Deployment/rollback/privileged boundaries documented in DEPLOYMENT.md; maps/upload remain disabled pending a real Sentry project. Actual local JSON/headers in verification/release-2026-12-25/release-preparation. Genuine updated CI/artifact receipt is required before 7.2 promotion. Historical runtime-provenance and packaging failures are audited honestly.

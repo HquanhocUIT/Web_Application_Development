@@ -20,6 +20,8 @@ jobs:
     env:
       CI: 'true'
       VITE_DATA_MODE: demo
+      VITE_RELEASE: ${{ github.sha }}
+      SENTRY_AUTH_TOKEN: hw3-private-build-canary-do-not-publish
     steps:
       - name: Check out reviewed source
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -59,6 +61,15 @@ jobs:
       - name: Playwright native Web Vitals and runtime errors
         if: ${{ !cancelled() }}
         run: npm run test:monitoring
+      - name: Stage checked release candidate
+        run: node --import tsx scripts/prepare-release.ts
+      - name: Preserve immutable release candidate
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: hw3-release-${{ github.sha }}-${{ github.run_attempt }}
+          path: Lab6_HW/HW3/artifacts/release/
+          if-no-files-found: error
+          retention-days: 14
       - name: Preserve test results and failure traces
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

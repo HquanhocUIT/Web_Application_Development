@@ -70,3 +70,15 @@ The first two browser attempts captured INP and CLS but no LCP; the all-three as
 ## Generated verification bundle scanned by ESLint - WBS 5.2
 
 After the first verification build, lint traversed the new ignored dist-monitoring output and reported 2087 generated/minified-code errors. The generated bundle directory was missing from ESLint ignores (Git ignore does not configure ESLint). Added that generated output and the isolated Site packaging checkout to ignores while continuing to lint all source/scripts/tests. This is scoped generated-file configuration, not suppression of application diagnostics. Reran the gates after fixing it.
+
+## Windows npm runtime provenance correction - WBS 7.1
+
+The Sites installer exposed EBADENGINE warnings: its npm.cmd selected the system Node22.12/npm10.9 despite a portable Node24 directory being prepended to PATH. Windows npm shims can use their own adjacent node.exe, so earlier local reports claiming every nested tool ran on Node24 were not sufficiently verified. Browser measurements remain actual observations, but those historical local host-runtime claims are not proof. Added isolated TEMP npm/npx shims explicitly binding Node24.12 and npm11.7, reran installation/checks under that pair, and added a Vitest runtime assertion that records/verifies the worker version. GitHub already uses the pinned Node24 setup. Final evidence replaces ambiguous local runtime claims; historical reports are preserved with this correction. Also fixed a no-unsafe-finally cleanup assertion in the synthetic release-packaging tests and a native-config import-extension warning without suppressions.
+
+## Windows loader failure exposed weak negative release assertions - WBS 7.1
+
+The positive release-packaging integration test failed under verified Node24 with ERR_UNSUPPORTED_ESM_URL_SCHEME: --import received a Windows absolute path instead of a file URL. Two negative tests had passed on that same loader error, which did not prove asset rejection. Converted the loader path with pathToFileURL and strengthened negatives to require the exact map/canary rejection message. The initial 1-failed/86-passed run is not called successful packaging evidence. Reran the full suite before commit.
+
+## Deployment mirror omitted the Vite HTML entry - WBS 7.1
+
+The isolated sanitized Site source initially omitted index.html, so its real build failed UNRESOLVED_ENTRY. A follow-up relative-path copy used the checkout cwd incorrectly and did not copy the file; PowerShell continued to another failed build. Corrected the source/destination to verified absolute paths with ErrorAction Stop, included the HTML entry in the packaging inventory and reran the actual Site build. No publication or healthy URL was claimed from the failed builds. A build is required before the archive/publish step.
