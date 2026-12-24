@@ -103,12 +103,12 @@ These sources were read on 2026-12-24. No HW3 dependencies were installed, SDK c
 
 ### 3. Live integration and resilient updates
 
-#### 3.1 - Implement authorized live source adapter and offline fixtures
+#### 3.1 - Implement validated same-origin feed adapter and offline fixtures
 
-- **Dependencies:** 1.1, 1.2, 2.1; real-source identity/access required for live acceptance.
+- **Dependencies:** 1.1, 1.2, 2.1. Live upstream acceptance is split into 3.3 so local integration can be completed honestly.
 - **Scope / acceptance:** Implement the approved provider read contract with provenance/as-of times, Zod validation, enough result history and official standings/reference data. Keep privileged keys in the server/managed environment when needed; restrict upstream targets, bound pagination/timeouts/cache/quotas and sanitize errors. Provide deterministic fixture mode with conspicuous labeling; missing live credentials never silently promotes fixtures to live.
-- **Tests:** Adapter integration fixtures for happy path, malformed payload, partial history, pagination, 401/403/429/Retry-After, unavailable/slow service, stale or divergent snapshots and abort. Verify redacted logs/bundles. With authorized source access, retain a sanitized genuine response/version/time example; otherwise mark that live check Blocked.
-- **Status:** Not started.
+- **Tests:** Adapter integration fixtures for happy path, malformed payload, partial history, pagination, 401/403/429/Retry-After, unavailable/slow service, stale or divergent snapshots and abort. Verify redacted logs/bundles. Live source receipt is checked separately in 3.3, never inferred from HTTP fixtures.
+- **Status:** Done.
 
 #### 3.2 - Implement live state orchestration, recovery and cleanup
 
@@ -116,6 +116,13 @@ These sources were read on 2026-12-24. No HW3 dependencies were installed, SDK c
 - **Scope / acceptance:** Use bounded provider-appropriate polling or an authorized stream, with freshness/connection/as-of UI state, jitter/backoff, dedup/revision reconciliation and reconnection catch-up. Separate match and standings timestamps; do not present a stale table as a new official rank. Abort in-flight work and release timers/listeners/leases on unmount, season/team change and hidden-tab policy. Apply coalesced updates without duplicate subscriptions or UI storms.
 - **Tests:** Fake-clock and adapter integration tests for duplicate/out-of-order/corrected events, overlapping/late requests, reconnect gaps, stream loss/poll fallback if used, 429 recovery, tab return, StrictMode remount, selection change and teardown. Verify exactly one current data owner and no stale result overwrites or warnings. Measure observed update latency against the 1.1 target.
 - **Status:** Not started.
+
+#### 3.3 - Verify authorized upstream live football data
+
+- **Dependencies:** 3.1; an authorized complete source and explicit real-club mapping.
+- **Scope / acceptance:** Verify a real provider with result history, official standings and timestamps; retain sanitized provenance. Use actual club names in live mode and fictional Man Dan FC content only in demo. Confirm source rights/limits; never bypass access denial or relabel a partial data source as a verified complete feed.
+- **Tests:** Genuine source response, schema normalization, history completeness and timestamp checks; document unavailable position references as unavailable. User delegated implementation decisions on 2026-12-25. A public ESPN standings read succeeded but its team schedule returned HTTP 403, so no complete live source was verified. No provider credentials/configuration is present. Local canonical HTTP adapter tests do not establish this acceptance.
+- **Status:** Blocked. Complete authorized live feed not available; no invented provider/team mapping or results.
 
 ### 4. Tracker UI and accessible post-match Stories
 
@@ -268,3 +275,11 @@ npm run typecheck, npm run lint and npm test passed (30 tests across 4 files). S
 ### 2.3 implementation evidence - 2026-12-25
 
 npm run typecheck, npm run lint and npm test passed (41 tests across 5 files). Official standings tested for 20/18/6/2/1 teams, actual tracked rank away from second-bottom, positive/negative/zero delta, unavailable/incompatible references, tied points, stable membership, invalid ranks and immutable input. Two initial fixture-membership failures and their fix recorded in AI_Failure_Audit.md.
+
+### Execution scope refinement - 2026-12-25
+
+User delegated decisions. Split external upstream verification into 3.3; tasks 3.1/3.2 implement and verify the canonical adapter/lifecycle locally, while real delivery remains Blocked. A single read of public ESPN standings returned 20 entries for season 2026; the public team schedule returned HTTP 403. No complete authorized source/club mapping was established and no access denial was bypassed. Keep fictional Man Dan FC demo as the default; configured live mode shows the actual club from its validated payload. No real live claim is made.
+
+### 3.1 implementation evidence - 2026-12-25
+
+npm run typecheck, npm run lint and npm test passed (55 tests across 6 files). Adapter tests cover fixed endpoints, omitted credentials, refused redirects, schema/mode/timestamp validation, streamed 2MiB bound, HTTP 401/403/500/503, bounded 429 Retry-After, aborted requests and no automatic demo substitution. Shipped fixture passes canonical/streak/table checks: eight final matches, three consecutive losses, rank 5 of 6 and delta -1. WBS explicitly separates blocked real-provider acceptance into 3.3.
