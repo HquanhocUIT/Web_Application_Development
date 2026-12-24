@@ -16,3 +16,7 @@ Contracts and planned acceptance examples are not executed tests. Unit/browser r
 ## Test language-target mismatch - WBS 2.2
 
 Initial typecheck rejected `Array.toReversed()` in `src/domain/streak.test.ts` (TS2550): the generated test assumed ES2023 although this package targets ES2022. Replaced it with `slice().reverse()` to preserve immutability and the supported target. The error was caught before commit; verification is recorded with task 2.2.
+
+## Standings regression-fixture membership - WBS 2.3
+
+Two signed-delta tests initially returned null instead of +1/-2. The fixture builder changed club IDs when moving the tracked club between ranks, accidentally creating different league memberships. The domain correctly refused the comparison. Fixed `src/domain/standings.test.ts` to keep IDs stable and swap official positions. Reran the full suite before task completion; recorded outcomes are in WBS.
