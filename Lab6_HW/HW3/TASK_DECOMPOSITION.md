@@ -154,7 +154,7 @@ These sources were read on 2026-12-24. No HW3 dependencies were installed, SDK c
 - **Dependencies:** 1.2.
 - **Scope / acceptance:** Initialize the installed `@sentry/react` before first render using the required `browserTracingIntegration()`, environment/release identifiers, React error boundary and an explicit bounded sampling policy. Distinguish public DSN from privileged auth/upload tokens; validate config. Normalize names/cardinality, restrict trace propagation and redact sensitive request/query/body/breadcrumb data. Configuration/SDK failures must not break the tracker. Error/performance telemetry scope stays proportional to the assignment.
 - **Tests:** Compile actual SDK calls; unit/integration checks for initialization once, StrictMode behavior, missing/invalid config, normalized tags, allowed trace targets, redaction and usable error fallback. Local tests capture transport/envelopes without sending to a real project; assert telemetry contains no credentials or private fan content. Record sample settings and dependencies.
-- **Status:** Not started.
+- **Status:** Done.
 
 #### 5.2 - Verify LCP, INP and CLS collection and lifecycle
 
@@ -303,3 +303,7 @@ Final source passes npm run typecheck, npm run lint, npm run build, 74 Vitest te
 ### 6.1 implementation evidence - 2026-12-25
 
 Created exact repository-root ci.yml for every push and PR, no branch/path filters; Node24.12/npm11.7, HW3 working directory/lockfile, least-privilege credential-free checks, SHA-pinned reviewed actions, explicit no-emit/lint/Vitest/build/headless E2E gates and failure artifacts. Preserved lab6-pr.yml byte-for-byte. Fresh npm ci, typecheck/lint/build passed; 75 Vitest tests and 13 headless production E2E passed locally. YAML/trigger/security regression passed. Actual local JSON: verification/release-2026-12-25/ci-local. Hosted results are a separate 6.2 acceptance, not inferred from local checks.
+
+### 5.1 implementation evidence - 2026-12-25
+
+Pinned actual @sentry/react11.29.0 with React19 compatibility. Initialized once before createRoot with native browserTracingIntegration, native global error handlers, React ErrorBoundary, bounded trace sampling, fixed optional tunnel, exact API propagation and dataCollection privacy controls. Validated DSN/release/config and scrubbed errors/streamed span names, URL/DOM/user data while preserving native vital numeric attributes. Typecheck/lint passed; 81 unit tests passed, including initialization recovery/idempotence and privacy. Production build and 13 browser regressions passed before the final small dependency-injection test addition; later 5.2 verifies actual enabled SDK delivery. Build reports a >500kB chunk warning, retained for measured optimization in 8.1, not hidden by threshold changes. Local test JSON: verification/release-2026-12-25/sentry-setup. No hosted Sentry ingestion claimed.
