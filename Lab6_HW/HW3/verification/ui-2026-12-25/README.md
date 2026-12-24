@@ -53,3 +53,7 @@ npm audit --json
 ```
 
 Read-only final review checks source/report hashes, report counts, all diagnostic arrays, WBS/README links, staged scope and Git whitespace. Only HW3 files are included in this task's commit; prior labs, HW1/HW2 and existing unrelated worktree changes are preserved.
+
+## Later runtime-provenance correction
+
+WBS7.1 discovered that Windows npm shims can select their adjacent system Node22 despite PATH preparation for Node24. The historical manifest's claim about every nested local process running Node24 was not verified and must not be treated as proof. Preserve the actual local test/browser results, but use the later release verification, explicit Node24/npm11 shims, worker-version assertion and hosted GitHub Node24 runs as authoritative runtime evidence. See AI_Failure_Audit.md for the observed cause/correction.

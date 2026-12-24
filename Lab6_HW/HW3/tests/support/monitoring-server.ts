@@ -6,12 +6,17 @@ export interface SimulatedFeedReply { status: number; body: unknown; delayMs?: n
 export async function startMonitoringServer(port = 4185, directory = 'dist-monitoring', feed?: (loadClient: boolean) => SimulatedFeedReply) {
   const envelopes: string[] = []
   let storedBytes = 0
+  const headerText = await readFile(resolve(directory, '_headers'), 'utf8').catch(() => '')
+  const securityHeaders = headerText.split('/assets/*')[0]?.split('\n').filter((line) => line.startsWith('  ') && line.includes(':')).map((line) => {
+    const index = line.indexOf(':'); return [line.slice(0, index).trim(), line.slice(index + 1).trim()] as const
+  }) ?? []
   const origin = `http://127.0.0.1:${port}`
   const server = createServer(async (request, response) => {
     try {
       const url = new URL(request.url ?? '/', origin)
       response.setHeader('X-Content-Type-Options', 'nosniff')
       response.setHeader('Referrer-Policy', 'no-referrer')
+      for (const [name, value] of securityHeaders) response.setHeader(name, value)
       if (request.headers.origin && request.headers.origin !== origin) { response.writeHead(403).end(); return }
       if (request.method === 'POST' && url.pathname === '/monitoring/envelope') {
         const chunks: Buffer[] = []
