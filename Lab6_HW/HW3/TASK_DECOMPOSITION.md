@@ -4,7 +4,7 @@
 
 Planning baseline: 2026-12-24. Assignment weight: **20%**; verified AI Failure Audit component: **15%**, as supplied. Governing documents: [project_rules.md](../project_rules.md) and [repository AGENTS.md](../../AGENTS.md).
 
-This is a planning-only deliverable. WBS 0.1 is Done; every implementation task is Not started. No application, package installation, workflow, deployment, telemetry project or homework fix is authorized by this planning commit. Required future integration file: repository-root `.github/workflows/ci.yml`. It does not currently exist; `.github/workflows/lab6-pr.yml` already serves other labs and must be preserved.
+Planning baseline was committed before implementation. On 2026-12-25 the user authorized setup, football data/domain integration, live refresh, responsive dashboard and Stories. CI/CD, Sentry and deployment remain later tasks. Statuses below track actual work. Required future integration file: repository-root `.github/workflows/ci.yml`. It does not currently exist; `.github/workflows/lab6-pr.yml` already serves other labs and must be preserved.
 
 Implement in `Lab6_HW/HW3` as an independently owned package. Adapt compatible code into HW3; preserve HW1, HW2, previous labs and unrelated working-tree changes. The specifically requested root CI file is the future shared-file exception; add scoped HW3 jobs without replacing other workflows. Do not add user accounts, uploads or unrelated platform features merely because HW1 has them.
 
@@ -69,7 +69,7 @@ These sources were read on 2026-12-24. No HW3 dependencies were installed, SDK c
 - **Dependencies:** 0.1.
 - **Scope / acceptance:** Define canonical match status/identity/revision/time, league/table/reference snapshot and match-linked Story schemas; confirm streak policy, delta sign/reference and freshness thresholds. Record club/provider/season/rights and Slide 32 gaps without inventing them. Freeze fixture contracts independently; unresolved real-source details block their owning integration, not pure tests. Decide source/BFF/hosting boundaries and scoped telemetry/data permissions.
 - **Tests:** Review valid/invalid and ambiguous examples: draw/win/reset, unfinished/void/corrected results, incomplete history/table, changed season, equal points, absent baseline and stale feed. Trace examples to assignment and mark unresolved decisions explicitly.
-- **Status:** Not started.
+- **Status:** Done.
 
 #### 1.2 - Set up isolated strict TypeScript package and clean architecture
 
@@ -248,3 +248,7 @@ These sources were read on 2026-12-24. No HW3 dependencies were installed, SDK c
 - Read current primary Sentry React/instrumentation and GitHub workflow documentation. These are documentation findings, not a new SDK install, browser trace, CI execution or service test.
 - Planning validation: Python standard-library document checks passed for 21 unique leaves, dependencies referencing earlier tasks, per-leaf scope/acceptance/tests/status, valid local links and coverage-map task references. Only 0.1 is Done; 20 implementation/verification leaves are Not started. Reviewed requirement coverage and document content; confirmed HW3 contains only this plan and root ci.yml was not created. Stage only this document and require the scoped staged-path/whitespace review to pass before committing.
 - HW3 implementation, application tests, SDK compilation, CI/CD, deployed URL, Sentry ingestion, load tests, accessibility/Lighthouse measurements and AI failure experiments: **not run**. All future tests/results above are planned, not claimed evidence. External prerequisites are recorded for future tasks rather than silently waived.
+
+### 1.1 implementation evidence - 2026-12-25
+
+Documentation review passed: CONTRACTS.md defines match finality/order/revisions, exact versus lower-bound streaks, official N-1 positions and delta reference, labeled demo/live boundaries, refresh budgets and Stories eligibility. Inspected HW1 Stories/sync/compiler/config and actual Node/npm versions. External real-club mapping/feed access remains unresolved and gates live acceptance, not fixture development. No runtime checks claimed for this documentation task.
