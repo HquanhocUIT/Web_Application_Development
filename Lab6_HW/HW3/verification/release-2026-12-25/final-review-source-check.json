@@ -1,0 +1,5 @@
+{
+  "sourceFilesCompared": 61,
+  "differentFiles": [],
+  "basis": "Exact byte hashes of tested source/scripts/tests/config from final-local; only documentation/review receipts changed since the full production/browser suite."
+}

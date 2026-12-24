@@ -10,5 +10,7 @@
     "VITE_SENTRY_TRACES_SAMPLE_RATE",
     "VITE_SENTRY_TUNNEL"
   ],
-  "review": "Actual README/Audit evidence and source chronology reviewed; external requirements retain Blocked status."
+  "review": "Actual README/Audit evidence and source chronology reviewed; external requirements retain Blocked status.",
+  "finalReviewLocalMarkdownLinks": 40,
+  "finalReviewBrokenLinks": []
 }
