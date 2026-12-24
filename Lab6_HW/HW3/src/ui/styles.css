@@ -1106,3 +1106,9 @@ h1,
     height: 2.5rem;
   }
 }
+
+/* Keep the footer below the initial viewport while validated data loads. */
+.feed-pending { min-height: 100vh; }
+
+/* Isolate panel layout/style work while preserving natural size and all content. */
+.panel { contain: layout style; }

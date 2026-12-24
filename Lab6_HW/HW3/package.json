@@ -18,7 +18,8 @@
     "test:ci": "vitest run --reporter=default --reporter=json --outputFile=artifacts/unit.json",
     "build:monitoring": "node --import tsx scripts/build-monitoring.ts",
     "test:monitoring": "playwright test --config playwright.monitoring.config.ts",
-    "measure:spike": "node --import tsx scripts/spike.ts"
+    "measure:spike": "node --import tsx scripts/spike.ts",
+    "measure:lighthouse": "node --import tsx scripts/lighthouse.ts"
   },
   "dependencies": {
     "@sentry/react": "11.29.0",
@@ -37,6 +38,7 @@
     "@vitejs/plugin-react": "6.0.0",
     "eslint": "10.17.0",
     "jsdom": "28.1.0",
+    "lighthouse": "13.9.1",
     "tsx": "4.23.16",
     "typescript": "5.9.3",
     "typescript-eslint": "8.77.0",

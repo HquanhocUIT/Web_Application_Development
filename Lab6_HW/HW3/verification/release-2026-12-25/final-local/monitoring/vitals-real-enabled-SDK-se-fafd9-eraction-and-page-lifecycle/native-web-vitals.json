@@ -1,0 +1,38 @@
+{
+  "scope": "Actual Sentry SDK, synthetic DSN, local HTTP envelopes; not hosted ingestion",
+  "support": [
+    "element",
+    "event",
+    "first-input",
+    "interaction-contentful-paint",
+    "largest-contentful-paint",
+    "layout-shift",
+    "long-animation-frame",
+    "longtask",
+    "mark",
+    "measure",
+    "navigation",
+    "paint",
+    "resource",
+    "soft-navigation",
+    "visibility-state"
+  ],
+  "samples": [
+    {
+      "name": "lcp",
+      "value": 1200,
+      "unit": "millisecond"
+    },
+    {
+      "name": "inp",
+      "value": 216,
+      "unit": "millisecond"
+    },
+    {
+      "name": "cls",
+      "value": 0,
+      "unit": "none"
+    }
+  ],
+  "diagnostics": []
+}

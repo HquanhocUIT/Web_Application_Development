@@ -216,7 +216,7 @@ These sources were read on 2026-12-24. No HW3 dependencies were installed, SDK c
 - **Dependencies:** 4.3, 7.2.
 - **Scope / acceptance:** Run actual Lighthouse against the HW3 production app on mobile/desktop with required tracker/Stories/telemetry behavior intact. Assignment floor is Accessibility >=95; project-rule target is 100/100/100/100 where applicable. Preserve raw reports, URL, tool/browser/configuration, source SHA, date and evidence of corrections. Do not substitute HW2 fixture scores, silently disable required Sentry/live features or remove Stories to improve metrics.
 - **Tests:** Production headless E2E/axe and focused manual review plus before/after Lighthouse as fixes warrant. Verify zero console warnings/errors and original functionality after optimization. Report measured scores/floor versus target separately; retain incomplete/manual findings and missing categories instead of fabricating success. INP field evidence remains separate from Lighthouse lab metrics.
-- **Status:** Not started.
+- **Status:** Done.
 
 #### 8.2 - Complete architecture README, env example and verified AI Failure Audit
 
@@ -338,3 +338,7 @@ Prepared CI-gated hashed release candidates (source/run metadata, no maps/env/li
 ### 7.2 implementation evidence - 2026-12-25
 
 Published actual owner-private Cloudflare Site using an archive built from exact Site source21d4123d80796fa4ec58f9628fc8eef9a23b4a62 after verified hosted CI push51643219281 and PR51643227868 success with release artifact. Native deployment appgdep_6b2d641a77d08191b12f370fcaff5c58 returned succeeded and genuine HTTPS URL https://man-dan-matchday-hw3.ng-khoa-3536.chatgpt.site. Preserved owner-private audience and project identity. Actual native receipt, source/runtime comparison, CI job/artifact receipts, archive hash and normal-TLS HTTP result are in verification/release-2026-12-25/deployment. Owner-private access may block unauthenticated browser smoke; no bypass or public-access claim. The deployed content is explicitly fictional demo; no real football source or hosted Sentry receipt claimed (3.3/7.3 remain Blocked). Optimization in8.1 will require final promotion of changed source. Short-lived source credential expiry was handled by renewal before packaging; no failed attempt presented as publication.
+
+### 8.1 implementation evidence - 2026-12-25
+
+Measured actual instrumented production Lighthouse before/after with default mobile/desktop profiles and retained every raw JSON/HTML. Final mobile99/100/100/100 and desktop100/100/100/100; accessibility floor95 exceeded. Fixed caught Zod JIT CSP issue, delivery/layout/render costs without removing Stories or Sentry tracing. Mobile147.5ms simulated TBT and retained unused framework/SDK code explain remaining1 point. Verified Node24.12/npm11.7; typecheck/lint/build passed,88 unit/13 UI-AA/3 native-SDK-security tests passed;10 axe scans0 violations,23 contrast-incomplete nodes retained with passing contrast reviews. npm audit0 vulnerabilities. Actual final bounded80s spike1772 requests, LCP1312ms/INP120ms/CLS0.025544, all budgets met; one captured controlled error, no unexpected browser diagnostics. Evidence: verification/release-2026-12-25/lighthouse, final-local and spikes/final. These are loopback lab observations, not hosted Sentry or field p75 proof.

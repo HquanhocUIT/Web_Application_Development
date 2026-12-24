@@ -19,7 +19,7 @@ const phases = [
   { name: 'rate-limit', start: 35, end: 40, requestsPerSecond: 20 },
   { name: 'recovery', start: 40, end: 80, requestsPerSecond: 10 },
 ] as const
-const plan = { createdAt: new Date().toISOString(), source: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
+const plan = { node: process.version, createdAt: new Date().toISOString(), source: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
   scope: 'Owned loopback server, original fictional replay, enabled native Sentry SDK, 100% trace sampling, local envelopes only', phases,
   concurrencyCap: 16, requestTimeoutMs: 3000, stopAfterMs: 80_000, maxRequests: 5000, maxRssBytes: 512 * 1024 * 1024,
   browserSessions: 1, interactionsEveryMs: 2000, budgets: { lcpMs: 2500, inpMs: 200, cls: 0.1 },

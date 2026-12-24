@@ -1,0 +1,218 @@
+[
+  {
+    "atMs": 2085,
+    "phase": "baseline",
+    "expected": 3,
+    "uiRequests": 2
+  },
+  {
+    "atMs": 4292,
+    "phase": "baseline",
+    "expected": 3,
+    "uiRequests": 3
+  },
+  {
+    "atMs": 6468,
+    "phase": "baseline",
+    "expected": 0,
+    "uiRequests": 4
+  },
+  {
+    "atMs": 8620,
+    "phase": "baseline",
+    "expected": 0,
+    "uiRequests": 5
+  },
+  {
+    "atMs": 10782,
+    "phase": "ramp",
+    "expected": 3,
+    "uiRequests": 6
+  },
+  {
+    "atMs": 13031,
+    "phase": "ramp",
+    "expected": 3,
+    "uiRequests": 7
+  },
+  {
+    "atMs": 15196,
+    "phase": "ramp",
+    "expected": 0,
+    "uiRequests": 8
+  },
+  {
+    "atMs": 17369,
+    "phase": "ramp",
+    "expected": 0,
+    "uiRequests": 9
+  },
+  {
+    "atMs": 19539,
+    "phase": "ramp",
+    "expected": 0,
+    "uiRequests": 10
+  },
+  {
+    "atMs": 21900,
+    "phase": "burst",
+    "expected": 3,
+    "uiRequests": 11
+  },
+  {
+    "atMs": 24108,
+    "phase": "burst",
+    "expected": 3,
+    "uiRequests": 12
+  },
+  {
+    "atMs": 26451,
+    "phase": "burst",
+    "expected": 0,
+    "uiRequests": 13
+  },
+  {
+    "atMs": 28585,
+    "phase": "burst",
+    "expected": 0,
+    "uiRequests": 14
+  },
+  {
+    "atMs": 30953,
+    "phase": "burst",
+    "expected": 3,
+    "uiRequests": 15
+  },
+  {
+    "atMs": 33084,
+    "phase": "burst",
+    "expected": 3,
+    "uiRequests": 16
+  },
+  {
+    "atMs": 35219,
+    "phase": "rate-limit",
+    "expected": 3,
+    "uiRequests": 17
+  },
+  {
+    "atMs": 37383,
+    "phase": "rate-limit",
+    "expected": 3,
+    "uiRequests": 17
+  },
+  {
+    "atMs": 39517,
+    "phase": "rate-limit",
+    "expected": 3,
+    "uiRequests": 17
+  },
+  {
+    "atMs": 41667,
+    "phase": "recovery",
+    "expected": 3,
+    "uiRequests": 17
+  },
+  {
+    "atMs": 43817,
+    "phase": "recovery",
+    "expected": 3,
+    "uiRequests": 17
+  },
+  {
+    "atMs": 45932,
+    "phase": "recovery",
+    "expected": 3,
+    "uiRequests": 17
+  },
+  {
+    "atMs": 48083,
+    "phase": "recovery",
+    "expected": 3,
+    "uiRequests": 17
+  },
+  {
+    "atMs": 50217,
+    "phase": "recovery",
+    "expected": 3,
+    "uiRequests": 17
+  },
+  {
+    "atMs": 52383,
+    "phase": "recovery",
+    "expected": 3,
+    "uiRequests": 17
+  },
+  {
+    "atMs": 54515,
+    "phase": "recovery",
+    "expected": 3,
+    "uiRequests": 17
+  },
+  {
+    "atMs": 56666,
+    "phase": "recovery",
+    "expected": 3,
+    "uiRequests": 17
+  },
+  {
+    "atMs": 58832,
+    "phase": "recovery",
+    "expected": 3,
+    "uiRequests": 17
+  },
+  {
+    "atMs": 60999,
+    "phase": "recovery",
+    "expected": 3,
+    "uiRequests": 17
+  },
+  {
+    "atMs": 63149,
+    "phase": "recovery",
+    "expected": 3,
+    "uiRequests": 17
+  },
+  {
+    "atMs": 65317,
+    "phase": "recovery",
+    "expected": 3,
+    "uiRequests": 17
+  },
+  {
+    "atMs": 67448,
+    "phase": "recovery",
+    "expected": 3,
+    "uiRequests": 17
+  },
+  {
+    "atMs": 69584,
+    "phase": "recovery",
+    "expected": 0,
+    "uiRequests": 19
+  },
+  {
+    "atMs": 71773,
+    "phase": "recovery",
+    "expected": 3,
+    "uiRequests": 20
+  },
+  {
+    "atMs": 73918,
+    "phase": "recovery",
+    "expected": 3,
+    "uiRequests": 21
+  },
+  {
+    "atMs": 76079,
+    "phase": "recovery",
+    "expected": 0,
+    "uiRequests": 22
+  },
+  {
+    "atMs": 78199,
+    "phase": "recovery",
+    "expected": 0,
+    "uiRequests": 23
+  }
+]
