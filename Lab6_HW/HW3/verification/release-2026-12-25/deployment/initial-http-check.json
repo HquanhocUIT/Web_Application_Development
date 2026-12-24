@@ -1,0 +1,9 @@
+{
+  "requestedUrl": "https://man-dan-matchday-hw3.ng-khoa-3536.chatgpt.site",
+  "normalTlsValidation": true,
+  "authentication": "No borrowed browser profile, no bypass token, no audience change.",
+  "status": 401,
+  "verification": "Unauthenticated HTTP access is blocked; native succeeded receipt verifies owner-private publication, not public browser E2E.",
+  "siteSourceCommit": "21d4123d80796fa4ec58f9628fc8eef9a23b4a62",
+  "archiveSha256": "66fc6eed1643d8d051fc47aeb7e05c32da48360e0ca37208f3a92c3d6c2633f6"
+}

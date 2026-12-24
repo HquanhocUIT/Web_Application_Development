@@ -200,7 +200,7 @@ These sources were read on 2026-12-24. No HW3 dependencies were installed, SDK c
 - **Dependencies:** 5.3, 7.1; actual passing CI for the deployed source.
 - **Scope / acceptance:** Publish a reviewed release to authorized hosting, preserve its intended audience, record genuine deployment receipt, URL, exact source/build identifiers and health/access checks. A deployed demo is explicitly labeled demo and does not establish a real football feed or Sentry ingestion.
 - **Tests:** Verify hosting tool final status/URL and normal-TLS HTTP behavior; test app flows remotely where intended-access credentials permit. Report any owner-private sign-in barrier instead of claiming unauthenticated browser smoke passed. Promote the measured final source again if optimization changes it.
-- **Status:** Not started.
+- **Status:** Done.
 
 #### 7.3 - Verify real-provider feed and hosted Sentry ingestion
 
@@ -334,3 +334,7 @@ Separated real HTTPS publication (7.2) from real-provider/Sentry ingestion (7.3)
 ### 7.1 implementation evidence - 2026-12-25
 
 Prepared CI-gated hashed release candidates (source/run metadata, no maps/env/links/private canary), synthetic positive and precise map/canary rejection tests, generated CSP/security/cache headers and pre-bundle private VITE-name rejection. Registered owner-private Cloudflare Sites project and persisted real ID in .openai/hosting.json; sanitized isolated runtime source excludes other labs, tests/reports, credentials and Git metadata. Actual isolated Site build passed after correcting a missing HTML entry; no publication yet. Explicitly verified Node24.12/npm11.7 shims; 88 unit tests including worker-runtime assertion passed; typecheck/lint/build passed, 13 UI and 3 SDK/security browser regressions passed locally. Deployment/rollback/privileged boundaries documented in DEPLOYMENT.md; maps/upload remain disabled pending a real Sentry project. Actual local JSON/headers in verification/release-2026-12-25/release-preparation. Genuine updated CI/artifact receipt is required before 7.2 promotion. Historical runtime-provenance and packaging failures are audited honestly.
+
+### 7.2 implementation evidence - 2026-12-25
+
+Published actual owner-private Cloudflare Site using an archive built from exact Site source21d4123d80796fa4ec58f9628fc8eef9a23b4a62 after verified hosted CI push51643219281 and PR51643227868 success with release artifact. Native deployment appgdep_6b2d641a77d08191b12f370fcaff5c58 returned succeeded and genuine HTTPS URL https://man-dan-matchday-hw3.ng-khoa-3536.chatgpt.site. Preserved owner-private audience and project identity. Actual native receipt, source/runtime comparison, CI job/artifact receipts, archive hash and normal-TLS HTTP result are in verification/release-2026-12-25/deployment. Owner-private access may block unauthenticated browser smoke; no bypass or public-access claim. The deployed content is explicitly fictional demo; no real football source or hosted Sentry receipt claimed (3.3/7.3 remain Blocked). Optimization in8.1 will require final promotion of changed source. Short-lived source credential expiry was handled by renewal before packaging; no failed attempt presented as publication.

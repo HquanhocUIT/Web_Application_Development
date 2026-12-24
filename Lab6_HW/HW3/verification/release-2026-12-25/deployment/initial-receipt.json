@@ -1,0 +1,15 @@
+{
+  "id": "appgdep_6b2d641a77d08191b12f370fcaff5c58",
+  "project_id": "appgprj_6b2d607187548191bae847fdd58e4d3f",
+  "title": "Man Dan FC · Matchday",
+  "version_id": "appgprj_6b2d607187548191bae847fdd58e4d3f~appgver_f5f4e2e3333481919046df25f38b7440",
+  "type": "publish",
+  "status": "succeeded",
+  "url": "https://man-dan-matchday-hw3.ng-khoa-3536.chatgpt.site",
+  "has_mcp": false,
+  "screenshot_asset_pointer": null,
+  "provider_deployment_id": "release---6b2d641a77d08191b12f370fcaff5c58",
+  "failure_message": null,
+  "env_set_revision": 0,
+  "updated_at": "2026-12-24T18:28:00.557178+00:00"
+}
