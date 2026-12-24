@@ -18,6 +18,7 @@
     "test:ci": "vitest run --reporter=default --reporter=json --outputFile=artifacts/unit.json"
   },
   "dependencies": {
+    "@sentry/react": "11.29.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "zod": "4.6.7"
