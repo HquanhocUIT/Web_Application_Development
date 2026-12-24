@@ -99,7 +99,7 @@ These sources were read on 2026-12-24. No HW3 dependencies were installed, SDK c
 - **Dependencies:** 2.1.
 - **Scope / acceptance:** Validate complete league size/unique club positions and use official ranking/tie-breaks. Derive N-1 occupant and tracked-club indicator; do not force the club to remain second-last. Compare only compatible current/reference snapshots and expose comparison period/time. Missing, stale, partial or incompatible baseline remains unavailable.
 - **Tests:** Vitest cases for 20/18/2/1-team tables, rank N-1 versus last, club outside bottom two, improvement/decline/zero, multi-position jumps, tied points with official ordering, missing/duplicate clubs/ranks, partial table, changed competition/season/reference and delayed standings. Check positive delta means improvement and unknown never equals measured zero.
-- **Status:** Not started.
+- **Status:** Done.
 
 ### 3. Live integration and resilient updates
 
@@ -264,3 +264,7 @@ npm run typecheck, npm run lint and npm test passed (13 tests across 3 files). N
 ### 2.2 implementation evidence - 2026-12-25
 
 npm run typecheck, npm run lint and npm test passed (30 tests across 4 files). Streak cases cover final W/D/L sequences, postponed/live/scheduled/abandoned/void, highest-revision corrections/removals, duplicate/reordered delivery, other teams/competitions/seasons, away perspective, complete zero versus incomplete unknown/lower bound, observed reset and 300 losses. ES2023 test-method failure and ES2022-compatible correction recorded in AI_Failure_Audit.md.
+
+### 2.3 implementation evidence - 2026-12-25
+
+npm run typecheck, npm run lint and npm test passed (41 tests across 5 files). Official standings tested for 20/18/6/2/1 teams, actual tracked rank away from second-bottom, positive/negative/zero delta, unavailable/incompatible references, tied points, stable membership, invalid ranks and immutable input. Two initial fixture-membership failures and their fix recorded in AI_Failure_Audit.md.
