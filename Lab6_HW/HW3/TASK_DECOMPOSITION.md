@@ -184,7 +184,7 @@ These sources were read on 2026-12-24. No HW3 dependencies were installed, SDK c
 - **Dependencies:** 4.3, 5.2, 6.1.
 - **Scope / acceptance:** Run genuine PR workflow checks for the integrated application; record run URL, commit SHA and all mandatory gate outcomes. Demonstrate a controlled failing streak assertion/check fails CI, then restore it in an isolated verification branch/fixture and verify green checks. Keep test-only evidence separate from the delivered branch; configure/document required-check expectations if permissions permit. No badges or screenshot claims before an actual run.
 - **Tests:** Confirm real docs-only and fork-safe PR triggering, offline services, Vitest edge suite execution, headless browser launch and artifact retrieval on failure. A local runner/YAML parser is not proof of hosted GitHub execution; missing repository permissions/runners are recorded as a blocker for this acceptance.
-- **Status:** Not started.
+- **Status:** Done.
 
 ### 7. Release, deployment URL and live observability evidence
 
@@ -311,3 +311,7 @@ Pinned actual @sentry/react11.29.0 with React19 compatibility. Initialized once 
 ### 5.2 implementation evidence - 2026-12-25
 
 Enabled native Sentry11 browserTracing/WebVitals tested in real Chromium against a bounded local HTTP collector and synthetic public DSN, with 100% verification sampling; no external Sentry destination. Final 2/2 monitoring E2E passed: native LCP, INP and CLS spans collected with units/support metadata after real Stories/results interactions and lifecycle finalization; native global runtime ErrorEvent captured and sensitive message/query removed. Missing/invalid metrics stay absent, including explicit genuine CLS zero handling. Typecheck/lint and 83 Vitest tests passed. Before failed 2-of-3 capture and fix are audited; actual before/after envelopes and results in verification/release-2026-12-25/monitoring*. Added monitoring browser gates to CI. Live Sentry ingestion remains a separate 7.2 gate; no project configuration supplied/verified.
+
+### 6.2 implementation evidence - 2026-12-25
+
+Verified actual GitHub push and PR successes, then documentation-only push/PR successes with Sentry-native browser gates. Deliberately wrong streak assertion failed exactly one test on an isolated branch; downloaded its real failure artifact, reverted it and verified restored run success. Actual run IDs, SHAs, step/job JSON, downloaded negative-unit artifact and exact source-scope comparison are in verification/release-2026-12-25/github/README.md. Draft PR #1 is focused on HW3/rules/ci.yml; unrelated 60 local commits were not pushed. Fork safety is verified by configuration/security review; no external-fork execution or branch-protection mutation is claimed. Superseded runs are recorded as cancelled, not passes.
