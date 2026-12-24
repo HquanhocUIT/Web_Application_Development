@@ -1,0 +1,82 @@
+name: HW3 CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hw3-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: HW3 required checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Lab6_HW/HW3
+    env:
+      CI: 'true'
+      VITE_DATA_MODE: demo
+      VITE_RELEASE: ${{ github.sha }}
+      SENTRY_AUTH_TOKEN: hw3-private-build-canary-do-not-publish
+    steps:
+      - name: Check out reviewed source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.12.0'
+          cache: npm
+          cache-dependency-path: Lab6_HW/HW3/package-lock.json
+      - name: Pin npm
+        run: npm install --global npm@11.7.0
+      - name: Install locked HW3 dependencies
+        run: npm ci --ignore-scripts
+      - name: TypeScript (tsc --noEmit)
+        if: ${{ !cancelled() }}
+        run: npm run typecheck
+      - name: ESLint
+        if: ${{ !cancelled() }}
+        run: npm run lint
+      - name: Vitest streak and standings regressions
+        if: ${{ !cancelled() }}
+        run: npm run test:ci
+      - name: Build production frontend
+        if: ${{ !cancelled() }}
+        run: npm run build
+      - name: Install headless Chromium
+        if: ${{ !cancelled() }}
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Playwright dashboard, Stories and accessibility
+        if: ${{ !cancelled() }}
+        run: npm run test:e2e
+      - name: Build enabled-SDK verification bundle
+        if: ${{ !cancelled() }}
+        run: npm run build:monitoring
+      - name: Playwright native Web Vitals and runtime errors
+        if: ${{ !cancelled() }}
+        run: npm run test:monitoring
+      - name: Stage checked release candidate
+        run: node --import tsx scripts/prepare-release.ts
+      - name: Preserve immutable release candidate
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: hw3-release-${{ github.sha }}-${{ github.run_attempt }}
+          path: Lab6_HW/HW3/artifacts/release/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve test results and failure traces
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: hw3-checks-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            Lab6_HW/HW3/artifacts/
+            Lab6_HW/HW3/test-results/
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,14 @@
+{
+  "localCommit": "48b717666f32ea39e342aaaf4b3c9cb676062b7b",
+  "testedPrHead": "cd854a0fb74ade2d1eace40b6c41f9d250e693ef",
+  "comparedScopes": [
+    "Lab6_HW/HW3/src",
+    "Lab6_HW/HW3/tests",
+    "Lab6_HW/HW3/scripts",
+    "Lab6_HW/HW3/package.json",
+    "Lab6_HW/HW3/package-lock.json",
+    "Lab6_HW/HW3/playwright.monitoring.config.ts",
+    ".github/workflows/ci.yml"
+  ],
+  "differentFiles": []
+}

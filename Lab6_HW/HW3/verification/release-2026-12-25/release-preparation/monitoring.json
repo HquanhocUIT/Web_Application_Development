@@ -1,0 +1,220 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\eb62d7a9c49ba99e\\node_modules\\node\\bin\\node.exe",
+      "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW3\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "playwright.monitoring.config.ts"
+    ],
+    "configFile": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW3\\playwright.monitoring.config.ts",
+    "rootDir": "D:/CODING/Web_Application_Development/Lab6_HW/HW3/tests/monitoring",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/CODING/Web_Application_Development/Lab6_HW/HW3/artifacts/monitoring",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/CODING/Web_Application_Development/Lab6_HW/HW3/tests/monitoring",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW3\\artifacts\\monitoring",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW3\\tests\\monitoring",
+        "snapshotDir": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW3\\tests\\monitoring",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4185",
+          "headless": true,
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "artifacts/monitoring-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node --import tsx tests/support/serve-monitoring.ts",
+      "url": "http://127.0.0.1:4185",
+      "reuseExistingServer": false
+    }
+  },
+  "suites": [
+    {
+      "title": "vitals.spec.ts",
+      "file": "vitals.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "verification receiver restricts origins and paths and serves generated security headers",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 66,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T18:17:58.893Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bc487b036a00f2afd487-6206bd830865180f67b3",
+          "file": "vitals.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "real enabled SDK sends native LCP, INP and CLS after interaction and page lifecycle",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1868,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T18:17:58.989Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bc487b036a00f2afd487-f2fee0cd30fcd4790a7c",
+          "file": "vitals.spec.ts",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "native global error handler captures a controlled runtime ErrorEvent and redacts its message",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 445,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T18:18:00.976Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bc487b036a00f2afd487-d339da5aeef770b58a4f",
+          "file": "vitals.spec.ts",
+          "line": 53,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-24T18:17:57.675Z",
+    "duration": 4528.977,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

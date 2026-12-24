@@ -1,0 +1,16 @@
+{
+  "checkedLocalMarkdownLinks": 27,
+  "brokenLinks": [],
+  "environmentNamesDocumented": [
+    "VITE_DATA_MODE",
+    "VITE_REFRESH_MS",
+    "VITE_SENTRY_DSN",
+    "VITE_SENTRY_ENVIRONMENT",
+    "VITE_RELEASE",
+    "VITE_SENTRY_TRACES_SAMPLE_RATE",
+    "VITE_SENTRY_TUNNEL"
+  ],
+  "review": "Actual README/Audit evidence and source chronology reviewed; external requirements retain Blocked status.",
+  "finalReviewLocalMarkdownLinks": 40,
+  "finalReviewBrokenLinks": []
+}

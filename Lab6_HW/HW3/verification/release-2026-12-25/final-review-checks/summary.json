@@ -1,0 +1,21 @@
+{
+  "freshFinalTypecheck": "passed",
+  "freshFinalLint": "passed",
+  "unit": {
+    "numTotalTests": 88,
+    "numPassedTests": 88,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  },
+  "developmentBrowser": {
+    "startTime": "2026-12-24T18:49:00.621Z",
+    "duration": 38037.548,
+    "expected": 13,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "developmentBrowserDiagnosticRecords": 13,
+  "unexpectedBrowserDiagnostics": 0,
+  "provenance": "Explicit Node24.12/npm11.7 shims; no source changes since final production build/13 UI/3 SDK checks, proven by source hash comparison."
+}
