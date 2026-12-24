@@ -19,7 +19,7 @@ No HW3 endpoint, club/league mapping, credentials or live evidence was present i
 
 ## Reuse and runtime
 
-Adapt HW1 createRoot/StrictMode and strict compiler settings, Stories controls/dialog/focus restoration, and revision/dedup/abort cleanup concepts from `client/social/sync.ts`. Adapt earlier pure leaderboard testing patterns; preserve official football positions rather than copying PUBG ranking. Copy into HW3 only. Node 22.12.0/npm 10.9.0 are available; verify and pin compatible dependencies in 1.2 rather than assuming HW1's Node 24 requirement applies here. React 19 createRoot and Vite baseline were checked against their [React](https://react.dev/reference/react-dom/client/createRoot) and [Vite](https://vite.dev/guide/) primary docs.
+Adapt HW1 createRoot/StrictMode and strict compiler settings, Stories controls/dialog/focus restoration, and revision/dedup/abort cleanup concepts from `client/social/sync.ts`. Adapt earlier pure leaderboard testing patterns; preserve official football positions rather than copying PUBG ranking. Copy into HW3 only. System Node 22.12.0/npm 10.9.0 were initially available; task 1.2 selects Node >=24.12/npm 11.7+ for supported current lint dependencies, using an isolated portable runtime without changing the system installation. React 19 createRoot and Vite baseline were checked against their [React](https://react.dev/reference/react-dom/client/createRoot) and [Vite](https://vite.dev/guide/) primary docs.
 
 ## Contract review examples (documentation check)
 

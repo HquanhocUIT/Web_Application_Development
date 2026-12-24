@@ -76,7 +76,7 @@ These sources were read on 2026-12-24. No HW3 dependencies were installed, SDK c
 - **Dependencies:** 1.1.
 - **Scope / acceptance:** Create HW3-owned npm manifest/lockfile and domain/application/adapters/UI separation. Verify React/Sentry/Vitest/Playwright/build-tool peer/runtime compatibility before pinning; choose supported Node runtime (24.12+ is the existing homework candidate). Add explicit `tsc --noEmit`, ESLint, Vitest, headless Playwright, build/preview scripts and ignored local env files. Runtime configuration/API boundaries use Zod; tests work without live keys.
 - **Tests:** Clean npm ci, typecheck, lint, production build and minimal real rendering/test-runner smoke; prove configuration validation, no privileged values in frontend output, and no dependencies imported through another lab's node_modules. Record versions/actual commands, not just successful dependency installation.
-- **Status:** Not started.
+- **Status:** Done.
 
 ### 2. Canonical state and streak-edge regression
 
@@ -252,3 +252,7 @@ These sources were read on 2026-12-24. No HW3 dependencies were installed, SDK c
 ### 1.1 implementation evidence - 2026-12-25
 
 Documentation review passed: CONTRACTS.md defines match finality/order/revisions, exact versus lower-bound streaks, official N-1 positions and delta reference, labeled demo/live boundaries, refresh budgets and Stories eligibility. Inspected HW1 Stories/sync/compiler/config and actual Node/npm versions. External real-club mapping/feed access remains unresolved and gates live acceptance, not fixture development. No runtime checks claimed for this documentation task.
+
+### 1.2 implementation evidence - 2026-12-25
+
+Verified isolated Node 24.12.0, npm 11.7.0, pinned React 19.3.1/ReactDOM, TypeScript 5.9.3, Zod 4.6.7, Vite 8.4.6, Vitest 4.1.12 and compatible current lint/test tools. Clean npm ci passed; npm run typecheck, npm run lint, npm test (2/2), npm run build and npm run test:e2e (1/1) passed. npm audit --json reports zero vulnerabilities. Setup failures and recovery are in AI_Failure_Audit.md. Browser smoke captured zero warnings/errors; runner color-environment warnings were observed separately. No other lab dependencies imported.
