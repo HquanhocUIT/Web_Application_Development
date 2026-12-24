@@ -2,7 +2,8 @@ import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 
-export async function startMonitoringServer(port = 4185, directory = 'dist-monitoring') {
+export interface SimulatedFeedReply { status: number; body: unknown; delayMs?: number; retryAfter?: string }
+export async function startMonitoringServer(port = 4185, directory = 'dist-monitoring', feed?: (loadClient: boolean) => SimulatedFeedReply) {
   const envelopes: string[] = []
   let storedBytes = 0
   const origin = `http://127.0.0.1:${port}`
@@ -29,6 +30,11 @@ export async function startMonitoringServer(port = 4185, directory = 'dist-monit
       if (request.method !== 'GET') { response.writeHead(405).end(); return }
       if (url.pathname === '/__verification/envelopes') { response.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end(JSON.stringify(envelopes)); return }
       if (url.pathname === '/__verification/clear') { envelopes.length = 0; storedBytes = 0; response.writeHead(200).end('cleared'); return }
+      if (url.pathname === '/demo/football.json' && feed) {
+        const result = feed(request.headers['x-hw3-load'] === '1')
+        if (result.delayMs) await new Promise((done) => setTimeout(done, result.delayMs))
+        response.writeHead(result.status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...(result.retryAfter ? { 'Retry-After': result.retryAfter } : {}) }).end(JSON.stringify(result.body)); return
+      }
       if (!(/^\/(?:assets\/[a-zA-Z0-9_.-]+\.(?:js|css)|favicon\.svg|robots\.txt|demo\/football\.json)?$/.test(url.pathname))) { response.writeHead(404).end(); return }
       const name = url.pathname === '/' ? 'index.html' : url.pathname.slice(1)
       const content = await readFile(resolve(directory, name))

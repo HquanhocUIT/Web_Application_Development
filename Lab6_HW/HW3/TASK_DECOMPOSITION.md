@@ -168,7 +168,7 @@ These sources were read on 2026-12-24. No HW3 dependencies were installed, SDK c
 - **Dependencies:** 3.2, 4.3, 5.2.
 - **Scope / acceptance:** Define workload numbers/duration/concurrency and stop conditions before running: steady baseline, ramp/spike, sustained burst, upstream delay/rate-limit and recovery. Use owned local/staging targets with synthetic feed traffic, not unbounded third-party provider load. Check UI freshness/correctness, CWV, event backlog, memory/resource cleanup, error rate and telemetry volume/sampling. Planning budgets: LCP <=2.5s, INP <=200ms, CLS <=0.1 where the measured scenario supports those metrics; refine justified workload budgets in the test plan without relabeling failures as successes.
 - **Tests:** Repeatable bounded request/event generator plus interacting browser sessions; preserve exact configuration, hardware/browser, timestamps, raw distributions/sample counts and before/after tuning. Verify no dropped final corrections, double-counted losses or duplicate subscriptions. Synthetic spike p75 is labeled synthetic, not representative field p75; insufficient samples or unsupported metrics remain unmeasured. Record actual Sentry receipt separately in 7.2.
-- **Status:** Not started.
+- **Status:** Done.
 
 ### 6. Every-PR GitHub Actions verification
 
@@ -315,3 +315,7 @@ Enabled native Sentry11 browserTracing/WebVitals tested in real Chromium against
 ### 6.2 implementation evidence - 2026-12-25
 
 Verified actual GitHub push and PR successes, then documentation-only push/PR successes with Sentry-native browser gates. Deliberately wrong streak assertion failed exactly one test on an isolated branch; downloaded its real failure artifact, reverted it and verified restored run success. Actual run IDs, SHAs, step/job JSON, downloaded negative-unit artifact and exact source-scope comparison are in verification/release-2026-12-25/github/README.md. Draft PR #1 is focused on HW3/rules/ci.yml; unrelated 60 local commits were not pushed. Fork safety is verified by configuration/security review; no external-fork execution or branch-protection mutation is claimed. Superseded runs are recorded as cancelled, not passes.
+
+### 5.3 implementation evidence - 2026-12-25
+
+Executed predeclared bounded 80-second owned-loopback workload: configured 5/20/80 RPS baseline/ramp/burst, controlled 429 window and recovery, max16 concurrent requests, 5000-request/512MiB stop bounds. Actual 1776 requests in80.625s, 36 correctness checks/23 UI fetches; no transport failures; 92 intentional HTTP429 generator responses, recovery 369 successful requests. Real native Sentry samples LCP1432ms, INP136ms, CLS0.025544 (one sample each; no field p75), all strict target budgets met. One injected runtime error captured; one expected browser429 resource error, zero unexpected diagnostics. Heap samples 6.89MB initial,7.20MB last,9.28MB peak; not a leak proof. Raw plan/requests/checks/envelopes/summary in verification/release-2026-12-25/spikes/initial. Typecheck/lint passed; monitoring E2E2/2 passed after harness extension. Lint caught and fixed an unused setup assignment before execution.

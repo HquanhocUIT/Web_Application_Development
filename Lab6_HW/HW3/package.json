@@ -17,7 +17,8 @@
     "preview": "vite preview --host 127.0.0.1",
     "test:ci": "vitest run --reporter=default --reporter=json --outputFile=artifacts/unit.json",
     "build:monitoring": "node --import tsx scripts/build-monitoring.ts",
-    "test:monitoring": "playwright test --config playwright.monitoring.config.ts"
+    "test:monitoring": "playwright test --config playwright.monitoring.config.ts",
+    "measure:spike": "node --import tsx scripts/spike.ts"
   },
   "dependencies": {
     "@sentry/react": "11.29.0",
