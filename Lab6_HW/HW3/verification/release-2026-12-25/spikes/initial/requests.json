@@ -1,0 +1,10658 @@
+[
+  {
+    "phase": "baseline",
+    "atMs": 233,
+    "status": 200,
+    "durationMs": 49.543899999999894
+  },
+  {
+    "phase": "baseline",
+    "atMs": 433,
+    "status": 200,
+    "durationMs": 3.780499999999847
+  },
+  {
+    "phase": "baseline",
+    "atMs": 644,
+    "status": 200,
+    "durationMs": 2.9032999999999447
+  },
+  {
+    "phase": "baseline",
+    "atMs": 867,
+    "status": 200,
+    "durationMs": 2.511099999999942
+  },
+  {
+    "phase": "baseline",
+    "atMs": 1089,
+    "status": 200,
+    "durationMs": 2.602300000000014
+  },
+  {
+    "phase": "baseline",
+    "atMs": 1311,
+    "status": 200,
+    "durationMs": 3.258100000000013
+  },
+  {
+    "phase": "baseline",
+    "atMs": 1533,
+    "status": 200,
+    "durationMs": 3.279200000000401
+  },
+  {
+    "phase": "baseline",
+    "atMs": 1745,
+    "status": 200,
+    "durationMs": 4.657800000000407
+  },
+  {
+    "phase": "baseline",
+    "atMs": 1960,
+    "status": 200,
+    "durationMs": 3.9825000000000728
+  },
+  {
+    "phase": "baseline",
+    "atMs": 2167,
+    "status": 200,
+    "durationMs": 6.139400000000023
+  },
+  {
+    "phase": "baseline",
+    "atMs": 2388,
+    "status": 200,
+    "durationMs": 2.5958999999998014
+  },
+  {
+    "phase": "baseline",
+    "atMs": 2608,
+    "status": 200,
+    "durationMs": 2.1898999999998523
+  },
+  {
+    "phase": "baseline",
+    "atMs": 2828,
+    "status": 200,
+    "durationMs": 2.1559000000002015
+  },
+  {
+    "phase": "baseline",
+    "atMs": 3050,
+    "status": 200,
+    "durationMs": 1.9859999999998763
+  },
+  {
+    "phase": "baseline",
+    "atMs": 3273,
+    "status": 200,
+    "durationMs": 1.7472999999999956
+  },
+  {
+    "phase": "baseline",
+    "atMs": 3494,
+    "status": 200,
+    "durationMs": 1.7330000000001746
+  },
+  {
+    "phase": "baseline",
+    "atMs": 3713,
+    "status": 200,
+    "durationMs": 2.3726999999998952
+  },
+  {
+    "phase": "baseline",
+    "atMs": 3936,
+    "status": 200,
+    "durationMs": 1.7656999999999243
+  },
+  {
+    "phase": "baseline",
+    "atMs": 4156,
+    "status": 200,
+    "durationMs": 1.4818999999997686
+  },
+  {
+    "phase": "baseline",
+    "atMs": 4366,
+    "status": 200,
+    "durationMs": 1.917000000000371
+  },
+  {
+    "phase": "baseline",
+    "atMs": 4584,
+    "status": 200,
+    "durationMs": 1.751999999999498
+  },
+  {
+    "phase": "baseline",
+    "atMs": 4803,
+    "status": 200,
+    "durationMs": 1.6934999999994034
+  },
+  {
+    "phase": "baseline",
+    "atMs": 5022,
+    "status": 200,
+    "durationMs": 1.486800000000585
+  },
+  {
+    "phase": "baseline",
+    "atMs": 5244,
+    "status": 200,
+    "durationMs": 1.6938000000000102
+  },
+  {
+    "phase": "baseline",
+    "atMs": 5462,
+    "status": 200,
+    "durationMs": 2.6204999999999927
+  },
+  {
+    "phase": "baseline",
+    "atMs": 5683,
+    "status": 200,
+    "durationMs": 1.6737000000002809
+  },
+  {
+    "phase": "baseline",
+    "atMs": 5904,
+    "status": 200,
+    "durationMs": 1.6316999999999098
+  },
+  {
+    "phase": "baseline",
+    "atMs": 6124,
+    "status": 200,
+    "durationMs": 1.5769000000000233
+  },
+  {
+    "phase": "baseline",
+    "atMs": 6347,
+    "status": 200,
+    "durationMs": 1.5273000000006505
+  },
+  {
+    "phase": "baseline",
+    "atMs": 6563,
+    "status": 200,
+    "durationMs": 1.3036000000001877
+  },
+  {
+    "phase": "baseline",
+    "atMs": 6788,
+    "status": 200,
+    "durationMs": 1.465400000000045
+  },
+  {
+    "phase": "baseline",
+    "atMs": 7008,
+    "status": 200,
+    "durationMs": 1.6875
+  },
+  {
+    "phase": "baseline",
+    "atMs": 7227,
+    "status": 200,
+    "durationMs": 1.3737999999993917
+  },
+  {
+    "phase": "baseline",
+    "atMs": 7448,
+    "status": 200,
+    "durationMs": 1.5298000000002503
+  },
+  {
+    "phase": "baseline",
+    "atMs": 7668,
+    "status": 200,
+    "durationMs": 1.3350000000009459
+  },
+  {
+    "phase": "baseline",
+    "atMs": 7888,
+    "status": 200,
+    "durationMs": 1.5463999999992666
+  },
+  {
+    "phase": "baseline",
+    "atMs": 8110,
+    "status": 200,
+    "durationMs": 1.7726999999995314
+  },
+  {
+    "phase": "baseline",
+    "atMs": 8332,
+    "status": 200,
+    "durationMs": 1.7791999999990367
+  },
+  {
+    "phase": "baseline",
+    "atMs": 8554,
+    "status": 200,
+    "durationMs": 1.17739999999867
+  },
+  {
+    "phase": "baseline",
+    "atMs": 8774,
+    "status": 200,
+    "durationMs": 2.7224000000005617
+  },
+  {
+    "phase": "baseline",
+    "atMs": 8980,
+    "status": 200,
+    "durationMs": 1.992100000001301
+  },
+  {
+    "phase": "baseline",
+    "atMs": 9198,
+    "status": 200,
+    "durationMs": 1.364400000000387
+  },
+  {
+    "phase": "baseline",
+    "atMs": 9416,
+    "status": 200,
+    "durationMs": 1.5869999999995343
+  },
+  {
+    "phase": "baseline",
+    "atMs": 9636,
+    "status": 200,
+    "durationMs": 2.0992999999998574
+  },
+  {
+    "phase": "baseline",
+    "atMs": 9856,
+    "status": 200,
+    "durationMs": 1.1481999999996333
+  },
+  {
+    "phase": "ramp",
+    "atMs": 10076,
+    "status": 200,
+    "durationMs": 2.4614999999994325
+  },
+  {
+    "phase": "ramp",
+    "atMs": 10076,
+    "status": 200,
+    "durationMs": 2.5562000000008993
+  },
+  {
+    "phase": "ramp",
+    "atMs": 10185,
+    "status": 200,
+    "durationMs": 2.0942999999988388
+  },
+  {
+    "phase": "ramp",
+    "atMs": 10185,
+    "status": 200,
+    "durationMs": 1.5367999999998574
+  },
+  {
+    "phase": "ramp",
+    "atMs": 10295,
+    "status": 200,
+    "durationMs": 2.175100000000384
+  },
+  {
+    "phase": "ramp",
+    "atMs": 10295,
+    "status": 200,
+    "durationMs": 1.7413999999989755
+  },
+  {
+    "phase": "ramp",
+    "atMs": 10406,
+    "status": 200,
+    "durationMs": 2.326100000000224
+  },
+  {
+    "phase": "ramp",
+    "atMs": 10407,
+    "status": 200,
+    "durationMs": 1.7788000000000466
+  },
+  {
+    "phase": "ramp",
+    "atMs": 10516,
+    "status": 200,
+    "durationMs": 1.7360000000007858
+  },
+  {
+    "phase": "ramp",
+    "atMs": 10517,
+    "status": 200,
+    "durationMs": 1.6072000000003754
+  },
+  {
+    "phase": "ramp",
+    "atMs": 10626,
+    "status": 200,
+    "durationMs": 1.7890999999999622
+  },
+  {
+    "phase": "ramp",
+    "atMs": 10626,
+    "status": 200,
+    "durationMs": 1.5843999999997322
+  },
+  {
+    "phase": "ramp",
+    "atMs": 10738,
+    "status": 200,
+    "durationMs": 1.8830999999991036
+  },
+  {
+    "phase": "ramp",
+    "atMs": 10738,
+    "status": 200,
+    "durationMs": 1.4769999999989523
+  },
+  {
+    "phase": "ramp",
+    "atMs": 10847,
+    "status": 200,
+    "durationMs": 2.059499999999389
+  },
+  {
+    "phase": "ramp",
+    "atMs": 10848,
+    "status": 200,
+    "durationMs": 1.7318000000013853
+  },
+  {
+    "phase": "ramp",
+    "atMs": 10957,
+    "status": 200,
+    "durationMs": 1.6728000000002794
+  },
+  {
+    "phase": "ramp",
+    "atMs": 10958,
+    "status": 200,
+    "durationMs": 1.4878000000007887
+  },
+  {
+    "phase": "ramp",
+    "atMs": 11069,
+    "status": 200,
+    "durationMs": 1.953299999999217
+  },
+  {
+    "phase": "ramp",
+    "atMs": 11069,
+    "status": 200,
+    "durationMs": 1.7928000000010798
+  },
+  {
+    "phase": "ramp",
+    "atMs": 11179,
+    "status": 200,
+    "durationMs": 2.2409999999999854
+  },
+  {
+    "phase": "ramp",
+    "atMs": 11180,
+    "status": 200,
+    "durationMs": 1.7217000000000553
+  },
+  {
+    "phase": "ramp",
+    "atMs": 11289,
+    "status": 200,
+    "durationMs": 2.0529999999998836
+  },
+  {
+    "phase": "ramp",
+    "atMs": 11290,
+    "status": 200,
+    "durationMs": 1.5841999999993277
+  },
+  {
+    "phase": "ramp",
+    "atMs": 11399,
+    "status": 200,
+    "durationMs": 1.878999999998996
+  },
+  {
+    "phase": "ramp",
+    "atMs": 11400,
+    "status": 200,
+    "durationMs": 1.485499999998865
+  },
+  {
+    "phase": "ramp",
+    "atMs": 11510,
+    "status": 200,
+    "durationMs": 1.6421000000009371
+  },
+  {
+    "phase": "ramp",
+    "atMs": 11510,
+    "status": 200,
+    "durationMs": 1.5039000000015221
+  },
+  {
+    "phase": "ramp",
+    "atMs": 11621,
+    "status": 200,
+    "durationMs": 1.8035999999992782
+  },
+  {
+    "phase": "ramp",
+    "atMs": 11621,
+    "status": 200,
+    "durationMs": 1.4963999999999942
+  },
+  {
+    "phase": "ramp",
+    "atMs": 11732,
+    "status": 200,
+    "durationMs": 2.271099999999933
+  },
+  {
+    "phase": "ramp",
+    "atMs": 11732,
+    "status": 200,
+    "durationMs": 1.7492000000002008
+  },
+  {
+    "phase": "ramp",
+    "atMs": 11842,
+    "status": 200,
+    "durationMs": 1.8205999999991036
+  },
+  {
+    "phase": "ramp",
+    "atMs": 11842,
+    "status": 200,
+    "durationMs": 1.4114000000008673
+  },
+  {
+    "phase": "ramp",
+    "atMs": 11952,
+    "status": 200,
+    "durationMs": 1.9857000000010885
+  },
+  {
+    "phase": "ramp",
+    "atMs": 11953,
+    "status": 200,
+    "durationMs": 1.5147999999990134
+  },
+  {
+    "phase": "ramp",
+    "atMs": 12062,
+    "status": 200,
+    "durationMs": 2.3806000000004133
+  },
+  {
+    "phase": "ramp",
+    "atMs": 12063,
+    "status": 200,
+    "durationMs": 1.869300000000294
+  },
+  {
+    "phase": "ramp",
+    "atMs": 12172,
+    "status": 200,
+    "durationMs": 1.8538000000007742
+  },
+  {
+    "phase": "ramp",
+    "atMs": 12173,
+    "status": 200,
+    "durationMs": 1.4917000000004919
+  },
+  {
+    "phase": "ramp",
+    "atMs": 12282,
+    "status": 200,
+    "durationMs": 2.3475999999991473
+  },
+  {
+    "phase": "ramp",
+    "atMs": 12283,
+    "status": 200,
+    "durationMs": 1.568199999999706
+  },
+  {
+    "phase": "ramp",
+    "atMs": 12392,
+    "status": 200,
+    "durationMs": 1.78479999999945
+  },
+  {
+    "phase": "ramp",
+    "atMs": 12393,
+    "status": 200,
+    "durationMs": 1.5702999999994063
+  },
+  {
+    "phase": "ramp",
+    "atMs": 12504,
+    "status": 200,
+    "durationMs": 1.7215999999989435
+  },
+  {
+    "phase": "ramp",
+    "atMs": 12505,
+    "status": 200,
+    "durationMs": 1.5296999999991385
+  },
+  {
+    "phase": "ramp",
+    "atMs": 12615,
+    "status": 200,
+    "durationMs": 2.0262000000002445
+  },
+  {
+    "phase": "ramp",
+    "atMs": 12616,
+    "status": 200,
+    "durationMs": 1.8029999999998836
+  },
+  {
+    "phase": "ramp",
+    "atMs": 12726,
+    "status": 200,
+    "durationMs": 1.7133000000012544
+  },
+  {
+    "phase": "ramp",
+    "atMs": 12727,
+    "status": 200,
+    "durationMs": 1.5273999999990338
+  },
+  {
+    "phase": "ramp",
+    "atMs": 12838,
+    "status": 200,
+    "durationMs": 1.788299999998344
+  },
+  {
+    "phase": "ramp",
+    "atMs": 12839,
+    "status": 200,
+    "durationMs": 1.3783999999996013
+  },
+  {
+    "phase": "ramp",
+    "atMs": 12951,
+    "status": 200,
+    "durationMs": 1.7329000000008818
+  },
+  {
+    "phase": "ramp",
+    "atMs": 12951,
+    "status": 200,
+    "durationMs": 1.35779999999977
+  },
+  {
+    "phase": "ramp",
+    "atMs": 13061,
+    "status": 200,
+    "durationMs": 3.11449999999968
+  },
+  {
+    "phase": "ramp",
+    "atMs": 13061,
+    "status": 200,
+    "durationMs": 2.6807000000007974
+  },
+  {
+    "phase": "ramp",
+    "atMs": 13172,
+    "status": 200,
+    "durationMs": 1.841500000000451
+  },
+  {
+    "phase": "ramp",
+    "atMs": 13172,
+    "status": 200,
+    "durationMs": 1.7568000000010215
+  },
+  {
+    "phase": "ramp",
+    "atMs": 13282,
+    "status": 200,
+    "durationMs": 1.7142999999996391
+  },
+  {
+    "phase": "ramp",
+    "atMs": 13282,
+    "status": 200,
+    "durationMs": 1.51759999999922
+  },
+  {
+    "phase": "ramp",
+    "atMs": 13392,
+    "status": 200,
+    "durationMs": 1.7169000000012602
+  },
+  {
+    "phase": "ramp",
+    "atMs": 13392,
+    "status": 200,
+    "durationMs": 1.5
+  },
+  {
+    "phase": "ramp",
+    "atMs": 13500,
+    "status": 200,
+    "durationMs": 2.23070000000007
+  },
+  {
+    "phase": "ramp",
+    "atMs": 13501,
+    "status": 200,
+    "durationMs": 1.6838000000007014
+  },
+  {
+    "phase": "ramp",
+    "atMs": 13611,
+    "status": 200,
+    "durationMs": 2.2400999999990745
+  },
+  {
+    "phase": "ramp",
+    "atMs": 13612,
+    "status": 200,
+    "durationMs": 2.0516999999999825
+  },
+  {
+    "phase": "ramp",
+    "atMs": 13724,
+    "status": 200,
+    "durationMs": 1.9531000000006316
+  },
+  {
+    "phase": "ramp",
+    "atMs": 13724,
+    "status": 200,
+    "durationMs": 1.5817000000006374
+  },
+  {
+    "phase": "ramp",
+    "atMs": 13835,
+    "status": 200,
+    "durationMs": 1.7746999999999389
+  },
+  {
+    "phase": "ramp",
+    "atMs": 13836,
+    "status": 200,
+    "durationMs": 1.5573000000003958
+  },
+  {
+    "phase": "ramp",
+    "atMs": 13945,
+    "status": 200,
+    "durationMs": 2.805499999998574
+  },
+  {
+    "phase": "ramp",
+    "atMs": 13946,
+    "status": 200,
+    "durationMs": 1.9776999999994587
+  },
+  {
+    "phase": "ramp",
+    "atMs": 14055,
+    "status": 200,
+    "durationMs": 1.8098000000009051
+  },
+  {
+    "phase": "ramp",
+    "atMs": 14056,
+    "status": 200,
+    "durationMs": 1.520699999999124
+  },
+  {
+    "phase": "ramp",
+    "atMs": 14166,
+    "status": 200,
+    "durationMs": 1.7299000000002707
+  },
+  {
+    "phase": "ramp",
+    "atMs": 14166,
+    "status": 200,
+    "durationMs": 1.5023000000001048
+  },
+  {
+    "phase": "ramp",
+    "atMs": 14277,
+    "status": 200,
+    "durationMs": 2.0357999999996537
+  },
+  {
+    "phase": "ramp",
+    "atMs": 14278,
+    "status": 200,
+    "durationMs": 1.8690999999998894
+  },
+  {
+    "phase": "ramp",
+    "atMs": 14388,
+    "status": 200,
+    "durationMs": 1.8557999999993626
+  },
+  {
+    "phase": "ramp",
+    "atMs": 14388,
+    "status": 200,
+    "durationMs": 1.8667000000004919
+  },
+  {
+    "phase": "ramp",
+    "atMs": 14499,
+    "status": 200,
+    "durationMs": 1.8173999999999069
+  },
+  {
+    "phase": "ramp",
+    "atMs": 14499,
+    "status": 200,
+    "durationMs": 1.5105000000003201
+  },
+  {
+    "phase": "ramp",
+    "atMs": 14609,
+    "status": 200,
+    "durationMs": 1.763600000000224
+  },
+  {
+    "phase": "ramp",
+    "atMs": 14610,
+    "status": 200,
+    "durationMs": 1.4303999999992811
+  },
+  {
+    "phase": "ramp",
+    "atMs": 14719,
+    "status": 200,
+    "durationMs": 2.03689999999915
+  },
+  {
+    "phase": "ramp",
+    "atMs": 14719,
+    "status": 200,
+    "durationMs": 1.7524999999986903
+  },
+  {
+    "phase": "ramp",
+    "atMs": 14827,
+    "status": 200,
+    "durationMs": 2.7063000000016473
+  },
+  {
+    "phase": "ramp",
+    "atMs": 14828,
+    "status": 200,
+    "durationMs": 2.268899999999121
+  },
+  {
+    "phase": "ramp",
+    "atMs": 14938,
+    "status": 200,
+    "durationMs": 1.7700999999997293
+  },
+  {
+    "phase": "ramp",
+    "atMs": 14939,
+    "status": 200,
+    "durationMs": 1.4843999999993684
+  },
+  {
+    "phase": "ramp",
+    "atMs": 15049,
+    "status": 200,
+    "durationMs": 2.4068999999999505
+  },
+  {
+    "phase": "ramp",
+    "atMs": 15050,
+    "status": 200,
+    "durationMs": 1.870199999999386
+  },
+  {
+    "phase": "ramp",
+    "atMs": 15159,
+    "status": 200,
+    "durationMs": 1.7621999999992113
+  },
+  {
+    "phase": "ramp",
+    "atMs": 15159,
+    "status": 200,
+    "durationMs": 1.5006999999986874
+  },
+  {
+    "phase": "ramp",
+    "atMs": 15271,
+    "status": 200,
+    "durationMs": 3.989799999999377
+  },
+  {
+    "phase": "ramp",
+    "atMs": 15272,
+    "status": 200,
+    "durationMs": 3.875400000000809
+  },
+  {
+    "phase": "ramp",
+    "atMs": 15372,
+    "status": 200,
+    "durationMs": 1.5816000000013446
+  },
+  {
+    "phase": "ramp",
+    "atMs": 15372,
+    "status": 200,
+    "durationMs": 1.562099999999191
+  },
+  {
+    "phase": "ramp",
+    "atMs": 15472,
+    "status": 200,
+    "durationMs": 1.9746999999988475
+  },
+  {
+    "phase": "ramp",
+    "atMs": 15473,
+    "status": 200,
+    "durationMs": 1.3708999999980733
+  },
+  {
+    "phase": "ramp",
+    "atMs": 15583,
+    "status": 200,
+    "durationMs": 2.362199999999575
+  },
+  {
+    "phase": "ramp",
+    "atMs": 15584,
+    "status": 200,
+    "durationMs": 1.6892000000007101
+  },
+  {
+    "phase": "ramp",
+    "atMs": 15692,
+    "status": 200,
+    "durationMs": 1.768099999997503
+  },
+  {
+    "phase": "ramp",
+    "atMs": 15692,
+    "status": 200,
+    "durationMs": 1.4884999999994761
+  },
+  {
+    "phase": "ramp",
+    "atMs": 15805,
+    "status": 200,
+    "durationMs": 1.560700000001816
+  },
+  {
+    "phase": "ramp",
+    "atMs": 15805,
+    "status": 200,
+    "durationMs": 1.3267999999989115
+  },
+  {
+    "phase": "ramp",
+    "atMs": 15914,
+    "status": 200,
+    "durationMs": 1.6385000000009313
+  },
+  {
+    "phase": "ramp",
+    "atMs": 15914,
+    "status": 200,
+    "durationMs": 1.4248000000006869
+  },
+  {
+    "phase": "ramp",
+    "atMs": 16024,
+    "status": 200,
+    "durationMs": 2.0063000000009197
+  },
+  {
+    "phase": "ramp",
+    "atMs": 16024,
+    "status": 200,
+    "durationMs": 1.4485999999997148
+  },
+  {
+    "phase": "ramp",
+    "atMs": 16133,
+    "status": 200,
+    "durationMs": 2.460399999999936
+  },
+  {
+    "phase": "ramp",
+    "atMs": 16133,
+    "status": 200,
+    "durationMs": 2.3487999999997555
+  },
+  {
+    "phase": "ramp",
+    "atMs": 16243,
+    "status": 200,
+    "durationMs": 1.7154999999984284
+  },
+  {
+    "phase": "ramp",
+    "atMs": 16243,
+    "status": 200,
+    "durationMs": 1.4364999999997963
+  },
+  {
+    "phase": "ramp",
+    "atMs": 16354,
+    "status": 200,
+    "durationMs": 1.543100000002596
+  },
+  {
+    "phase": "ramp",
+    "atMs": 16354,
+    "status": 200,
+    "durationMs": 1.3427000000010594
+  },
+  {
+    "phase": "ramp",
+    "atMs": 16465,
+    "status": 200,
+    "durationMs": 1.9507999999987078
+  },
+  {
+    "phase": "ramp",
+    "atMs": 16466,
+    "status": 200,
+    "durationMs": 1.3643000000010943
+  },
+  {
+    "phase": "ramp",
+    "atMs": 16576,
+    "status": 200,
+    "durationMs": 1.7921999999998661
+  },
+  {
+    "phase": "ramp",
+    "atMs": 16576,
+    "status": 200,
+    "durationMs": 1.4931999999971595
+  },
+  {
+    "phase": "ramp",
+    "atMs": 16687,
+    "status": 200,
+    "durationMs": 2.1539000000011583
+  },
+  {
+    "phase": "ramp",
+    "atMs": 16688,
+    "status": 200,
+    "durationMs": 1.8963000000003376
+  },
+  {
+    "phase": "ramp",
+    "atMs": 16796,
+    "status": 200,
+    "durationMs": 2.148300000000745
+  },
+  {
+    "phase": "ramp",
+    "atMs": 16797,
+    "status": 200,
+    "durationMs": 1.8001000000003842
+  },
+  {
+    "phase": "ramp",
+    "atMs": 16907,
+    "status": 200,
+    "durationMs": 2.6041000000004715
+  },
+  {
+    "phase": "ramp",
+    "atMs": 16907,
+    "status": 200,
+    "durationMs": 1.956900000001042
+  },
+  {
+    "phase": "ramp",
+    "atMs": 17018,
+    "status": 200,
+    "durationMs": 1.8118999999969674
+  },
+  {
+    "phase": "ramp",
+    "atMs": 17018,
+    "status": 200,
+    "durationMs": 1.4052999999985332
+  },
+  {
+    "phase": "ramp",
+    "atMs": 17126,
+    "status": 200,
+    "durationMs": 1.6260999999976775
+  },
+  {
+    "phase": "ramp",
+    "atMs": 17127,
+    "status": 200,
+    "durationMs": 1.444999999999709
+  },
+  {
+    "phase": "ramp",
+    "atMs": 17238,
+    "status": 200,
+    "durationMs": 2.386500000000524
+  },
+  {
+    "phase": "ramp",
+    "atMs": 17239,
+    "status": 200,
+    "durationMs": 1.9269999999996799
+  },
+  {
+    "phase": "ramp",
+    "atMs": 17349,
+    "status": 200,
+    "durationMs": 1.9330000000009022
+  },
+  {
+    "phase": "ramp",
+    "atMs": 17349,
+    "status": 200,
+    "durationMs": 1.4633999999969092
+  },
+  {
+    "phase": "ramp",
+    "atMs": 17449,
+    "status": 200,
+    "durationMs": 2.017199999998411
+  },
+  {
+    "phase": "ramp",
+    "atMs": 17449,
+    "status": 200,
+    "durationMs": 1.9993999999969674
+  },
+  {
+    "phase": "ramp",
+    "atMs": 17555,
+    "status": 200,
+    "durationMs": 1.511899999997695
+  },
+  {
+    "phase": "ramp",
+    "atMs": 17555,
+    "status": 200,
+    "durationMs": 1.3554000000003725
+  },
+  {
+    "phase": "ramp",
+    "atMs": 17666,
+    "status": 200,
+    "durationMs": 1.9506000000001222
+  },
+  {
+    "phase": "ramp",
+    "atMs": 17666,
+    "status": 200,
+    "durationMs": 1.5449999999982538
+  },
+  {
+    "phase": "ramp",
+    "atMs": 17776,
+    "status": 200,
+    "durationMs": 1.7865999999994528
+  },
+  {
+    "phase": "ramp",
+    "atMs": 17777,
+    "status": 200,
+    "durationMs": 1.6170000000020082
+  },
+  {
+    "phase": "ramp",
+    "atMs": 17887,
+    "status": 200,
+    "durationMs": 1.8685000000004948
+  },
+  {
+    "phase": "ramp",
+    "atMs": 17888,
+    "status": 200,
+    "durationMs": 1.9922000000005937
+  },
+  {
+    "phase": "ramp",
+    "atMs": 17997,
+    "status": 200,
+    "durationMs": 1.5489999999990687
+  },
+  {
+    "phase": "ramp",
+    "atMs": 17997,
+    "status": 200,
+    "durationMs": 1.355600000002596
+  },
+  {
+    "phase": "ramp",
+    "atMs": 18107,
+    "status": 200,
+    "durationMs": 1.8460000000013679
+  },
+  {
+    "phase": "ramp",
+    "atMs": 18107,
+    "status": 200,
+    "durationMs": 1.5570999999981723
+  },
+  {
+    "phase": "ramp",
+    "atMs": 18218,
+    "status": 200,
+    "durationMs": 1.8135999999976775
+  },
+  {
+    "phase": "ramp",
+    "atMs": 18218,
+    "status": 200,
+    "durationMs": 1.6220000000030268
+  },
+  {
+    "phase": "ramp",
+    "atMs": 18327,
+    "status": 200,
+    "durationMs": 2.478899999998248
+  },
+  {
+    "phase": "ramp",
+    "atMs": 18327,
+    "status": 200,
+    "durationMs": 2.3184000000001106
+  },
+  {
+    "phase": "ramp",
+    "atMs": 18438,
+    "status": 200,
+    "durationMs": 1.6718000000000757
+  },
+  {
+    "phase": "ramp",
+    "atMs": 18439,
+    "status": 200,
+    "durationMs": 1.3958999999995285
+  },
+  {
+    "phase": "ramp",
+    "atMs": 18548,
+    "status": 200,
+    "durationMs": 2.3896999999997206
+  },
+  {
+    "phase": "ramp",
+    "atMs": 18549,
+    "status": 200,
+    "durationMs": 1.6010999999998603
+  },
+  {
+    "phase": "ramp",
+    "atMs": 18659,
+    "status": 200,
+    "durationMs": 1.6502000000000407
+  },
+  {
+    "phase": "ramp",
+    "atMs": 18659,
+    "status": 200,
+    "durationMs": 1.5116999999991094
+  },
+  {
+    "phase": "ramp",
+    "atMs": 18770,
+    "status": 200,
+    "durationMs": 1.7233000000014727
+  },
+  {
+    "phase": "ramp",
+    "atMs": 18771,
+    "status": 200,
+    "durationMs": 1.4098999999987427
+  },
+  {
+    "phase": "ramp",
+    "atMs": 18880,
+    "status": 200,
+    "durationMs": 1.6261000000013155
+  },
+  {
+    "phase": "ramp",
+    "atMs": 18881,
+    "status": 200,
+    "durationMs": 1.3460000000013679
+  },
+  {
+    "phase": "ramp",
+    "atMs": 18991,
+    "status": 200,
+    "durationMs": 1.7826999999997497
+  },
+  {
+    "phase": "ramp",
+    "atMs": 18992,
+    "status": 200,
+    "durationMs": 1.5306999999993423
+  },
+  {
+    "phase": "ramp",
+    "atMs": 19103,
+    "status": 200,
+    "durationMs": 2.1578000000008615
+  },
+  {
+    "phase": "ramp",
+    "atMs": 19103,
+    "status": 200,
+    "durationMs": 1.8139999999984866
+  },
+  {
+    "phase": "ramp",
+    "atMs": 19213,
+    "status": 200,
+    "durationMs": 1.7016999999977998
+  },
+  {
+    "phase": "ramp",
+    "atMs": 19213,
+    "status": 200,
+    "durationMs": 1.4228000000002794
+  },
+  {
+    "phase": "ramp",
+    "atMs": 19323,
+    "status": 200,
+    "durationMs": 1.6484000000018568
+  },
+  {
+    "phase": "ramp",
+    "atMs": 19323,
+    "status": 200,
+    "durationMs": 1.49120000000039
+  },
+  {
+    "phase": "ramp",
+    "atMs": 19433,
+    "status": 200,
+    "durationMs": 2.0882999999994354
+  },
+  {
+    "phase": "ramp",
+    "atMs": 19434,
+    "status": 200,
+    "durationMs": 1.6332000000002154
+  },
+  {
+    "phase": "ramp",
+    "atMs": 19543,
+    "status": 200,
+    "durationMs": 2.0480999999999767
+  },
+  {
+    "phase": "ramp",
+    "atMs": 19543,
+    "status": 200,
+    "durationMs": 1.8485000000000582
+  },
+  {
+    "phase": "ramp",
+    "atMs": 19654,
+    "status": 200,
+    "durationMs": 1.6506000000008498
+  },
+  {
+    "phase": "ramp",
+    "atMs": 19654,
+    "status": 200,
+    "durationMs": 1.3729999999995925
+  },
+  {
+    "phase": "ramp",
+    "atMs": 19758,
+    "status": 200,
+    "durationMs": 1.4638000000013562
+  },
+  {
+    "phase": "ramp",
+    "atMs": 19758,
+    "status": 200,
+    "durationMs": 1.9269999999996799
+  },
+  {
+    "phase": "ramp",
+    "atMs": 19872,
+    "status": 200,
+    "durationMs": 2.034800000001269
+  },
+  {
+    "phase": "ramp",
+    "atMs": 19873,
+    "status": 200,
+    "durationMs": 1.5925999999999476
+  },
+  {
+    "phase": "ramp",
+    "atMs": 19984,
+    "status": 200,
+    "durationMs": 1.792700000001787
+  },
+  {
+    "phase": "ramp",
+    "atMs": 19984,
+    "status": 200,
+    "durationMs": 1.5370999999977357
+  },
+  {
+    "phase": "burst",
+    "atMs": 20094,
+    "status": 200,
+    "durationMs": 118.77739999999903
+  },
+  {
+    "phase": "burst",
+    "atMs": 20095,
+    "status": 200,
+    "durationMs": 118.11100000000079
+  },
+  {
+    "phase": "burst",
+    "atMs": 20096,
+    "status": 200,
+    "durationMs": 118.08130000000165
+  },
+  {
+    "phase": "burst",
+    "atMs": 20096,
+    "status": 200,
+    "durationMs": 117.94620000000214
+  },
+  {
+    "phase": "burst",
+    "atMs": 20096,
+    "status": 200,
+    "durationMs": 117.96950000000288
+  },
+  {
+    "phase": "burst",
+    "atMs": 20096,
+    "status": 200,
+    "durationMs": 118.03580000000147
+  },
+  {
+    "phase": "burst",
+    "atMs": 20096,
+    "status": 200,
+    "durationMs": 118.06109999999899
+  },
+  {
+    "phase": "burst",
+    "atMs": 20097,
+    "status": 200,
+    "durationMs": 118.0756999999976
+  },
+  {
+    "phase": "burst",
+    "atMs": 20205,
+    "status": 200,
+    "durationMs": 115.03800000000047
+  },
+  {
+    "phase": "burst",
+    "atMs": 20206,
+    "status": 200,
+    "durationMs": 114.78680000000168
+  },
+  {
+    "phase": "burst",
+    "atMs": 20206,
+    "status": 200,
+    "durationMs": 114.70360000000073
+  },
+  {
+    "phase": "burst",
+    "atMs": 20206,
+    "status": 200,
+    "durationMs": 114.72469999999885
+  },
+  {
+    "phase": "burst",
+    "atMs": 20206,
+    "status": 200,
+    "durationMs": 114.80189999999857
+  },
+  {
+    "phase": "burst",
+    "atMs": 20206,
+    "status": 200,
+    "durationMs": 114.87290000000212
+  },
+  {
+    "phase": "burst",
+    "atMs": 20206,
+    "status": 200,
+    "durationMs": 114.93139999999767
+  },
+  {
+    "phase": "burst",
+    "atMs": 20207,
+    "status": 200,
+    "durationMs": 114.99439999999959
+  },
+  {
+    "phase": "burst",
+    "atMs": 20316,
+    "status": 200,
+    "durationMs": 114.36559999999736
+  },
+  {
+    "phase": "burst",
+    "atMs": 20316,
+    "status": 200,
+    "durationMs": 113.96819999999934
+  },
+  {
+    "phase": "burst",
+    "atMs": 20317,
+    "status": 200,
+    "durationMs": 113.8122000000003
+  },
+  {
+    "phase": "burst",
+    "atMs": 20317,
+    "status": 200,
+    "durationMs": 113.85670000000027
+  },
+  {
+    "phase": "burst",
+    "atMs": 20317,
+    "status": 200,
+    "durationMs": 113.88030000000072
+  },
+  {
+    "phase": "burst",
+    "atMs": 20317,
+    "status": 200,
+    "durationMs": 113.92350000000079
+  },
+  {
+    "phase": "burst",
+    "atMs": 20317,
+    "status": 200,
+    "durationMs": 113.94520000000193
+  },
+  {
+    "phase": "burst",
+    "atMs": 20317,
+    "status": 200,
+    "durationMs": 114.02330000000075
+  },
+  {
+    "phase": "burst",
+    "atMs": 20425,
+    "status": 200,
+    "durationMs": 116.14300000000003
+  },
+  {
+    "phase": "burst",
+    "atMs": 20426,
+    "status": 200,
+    "durationMs": 115.36219999999958
+  },
+  {
+    "phase": "burst",
+    "atMs": 20426,
+    "status": 200,
+    "durationMs": 115.24439999999959
+  },
+  {
+    "phase": "burst",
+    "atMs": 20427,
+    "status": 200,
+    "durationMs": 115.24539999999979
+  },
+  {
+    "phase": "burst",
+    "atMs": 20427,
+    "status": 200,
+    "durationMs": 115.31580000000031
+  },
+  {
+    "phase": "burst",
+    "atMs": 20427,
+    "status": 200,
+    "durationMs": 115.26949999999852
+  },
+  {
+    "phase": "burst",
+    "atMs": 20427,
+    "status": 200,
+    "durationMs": 115.23949999999968
+  },
+  {
+    "phase": "burst",
+    "atMs": 20427,
+    "status": 200,
+    "durationMs": 115.2439000000013
+  },
+  {
+    "phase": "burst",
+    "atMs": 20537,
+    "status": 200,
+    "durationMs": 114.6875
+  },
+  {
+    "phase": "burst",
+    "atMs": 20538,
+    "status": 200,
+    "durationMs": 114.24620000000141
+  },
+  {
+    "phase": "burst",
+    "atMs": 20538,
+    "status": 200,
+    "durationMs": 114.21579999999813
+  },
+  {
+    "phase": "burst",
+    "atMs": 20538,
+    "status": 200,
+    "durationMs": 114.28640000000087
+  },
+  {
+    "phase": "burst",
+    "atMs": 20538,
+    "status": 200,
+    "durationMs": 114.34179999999833
+  },
+  {
+    "phase": "burst",
+    "atMs": 20539,
+    "status": 200,
+    "durationMs": 114.39660000000003
+  },
+  {
+    "phase": "burst",
+    "atMs": 20539,
+    "status": 200,
+    "durationMs": 114.44840000000113
+  },
+  {
+    "phase": "burst",
+    "atMs": 20539,
+    "status": 200,
+    "durationMs": 114.4951000000001
+  },
+  {
+    "phase": "burst",
+    "atMs": 20648,
+    "status": 200,
+    "durationMs": 113.77290000000357
+  },
+  {
+    "phase": "burst",
+    "atMs": 20648,
+    "status": 200,
+    "durationMs": 113.62490000000253
+  },
+  {
+    "phase": "burst",
+    "atMs": 20649,
+    "status": 200,
+    "durationMs": 113.54690000000119
+  },
+  {
+    "phase": "burst",
+    "atMs": 20649,
+    "status": 200,
+    "durationMs": 113.51420000000144
+  },
+  {
+    "phase": "burst",
+    "atMs": 20649,
+    "status": 200,
+    "durationMs": 113.52379999999903
+  },
+  {
+    "phase": "burst",
+    "atMs": 20649,
+    "status": 200,
+    "durationMs": 113.59640000000218
+  },
+  {
+    "phase": "burst",
+    "atMs": 20649,
+    "status": 200,
+    "durationMs": 113.66359999999986
+  },
+  {
+    "phase": "burst",
+    "atMs": 20649,
+    "status": 200,
+    "durationMs": 113.7374000000018
+  },
+  {
+    "phase": "burst",
+    "atMs": 20758,
+    "status": 200,
+    "durationMs": 114.7934000000023
+  },
+  {
+    "phase": "burst",
+    "atMs": 20758,
+    "status": 200,
+    "durationMs": 114.45989999999802
+  },
+  {
+    "phase": "burst",
+    "atMs": 20758,
+    "status": 200,
+    "durationMs": 114.42669999999998
+  },
+  {
+    "phase": "burst",
+    "atMs": 20759,
+    "status": 200,
+    "durationMs": 114.47609999999986
+  },
+  {
+    "phase": "burst",
+    "atMs": 20759,
+    "status": 200,
+    "durationMs": 114.56780000000072
+  },
+  {
+    "phase": "burst",
+    "atMs": 20759,
+    "status": 200,
+    "durationMs": 114.66560000000027
+  },
+  {
+    "phase": "burst",
+    "atMs": 20759,
+    "status": 200,
+    "durationMs": 114.73500000000058
+  },
+  {
+    "phase": "burst",
+    "atMs": 20759,
+    "status": 200,
+    "durationMs": 114.76900000000023
+  },
+  {
+    "phase": "burst",
+    "atMs": 20868,
+    "status": 200,
+    "durationMs": 114.74980000000141
+  },
+  {
+    "phase": "burst",
+    "atMs": 20869,
+    "status": 200,
+    "durationMs": 114.1836000000003
+  },
+  {
+    "phase": "burst",
+    "atMs": 20869,
+    "status": 200,
+    "durationMs": 114.13379999999961
+  },
+  {
+    "phase": "burst",
+    "atMs": 20869,
+    "status": 200,
+    "durationMs": 114.20929999999862
+  },
+  {
+    "phase": "burst",
+    "atMs": 20869,
+    "status": 200,
+    "durationMs": 114.31049999999959
+  },
+  {
+    "phase": "burst",
+    "atMs": 20869,
+    "status": 200,
+    "durationMs": 114.39839999999822
+  },
+  {
+    "phase": "burst",
+    "atMs": 20870,
+    "status": 200,
+    "durationMs": 114.41300000000047
+  },
+  {
+    "phase": "burst",
+    "atMs": 20870,
+    "status": 200,
+    "durationMs": 114.46619999999893
+  },
+  {
+    "phase": "burst",
+    "atMs": 20978,
+    "status": 200,
+    "durationMs": 116.40940000000046
+  },
+  {
+    "phase": "burst",
+    "atMs": 20978,
+    "status": 200,
+    "durationMs": 116.02890000000116
+  },
+  {
+    "phase": "burst",
+    "atMs": 20979,
+    "status": 200,
+    "durationMs": 115.96309999999721
+  },
+  {
+    "phase": "burst",
+    "atMs": 20979,
+    "status": 200,
+    "durationMs": 116.08640000000014
+  },
+  {
+    "phase": "burst",
+    "atMs": 20979,
+    "status": 200,
+    "durationMs": 116.13159999999698
+  },
+  {
+    "phase": "burst",
+    "atMs": 20979,
+    "status": 200,
+    "durationMs": 116.1794000000009
+  },
+  {
+    "phase": "burst",
+    "atMs": 20979,
+    "status": 200,
+    "durationMs": 116.22860000000219
+  },
+  {
+    "phase": "burst",
+    "atMs": 20980,
+    "status": 200,
+    "durationMs": 116.23819999999978
+  },
+  {
+    "phase": "burst",
+    "atMs": 21090,
+    "status": 200,
+    "durationMs": 113.41439999999784
+  },
+  {
+    "phase": "burst",
+    "atMs": 21091,
+    "status": 200,
+    "durationMs": 113.02690000000075
+  },
+  {
+    "phase": "burst",
+    "atMs": 21091,
+    "status": 200,
+    "durationMs": 113.01350000000093
+  },
+  {
+    "phase": "burst",
+    "atMs": 21091,
+    "status": 200,
+    "durationMs": 113.0632000000005
+  },
+  {
+    "phase": "burst",
+    "atMs": 21091,
+    "status": 200,
+    "durationMs": 113.12290000000212
+  },
+  {
+    "phase": "burst",
+    "atMs": 21091,
+    "status": 200,
+    "durationMs": 113.18340000000171
+  },
+  {
+    "phase": "burst",
+    "atMs": 21091,
+    "status": 200,
+    "durationMs": 113.26039999999921
+  },
+  {
+    "phase": "burst",
+    "atMs": 21092,
+    "status": 200,
+    "durationMs": 113.35259999999835
+  },
+  {
+    "phase": "burst",
+    "atMs": 21199,
+    "status": 200,
+    "durationMs": 116.07770000000164
+  },
+  {
+    "phase": "burst",
+    "atMs": 21200,
+    "status": 200,
+    "durationMs": 115.738400000002
+  },
+  {
+    "phase": "burst",
+    "atMs": 21200,
+    "status": 200,
+    "durationMs": 115.69410000000062
+  },
+  {
+    "phase": "burst",
+    "atMs": 21200,
+    "status": 200,
+    "durationMs": 115.6710000000021
+  },
+  {
+    "phase": "burst",
+    "atMs": 21200,
+    "status": 200,
+    "durationMs": 115.7476999999999
+  },
+  {
+    "phase": "burst",
+    "atMs": 21201,
+    "status": 200,
+    "durationMs": 115.80429999999978
+  },
+  {
+    "phase": "burst",
+    "atMs": 21201,
+    "status": 200,
+    "durationMs": 115.91029999999955
+  },
+  {
+    "phase": "burst",
+    "atMs": 21201,
+    "status": 200,
+    "durationMs": 115.99029999999766
+  },
+  {
+    "phase": "burst",
+    "atMs": 21310,
+    "status": 200,
+    "durationMs": 115.08780000000115
+  },
+  {
+    "phase": "burst",
+    "atMs": 21310,
+    "status": 200,
+    "durationMs": 114.7455000000009
+  },
+  {
+    "phase": "burst",
+    "atMs": 21311,
+    "status": 200,
+    "durationMs": 114.45869999999923
+  },
+  {
+    "phase": "burst",
+    "atMs": 21311,
+    "status": 200,
+    "durationMs": 114.42770000000019
+  },
+  {
+    "phase": "burst",
+    "atMs": 21311,
+    "status": 200,
+    "durationMs": 114.44570000000022
+  },
+  {
+    "phase": "burst",
+    "atMs": 21312,
+    "status": 200,
+    "durationMs": 114.39949999999953
+  },
+  {
+    "phase": "burst",
+    "atMs": 21312,
+    "status": 200,
+    "durationMs": 114.34579999999914
+  },
+  {
+    "phase": "burst",
+    "atMs": 21312,
+    "status": 200,
+    "durationMs": 114.37519999999859
+  },
+  {
+    "phase": "burst",
+    "atMs": 21421,
+    "status": 200,
+    "durationMs": 113.87249999999767
+  },
+  {
+    "phase": "burst",
+    "atMs": 21421,
+    "status": 200,
+    "durationMs": 113.66050000000178
+  },
+  {
+    "phase": "burst",
+    "atMs": 21421,
+    "status": 200,
+    "durationMs": 113.60709999999744
+  },
+  {
+    "phase": "burst",
+    "atMs": 21422,
+    "status": 200,
+    "durationMs": 113.61439999999857
+  },
+  {
+    "phase": "burst",
+    "atMs": 21422,
+    "status": 200,
+    "durationMs": 113.60900000000038
+  },
+  {
+    "phase": "burst",
+    "atMs": 21422,
+    "status": 200,
+    "durationMs": 113.66400000000067
+  },
+  {
+    "phase": "burst",
+    "atMs": 21422,
+    "status": 200,
+    "durationMs": 113.72560000000158
+  },
+  {
+    "phase": "burst",
+    "atMs": 21422,
+    "status": 200,
+    "durationMs": 113.80799999999726
+  },
+  {
+    "phase": "burst",
+    "atMs": 21530,
+    "status": 200,
+    "durationMs": 113.78399999999965
+  },
+  {
+    "phase": "burst",
+    "atMs": 21531,
+    "status": 200,
+    "durationMs": 113.52380000000267
+  },
+  {
+    "phase": "burst",
+    "atMs": 21531,
+    "status": 200,
+    "durationMs": 113.60759999999937
+  },
+  {
+    "phase": "burst",
+    "atMs": 21531,
+    "status": 200,
+    "durationMs": 113.78659999999945
+  },
+  {
+    "phase": "burst",
+    "atMs": 21531,
+    "status": 200,
+    "durationMs": 113.81810000000041
+  },
+  {
+    "phase": "burst",
+    "atMs": 21532,
+    "status": 200,
+    "durationMs": 113.95839999999953
+  },
+  {
+    "phase": "burst",
+    "atMs": 21532,
+    "status": 200,
+    "durationMs": 114.02949999999691
+  },
+  {
+    "phase": "burst",
+    "atMs": 21532,
+    "status": 200,
+    "durationMs": 114.08689999999842
+  },
+  {
+    "phase": "burst",
+    "atMs": 21640,
+    "status": 200,
+    "durationMs": 114.76990000000296
+  },
+  {
+    "phase": "burst",
+    "atMs": 21640,
+    "status": 200,
+    "durationMs": 114.2534999999989
+  },
+  {
+    "phase": "burst",
+    "atMs": 21641,
+    "status": 200,
+    "durationMs": 114.14020000000164
+  },
+  {
+    "phase": "burst",
+    "atMs": 21641,
+    "status": 200,
+    "durationMs": 114.11779999999999
+  },
+  {
+    "phase": "burst",
+    "atMs": 21641,
+    "status": 200,
+    "durationMs": 114.1247000000003
+  },
+  {
+    "phase": "burst",
+    "atMs": 21641,
+    "status": 200,
+    "durationMs": 114.16019999999844
+  },
+  {
+    "phase": "burst",
+    "atMs": 21641,
+    "status": 200,
+    "durationMs": 114.19830000000002
+  },
+  {
+    "phase": "burst",
+    "atMs": 21641,
+    "status": 200,
+    "durationMs": 114.2455000000009
+  },
+  {
+    "phase": "burst",
+    "atMs": 21751,
+    "status": 200,
+    "durationMs": 110.13409999999931
+  },
+  {
+    "phase": "burst",
+    "atMs": 21751,
+    "status": 200,
+    "durationMs": 110.02399999999761
+  },
+  {
+    "phase": "burst",
+    "atMs": 21751,
+    "status": 200,
+    "durationMs": 110.01770000000033
+  },
+  {
+    "phase": "burst",
+    "atMs": 21751,
+    "status": 200,
+    "durationMs": 109.97639999999956
+  },
+  {
+    "phase": "burst",
+    "atMs": 21752,
+    "status": 200,
+    "durationMs": 110.00280000000203
+  },
+  {
+    "phase": "burst",
+    "atMs": 21752,
+    "status": 200,
+    "durationMs": 110.03260000000228
+  },
+  {
+    "phase": "burst",
+    "atMs": 21752,
+    "status": 200,
+    "durationMs": 110.08710000000065
+  },
+  {
+    "phase": "burst",
+    "atMs": 21752,
+    "status": 200,
+    "durationMs": 110.122800000001
+  },
+  {
+    "phase": "burst",
+    "atMs": 21857,
+    "status": 200,
+    "durationMs": 116.48919999999998
+  },
+  {
+    "phase": "burst",
+    "atMs": 21857,
+    "status": 200,
+    "durationMs": 116.39709999999832
+  },
+  {
+    "phase": "burst",
+    "atMs": 21857,
+    "status": 200,
+    "durationMs": 116.43660000000091
+  },
+  {
+    "phase": "burst",
+    "atMs": 21857,
+    "status": 200,
+    "durationMs": 116.51239999999962
+  },
+  {
+    "phase": "burst",
+    "atMs": 21857,
+    "status": 200,
+    "durationMs": 116.58790000000226
+  },
+  {
+    "phase": "burst",
+    "atMs": 21857,
+    "status": 200,
+    "durationMs": 116.65430000000197
+  },
+  {
+    "phase": "burst",
+    "atMs": 21857,
+    "status": 200,
+    "durationMs": 116.70679999999993
+  },
+  {
+    "phase": "burst",
+    "atMs": 21858,
+    "status": 200,
+    "durationMs": 116.75990000000093
+  },
+  {
+    "phase": "burst",
+    "atMs": 21969,
+    "status": 200,
+    "durationMs": 113.15780000000086
+  },
+  {
+    "phase": "burst",
+    "atMs": 21970,
+    "status": 200,
+    "durationMs": 113.07770000000164
+  },
+  {
+    "phase": "burst",
+    "atMs": 21970,
+    "status": 200,
+    "durationMs": 113.10749999999825
+  },
+  {
+    "phase": "burst",
+    "atMs": 21970,
+    "status": 200,
+    "durationMs": 113.15300000000207
+  },
+  {
+    "phase": "burst",
+    "atMs": 21970,
+    "status": 200,
+    "durationMs": 113.21910000000207
+  },
+  {
+    "phase": "burst",
+    "atMs": 21970,
+    "status": 200,
+    "durationMs": 113.2525999999998
+  },
+  {
+    "phase": "burst",
+    "atMs": 21970,
+    "status": 200,
+    "durationMs": 113.32630000000063
+  },
+  {
+    "phase": "burst",
+    "atMs": 21970,
+    "status": 200,
+    "durationMs": 113.41489999999976
+  },
+  {
+    "phase": "burst",
+    "atMs": 22078,
+    "status": 200,
+    "durationMs": 114.31359999999768
+  },
+  {
+    "phase": "burst",
+    "atMs": 22079,
+    "status": 200,
+    "durationMs": 113.79609999999957
+  },
+  {
+    "phase": "burst",
+    "atMs": 22079,
+    "status": 200,
+    "durationMs": 113.59960000000137
+  },
+  {
+    "phase": "burst",
+    "atMs": 22079,
+    "status": 200,
+    "durationMs": 113.53229999999894
+  },
+  {
+    "phase": "burst",
+    "atMs": 22079,
+    "status": 200,
+    "durationMs": 113.53330000000278
+  },
+  {
+    "phase": "burst",
+    "atMs": 22080,
+    "status": 200,
+    "durationMs": 113.53840000000127
+  },
+  {
+    "phase": "burst",
+    "atMs": 22080,
+    "status": 200,
+    "durationMs": 113.5601999999999
+  },
+  {
+    "phase": "burst",
+    "atMs": 22080,
+    "status": 200,
+    "durationMs": 113.52859999999782
+  },
+  {
+    "phase": "burst",
+    "atMs": 22188,
+    "status": 200,
+    "durationMs": 115.47230000000127
+  },
+  {
+    "phase": "burst",
+    "atMs": 22189,
+    "status": 200,
+    "durationMs": 115.27240000000165
+  },
+  {
+    "phase": "burst",
+    "atMs": 22189,
+    "status": 200,
+    "durationMs": 115.19499999999971
+  },
+  {
+    "phase": "burst",
+    "atMs": 22189,
+    "status": 200,
+    "durationMs": 115.16960000000108
+  },
+  {
+    "phase": "burst",
+    "atMs": 22189,
+    "status": 200,
+    "durationMs": 115.20419999999649
+  },
+  {
+    "phase": "burst",
+    "atMs": 22189,
+    "status": 200,
+    "durationMs": 115.25760000000082
+  },
+  {
+    "phase": "burst",
+    "atMs": 22190,
+    "status": 200,
+    "durationMs": 115.35529999999926
+  },
+  {
+    "phase": "burst",
+    "atMs": 22190,
+    "status": 200,
+    "durationMs": 115.41179999999804
+  },
+  {
+    "phase": "burst",
+    "atMs": 22300,
+    "status": 200,
+    "durationMs": 114.79360000000088
+  },
+  {
+    "phase": "burst",
+    "atMs": 22300,
+    "status": 200,
+    "durationMs": 114.51580000000104
+  },
+  {
+    "phase": "burst",
+    "atMs": 22301,
+    "status": 200,
+    "durationMs": 114.47639999999956
+  },
+  {
+    "phase": "burst",
+    "atMs": 22301,
+    "status": 200,
+    "durationMs": 114.51130000000194
+  },
+  {
+    "phase": "burst",
+    "atMs": 22301,
+    "status": 200,
+    "durationMs": 114.58849999999802
+  },
+  {
+    "phase": "burst",
+    "atMs": 22301,
+    "status": 200,
+    "durationMs": 114.66629999999714
+  },
+  {
+    "phase": "burst",
+    "atMs": 22301,
+    "status": 200,
+    "durationMs": 114.73159999999916
+  },
+  {
+    "phase": "burst",
+    "atMs": 22301,
+    "status": 200,
+    "durationMs": 114.79089999999997
+  },
+  {
+    "phase": "burst",
+    "atMs": 22410,
+    "status": 200,
+    "durationMs": 114.36620000000039
+  },
+  {
+    "phase": "burst",
+    "atMs": 22410,
+    "status": 200,
+    "durationMs": 114.09919999999693
+  },
+  {
+    "phase": "burst",
+    "atMs": 22410,
+    "status": 200,
+    "durationMs": 114.02930000000197
+  },
+  {
+    "phase": "burst",
+    "atMs": 22411,
+    "status": 200,
+    "durationMs": 114.04390000000058
+  },
+  {
+    "phase": "burst",
+    "atMs": 22411,
+    "status": 200,
+    "durationMs": 114.13950000000114
+  },
+  {
+    "phase": "burst",
+    "atMs": 22411,
+    "status": 200,
+    "durationMs": 114.22889999999825
+  },
+  {
+    "phase": "burst",
+    "atMs": 22411,
+    "status": 200,
+    "durationMs": 114.2980000000025
+  },
+  {
+    "phase": "burst",
+    "atMs": 22411,
+    "status": 200,
+    "durationMs": 114.33109999999942
+  },
+  {
+    "phase": "burst",
+    "atMs": 22520,
+    "status": 200,
+    "durationMs": 114.7471000000005
+  },
+  {
+    "phase": "burst",
+    "atMs": 22520,
+    "status": 200,
+    "durationMs": 114.30719999999928
+  },
+  {
+    "phase": "burst",
+    "atMs": 22520,
+    "status": 200,
+    "durationMs": 114.20499999999811
+  },
+  {
+    "phase": "burst",
+    "atMs": 22521,
+    "status": 200,
+    "durationMs": 114.19020000000091
+  },
+  {
+    "phase": "burst",
+    "atMs": 22521,
+    "status": 200,
+    "durationMs": 114.2536
+  },
+  {
+    "phase": "burst",
+    "atMs": 22521,
+    "status": 200,
+    "durationMs": 114.30500000000029
+  },
+  {
+    "phase": "burst",
+    "atMs": 22521,
+    "status": 200,
+    "durationMs": 114.40219999999681
+  },
+  {
+    "phase": "burst",
+    "atMs": 22521,
+    "status": 200,
+    "durationMs": 114.53559999999925
+  },
+  {
+    "phase": "burst",
+    "atMs": 22630,
+    "status": 200,
+    "durationMs": 116.53369999999995
+  },
+  {
+    "phase": "burst",
+    "atMs": 22631,
+    "status": 200,
+    "durationMs": 116.3073000000004
+  },
+  {
+    "phase": "burst",
+    "atMs": 22631,
+    "status": 200,
+    "durationMs": 116.30649999999878
+  },
+  {
+    "phase": "burst",
+    "atMs": 22631,
+    "status": 200,
+    "durationMs": 116.29659999999785
+  },
+  {
+    "phase": "burst",
+    "atMs": 22631,
+    "status": 200,
+    "durationMs": 116.29080000000249
+  },
+  {
+    "phase": "burst",
+    "atMs": 22632,
+    "status": 200,
+    "durationMs": 116.37749999999869
+  },
+  {
+    "phase": "burst",
+    "atMs": 22632,
+    "status": 200,
+    "durationMs": 116.50210000000152
+  },
+  {
+    "phase": "burst",
+    "atMs": 22632,
+    "status": 200,
+    "durationMs": 116.5489000000016
+  },
+  {
+    "phase": "burst",
+    "atMs": 22742,
+    "status": 200,
+    "durationMs": 113.76589999999851
+  },
+  {
+    "phase": "burst",
+    "atMs": 22743,
+    "status": 200,
+    "durationMs": 113.39259999999922
+  },
+  {
+    "phase": "burst",
+    "atMs": 22743,
+    "status": 200,
+    "durationMs": 113.27460000000065
+  },
+  {
+    "phase": "burst",
+    "atMs": 22743,
+    "status": 200,
+    "durationMs": 113.297300000002
+  },
+  {
+    "phase": "burst",
+    "atMs": 22743,
+    "status": 200,
+    "durationMs": 113.35670000000027
+  },
+  {
+    "phase": "burst",
+    "atMs": 22744,
+    "status": 200,
+    "durationMs": 113.44680000000153
+  },
+  {
+    "phase": "burst",
+    "atMs": 22744,
+    "status": 200,
+    "durationMs": 113.40660000000207
+  },
+  {
+    "phase": "burst",
+    "atMs": 22744,
+    "status": 200,
+    "durationMs": 113.47880000000077
+  },
+  {
+    "phase": "burst",
+    "atMs": 22852,
+    "status": 200,
+    "durationMs": 114.02639999999883
+  },
+  {
+    "phase": "burst",
+    "atMs": 22853,
+    "status": 200,
+    "durationMs": 113.65940000000046
+  },
+  {
+    "phase": "burst",
+    "atMs": 22853,
+    "status": 200,
+    "durationMs": 113.56049999999959
+  },
+  {
+    "phase": "burst",
+    "atMs": 22853,
+    "status": 200,
+    "durationMs": 113.58079999999973
+  },
+  {
+    "phase": "burst",
+    "atMs": 22853,
+    "status": 200,
+    "durationMs": 113.67199999999866
+  },
+  {
+    "phase": "burst",
+    "atMs": 22853,
+    "status": 200,
+    "durationMs": 113.76399999999921
+  },
+  {
+    "phase": "burst",
+    "atMs": 22853,
+    "status": 200,
+    "durationMs": 113.83150000000023
+  },
+  {
+    "phase": "burst",
+    "atMs": 22854,
+    "status": 200,
+    "durationMs": 113.88190000000031
+  },
+  {
+    "phase": "burst",
+    "atMs": 22962,
+    "status": 200,
+    "durationMs": 114.85959999999977
+  },
+  {
+    "phase": "burst",
+    "atMs": 22963,
+    "status": 200,
+    "durationMs": 114.54370000000199
+  },
+  {
+    "phase": "burst",
+    "atMs": 22963,
+    "status": 200,
+    "durationMs": 114.44279999999708
+  },
+  {
+    "phase": "burst",
+    "atMs": 22963,
+    "status": 200,
+    "durationMs": 114.48689999999988
+  },
+  {
+    "phase": "burst",
+    "atMs": 22963,
+    "status": 200,
+    "durationMs": 114.70420000000013
+  },
+  {
+    "phase": "burst",
+    "atMs": 22963,
+    "status": 200,
+    "durationMs": 114.9406999999992
+  },
+  {
+    "phase": "burst",
+    "atMs": 22963,
+    "status": 200,
+    "durationMs": 115.04119999999966
+  },
+  {
+    "phase": "burst",
+    "atMs": 22964,
+    "status": 200,
+    "durationMs": 115.1743000000024
+  },
+  {
+    "phase": "burst",
+    "atMs": 23073,
+    "status": 200,
+    "durationMs": 114.93149999999878
+  },
+  {
+    "phase": "burst",
+    "atMs": 23073,
+    "status": 200,
+    "durationMs": 114.35239999999976
+  },
+  {
+    "phase": "burst",
+    "atMs": 23074,
+    "status": 200,
+    "durationMs": 114.14939999999842
+  },
+  {
+    "phase": "burst",
+    "atMs": 23074,
+    "status": 200,
+    "durationMs": 114.19449999999779
+  },
+  {
+    "phase": "burst",
+    "atMs": 23074,
+    "status": 200,
+    "durationMs": 114.26120000000083
+  },
+  {
+    "phase": "burst",
+    "atMs": 23074,
+    "status": 200,
+    "durationMs": 114.32049999999799
+  },
+  {
+    "phase": "burst",
+    "atMs": 23074,
+    "status": 200,
+    "durationMs": 114.35910000000149
+  },
+  {
+    "phase": "burst",
+    "atMs": 23074,
+    "status": 200,
+    "durationMs": 114.41229999999996
+  },
+  {
+    "phase": "burst",
+    "atMs": 23183,
+    "status": 200,
+    "durationMs": 113.71710000000166
+  },
+  {
+    "phase": "burst",
+    "atMs": 23184,
+    "status": 200,
+    "durationMs": 113.44249999999738
+  },
+  {
+    "phase": "burst",
+    "atMs": 23184,
+    "status": 200,
+    "durationMs": 113.37279999999737
+  },
+  {
+    "phase": "burst",
+    "atMs": 23184,
+    "status": 200,
+    "durationMs": 113.37930000000051
+  },
+  {
+    "phase": "burst",
+    "atMs": 23184,
+    "status": 200,
+    "durationMs": 113.4349000000002
+  },
+  {
+    "phase": "burst",
+    "atMs": 23184,
+    "status": 200,
+    "durationMs": 113.47690000000148
+  },
+  {
+    "phase": "burst",
+    "atMs": 23185,
+    "status": 200,
+    "durationMs": 113.52990000000136
+  },
+  {
+    "phase": "burst",
+    "atMs": 23185,
+    "status": 200,
+    "durationMs": 113.57099999999991
+  },
+  {
+    "phase": "burst",
+    "atMs": 23293,
+    "status": 200,
+    "durationMs": 115.54270000000179
+  },
+  {
+    "phase": "burst",
+    "atMs": 23293,
+    "status": 200,
+    "durationMs": 115.14280000000144
+  },
+  {
+    "phase": "burst",
+    "atMs": 23294,
+    "status": 200,
+    "durationMs": 115.09840000000258
+  },
+  {
+    "phase": "burst",
+    "atMs": 23294,
+    "status": 200,
+    "durationMs": 115.13969999999972
+  },
+  {
+    "phase": "burst",
+    "atMs": 23294,
+    "status": 200,
+    "durationMs": 115.17450000000099
+  },
+  {
+    "phase": "burst",
+    "atMs": 23294,
+    "status": 200,
+    "durationMs": 115.22460000000137
+  },
+  {
+    "phase": "burst",
+    "atMs": 23294,
+    "status": 200,
+    "durationMs": 115.25859999999739
+  },
+  {
+    "phase": "burst",
+    "atMs": 23294,
+    "status": 200,
+    "durationMs": 115.2996000000021
+  },
+  {
+    "phase": "burst",
+    "atMs": 23404,
+    "status": 200,
+    "durationMs": 115.18469999999797
+  },
+  {
+    "phase": "burst",
+    "atMs": 23405,
+    "status": 200,
+    "durationMs": 114.58880000000136
+  },
+  {
+    "phase": "burst",
+    "atMs": 23405,
+    "status": 200,
+    "durationMs": 114.49289999999746
+  },
+  {
+    "phase": "burst",
+    "atMs": 23405,
+    "status": 200,
+    "durationMs": 114.52920000000086
+  },
+  {
+    "phase": "burst",
+    "atMs": 23405,
+    "status": 200,
+    "durationMs": 114.57530000000042
+  },
+  {
+    "phase": "burst",
+    "atMs": 23405,
+    "status": 200,
+    "durationMs": 114.6215000000011
+  },
+  {
+    "phase": "burst",
+    "atMs": 23406,
+    "status": 200,
+    "durationMs": 114.6694000000025
+  },
+  {
+    "phase": "burst",
+    "atMs": 23406,
+    "status": 200,
+    "durationMs": 114.70609999999942
+  },
+  {
+    "phase": "burst",
+    "atMs": 23515,
+    "status": 200,
+    "durationMs": 115.60859999999957
+  },
+  {
+    "phase": "burst",
+    "atMs": 23516,
+    "status": 200,
+    "durationMs": 115.41500000000087
+  },
+  {
+    "phase": "burst",
+    "atMs": 23516,
+    "status": 200,
+    "durationMs": 115.32879999999932
+  },
+  {
+    "phase": "burst",
+    "atMs": 23516,
+    "status": 200,
+    "durationMs": 115.28369999999995
+  },
+  {
+    "phase": "burst",
+    "atMs": 23516,
+    "status": 200,
+    "durationMs": 115.27140000000145
+  },
+  {
+    "phase": "burst",
+    "atMs": 23516,
+    "status": 200,
+    "durationMs": 115.31519999999728
+  },
+  {
+    "phase": "burst",
+    "atMs": 23516,
+    "status": 200,
+    "durationMs": 115.3527000000031
+  },
+  {
+    "phase": "burst",
+    "atMs": 23517,
+    "status": 200,
+    "durationMs": 115.41640000000189
+  },
+  {
+    "phase": "burst",
+    "atMs": 23627,
+    "status": 200,
+    "durationMs": 114.17580000000089
+  },
+  {
+    "phase": "burst",
+    "atMs": 23627,
+    "status": 200,
+    "durationMs": 113.90130000000136
+  },
+  {
+    "phase": "burst",
+    "atMs": 23628,
+    "status": 200,
+    "durationMs": 113.69820000000254
+  },
+  {
+    "phase": "burst",
+    "atMs": 23628,
+    "status": 200,
+    "durationMs": 113.61960000000181
+  },
+  {
+    "phase": "burst",
+    "atMs": 23628,
+    "status": 200,
+    "durationMs": 113.66120000000228
+  },
+  {
+    "phase": "burst",
+    "atMs": 23628,
+    "status": 200,
+    "durationMs": 113.70249999999942
+  },
+  {
+    "phase": "burst",
+    "atMs": 23628,
+    "status": 200,
+    "durationMs": 113.74759999999878
+  },
+  {
+    "phase": "burst",
+    "atMs": 23628,
+    "status": 200,
+    "durationMs": 113.79959999999846
+  },
+  {
+    "phase": "burst",
+    "atMs": 23737,
+    "status": 200,
+    "durationMs": 114.37119999999777
+  },
+  {
+    "phase": "burst",
+    "atMs": 23738,
+    "status": 200,
+    "durationMs": 113.82570000000123
+  },
+  {
+    "phase": "burst",
+    "atMs": 23738,
+    "status": 200,
+    "durationMs": 113.7677999999978
+  },
+  {
+    "phase": "burst",
+    "atMs": 23738,
+    "status": 200,
+    "durationMs": 113.80970000000161
+  },
+  {
+    "phase": "burst",
+    "atMs": 23738,
+    "status": 200,
+    "durationMs": 113.8647000000019
+  },
+  {
+    "phase": "burst",
+    "atMs": 23738,
+    "status": 200,
+    "durationMs": 113.9304000000011
+  },
+  {
+    "phase": "burst",
+    "atMs": 23738,
+    "status": 200,
+    "durationMs": 113.9894000000022
+  },
+  {
+    "phase": "burst",
+    "atMs": 23738,
+    "status": 200,
+    "durationMs": 114.07909999999902
+  },
+  {
+    "phase": "burst",
+    "atMs": 23846,
+    "status": 200,
+    "durationMs": 116.13090000000011
+  },
+  {
+    "phase": "burst",
+    "atMs": 23846,
+    "status": 200,
+    "durationMs": 115.64040000000023
+  },
+  {
+    "phase": "burst",
+    "atMs": 23847,
+    "status": 200,
+    "durationMs": 115.39420000000246
+  },
+  {
+    "phase": "burst",
+    "atMs": 23847,
+    "status": 200,
+    "durationMs": 115.2989000000016
+  },
+  {
+    "phase": "burst",
+    "atMs": 23847,
+    "status": 200,
+    "durationMs": 115.41929999999775
+  },
+  {
+    "phase": "burst",
+    "atMs": 23847,
+    "status": 200,
+    "durationMs": 115.47210000000268
+  },
+  {
+    "phase": "burst",
+    "atMs": 23847,
+    "status": 200,
+    "durationMs": 115.54290000000037
+  },
+  {
+    "phase": "burst",
+    "atMs": 23847,
+    "status": 200,
+    "durationMs": 115.60039999999935
+  },
+  {
+    "phase": "burst",
+    "atMs": 23957,
+    "status": 200,
+    "durationMs": 113.85659999999916
+  },
+  {
+    "phase": "burst",
+    "atMs": 23958,
+    "status": 200,
+    "durationMs": 113.66319999999905
+  },
+  {
+    "phase": "burst",
+    "atMs": 23958,
+    "status": 200,
+    "durationMs": 113.71080000000075
+  },
+  {
+    "phase": "burst",
+    "atMs": 23958,
+    "status": 200,
+    "durationMs": 114.18710000000283
+  },
+  {
+    "phase": "burst",
+    "atMs": 23958,
+    "status": 200,
+    "durationMs": 114.18059999999969
+  },
+  {
+    "phase": "burst",
+    "atMs": 23959,
+    "status": 200,
+    "durationMs": 114.240600000001
+  },
+  {
+    "phase": "burst",
+    "atMs": 23959,
+    "status": 200,
+    "durationMs": 114.30749999999898
+  },
+  {
+    "phase": "burst",
+    "atMs": 23959,
+    "status": 200,
+    "durationMs": 114.40980000000127
+  },
+  {
+    "phase": "burst",
+    "atMs": 24067,
+    "status": 200,
+    "durationMs": 103.55509999999776
+  },
+  {
+    "phase": "burst",
+    "atMs": 24068,
+    "status": 200,
+    "durationMs": 103.14440000000104
+  },
+  {
+    "phase": "burst",
+    "atMs": 24068,
+    "status": 200,
+    "durationMs": 102.97190000000046
+  },
+  {
+    "phase": "burst",
+    "atMs": 24068,
+    "status": 200,
+    "durationMs": 102.96189999999842
+  },
+  {
+    "phase": "burst",
+    "atMs": 24068,
+    "status": 200,
+    "durationMs": 103.744200000001
+  },
+  {
+    "phase": "burst",
+    "atMs": 24068,
+    "status": 200,
+    "durationMs": 103.8221999999987
+  },
+  {
+    "phase": "burst",
+    "atMs": 24069,
+    "status": 200,
+    "durationMs": 103.88400000000183
+  },
+  {
+    "phase": "burst",
+    "atMs": 24069,
+    "status": 200,
+    "durationMs": 103.98400000000038
+  },
+  {
+    "phase": "burst",
+    "atMs": 24167,
+    "status": 200,
+    "durationMs": 112.97220000000016
+  },
+  {
+    "phase": "burst",
+    "atMs": 24167,
+    "status": 200,
+    "durationMs": 112.97119999999995
+  },
+  {
+    "phase": "burst",
+    "atMs": 24167,
+    "status": 200,
+    "durationMs": 113.06490000000122
+  },
+  {
+    "phase": "burst",
+    "atMs": 24167,
+    "status": 200,
+    "durationMs": 113.20170000000144
+  },
+  {
+    "phase": "burst",
+    "atMs": 24168,
+    "status": 200,
+    "durationMs": 113.27820000000065
+  },
+  {
+    "phase": "burst",
+    "atMs": 24168,
+    "status": 200,
+    "durationMs": 113.37169999999969
+  },
+  {
+    "phase": "burst",
+    "atMs": 24168,
+    "status": 200,
+    "durationMs": 113.58050000000003
+  },
+  {
+    "phase": "burst",
+    "atMs": 24168,
+    "status": 200,
+    "durationMs": 113.67949999999837
+  },
+  {
+    "phase": "burst",
+    "atMs": 24274,
+    "status": 200,
+    "durationMs": 113.87389999999868
+  },
+  {
+    "phase": "burst",
+    "atMs": 24274,
+    "status": 200,
+    "durationMs": 113.3788999999997
+  },
+  {
+    "phase": "burst",
+    "atMs": 24274,
+    "status": 200,
+    "durationMs": 113.33949999999822
+  },
+  {
+    "phase": "burst",
+    "atMs": 24275,
+    "status": 200,
+    "durationMs": 113.32570000000123
+  },
+  {
+    "phase": "burst",
+    "atMs": 24275,
+    "status": 200,
+    "durationMs": 113.310300000001
+  },
+  {
+    "phase": "burst",
+    "atMs": 24275,
+    "status": 200,
+    "durationMs": 113.29360000000088
+  },
+  {
+    "phase": "burst",
+    "atMs": 24275,
+    "status": 200,
+    "durationMs": 113.3150999999998
+  },
+  {
+    "phase": "burst",
+    "atMs": 24275,
+    "status": 200,
+    "durationMs": 113.32909999999902
+  },
+  {
+    "phase": "burst",
+    "atMs": 24383,
+    "status": 200,
+    "durationMs": 113.31299999999828
+  },
+  {
+    "phase": "burst",
+    "atMs": 24384,
+    "status": 200,
+    "durationMs": 112.83139999999912
+  },
+  {
+    "phase": "burst",
+    "atMs": 24384,
+    "status": 200,
+    "durationMs": 112.7494000000006
+  },
+  {
+    "phase": "burst",
+    "atMs": 24385,
+    "status": 200,
+    "durationMs": 112.77070000000094
+  },
+  {
+    "phase": "burst",
+    "atMs": 24385,
+    "status": 200,
+    "durationMs": 112.80979999999909
+  },
+  {
+    "phase": "burst",
+    "atMs": 24385,
+    "status": 200,
+    "durationMs": 112.8582000000024
+  },
+  {
+    "phase": "burst",
+    "atMs": 24385,
+    "status": 200,
+    "durationMs": 112.89969999999812
+  },
+  {
+    "phase": "burst",
+    "atMs": 24385,
+    "status": 200,
+    "durationMs": 112.93839999999909
+  },
+  {
+    "phase": "burst",
+    "atMs": 24492,
+    "status": 200,
+    "durationMs": 114.5544000000009
+  },
+  {
+    "phase": "burst",
+    "atMs": 24493,
+    "status": 200,
+    "durationMs": 114.3096000000005
+  },
+  {
+    "phase": "burst",
+    "atMs": 24493,
+    "status": 200,
+    "durationMs": 114.1906999999992
+  },
+  {
+    "phase": "burst",
+    "atMs": 24493,
+    "status": 200,
+    "durationMs": 114.1843000000008
+  },
+  {
+    "phase": "burst",
+    "atMs": 24493,
+    "status": 200,
+    "durationMs": 114.22469999999885
+  },
+  {
+    "phase": "burst",
+    "atMs": 24493,
+    "status": 200,
+    "durationMs": 114.29299999999785
+  },
+  {
+    "phase": "burst",
+    "atMs": 24494,
+    "status": 200,
+    "durationMs": 114.3247999999985
+  },
+  {
+    "phase": "burst",
+    "atMs": 24494,
+    "status": 200,
+    "durationMs": 114.35339999999997
+  },
+  {
+    "phase": "burst",
+    "atMs": 24603,
+    "status": 200,
+    "durationMs": 116.9461999999985
+  },
+  {
+    "phase": "burst",
+    "atMs": 24603,
+    "status": 200,
+    "durationMs": 116.39990000000034
+  },
+  {
+    "phase": "burst",
+    "atMs": 24604,
+    "status": 200,
+    "durationMs": 116.20669999999882
+  },
+  {
+    "phase": "burst",
+    "atMs": 24604,
+    "status": 200,
+    "durationMs": 116.17870000000039
+  },
+  {
+    "phase": "burst",
+    "atMs": 24604,
+    "status": 200,
+    "durationMs": 116.3038000000015
+  },
+  {
+    "phase": "burst",
+    "atMs": 24604,
+    "status": 200,
+    "durationMs": 116.37069999999949
+  },
+  {
+    "phase": "burst",
+    "atMs": 24604,
+    "status": 200,
+    "durationMs": 116.4265000000014
+  },
+  {
+    "phase": "burst",
+    "atMs": 24604,
+    "status": 200,
+    "durationMs": 116.46299999999974
+  },
+  {
+    "phase": "burst",
+    "atMs": 24715,
+    "status": 200,
+    "durationMs": 113.34700000000157
+  },
+  {
+    "phase": "burst",
+    "atMs": 24715,
+    "status": 200,
+    "durationMs": 112.79729999999836
+  },
+  {
+    "phase": "burst",
+    "atMs": 24716,
+    "status": 200,
+    "durationMs": 112.72829999999885
+  },
+  {
+    "phase": "burst",
+    "atMs": 24716,
+    "status": 200,
+    "durationMs": 112.72180000000299
+  },
+  {
+    "phase": "burst",
+    "atMs": 24716,
+    "status": 200,
+    "durationMs": 112.80389999999898
+  },
+  {
+    "phase": "burst",
+    "atMs": 24716,
+    "status": 200,
+    "durationMs": 112.82010000000082
+  },
+  {
+    "phase": "burst",
+    "atMs": 24716,
+    "status": 200,
+    "durationMs": 112.84289999999964
+  },
+  {
+    "phase": "burst",
+    "atMs": 24716,
+    "status": 200,
+    "durationMs": 112.88479999999981
+  },
+  {
+    "phase": "burst",
+    "atMs": 24824,
+    "status": 200,
+    "durationMs": 114.46810000000187
+  },
+  {
+    "phase": "burst",
+    "atMs": 24825,
+    "status": 200,
+    "durationMs": 114.18579999999929
+  },
+  {
+    "phase": "burst",
+    "atMs": 24825,
+    "status": 200,
+    "durationMs": 114.15689999999813
+  },
+  {
+    "phase": "burst",
+    "atMs": 24825,
+    "status": 200,
+    "durationMs": 114.1801000000014
+  },
+  {
+    "phase": "burst",
+    "atMs": 24825,
+    "status": 200,
+    "durationMs": 114.21780000000217
+  },
+  {
+    "phase": "burst",
+    "atMs": 24825,
+    "status": 200,
+    "durationMs": 114.25879999999961
+  },
+  {
+    "phase": "burst",
+    "atMs": 24825,
+    "status": 200,
+    "durationMs": 114.29889999999796
+  },
+  {
+    "phase": "burst",
+    "atMs": 24825,
+    "status": 200,
+    "durationMs": 114.34259999999995
+  },
+  {
+    "phase": "burst",
+    "atMs": 24935,
+    "status": 200,
+    "durationMs": 114.94249999999738
+  },
+  {
+    "phase": "burst",
+    "atMs": 24935,
+    "status": 200,
+    "durationMs": 114.66570000000138
+  },
+  {
+    "phase": "burst",
+    "atMs": 24936,
+    "status": 200,
+    "durationMs": 114.64540000000125
+  },
+  {
+    "phase": "burst",
+    "atMs": 24936,
+    "status": 200,
+    "durationMs": 114.66920000000027
+  },
+  {
+    "phase": "burst",
+    "atMs": 24936,
+    "status": 200,
+    "durationMs": 114.69830000000002
+  },
+  {
+    "phase": "burst",
+    "atMs": 24936,
+    "status": 200,
+    "durationMs": 114.73500000000058
+  },
+  {
+    "phase": "burst",
+    "atMs": 24936,
+    "status": 200,
+    "durationMs": 114.76490000000194
+  },
+  {
+    "phase": "burst",
+    "atMs": 24936,
+    "status": 200,
+    "durationMs": 114.78869999999733
+  },
+  {
+    "phase": "burst",
+    "atMs": 25046,
+    "status": 200,
+    "durationMs": 116.23589999999967
+  },
+  {
+    "phase": "burst",
+    "atMs": 25047,
+    "status": 200,
+    "durationMs": 115.96270000000004
+  },
+  {
+    "phase": "burst",
+    "atMs": 25047,
+    "status": 200,
+    "durationMs": 115.97100000000137
+  },
+  {
+    "phase": "burst",
+    "atMs": 25047,
+    "status": 200,
+    "durationMs": 116.02320000000327
+  },
+  {
+    "phase": "burst",
+    "atMs": 25047,
+    "status": 200,
+    "durationMs": 115.9994000000006
+  },
+  {
+    "phase": "burst",
+    "atMs": 25047,
+    "status": 200,
+    "durationMs": 116.0640999999996
+  },
+  {
+    "phase": "burst",
+    "atMs": 25047,
+    "status": 200,
+    "durationMs": 116.1356999999989
+  },
+  {
+    "phase": "burst",
+    "atMs": 25047,
+    "status": 200,
+    "durationMs": 116.19060000000172
+  },
+  {
+    "phase": "burst",
+    "atMs": 25157,
+    "status": 200,
+    "durationMs": 114.42759999999907
+  },
+  {
+    "phase": "burst",
+    "atMs": 25158,
+    "status": 200,
+    "durationMs": 114.08510000000024
+  },
+  {
+    "phase": "burst",
+    "atMs": 25158,
+    "status": 200,
+    "durationMs": 114.04089999999997
+  },
+  {
+    "phase": "burst",
+    "atMs": 25158,
+    "status": 200,
+    "durationMs": 114.00369999999748
+  },
+  {
+    "phase": "burst",
+    "atMs": 25158,
+    "status": 200,
+    "durationMs": 113.96749999999884
+  },
+  {
+    "phase": "burst",
+    "atMs": 25159,
+    "status": 200,
+    "durationMs": 113.96140000000014
+  },
+  {
+    "phase": "burst",
+    "atMs": 25159,
+    "status": 200,
+    "durationMs": 113.95600000000195
+  },
+  {
+    "phase": "burst",
+    "atMs": 25159,
+    "status": 200,
+    "durationMs": 113.95759999999791
+  },
+  {
+    "phase": "burst",
+    "atMs": 25268,
+    "status": 200,
+    "durationMs": 113.72600000000239
+  },
+  {
+    "phase": "burst",
+    "atMs": 25269,
+    "status": 200,
+    "durationMs": 113.5580000000009
+  },
+  {
+    "phase": "burst",
+    "atMs": 25269,
+    "status": 200,
+    "durationMs": 113.6173000000017
+  },
+  {
+    "phase": "burst",
+    "atMs": 25269,
+    "status": 200,
+    "durationMs": 113.65610000000015
+  },
+  {
+    "phase": "burst",
+    "atMs": 25269,
+    "status": 200,
+    "durationMs": 113.75170000000071
+  },
+  {
+    "phase": "burst",
+    "atMs": 25269,
+    "status": 200,
+    "durationMs": 113.80340000000069
+  },
+  {
+    "phase": "burst",
+    "atMs": 25269,
+    "status": 200,
+    "durationMs": 113.85599999999977
+  },
+  {
+    "phase": "burst",
+    "atMs": 25269,
+    "status": 200,
+    "durationMs": 113.90989999999874
+  },
+  {
+    "phase": "burst",
+    "atMs": 25378,
+    "status": 200,
+    "durationMs": 117.36160000000018
+  },
+  {
+    "phase": "burst",
+    "atMs": 25379,
+    "status": 200,
+    "durationMs": 116.78690000000279
+  },
+  {
+    "phase": "burst",
+    "atMs": 25379,
+    "status": 200,
+    "durationMs": 116.57749999999942
+  },
+  {
+    "phase": "burst",
+    "atMs": 25379,
+    "status": 200,
+    "durationMs": 116.60489999999845
+  },
+  {
+    "phase": "burst",
+    "atMs": 25379,
+    "status": 200,
+    "durationMs": 116.66660000000047
+  },
+  {
+    "phase": "burst",
+    "atMs": 25379,
+    "status": 200,
+    "durationMs": 116.6951999999983
+  },
+  {
+    "phase": "burst",
+    "atMs": 25379,
+    "status": 200,
+    "durationMs": 116.740600000001
+  },
+  {
+    "phase": "burst",
+    "atMs": 25380,
+    "status": 200,
+    "durationMs": 116.86249999999927
+  },
+  {
+    "phase": "burst",
+    "atMs": 25491,
+    "status": 200,
+    "durationMs": 114.59579999999914
+  },
+  {
+    "phase": "burst",
+    "atMs": 25491,
+    "status": 200,
+    "durationMs": 114.2484000000004
+  },
+  {
+    "phase": "burst",
+    "atMs": 25491,
+    "status": 200,
+    "durationMs": 114.18960000000152
+  },
+  {
+    "phase": "burst",
+    "atMs": 25492,
+    "status": 200,
+    "durationMs": 114.17209999999977
+  },
+  {
+    "phase": "burst",
+    "atMs": 25492,
+    "status": 200,
+    "durationMs": 114.15789999999834
+  },
+  {
+    "phase": "burst",
+    "atMs": 25492,
+    "status": 200,
+    "durationMs": 114.1385999999984
+  },
+  {
+    "phase": "burst",
+    "atMs": 25492,
+    "status": 200,
+    "durationMs": 114.11160000000018
+  },
+  {
+    "phase": "burst",
+    "atMs": 25492,
+    "status": 200,
+    "durationMs": 114.09529999999722
+  },
+  {
+    "phase": "burst",
+    "atMs": 25602,
+    "status": 200,
+    "durationMs": 113.7889000000032
+  },
+  {
+    "phase": "burst",
+    "atMs": 25602,
+    "status": 200,
+    "durationMs": 113.60299999999916
+  },
+  {
+    "phase": "burst",
+    "atMs": 25602,
+    "status": 200,
+    "durationMs": 113.5679999999993
+  },
+  {
+    "phase": "burst",
+    "atMs": 25602,
+    "status": 200,
+    "durationMs": 113.60220000000118
+  },
+  {
+    "phase": "burst",
+    "atMs": 25603,
+    "status": 200,
+    "durationMs": 113.60659999999916
+  },
+  {
+    "phase": "burst",
+    "atMs": 25603,
+    "status": 200,
+    "durationMs": 113.66240000000107
+  },
+  {
+    "phase": "burst",
+    "atMs": 25603,
+    "status": 200,
+    "durationMs": 113.77590000000055
+  },
+  {
+    "phase": "burst",
+    "atMs": 25603,
+    "status": 200,
+    "durationMs": 113.81580000000031
+  },
+  {
+    "phase": "burst",
+    "atMs": 25712,
+    "status": 200,
+    "durationMs": 115
+  },
+  {
+    "phase": "burst",
+    "atMs": 25712,
+    "status": 200,
+    "durationMs": 115.01339999999982
+  },
+  {
+    "phase": "burst",
+    "atMs": 25713,
+    "status": 200,
+    "durationMs": 115.11149999999907
+  },
+  {
+    "phase": "burst",
+    "atMs": 25713,
+    "status": 200,
+    "durationMs": 115.16159999999945
+  },
+  {
+    "phase": "burst",
+    "atMs": 25713,
+    "status": 200,
+    "durationMs": 115.22669999999925
+  },
+  {
+    "phase": "burst",
+    "atMs": 25713,
+    "status": 200,
+    "durationMs": 115.27269999999771
+  },
+  {
+    "phase": "burst",
+    "atMs": 25713,
+    "status": 200,
+    "durationMs": 115.3169999999991
+  },
+  {
+    "phase": "burst",
+    "atMs": 25713,
+    "status": 200,
+    "durationMs": 115.36269999999786
+  },
+  {
+    "phase": "burst",
+    "atMs": 25823,
+    "status": 200,
+    "durationMs": 117.55049999999756
+  },
+  {
+    "phase": "burst",
+    "atMs": 25824,
+    "status": 200,
+    "durationMs": 117.43479999999909
+  },
+  {
+    "phase": "burst",
+    "atMs": 25824,
+    "status": 200,
+    "durationMs": 117.65429999999833
+  },
+  {
+    "phase": "burst",
+    "atMs": 25824,
+    "status": 200,
+    "durationMs": 117.94449999999779
+  },
+  {
+    "phase": "burst",
+    "atMs": 25824,
+    "status": 200,
+    "durationMs": 118.37680000000182
+  },
+  {
+    "phase": "burst",
+    "atMs": 25824,
+    "status": 200,
+    "durationMs": 118.66700000000128
+  },
+  {
+    "phase": "burst",
+    "atMs": 25824,
+    "status": 200,
+    "durationMs": 118.94289999999819
+  },
+  {
+    "phase": "burst",
+    "atMs": 25825,
+    "status": 200,
+    "durationMs": 119.27309999999852
+  },
+  {
+    "phase": "burst",
+    "atMs": 25934,
+    "status": 200,
+    "durationMs": 113.97109999999884
+  },
+  {
+    "phase": "burst",
+    "atMs": 25935,
+    "status": 200,
+    "durationMs": 113.48040000000037
+  },
+  {
+    "phase": "burst",
+    "atMs": 25935,
+    "status": 200,
+    "durationMs": 113.185300000001
+  },
+  {
+    "phase": "burst",
+    "atMs": 25935,
+    "status": 200,
+    "durationMs": 113.02829999999813
+  },
+  {
+    "phase": "burst",
+    "atMs": 25936,
+    "status": 200,
+    "durationMs": 112.90040000000226
+  },
+  {
+    "phase": "burst",
+    "atMs": 25936,
+    "status": 200,
+    "durationMs": 112.86509999999907
+  },
+  {
+    "phase": "burst",
+    "atMs": 25936,
+    "status": 200,
+    "durationMs": 112.81159999999727
+  },
+  {
+    "phase": "burst",
+    "atMs": 25936,
+    "status": 200,
+    "durationMs": 112.75149999999849
+  },
+  {
+    "phase": "burst",
+    "atMs": 26044,
+    "status": 200,
+    "durationMs": 114.67569999999978
+  },
+  {
+    "phase": "burst",
+    "atMs": 26044,
+    "status": 200,
+    "durationMs": 114.37390000000232
+  },
+  {
+    "phase": "burst",
+    "atMs": 26045,
+    "status": 200,
+    "durationMs": 114.31920000000173
+  },
+  {
+    "phase": "burst",
+    "atMs": 26045,
+    "status": 200,
+    "durationMs": 114.26849999999831
+  },
+  {
+    "phase": "burst",
+    "atMs": 26045,
+    "status": 200,
+    "durationMs": 114.28859999999986
+  },
+  {
+    "phase": "burst",
+    "atMs": 26045,
+    "status": 200,
+    "durationMs": 114.34430000000066
+  },
+  {
+    "phase": "burst",
+    "atMs": 26045,
+    "status": 200,
+    "durationMs": 114.369200000001
+  },
+  {
+    "phase": "burst",
+    "atMs": 26045,
+    "status": 200,
+    "durationMs": 114.39760000000024
+  },
+  {
+    "phase": "burst",
+    "atMs": 26153,
+    "status": 200,
+    "durationMs": 113.94390000000203
+  },
+  {
+    "phase": "burst",
+    "atMs": 26154,
+    "status": 200,
+    "durationMs": 113.97759999999835
+  },
+  {
+    "phase": "burst",
+    "atMs": 26154,
+    "status": 200,
+    "durationMs": 113.36729999999807
+  },
+  {
+    "phase": "burst",
+    "atMs": 26155,
+    "status": 200,
+    "durationMs": 113.40090000000055
+  },
+  {
+    "phase": "burst",
+    "atMs": 26155,
+    "status": 200,
+    "durationMs": 113.44020000000091
+  },
+  {
+    "phase": "burst",
+    "atMs": 26155,
+    "status": 200,
+    "durationMs": 113.53899999999703
+  },
+  {
+    "phase": "burst",
+    "atMs": 26155,
+    "status": 200,
+    "durationMs": 113.59730000000127
+  },
+  {
+    "phase": "burst",
+    "atMs": 26155,
+    "status": 200,
+    "durationMs": 113.68190000000322
+  },
+  {
+    "phase": "burst",
+    "atMs": 26264,
+    "status": 200,
+    "durationMs": 116.92160000000149
+  },
+  {
+    "phase": "burst",
+    "atMs": 26264,
+    "status": 200,
+    "durationMs": 116.72199999999793
+  },
+  {
+    "phase": "burst",
+    "atMs": 26264,
+    "status": 200,
+    "durationMs": 116.70579999999973
+  },
+  {
+    "phase": "burst",
+    "atMs": 26265,
+    "status": 200,
+    "durationMs": 116.7567999999992
+  },
+  {
+    "phase": "burst",
+    "atMs": 26265,
+    "status": 200,
+    "durationMs": 116.88140000000203
+  },
+  {
+    "phase": "burst",
+    "atMs": 26265,
+    "status": 200,
+    "durationMs": 116.96819999999934
+  },
+  {
+    "phase": "burst",
+    "atMs": 26265,
+    "status": 200,
+    "durationMs": 117.0695999999989
+  },
+  {
+    "phase": "burst",
+    "atMs": 26265,
+    "status": 200,
+    "durationMs": 117.16839999999866
+  },
+  {
+    "phase": "burst",
+    "atMs": 26375,
+    "status": 200,
+    "durationMs": 108.51699999999983
+  },
+  {
+    "phase": "burst",
+    "atMs": 26375,
+    "status": 200,
+    "durationMs": 108.25440000000162
+  },
+  {
+    "phase": "burst",
+    "atMs": 26375,
+    "status": 200,
+    "durationMs": 108.23040000000037
+  },
+  {
+    "phase": "burst",
+    "atMs": 26375,
+    "status": 200,
+    "durationMs": 108.18990000000122
+  },
+  {
+    "phase": "burst",
+    "atMs": 26376,
+    "status": 200,
+    "durationMs": 108.15710000000036
+  },
+  {
+    "phase": "burst",
+    "atMs": 26376,
+    "status": 200,
+    "durationMs": 108.80549999999857
+  },
+  {
+    "phase": "burst",
+    "atMs": 26376,
+    "status": 200,
+    "durationMs": 108.9951000000001
+  },
+  {
+    "phase": "burst",
+    "atMs": 26376,
+    "status": 200,
+    "durationMs": 109.29839999999967
+  },
+  {
+    "phase": "burst",
+    "atMs": 26479,
+    "status": 200,
+    "durationMs": 112.23609999999826
+  },
+  {
+    "phase": "burst",
+    "atMs": 26479,
+    "status": 200,
+    "durationMs": 112.24659999999858
+  },
+  {
+    "phase": "burst",
+    "atMs": 26479,
+    "status": 200,
+    "durationMs": 112.78389999999854
+  },
+  {
+    "phase": "burst",
+    "atMs": 26479,
+    "status": 200,
+    "durationMs": 113.35540000000037
+  },
+  {
+    "phase": "burst",
+    "atMs": 26480,
+    "status": 200,
+    "durationMs": 113.67090000000098
+  },
+  {
+    "phase": "burst",
+    "atMs": 26480,
+    "status": 200,
+    "durationMs": 113.97329999999783
+  },
+  {
+    "phase": "burst",
+    "atMs": 26480,
+    "status": 200,
+    "durationMs": 114.56589999999778
+  },
+  {
+    "phase": "burst",
+    "atMs": 26480,
+    "status": 200,
+    "durationMs": 114.81140000000232
+  },
+  {
+    "phase": "burst",
+    "atMs": 26579,
+    "status": 200,
+    "durationMs": 111.5190999999977
+  },
+  {
+    "phase": "burst",
+    "atMs": 26580,
+    "status": 200,
+    "durationMs": 111.19449999999779
+  },
+  {
+    "phase": "burst",
+    "atMs": 26580,
+    "status": 200,
+    "durationMs": 111.14770000000135
+  },
+  {
+    "phase": "burst",
+    "atMs": 26584,
+    "status": 200,
+    "durationMs": 107.69670000000042
+  },
+  {
+    "phase": "burst",
+    "atMs": 26584,
+    "status": 200,
+    "durationMs": 107.30169999999998
+  },
+  {
+    "phase": "burst",
+    "atMs": 26585,
+    "status": 200,
+    "durationMs": 107.25009999999747
+  },
+  {
+    "phase": "burst",
+    "atMs": 26585,
+    "status": 200,
+    "durationMs": 107.20110000000204
+  },
+  {
+    "phase": "burst",
+    "atMs": 26585,
+    "status": 200,
+    "durationMs": 107.53840000000127
+  },
+  {
+    "phase": "burst",
+    "atMs": 26687,
+    "status": 200,
+    "durationMs": 114.11030000000028
+  },
+  {
+    "phase": "burst",
+    "atMs": 26688,
+    "status": 200,
+    "durationMs": 113.66930000000139
+  },
+  {
+    "phase": "burst",
+    "atMs": 26688,
+    "status": 200,
+    "durationMs": 113.54850000000079
+  },
+  {
+    "phase": "burst",
+    "atMs": 26688,
+    "status": 200,
+    "durationMs": 113.62930000000051
+  },
+  {
+    "phase": "burst",
+    "atMs": 26689,
+    "status": 200,
+    "durationMs": 113.70599999999831
+  },
+  {
+    "phase": "burst",
+    "atMs": 26689,
+    "status": 200,
+    "durationMs": 113.79089999999997
+  },
+  {
+    "phase": "burst",
+    "atMs": 26689,
+    "status": 200,
+    "durationMs": 113.87300000000323
+  },
+  {
+    "phase": "burst",
+    "atMs": 26689,
+    "status": 200,
+    "durationMs": 113.92610000000059
+  },
+  {
+    "phase": "burst",
+    "atMs": 26798,
+    "status": 200,
+    "durationMs": 113.99759999999878
+  },
+  {
+    "phase": "burst",
+    "atMs": 26798,
+    "status": 200,
+    "durationMs": 113.88869999999952
+  },
+  {
+    "phase": "burst",
+    "atMs": 26799,
+    "status": 200,
+    "durationMs": 113.95369999999821
+  },
+  {
+    "phase": "burst",
+    "atMs": 26799,
+    "status": 200,
+    "durationMs": 114.04369999999835
+  },
+  {
+    "phase": "burst",
+    "atMs": 26799,
+    "status": 200,
+    "durationMs": 114.15200000000186
+  },
+  {
+    "phase": "burst",
+    "atMs": 26799,
+    "status": 200,
+    "durationMs": 114.16279999999824
+  },
+  {
+    "phase": "burst",
+    "atMs": 26799,
+    "status": 200,
+    "durationMs": 114.1872000000003
+  },
+  {
+    "phase": "burst",
+    "atMs": 26799,
+    "status": 200,
+    "durationMs": 114.24449999999706
+  },
+  {
+    "phase": "burst",
+    "atMs": 26908,
+    "status": 200,
+    "durationMs": 114.12060000000201
+  },
+  {
+    "phase": "burst",
+    "atMs": 26908,
+    "status": 200,
+    "durationMs": 113.93179999999847
+  },
+  {
+    "phase": "burst",
+    "atMs": 26908,
+    "status": 200,
+    "durationMs": 113.99269999999888
+  },
+  {
+    "phase": "burst",
+    "atMs": 26909,
+    "status": 200,
+    "durationMs": 114.0627999999997
+  },
+  {
+    "phase": "burst",
+    "atMs": 26909,
+    "status": 200,
+    "durationMs": 114.10039999999935
+  },
+  {
+    "phase": "burst",
+    "atMs": 26909,
+    "status": 200,
+    "durationMs": 114.13920000000144
+  },
+  {
+    "phase": "burst",
+    "atMs": 26909,
+    "status": 200,
+    "durationMs": 114.20049999999901
+  },
+  {
+    "phase": "burst",
+    "atMs": 26909,
+    "status": 200,
+    "durationMs": 114.28099999999904
+  },
+  {
+    "phase": "burst",
+    "atMs": 27018,
+    "status": 200,
+    "durationMs": 113.25340000000142
+  },
+  {
+    "phase": "burst",
+    "atMs": 27019,
+    "status": 200,
+    "durationMs": 113.05210000000079
+  },
+  {
+    "phase": "burst",
+    "atMs": 27019,
+    "status": 200,
+    "durationMs": 112.95019999999931
+  },
+  {
+    "phase": "burst",
+    "atMs": 27019,
+    "status": 200,
+    "durationMs": 112.92990000000282
+  },
+  {
+    "phase": "burst",
+    "atMs": 27019,
+    "status": 200,
+    "durationMs": 112.94900000000052
+  },
+  {
+    "phase": "burst",
+    "atMs": 27019,
+    "status": 200,
+    "durationMs": 112.9922000000006
+  },
+  {
+    "phase": "burst",
+    "atMs": 27020,
+    "status": 200,
+    "durationMs": 113.02739999999903
+  },
+  {
+    "phase": "burst",
+    "atMs": 27020,
+    "status": 200,
+    "durationMs": 113.10369999999966
+  },
+  {
+    "phase": "burst",
+    "atMs": 27128,
+    "status": 200,
+    "durationMs": 115.13000000000102
+  },
+  {
+    "phase": "burst",
+    "atMs": 27128,
+    "status": 200,
+    "durationMs": 114.6691000000028
+  },
+  {
+    "phase": "burst",
+    "atMs": 27129,
+    "status": 200,
+    "durationMs": 114.47679999999673
+  },
+  {
+    "phase": "burst",
+    "atMs": 27129,
+    "status": 200,
+    "durationMs": 114.43739999999889
+  },
+  {
+    "phase": "burst",
+    "atMs": 27129,
+    "status": 200,
+    "durationMs": 114.5041999999994
+  },
+  {
+    "phase": "burst",
+    "atMs": 27129,
+    "status": 200,
+    "durationMs": 114.69570000000022
+  },
+  {
+    "phase": "burst",
+    "atMs": 27129,
+    "status": 200,
+    "durationMs": 114.94970000000103
+  },
+  {
+    "phase": "burst",
+    "atMs": 27129,
+    "status": 200,
+    "durationMs": 115.13620000000083
+  },
+  {
+    "phase": "burst",
+    "atMs": 27239,
+    "status": 200,
+    "durationMs": 113.02479999999923
+  },
+  {
+    "phase": "burst",
+    "atMs": 27239,
+    "status": 200,
+    "durationMs": 112.70620000000054
+  },
+  {
+    "phase": "burst",
+    "atMs": 27240,
+    "status": 200,
+    "durationMs": 112.64610000000175
+  },
+  {
+    "phase": "burst",
+    "atMs": 27240,
+    "status": 200,
+    "durationMs": 112.61549999999988
+  },
+  {
+    "phase": "burst",
+    "atMs": 27240,
+    "status": 200,
+    "durationMs": 112.66460000000006
+  },
+  {
+    "phase": "burst",
+    "atMs": 27240,
+    "status": 200,
+    "durationMs": 112.73549999999886
+  },
+  {
+    "phase": "burst",
+    "atMs": 27240,
+    "status": 200,
+    "durationMs": 112.78480000000127
+  },
+  {
+    "phase": "burst",
+    "atMs": 27240,
+    "status": 200,
+    "durationMs": 112.8852999999981
+  },
+  {
+    "phase": "burst",
+    "atMs": 27348,
+    "status": 200,
+    "durationMs": 115.15190000000075
+  },
+  {
+    "phase": "burst",
+    "atMs": 27349,
+    "status": 200,
+    "durationMs": 114.70580000000336
+  },
+  {
+    "phase": "burst",
+    "atMs": 27349,
+    "status": 200,
+    "durationMs": 114.72249999999985
+  },
+  {
+    "phase": "burst",
+    "atMs": 27349,
+    "status": 200,
+    "durationMs": 114.76569999999992
+  },
+  {
+    "phase": "burst",
+    "atMs": 27349,
+    "status": 200,
+    "durationMs": 114.8185999999987
+  },
+  {
+    "phase": "burst",
+    "atMs": 27350,
+    "status": 200,
+    "durationMs": 114.94900000000052
+  },
+  {
+    "phase": "burst",
+    "atMs": 27350,
+    "status": 200,
+    "durationMs": 115.00849999999991
+  },
+  {
+    "phase": "burst",
+    "atMs": 27350,
+    "status": 200,
+    "durationMs": 115.09120000000257
+  },
+  {
+    "phase": "burst",
+    "atMs": 27459,
+    "status": 200,
+    "durationMs": 115.57469999999739
+  },
+  {
+    "phase": "burst",
+    "atMs": 27459,
+    "status": 200,
+    "durationMs": 115.17989999999918
+  },
+  {
+    "phase": "burst",
+    "atMs": 27459,
+    "status": 200,
+    "durationMs": 115.20939999999973
+  },
+  {
+    "phase": "burst",
+    "atMs": 27460,
+    "status": 200,
+    "durationMs": 115.2544999999991
+  },
+  {
+    "phase": "burst",
+    "atMs": 27460,
+    "status": 200,
+    "durationMs": 115.3279999999977
+  },
+  {
+    "phase": "burst",
+    "atMs": 27460,
+    "status": 200,
+    "durationMs": 115.36019999999917
+  },
+  {
+    "phase": "burst",
+    "atMs": 27460,
+    "status": 200,
+    "durationMs": 115.43419999999969
+  },
+  {
+    "phase": "burst",
+    "atMs": 27460,
+    "status": 200,
+    "durationMs": 115.48890000000029
+  },
+  {
+    "phase": "burst",
+    "atMs": 27571,
+    "status": 200,
+    "durationMs": 116.24549999999726
+  },
+  {
+    "phase": "burst",
+    "atMs": 27571,
+    "status": 200,
+    "durationMs": 116.05630000000019
+  },
+  {
+    "phase": "burst",
+    "atMs": 27571,
+    "status": 200,
+    "durationMs": 115.96440000000075
+  },
+  {
+    "phase": "burst",
+    "atMs": 27572,
+    "status": 200,
+    "durationMs": 115.96939999999813
+  },
+  {
+    "phase": "burst",
+    "atMs": 27572,
+    "status": 200,
+    "durationMs": 116.08350000000064
+  },
+  {
+    "phase": "burst",
+    "atMs": 27572,
+    "status": 200,
+    "durationMs": 116.16159999999945
+  },
+  {
+    "phase": "burst",
+    "atMs": 27572,
+    "status": 200,
+    "durationMs": 116.23779999999897
+  },
+  {
+    "phase": "burst",
+    "atMs": 27572,
+    "status": 200,
+    "durationMs": 116.28359999999884
+  },
+  {
+    "phase": "burst",
+    "atMs": 27683,
+    "status": 200,
+    "durationMs": 114.54209999999875
+  },
+  {
+    "phase": "burst",
+    "atMs": 27683,
+    "status": 200,
+    "durationMs": 114.3724000000002
+  },
+  {
+    "phase": "burst",
+    "atMs": 27684,
+    "status": 200,
+    "durationMs": 114.41139999999723
+  },
+  {
+    "phase": "burst",
+    "atMs": 27684,
+    "status": 200,
+    "durationMs": 114.44320000000153
+  },
+  {
+    "phase": "burst",
+    "atMs": 27684,
+    "status": 200,
+    "durationMs": 114.44800000000032
+  },
+  {
+    "phase": "burst",
+    "atMs": 27684,
+    "status": 200,
+    "durationMs": 114.47239999999874
+  },
+  {
+    "phase": "burst",
+    "atMs": 27684,
+    "status": 200,
+    "durationMs": 114.47580000000016
+  },
+  {
+    "phase": "burst",
+    "atMs": 27684,
+    "status": 200,
+    "durationMs": 114.46199999999953
+  },
+  {
+    "phase": "burst",
+    "atMs": 27794,
+    "status": 200,
+    "durationMs": 113.11799999999857
+  },
+  {
+    "phase": "burst",
+    "atMs": 27794,
+    "status": 200,
+    "durationMs": 112.78150000000096
+  },
+  {
+    "phase": "burst",
+    "atMs": 27795,
+    "status": 200,
+    "durationMs": 112.73830000000089
+  },
+  {
+    "phase": "burst",
+    "atMs": 27795,
+    "status": 200,
+    "durationMs": 112.74499999999898
+  },
+  {
+    "phase": "burst",
+    "atMs": 27795,
+    "status": 200,
+    "durationMs": 112.79599999999846
+  },
+  {
+    "phase": "burst",
+    "atMs": 27795,
+    "status": 200,
+    "durationMs": 112.85429999999906
+  },
+  {
+    "phase": "burst",
+    "atMs": 27795,
+    "status": 200,
+    "durationMs": 112.88539999999921
+  },
+  {
+    "phase": "burst",
+    "atMs": 27795,
+    "status": 200,
+    "durationMs": 112.92770000000019
+  },
+  {
+    "phase": "burst",
+    "atMs": 27903,
+    "status": 200,
+    "durationMs": 116.06359999999768
+  },
+  {
+    "phase": "burst",
+    "atMs": 27904,
+    "status": 200,
+    "durationMs": 115.97820000000138
+  },
+  {
+    "phase": "burst",
+    "atMs": 27904,
+    "status": 200,
+    "durationMs": 115.93990000000122
+  },
+  {
+    "phase": "burst",
+    "atMs": 27904,
+    "status": 200,
+    "durationMs": 115.97980000000098
+  },
+  {
+    "phase": "burst",
+    "atMs": 27904,
+    "status": 200,
+    "durationMs": 116.01410000000033
+  },
+  {
+    "phase": "burst",
+    "atMs": 27904,
+    "status": 200,
+    "durationMs": 116.06489999999758
+  },
+  {
+    "phase": "burst",
+    "atMs": 27905,
+    "status": 200,
+    "durationMs": 116.12489999999889
+  },
+  {
+    "phase": "burst",
+    "atMs": 27905,
+    "status": 200,
+    "durationMs": 116.1826000000001
+  },
+  {
+    "phase": "burst",
+    "atMs": 28015,
+    "status": 200,
+    "durationMs": 110.66470000000118
+  },
+  {
+    "phase": "burst",
+    "atMs": 28016,
+    "status": 200,
+    "durationMs": 110.55630000000019
+  },
+  {
+    "phase": "burst",
+    "atMs": 28016,
+    "status": 200,
+    "durationMs": 110.53139999999985
+  },
+  {
+    "phase": "burst",
+    "atMs": 28016,
+    "status": 200,
+    "durationMs": 110.49300000000221
+  },
+  {
+    "phase": "burst",
+    "atMs": 28016,
+    "status": 200,
+    "durationMs": 110.4800000000032
+  },
+  {
+    "phase": "burst",
+    "atMs": 28017,
+    "status": 200,
+    "durationMs": 110.47060000000056
+  },
+  {
+    "phase": "burst",
+    "atMs": 28017,
+    "status": 200,
+    "durationMs": 110.58959999999934
+  },
+  {
+    "phase": "burst",
+    "atMs": 28017,
+    "status": 200,
+    "durationMs": 110.60360000000219
+  },
+  {
+    "phase": "burst",
+    "atMs": 28122,
+    "status": 200,
+    "durationMs": 114.2087999999967
+  },
+  {
+    "phase": "burst",
+    "atMs": 28123,
+    "status": 200,
+    "durationMs": 113.88549999999668
+  },
+  {
+    "phase": "burst",
+    "atMs": 28123,
+    "status": 200,
+    "durationMs": 113.83940000000075
+  },
+  {
+    "phase": "burst",
+    "atMs": 28123,
+    "status": 200,
+    "durationMs": 113.83329999999842
+  },
+  {
+    "phase": "burst",
+    "atMs": 28123,
+    "status": 200,
+    "durationMs": 113.8734000000004
+  },
+  {
+    "phase": "burst",
+    "atMs": 28124,
+    "status": 200,
+    "durationMs": 113.90429999999833
+  },
+  {
+    "phase": "burst",
+    "atMs": 28124,
+    "status": 200,
+    "durationMs": 113.94990000000325
+  },
+  {
+    "phase": "burst",
+    "atMs": 28124,
+    "status": 200,
+    "durationMs": 113.99049999999988
+  },
+  {
+    "phase": "burst",
+    "atMs": 28233,
+    "status": 200,
+    "durationMs": 116.04109999999855
+  },
+  {
+    "phase": "burst",
+    "atMs": 28233,
+    "status": 200,
+    "durationMs": 115.70410000000265
+  },
+  {
+    "phase": "burst",
+    "atMs": 28234,
+    "status": 200,
+    "durationMs": 115.69670000000042
+  },
+  {
+    "phase": "burst",
+    "atMs": 28234,
+    "status": 200,
+    "durationMs": 115.77819999999701
+  },
+  {
+    "phase": "burst",
+    "atMs": 28234,
+    "status": 200,
+    "durationMs": 115.82330000000002
+  },
+  {
+    "phase": "burst",
+    "atMs": 28234,
+    "status": 200,
+    "durationMs": 115.82939999999871
+  },
+  {
+    "phase": "burst",
+    "atMs": 28234,
+    "status": 200,
+    "durationMs": 115.8814999999995
+  },
+  {
+    "phase": "burst",
+    "atMs": 28234,
+    "status": 200,
+    "durationMs": 115.89670000000115
+  },
+  {
+    "phase": "burst",
+    "atMs": 28345,
+    "status": 200,
+    "durationMs": 114.93279999999868
+  },
+  {
+    "phase": "burst",
+    "atMs": 28345,
+    "status": 200,
+    "durationMs": 114.67989999999918
+  },
+  {
+    "phase": "burst",
+    "atMs": 28346,
+    "status": 200,
+    "durationMs": 114.64749999999913
+  },
+  {
+    "phase": "burst",
+    "atMs": 28346,
+    "status": 200,
+    "durationMs": 114.63920000000144
+  },
+  {
+    "phase": "burst",
+    "atMs": 28346,
+    "status": 200,
+    "durationMs": 114.61870000000272
+  },
+  {
+    "phase": "burst",
+    "atMs": 28346,
+    "status": 200,
+    "durationMs": 114.6262999999999
+  },
+  {
+    "phase": "burst",
+    "atMs": 28346,
+    "status": 200,
+    "durationMs": 114.63820000000123
+  },
+  {
+    "phase": "burst",
+    "atMs": 28346,
+    "status": 200,
+    "durationMs": 114.63660000000164
+  },
+  {
+    "phase": "burst",
+    "atMs": 28456,
+    "status": 200,
+    "durationMs": 114.67689999999857
+  },
+  {
+    "phase": "burst",
+    "atMs": 28457,
+    "status": 200,
+    "durationMs": 114.17289999999775
+  },
+  {
+    "phase": "burst",
+    "atMs": 28457,
+    "status": 200,
+    "durationMs": 114.0705999999991
+  },
+  {
+    "phase": "burst",
+    "atMs": 28457,
+    "status": 200,
+    "durationMs": 114.08610000000044
+  },
+  {
+    "phase": "burst",
+    "atMs": 28457,
+    "status": 200,
+    "durationMs": 114.03429999999935
+  },
+  {
+    "phase": "burst",
+    "atMs": 28457,
+    "status": 200,
+    "durationMs": 114.04959999999846
+  },
+  {
+    "phase": "burst",
+    "atMs": 28457,
+    "status": 200,
+    "durationMs": 114.07930000000124
+  },
+  {
+    "phase": "burst",
+    "atMs": 28458,
+    "status": 200,
+    "durationMs": 114.10829999999987
+  },
+  {
+    "phase": "burst",
+    "atMs": 28567,
+    "status": 200,
+    "durationMs": 114.9240000000027
+  },
+  {
+    "phase": "burst",
+    "atMs": 28567,
+    "status": 200,
+    "durationMs": 114.71169999999984
+  },
+  {
+    "phase": "burst",
+    "atMs": 28568,
+    "status": 200,
+    "durationMs": 114.64660000000003
+  },
+  {
+    "phase": "burst",
+    "atMs": 28568,
+    "status": 200,
+    "durationMs": 114.58560000000216
+  },
+  {
+    "phase": "burst",
+    "atMs": 28568,
+    "status": 200,
+    "durationMs": 114.48389999999927
+  },
+  {
+    "phase": "burst",
+    "atMs": 28568,
+    "status": 200,
+    "durationMs": 114.51499999999942
+  },
+  {
+    "phase": "burst",
+    "atMs": 28568,
+    "status": 200,
+    "durationMs": 114.59739999999874
+  },
+  {
+    "phase": "burst",
+    "atMs": 28568,
+    "status": 200,
+    "durationMs": 114.64220000000205
+  },
+  {
+    "phase": "burst",
+    "atMs": 28678,
+    "status": 200,
+    "durationMs": 115.58320000000094
+  },
+  {
+    "phase": "burst",
+    "atMs": 28679,
+    "status": 200,
+    "durationMs": 115.37510000000111
+  },
+  {
+    "phase": "burst",
+    "atMs": 28679,
+    "status": 200,
+    "durationMs": 115.48199999999997
+  },
+  {
+    "phase": "burst",
+    "atMs": 28679,
+    "status": 200,
+    "durationMs": 115.55980000000272
+  },
+  {
+    "phase": "burst",
+    "atMs": 28679,
+    "status": 200,
+    "durationMs": 115.6257000000005
+  },
+  {
+    "phase": "burst",
+    "atMs": 28679,
+    "status": 200,
+    "durationMs": 115.75440000000162
+  },
+  {
+    "phase": "burst",
+    "atMs": 28679,
+    "status": 200,
+    "durationMs": 115.8135000000002
+  },
+  {
+    "phase": "burst",
+    "atMs": 28680,
+    "status": 200,
+    "durationMs": 115.86449999999968
+  },
+  {
+    "phase": "burst",
+    "atMs": 28789,
+    "status": 200,
+    "durationMs": 114.14419999999882
+  },
+  {
+    "phase": "burst",
+    "atMs": 28790,
+    "status": 200,
+    "durationMs": 113.6414999999979
+  },
+  {
+    "phase": "burst",
+    "atMs": 28790,
+    "status": 200,
+    "durationMs": 113.63270000000193
+  },
+  {
+    "phase": "burst",
+    "atMs": 28790,
+    "status": 200,
+    "durationMs": 113.63169999999809
+  },
+  {
+    "phase": "burst",
+    "atMs": 28791,
+    "status": 200,
+    "durationMs": 113.69190000000162
+  },
+  {
+    "phase": "burst",
+    "atMs": 28791,
+    "status": 200,
+    "durationMs": 113.72590000000127
+  },
+  {
+    "phase": "burst",
+    "atMs": 28791,
+    "status": 200,
+    "durationMs": 113.76320000000123
+  },
+  {
+    "phase": "burst",
+    "atMs": 28791,
+    "status": 200,
+    "durationMs": 113.78870000000097
+  },
+  {
+    "phase": "burst",
+    "atMs": 28900,
+    "status": 200,
+    "durationMs": 113.33190000000104
+  },
+  {
+    "phase": "burst",
+    "atMs": 28900,
+    "status": 200,
+    "durationMs": 113.11990000000151
+  },
+  {
+    "phase": "burst",
+    "atMs": 28900,
+    "status": 200,
+    "durationMs": 112.95650000000023
+  },
+  {
+    "phase": "burst",
+    "atMs": 28901,
+    "status": 200,
+    "durationMs": 112.88420000000042
+  },
+  {
+    "phase": "burst",
+    "atMs": 28901,
+    "status": 200,
+    "durationMs": 112.93150000000242
+  },
+  {
+    "phase": "burst",
+    "atMs": 28901,
+    "status": 200,
+    "durationMs": 112.96049999999741
+  },
+  {
+    "phase": "burst",
+    "atMs": 28901,
+    "status": 200,
+    "durationMs": 113.04100000000108
+  },
+  {
+    "phase": "burst",
+    "atMs": 28901,
+    "status": 200,
+    "durationMs": 113.12909999999829
+  },
+  {
+    "phase": "burst",
+    "atMs": 29009,
+    "status": 200,
+    "durationMs": 115.40780000000086
+  },
+  {
+    "phase": "burst",
+    "atMs": 29009,
+    "status": 200,
+    "durationMs": 115.17870000000039
+  },
+  {
+    "phase": "burst",
+    "atMs": 29010,
+    "status": 200,
+    "durationMs": 115.10199999999895
+  },
+  {
+    "phase": "burst",
+    "atMs": 29010,
+    "status": 200,
+    "durationMs": 115.05950000000303
+  },
+  {
+    "phase": "burst",
+    "atMs": 29010,
+    "status": 200,
+    "durationMs": 115.04789999999775
+  },
+  {
+    "phase": "burst",
+    "atMs": 29010,
+    "status": 200,
+    "durationMs": 115.09029999999984
+  },
+  {
+    "phase": "burst",
+    "atMs": 29010,
+    "status": 200,
+    "durationMs": 115.06630000000223
+  },
+  {
+    "phase": "burst",
+    "atMs": 29010,
+    "status": 200,
+    "durationMs": 115.09599999999773
+  },
+  {
+    "phase": "burst",
+    "atMs": 29121,
+    "status": 200,
+    "durationMs": 114.85480000000098
+  },
+  {
+    "phase": "burst",
+    "atMs": 29121,
+    "status": 200,
+    "durationMs": 114.51750000000175
+  },
+  {
+    "phase": "burst",
+    "atMs": 29122,
+    "status": 200,
+    "durationMs": 114.52130000000034
+  },
+  {
+    "phase": "burst",
+    "atMs": 29122,
+    "status": 200,
+    "durationMs": 114.53819999999905
+  },
+  {
+    "phase": "burst",
+    "atMs": 29122,
+    "status": 200,
+    "durationMs": 114.57910000000265
+  },
+  {
+    "phase": "burst",
+    "atMs": 29122,
+    "status": 200,
+    "durationMs": 114.62679999999818
+  },
+  {
+    "phase": "burst",
+    "atMs": 29122,
+    "status": 200,
+    "durationMs": 114.678100000001
+  },
+  {
+    "phase": "burst",
+    "atMs": 29122,
+    "status": 200,
+    "durationMs": 114.73530000000028
+  },
+  {
+    "phase": "burst",
+    "atMs": 29231,
+    "status": 200,
+    "durationMs": 114.16549999999916
+  },
+  {
+    "phase": "burst",
+    "atMs": 29231,
+    "status": 200,
+    "durationMs": 113.94080000000031
+  },
+  {
+    "phase": "burst",
+    "atMs": 29232,
+    "status": 200,
+    "durationMs": 113.94630000000325
+  },
+  {
+    "phase": "burst",
+    "atMs": 29232,
+    "status": 200,
+    "durationMs": 113.96540000000095
+  },
+  {
+    "phase": "burst",
+    "atMs": 29232,
+    "status": 200,
+    "durationMs": 114.07400000000052
+  },
+  {
+    "phase": "burst",
+    "atMs": 29232,
+    "status": 200,
+    "durationMs": 114.69629999999961
+  },
+  {
+    "phase": "burst",
+    "atMs": 29232,
+    "status": 200,
+    "durationMs": 114.83690000000206
+  },
+  {
+    "phase": "burst",
+    "atMs": 29232,
+    "status": 200,
+    "durationMs": 114.90649999999732
+  },
+  {
+    "phase": "burst",
+    "atMs": 29341,
+    "status": 200,
+    "durationMs": 113.6971999999987
+  },
+  {
+    "phase": "burst",
+    "atMs": 29341,
+    "status": 200,
+    "durationMs": 113.51630000000296
+  },
+  {
+    "phase": "burst",
+    "atMs": 29341,
+    "status": 200,
+    "durationMs": 113.62159999999858
+  },
+  {
+    "phase": "burst",
+    "atMs": 29342,
+    "status": 200,
+    "durationMs": 113.6472999999969
+  },
+  {
+    "phase": "burst",
+    "atMs": 29342,
+    "status": 200,
+    "durationMs": 113.7010999999984
+  },
+  {
+    "phase": "burst",
+    "atMs": 29342,
+    "status": 200,
+    "durationMs": 113.72839999999997
+  },
+  {
+    "phase": "burst",
+    "atMs": 29342,
+    "status": 200,
+    "durationMs": 113.7534999999989
+  },
+  {
+    "phase": "burst",
+    "atMs": 29342,
+    "status": 200,
+    "durationMs": 113.77269999999771
+  },
+  {
+    "phase": "burst",
+    "atMs": 29450,
+    "status": 200,
+    "durationMs": 113.85200000000259
+  },
+  {
+    "phase": "burst",
+    "atMs": 29451,
+    "status": 200,
+    "durationMs": 113.57649999999921
+  },
+  {
+    "phase": "burst",
+    "atMs": 29451,
+    "status": 200,
+    "durationMs": 113.37880000000223
+  },
+  {
+    "phase": "burst",
+    "atMs": 29451,
+    "status": 200,
+    "durationMs": 113.16460000000006
+  },
+  {
+    "phase": "burst",
+    "atMs": 29452,
+    "status": 200,
+    "durationMs": 113.19570000000022
+  },
+  {
+    "phase": "burst",
+    "atMs": 29452,
+    "status": 200,
+    "durationMs": 113.22050000000309
+  },
+  {
+    "phase": "burst",
+    "atMs": 29452,
+    "status": 200,
+    "durationMs": 113.22199999999793
+  },
+  {
+    "phase": "burst",
+    "atMs": 29452,
+    "status": 200,
+    "durationMs": 113.21789999999964
+  },
+  {
+    "phase": "burst",
+    "atMs": 29560,
+    "status": 200,
+    "durationMs": 114.53399999999965
+  },
+  {
+    "phase": "burst",
+    "atMs": 29561,
+    "status": 200,
+    "durationMs": 114.06919999999809
+  },
+  {
+    "phase": "burst",
+    "atMs": 29561,
+    "status": 200,
+    "durationMs": 113.95510000000286
+  },
+  {
+    "phase": "burst",
+    "atMs": 29561,
+    "status": 200,
+    "durationMs": 113.96659999999974
+  },
+  {
+    "phase": "burst",
+    "atMs": 29561,
+    "status": 200,
+    "durationMs": 113.99179999999978
+  },
+  {
+    "phase": "burst",
+    "atMs": 29561,
+    "status": 200,
+    "durationMs": 114.00399999999718
+  },
+  {
+    "phase": "burst",
+    "atMs": 29562,
+    "status": 200,
+    "durationMs": 114.02999999999884
+  },
+  {
+    "phase": "burst",
+    "atMs": 29562,
+    "status": 200,
+    "durationMs": 114.10879999999815
+  },
+  {
+    "phase": "burst",
+    "atMs": 29671,
+    "status": 200,
+    "durationMs": 115.98329999999987
+  },
+  {
+    "phase": "burst",
+    "atMs": 29672,
+    "status": 200,
+    "durationMs": 115.56059999999707
+  },
+  {
+    "phase": "burst",
+    "atMs": 29672,
+    "status": 200,
+    "durationMs": 115.50060000000303
+  },
+  {
+    "phase": "burst",
+    "atMs": 29672,
+    "status": 200,
+    "durationMs": 115.4932000000008
+  },
+  {
+    "phase": "burst",
+    "atMs": 29672,
+    "status": 200,
+    "durationMs": 115.5109999999986
+  },
+  {
+    "phase": "burst",
+    "atMs": 29672,
+    "status": 200,
+    "durationMs": 115.53589999999895
+  },
+  {
+    "phase": "burst",
+    "atMs": 29672,
+    "status": 200,
+    "durationMs": 115.57229999999981
+  },
+  {
+    "phase": "burst",
+    "atMs": 29672,
+    "status": 200,
+    "durationMs": 115.58420000000115
+  },
+  {
+    "phase": "burst",
+    "atMs": 29783,
+    "status": 200,
+    "durationMs": 113.92770000000019
+  },
+  {
+    "phase": "burst",
+    "atMs": 29784,
+    "status": 200,
+    "durationMs": 113.49909999999727
+  },
+  {
+    "phase": "burst",
+    "atMs": 29784,
+    "status": 200,
+    "durationMs": 113.41479999999865
+  },
+  {
+    "phase": "burst",
+    "atMs": 29784,
+    "status": 200,
+    "durationMs": 113.38410000000295
+  },
+  {
+    "phase": "burst",
+    "atMs": 29784,
+    "status": 200,
+    "durationMs": 113.40400000000227
+  },
+  {
+    "phase": "burst",
+    "atMs": 29784,
+    "status": 200,
+    "durationMs": 113.44870000000083
+  },
+  {
+    "phase": "burst",
+    "atMs": 29784,
+    "status": 200,
+    "durationMs": 113.47159999999712
+  },
+  {
+    "phase": "burst",
+    "atMs": 29785,
+    "status": 200,
+    "durationMs": 113.48530000000028
+  },
+  {
+    "phase": "burst",
+    "atMs": 29893,
+    "status": 200,
+    "durationMs": 114.21770000000106
+  },
+  {
+    "phase": "burst",
+    "atMs": 29894,
+    "status": 200,
+    "durationMs": 113.64220000000205
+  },
+  {
+    "phase": "burst",
+    "atMs": 29894,
+    "status": 200,
+    "durationMs": 113.5661
+  },
+  {
+    "phase": "burst",
+    "atMs": 29894,
+    "status": 200,
+    "durationMs": 113.58109999999942
+  },
+  {
+    "phase": "burst",
+    "atMs": 29895,
+    "status": 200,
+    "durationMs": 113.59669999999824
+  },
+  {
+    "phase": "burst",
+    "atMs": 29895,
+    "status": 200,
+    "durationMs": 113.6284999999989
+  },
+  {
+    "phase": "burst",
+    "atMs": 29895,
+    "status": 200,
+    "durationMs": 113.65509999999995
+  },
+  {
+    "phase": "burst",
+    "atMs": 29895,
+    "status": 200,
+    "durationMs": 113.75740000000224
+  },
+  {
+    "phase": "burst",
+    "atMs": 30004,
+    "status": 200,
+    "durationMs": 114.07410000000164
+  },
+  {
+    "phase": "burst",
+    "atMs": 30005,
+    "status": 200,
+    "durationMs": 113.81339999999909
+  },
+  {
+    "phase": "burst",
+    "atMs": 30005,
+    "status": 200,
+    "durationMs": 113.75690000000031
+  },
+  {
+    "phase": "burst",
+    "atMs": 30005,
+    "status": 200,
+    "durationMs": 113.7577999999994
+  },
+  {
+    "phase": "burst",
+    "atMs": 30005,
+    "status": 200,
+    "durationMs": 113.76850000000195
+  },
+  {
+    "phase": "burst",
+    "atMs": 30005,
+    "status": 200,
+    "durationMs": 113.76050000000032
+  },
+  {
+    "phase": "burst",
+    "atMs": 30005,
+    "status": 200,
+    "durationMs": 113.8273999999983
+  },
+  {
+    "phase": "burst",
+    "atMs": 30005,
+    "status": 200,
+    "durationMs": 113.85559999999896
+  },
+  {
+    "phase": "burst",
+    "atMs": 30115,
+    "status": 200,
+    "durationMs": 114.25979999999981
+  },
+  {
+    "phase": "burst",
+    "atMs": 30115,
+    "status": 200,
+    "durationMs": 113.8724000000002
+  },
+  {
+    "phase": "burst",
+    "atMs": 30115,
+    "status": 200,
+    "durationMs": 113.83329999999842
+  },
+  {
+    "phase": "burst",
+    "atMs": 30116,
+    "status": 200,
+    "durationMs": 113.86709999999948
+  },
+  {
+    "phase": "burst",
+    "atMs": 30116,
+    "status": 200,
+    "durationMs": 113.89129999999932
+  },
+  {
+    "phase": "burst",
+    "atMs": 30116,
+    "status": 200,
+    "durationMs": 113.96470000000045
+  },
+  {
+    "phase": "burst",
+    "atMs": 30116,
+    "status": 200,
+    "durationMs": 114.01889999999912
+  },
+  {
+    "phase": "burst",
+    "atMs": 30116,
+    "status": 200,
+    "durationMs": 114.05229999999938
+  },
+  {
+    "phase": "burst",
+    "atMs": 30225,
+    "status": 200,
+    "durationMs": 114.27709999999934
+  },
+  {
+    "phase": "burst",
+    "atMs": 30226,
+    "status": 200,
+    "durationMs": 113.8801999999996
+  },
+  {
+    "phase": "burst",
+    "atMs": 30226,
+    "status": 200,
+    "durationMs": 113.72229999999763
+  },
+  {
+    "phase": "burst",
+    "atMs": 30226,
+    "status": 200,
+    "durationMs": 113.70629999999801
+  },
+  {
+    "phase": "burst",
+    "atMs": 30226,
+    "status": 200,
+    "durationMs": 113.77660000000105
+  },
+  {
+    "phase": "burst",
+    "atMs": 30226,
+    "status": 200,
+    "durationMs": 113.84930000000168
+  },
+  {
+    "phase": "burst",
+    "atMs": 30226,
+    "status": 200,
+    "durationMs": 113.8833999999988
+  },
+  {
+    "phase": "burst",
+    "atMs": 30226,
+    "status": 200,
+    "durationMs": 113.91779999999926
+  },
+  {
+    "phase": "burst",
+    "atMs": 30336,
+    "status": 200,
+    "durationMs": 115.1768000000011
+  },
+  {
+    "phase": "burst",
+    "atMs": 30336,
+    "status": 200,
+    "durationMs": 114.94420000000173
+  },
+  {
+    "phase": "burst",
+    "atMs": 30336,
+    "status": 200,
+    "durationMs": 114.81659999999829
+  },
+  {
+    "phase": "burst",
+    "atMs": 30337,
+    "status": 200,
+    "durationMs": 114.77030000000013
+  },
+  {
+    "phase": "burst",
+    "atMs": 30337,
+    "status": 200,
+    "durationMs": 114.85670000000027
+  },
+  {
+    "phase": "burst",
+    "atMs": 30337,
+    "status": 200,
+    "durationMs": 114.89770000000135
+  },
+  {
+    "phase": "burst",
+    "atMs": 30337,
+    "status": 200,
+    "durationMs": 114.95969999999943
+  },
+  {
+    "phase": "burst",
+    "atMs": 30337,
+    "status": 200,
+    "durationMs": 114.9974000000002
+  },
+  {
+    "phase": "burst",
+    "atMs": 30445,
+    "status": 200,
+    "durationMs": 113.16949999999997
+  },
+  {
+    "phase": "burst",
+    "atMs": 30446,
+    "status": 200,
+    "durationMs": 112.77130000000034
+  },
+  {
+    "phase": "burst",
+    "atMs": 30446,
+    "status": 200,
+    "durationMs": 112.6974999999984
+  },
+  {
+    "phase": "burst",
+    "atMs": 30446,
+    "status": 200,
+    "durationMs": 112.66920000000027
+  },
+  {
+    "phase": "burst",
+    "atMs": 30446,
+    "status": 200,
+    "durationMs": 112.6092000000026
+  },
+  {
+    "phase": "burst",
+    "atMs": 30447,
+    "status": 200,
+    "durationMs": 112.48780000000261
+  },
+  {
+    "phase": "burst",
+    "atMs": 30447,
+    "status": 200,
+    "durationMs": 112.3119000000006
+  },
+  {
+    "phase": "burst",
+    "atMs": 30447,
+    "status": 200,
+    "durationMs": 112.21930000000066
+  },
+  {
+    "phase": "burst",
+    "atMs": 30555,
+    "status": 200,
+    "durationMs": 113.6237000000001
+  },
+  {
+    "phase": "burst",
+    "atMs": 30555,
+    "status": 200,
+    "durationMs": 113.45460000000094
+  },
+  {
+    "phase": "burst",
+    "atMs": 30556,
+    "status": 200,
+    "durationMs": 113.40790000000197
+  },
+  {
+    "phase": "burst",
+    "atMs": 30556,
+    "status": 200,
+    "durationMs": 113.4429999999993
+  },
+  {
+    "phase": "burst",
+    "atMs": 30556,
+    "status": 200,
+    "durationMs": 113.46229999999923
+  },
+  {
+    "phase": "burst",
+    "atMs": 30556,
+    "status": 200,
+    "durationMs": 113.48689999999988
+  },
+  {
+    "phase": "burst",
+    "atMs": 30556,
+    "status": 200,
+    "durationMs": 113.5164999999979
+  },
+  {
+    "phase": "burst",
+    "atMs": 30556,
+    "status": 200,
+    "durationMs": 113.54709999999977
+  },
+  {
+    "phase": "burst",
+    "atMs": 30665,
+    "status": 200,
+    "durationMs": 114.85280000000057
+  },
+  {
+    "phase": "burst",
+    "atMs": 30665,
+    "status": 200,
+    "durationMs": 114.42820000000211
+  },
+  {
+    "phase": "burst",
+    "atMs": 30666,
+    "status": 200,
+    "durationMs": 114.27070000000094
+  },
+  {
+    "phase": "burst",
+    "atMs": 30666,
+    "status": 200,
+    "durationMs": 114.26490000000194
+  },
+  {
+    "phase": "burst",
+    "atMs": 30666,
+    "status": 200,
+    "durationMs": 114.90159999999742
+  },
+  {
+    "phase": "burst",
+    "atMs": 30666,
+    "status": 200,
+    "durationMs": 114.95019999999931
+  },
+  {
+    "phase": "burst",
+    "atMs": 30666,
+    "status": 200,
+    "durationMs": 114.98310000000129
+  },
+  {
+    "phase": "burst",
+    "atMs": 30666,
+    "status": 200,
+    "durationMs": 115.02720000000045
+  },
+  {
+    "phase": "burst",
+    "atMs": 30776,
+    "status": 200,
+    "durationMs": 114.85429999999906
+  },
+  {
+    "phase": "burst",
+    "atMs": 30776,
+    "status": 200,
+    "durationMs": 114.65309999999954
+  },
+  {
+    "phase": "burst",
+    "atMs": 30776,
+    "status": 200,
+    "durationMs": 114.61699999999837
+  },
+  {
+    "phase": "burst",
+    "atMs": 30776,
+    "status": 200,
+    "durationMs": 114.60699999999997
+  },
+  {
+    "phase": "burst",
+    "atMs": 30776,
+    "status": 200,
+    "durationMs": 114.65259999999762
+  },
+  {
+    "phase": "burst",
+    "atMs": 30777,
+    "status": 200,
+    "durationMs": 114.71540000000095
+  },
+  {
+    "phase": "burst",
+    "atMs": 30777,
+    "status": 200,
+    "durationMs": 114.7576999999983
+  },
+  {
+    "phase": "burst",
+    "atMs": 30777,
+    "status": 200,
+    "durationMs": 114.79439999999886
+  },
+  {
+    "phase": "burst",
+    "atMs": 30886,
+    "status": 200,
+    "durationMs": 112.44599999999991
+  },
+  {
+    "phase": "burst",
+    "atMs": 30886,
+    "status": 200,
+    "durationMs": 112.1291999999994
+  },
+  {
+    "phase": "burst",
+    "atMs": 30887,
+    "status": 200,
+    "durationMs": 112.10599999999977
+  },
+  {
+    "phase": "burst",
+    "atMs": 30887,
+    "status": 200,
+    "durationMs": 112.09309999999823
+  },
+  {
+    "phase": "burst",
+    "atMs": 30887,
+    "status": 200,
+    "durationMs": 112.0773999999983
+  },
+  {
+    "phase": "burst",
+    "atMs": 30887,
+    "status": 200,
+    "durationMs": 112.0672999999988
+  },
+  {
+    "phase": "burst",
+    "atMs": 30887,
+    "status": 200,
+    "durationMs": 112.0580000000009
+  },
+  {
+    "phase": "burst",
+    "atMs": 30887,
+    "status": 200,
+    "durationMs": 112.05129999999917
+  },
+  {
+    "phase": "burst",
+    "atMs": 30995,
+    "status": 200,
+    "durationMs": 114.07540000000154
+  },
+  {
+    "phase": "burst",
+    "atMs": 30995,
+    "status": 200,
+    "durationMs": 113.98359999999957
+  },
+  {
+    "phase": "burst",
+    "atMs": 30995,
+    "status": 200,
+    "durationMs": 114.00820000000022
+  },
+  {
+    "phase": "burst",
+    "atMs": 30995,
+    "status": 200,
+    "durationMs": 114.03600000000006
+  },
+  {
+    "phase": "burst",
+    "atMs": 30995,
+    "status": 200,
+    "durationMs": 114.05769999999757
+  },
+  {
+    "phase": "burst",
+    "atMs": 30996,
+    "status": 200,
+    "durationMs": 114.07500000000073
+  },
+  {
+    "phase": "burst",
+    "atMs": 30996,
+    "status": 200,
+    "durationMs": 114.09240000000136
+  },
+  {
+    "phase": "burst",
+    "atMs": 30996,
+    "status": 200,
+    "durationMs": 114.25249999999869
+  },
+  {
+    "phase": "burst",
+    "atMs": 31105,
+    "status": 200,
+    "durationMs": 114.50039999999717
+  },
+  {
+    "phase": "burst",
+    "atMs": 31106,
+    "status": 200,
+    "durationMs": 114.03550000000178
+  },
+  {
+    "phase": "burst",
+    "atMs": 31106,
+    "status": 200,
+    "durationMs": 113.86610000000292
+  },
+  {
+    "phase": "burst",
+    "atMs": 31106,
+    "status": 200,
+    "durationMs": 113.86239999999816
+  },
+  {
+    "phase": "burst",
+    "atMs": 31106,
+    "status": 200,
+    "durationMs": 113.88660000000164
+  },
+  {
+    "phase": "burst",
+    "atMs": 31106,
+    "status": 200,
+    "durationMs": 113.90520000000106
+  },
+  {
+    "phase": "burst",
+    "atMs": 31106,
+    "status": 200,
+    "durationMs": 113.92420000000129
+  },
+  {
+    "phase": "burst",
+    "atMs": 31106,
+    "status": 200,
+    "durationMs": 113.97149999999965
+  },
+  {
+    "phase": "burst",
+    "atMs": 31216,
+    "status": 200,
+    "durationMs": 113.935300000001
+  },
+  {
+    "phase": "burst",
+    "atMs": 31216,
+    "status": 200,
+    "durationMs": 113.61429999999746
+  },
+  {
+    "phase": "burst",
+    "atMs": 31217,
+    "status": 200,
+    "durationMs": 113.52679999999964
+  },
+  {
+    "phase": "burst",
+    "atMs": 31217,
+    "status": 200,
+    "durationMs": 115.14559999999983
+  },
+  {
+    "phase": "burst",
+    "atMs": 31217,
+    "status": 200,
+    "durationMs": 115.36349999999948
+  },
+  {
+    "phase": "burst",
+    "atMs": 31217,
+    "status": 200,
+    "durationMs": 115.44080000000031
+  },
+  {
+    "phase": "burst",
+    "atMs": 31217,
+    "status": 200,
+    "durationMs": 115.50689999999668
+  },
+  {
+    "phase": "burst",
+    "atMs": 31217,
+    "status": 200,
+    "durationMs": 115.5525000000016
+  },
+  {
+    "phase": "burst",
+    "atMs": 31326,
+    "status": 200,
+    "durationMs": 115.62800000000061
+  },
+  {
+    "phase": "burst",
+    "atMs": 31327,
+    "status": 200,
+    "durationMs": 115.31009999999878
+  },
+  {
+    "phase": "burst",
+    "atMs": 31327,
+    "status": 200,
+    "durationMs": 114.99389999999767
+  },
+  {
+    "phase": "burst",
+    "atMs": 31327,
+    "status": 200,
+    "durationMs": 114.98180000000139
+  },
+  {
+    "phase": "burst",
+    "atMs": 31327,
+    "status": 200,
+    "durationMs": 115.01529999999912
+  },
+  {
+    "phase": "burst",
+    "atMs": 31327,
+    "status": 200,
+    "durationMs": 115.04710000000341
+  },
+  {
+    "phase": "burst",
+    "atMs": 31327,
+    "status": 200,
+    "durationMs": 115.07250000000204
+  },
+  {
+    "phase": "burst",
+    "atMs": 31328,
+    "status": 200,
+    "durationMs": 115.09159999999974
+  },
+  {
+    "phase": "burst",
+    "atMs": 31438,
+    "status": 200,
+    "durationMs": 112.69729999999981
+  },
+  {
+    "phase": "burst",
+    "atMs": 31439,
+    "status": 200,
+    "durationMs": 112.40100000000166
+  },
+  {
+    "phase": "burst",
+    "atMs": 31439,
+    "status": 200,
+    "durationMs": 112.3161
+  },
+  {
+    "phase": "burst",
+    "atMs": 31439,
+    "status": 200,
+    "durationMs": 112.33829999999944
+  },
+  {
+    "phase": "burst",
+    "atMs": 31439,
+    "status": 200,
+    "durationMs": 112.3679000000011
+  },
+  {
+    "phase": "burst",
+    "atMs": 31439,
+    "status": 200,
+    "durationMs": 112.38969999999972
+  },
+  {
+    "phase": "burst",
+    "atMs": 31439,
+    "status": 200,
+    "durationMs": 112.41809999999896
+  },
+  {
+    "phase": "burst",
+    "atMs": 31439,
+    "status": 200,
+    "durationMs": 112.46429999999964
+  },
+  {
+    "phase": "burst",
+    "atMs": 31547,
+    "status": 200,
+    "durationMs": 113.7487000000001
+  },
+  {
+    "phase": "burst",
+    "atMs": 31548,
+    "status": 200,
+    "durationMs": 113.35129999999845
+  },
+  {
+    "phase": "burst",
+    "atMs": 31548,
+    "status": 200,
+    "durationMs": 113.07049999999799
+  },
+  {
+    "phase": "burst",
+    "atMs": 31548,
+    "status": 200,
+    "durationMs": 113.04750000000422
+  },
+  {
+    "phase": "burst",
+    "atMs": 31548,
+    "status": 200,
+    "durationMs": 113.08510000000024
+  },
+  {
+    "phase": "burst",
+    "atMs": 31548,
+    "status": 200,
+    "durationMs": 113.10729999999603
+  },
+  {
+    "phase": "burst",
+    "atMs": 31548,
+    "status": 200,
+    "durationMs": 113.14720000000307
+  },
+  {
+    "phase": "burst",
+    "atMs": 31549,
+    "status": 200,
+    "durationMs": 113.15189999999711
+  },
+  {
+    "phase": "burst",
+    "atMs": 31657,
+    "status": 200,
+    "durationMs": 114.46050000000105
+  },
+  {
+    "phase": "burst",
+    "atMs": 31657,
+    "status": 200,
+    "durationMs": 114.1449999999968
+  },
+  {
+    "phase": "burst",
+    "atMs": 31658,
+    "status": 200,
+    "durationMs": 114.06900000000314
+  },
+  {
+    "phase": "burst",
+    "atMs": 31658,
+    "status": 200,
+    "durationMs": 114.02399999999761
+  },
+  {
+    "phase": "burst",
+    "atMs": 31658,
+    "status": 200,
+    "durationMs": 114.00469999999768
+  },
+  {
+    "phase": "burst",
+    "atMs": 31658,
+    "status": 200,
+    "durationMs": 114.00420000000304
+  },
+  {
+    "phase": "burst",
+    "atMs": 31658,
+    "status": 200,
+    "durationMs": 114.0228999999963
+  },
+  {
+    "phase": "burst",
+    "atMs": 31658,
+    "status": 200,
+    "durationMs": 114.09169999999722
+  },
+  {
+    "phase": "burst",
+    "atMs": 31768,
+    "status": 200,
+    "durationMs": 113.93479999999545
+  },
+  {
+    "phase": "burst",
+    "atMs": 31768,
+    "status": 200,
+    "durationMs": 113.58770000000368
+  },
+  {
+    "phase": "burst",
+    "atMs": 31769,
+    "status": 200,
+    "durationMs": 113.48939999999857
+  },
+  {
+    "phase": "burst",
+    "atMs": 31769,
+    "status": 200,
+    "durationMs": 113.44610000000102
+  },
+  {
+    "phase": "burst",
+    "atMs": 31769,
+    "status": 200,
+    "durationMs": 113.46740000000136
+  },
+  {
+    "phase": "burst",
+    "atMs": 31769,
+    "status": 200,
+    "durationMs": 113.53059999999823
+  },
+  {
+    "phase": "burst",
+    "atMs": 31769,
+    "status": 200,
+    "durationMs": 113.56999999999971
+  },
+  {
+    "phase": "burst",
+    "atMs": 31769,
+    "status": 200,
+    "durationMs": 113.59520000000339
+  },
+  {
+    "phase": "burst",
+    "atMs": 31879,
+    "status": 200,
+    "durationMs": 114.96459999999934
+  },
+  {
+    "phase": "burst",
+    "atMs": 31879,
+    "status": 200,
+    "durationMs": 114.82839999999851
+  },
+  {
+    "phase": "burst",
+    "atMs": 31879,
+    "status": 200,
+    "durationMs": 114.84850000000006
+  },
+  {
+    "phase": "burst",
+    "atMs": 31879,
+    "status": 200,
+    "durationMs": 114.86969999999565
+  },
+  {
+    "phase": "burst",
+    "atMs": 31879,
+    "status": 200,
+    "durationMs": 114.89939999999478
+  },
+  {
+    "phase": "burst",
+    "atMs": 31879,
+    "status": 200,
+    "durationMs": 114.92580000000453
+  },
+  {
+    "phase": "burst",
+    "atMs": 31879,
+    "status": 200,
+    "durationMs": 114.94569999999658
+  },
+  {
+    "phase": "burst",
+    "atMs": 31879,
+    "status": 200,
+    "durationMs": 114.97009999999864
+  },
+  {
+    "phase": "burst",
+    "atMs": 31990,
+    "status": 200,
+    "durationMs": 114.04839999999967
+  },
+  {
+    "phase": "burst",
+    "atMs": 31990,
+    "status": 200,
+    "durationMs": 113.67689999999857
+  },
+  {
+    "phase": "burst",
+    "atMs": 31990,
+    "status": 200,
+    "durationMs": 113.55500000000029
+  },
+  {
+    "phase": "burst",
+    "atMs": 31991,
+    "status": 200,
+    "durationMs": 113.45180000000255
+  },
+  {
+    "phase": "burst",
+    "atMs": 31991,
+    "status": 200,
+    "durationMs": 113.55280000000494
+  },
+  {
+    "phase": "burst",
+    "atMs": 31991,
+    "status": 200,
+    "durationMs": 113.57110000000102
+  },
+  {
+    "phase": "burst",
+    "atMs": 31991,
+    "status": 200,
+    "durationMs": 113.5937999999951
+  },
+  {
+    "phase": "burst",
+    "atMs": 31991,
+    "status": 200,
+    "durationMs": 113.61649999999645
+  },
+  {
+    "phase": "burst",
+    "atMs": 32100,
+    "status": 200,
+    "durationMs": 114.07430000000022
+  },
+  {
+    "phase": "burst",
+    "atMs": 32101,
+    "status": 200,
+    "durationMs": 113.8047000000006
+  },
+  {
+    "phase": "burst",
+    "atMs": 32101,
+    "status": 200,
+    "durationMs": 113.70579999999609
+  },
+  {
+    "phase": "burst",
+    "atMs": 32101,
+    "status": 200,
+    "durationMs": 113.67139999999927
+  },
+  {
+    "phase": "burst",
+    "atMs": 32101,
+    "status": 200,
+    "durationMs": 113.69930000000022
+  },
+  {
+    "phase": "burst",
+    "atMs": 32101,
+    "status": 200,
+    "durationMs": 113.73329999999987
+  },
+  {
+    "phase": "burst",
+    "atMs": 32101,
+    "status": 200,
+    "durationMs": 113.76109999999608
+  },
+  {
+    "phase": "burst",
+    "atMs": 32101,
+    "status": 200,
+    "durationMs": 113.78659999999945
+  },
+  {
+    "phase": "burst",
+    "atMs": 32210,
+    "status": 200,
+    "durationMs": 113.66290000000299
+  },
+  {
+    "phase": "burst",
+    "atMs": 32211,
+    "status": 200,
+    "durationMs": 113.26039999999921
+  },
+  {
+    "phase": "burst",
+    "atMs": 32211,
+    "status": 200,
+    "durationMs": 113.03369999999995
+  },
+  {
+    "phase": "burst",
+    "atMs": 32211,
+    "status": 200,
+    "durationMs": 112.96419999999489
+  },
+  {
+    "phase": "burst",
+    "atMs": 32212,
+    "status": 200,
+    "durationMs": 112.98180000000139
+  },
+  {
+    "phase": "burst",
+    "atMs": 32212,
+    "status": 200,
+    "durationMs": 113.00420000000304
+  },
+  {
+    "phase": "burst",
+    "atMs": 32212,
+    "status": 200,
+    "durationMs": 112.99859999999899
+  },
+  {
+    "phase": "burst",
+    "atMs": 32212,
+    "status": 200,
+    "durationMs": 112.98730000000069
+  },
+  {
+    "phase": "burst",
+    "atMs": 32320,
+    "status": 200,
+    "durationMs": 114.327200000007
+  },
+  {
+    "phase": "burst",
+    "atMs": 32321,
+    "status": 200,
+    "durationMs": 114.11499999999796
+  },
+  {
+    "phase": "burst",
+    "atMs": 32321,
+    "status": 200,
+    "durationMs": 114.10379999999714
+  },
+  {
+    "phase": "burst",
+    "atMs": 32321,
+    "status": 200,
+    "durationMs": 114.0714999999982
+  },
+  {
+    "phase": "burst",
+    "atMs": 32321,
+    "status": 200,
+    "durationMs": 114.08699999999953
+  },
+  {
+    "phase": "burst",
+    "atMs": 32321,
+    "status": 200,
+    "durationMs": 114.14909999999509
+  },
+  {
+    "phase": "burst",
+    "atMs": 32322,
+    "status": 200,
+    "durationMs": 114.14349999999831
+  },
+  {
+    "phase": "burst",
+    "atMs": 32322,
+    "status": 200,
+    "durationMs": 114.1649000000034
+  },
+  {
+    "phase": "burst",
+    "atMs": 32431,
+    "status": 200,
+    "durationMs": 115.33570000000327
+  },
+  {
+    "phase": "burst",
+    "atMs": 32432,
+    "status": 200,
+    "durationMs": 114.98120000000199
+  },
+  {
+    "phase": "burst",
+    "atMs": 32432,
+    "status": 200,
+    "durationMs": 114.8304000000062
+  },
+  {
+    "phase": "burst",
+    "atMs": 32432,
+    "status": 200,
+    "durationMs": 114.82670000000508
+  },
+  {
+    "phase": "burst",
+    "atMs": 32432,
+    "status": 200,
+    "durationMs": 114.85599999999977
+  },
+  {
+    "phase": "burst",
+    "atMs": 32432,
+    "status": 200,
+    "durationMs": 114.88610000000335
+  },
+  {
+    "phase": "burst",
+    "atMs": 32432,
+    "status": 200,
+    "durationMs": 114.92700000000332
+  },
+  {
+    "phase": "burst",
+    "atMs": 32433,
+    "status": 200,
+    "durationMs": 114.96199999999953
+  },
+  {
+    "phase": "burst",
+    "atMs": 32542,
+    "status": 200,
+    "durationMs": 114.3862999999983
+  },
+  {
+    "phase": "burst",
+    "atMs": 32543,
+    "status": 200,
+    "durationMs": 114.11260000000038
+  },
+  {
+    "phase": "burst",
+    "atMs": 32543,
+    "status": 200,
+    "durationMs": 113.86030000000028
+  },
+  {
+    "phase": "burst",
+    "atMs": 32544,
+    "status": 200,
+    "durationMs": 113.7560999999987
+  },
+  {
+    "phase": "burst",
+    "atMs": 32544,
+    "status": 200,
+    "durationMs": 113.74689999999828
+  },
+  {
+    "phase": "burst",
+    "atMs": 32544,
+    "status": 200,
+    "durationMs": 113.72029999999359
+  },
+  {
+    "phase": "burst",
+    "atMs": 32544,
+    "status": 200,
+    "durationMs": 113.76219999999739
+  },
+  {
+    "phase": "burst",
+    "atMs": 32544,
+    "status": 200,
+    "durationMs": 113.78749999999854
+  },
+  {
+    "phase": "burst",
+    "atMs": 32653,
+    "status": 200,
+    "durationMs": 114.41369999999733
+  },
+  {
+    "phase": "burst",
+    "atMs": 32654,
+    "status": 200,
+    "durationMs": 114.1215000000011
+  },
+  {
+    "phase": "burst",
+    "atMs": 32654,
+    "status": 200,
+    "durationMs": 114.0506000000023
+  },
+  {
+    "phase": "burst",
+    "atMs": 32654,
+    "status": 200,
+    "durationMs": 114.04019999999582
+  },
+  {
+    "phase": "burst",
+    "atMs": 32654,
+    "status": 200,
+    "durationMs": 114.06060000000434
+  },
+  {
+    "phase": "burst",
+    "atMs": 32654,
+    "status": 200,
+    "durationMs": 114.08720000000176
+  },
+  {
+    "phase": "burst",
+    "atMs": 32655,
+    "status": 200,
+    "durationMs": 114.10889999999927
+  },
+  {
+    "phase": "burst",
+    "atMs": 32655,
+    "status": 200,
+    "durationMs": 114.20119999999588
+  },
+  {
+    "phase": "burst",
+    "atMs": 32765,
+    "status": 200,
+    "durationMs": 115.73139999999694
+  },
+  {
+    "phase": "burst",
+    "atMs": 32765,
+    "status": 200,
+    "durationMs": 115.57329999999638
+  },
+  {
+    "phase": "burst",
+    "atMs": 32765,
+    "status": 200,
+    "durationMs": 115.5792999999976
+  },
+  {
+    "phase": "burst",
+    "atMs": 32765,
+    "status": 200,
+    "durationMs": 115.60409999999683
+  },
+  {
+    "phase": "burst",
+    "atMs": 32765,
+    "status": 200,
+    "durationMs": 115.6189000000013
+  },
+  {
+    "phase": "burst",
+    "atMs": 32765,
+    "status": 200,
+    "durationMs": 115.6310999999987
+  },
+  {
+    "phase": "burst",
+    "atMs": 32766,
+    "status": 200,
+    "durationMs": 115.65400000000227
+  },
+  {
+    "phase": "burst",
+    "atMs": 32766,
+    "status": 200,
+    "durationMs": 115.68709999999555
+  },
+  {
+    "phase": "burst",
+    "atMs": 32875,
+    "status": 200,
+    "durationMs": 114.78910000000178
+  },
+  {
+    "phase": "burst",
+    "atMs": 32876,
+    "status": 200,
+    "durationMs": 114.22469999999885
+  },
+  {
+    "phase": "burst",
+    "atMs": 32876,
+    "status": 200,
+    "durationMs": 113.9806000000026
+  },
+  {
+    "phase": "burst",
+    "atMs": 32876,
+    "status": 200,
+    "durationMs": 113.87670000000071
+  },
+  {
+    "phase": "burst",
+    "atMs": 32876,
+    "status": 200,
+    "durationMs": 113.78429999999935
+  },
+  {
+    "phase": "burst",
+    "atMs": 32877,
+    "status": 200,
+    "durationMs": 113.72320000000036
+  },
+  {
+    "phase": "burst",
+    "atMs": 32877,
+    "status": 200,
+    "durationMs": 113.6614999999947
+  },
+  {
+    "phase": "burst",
+    "atMs": 32877,
+    "status": 200,
+    "durationMs": 113.39400000000023
+  },
+  {
+    "phase": "burst",
+    "atMs": 32986,
+    "status": 200,
+    "durationMs": 111.91710000000603
+  },
+  {
+    "phase": "burst",
+    "atMs": 32987,
+    "status": 200,
+    "durationMs": 111.63390000000072
+  },
+  {
+    "phase": "burst",
+    "atMs": 32987,
+    "status": 200,
+    "durationMs": 111.45980000000418
+  },
+  {
+    "phase": "burst",
+    "atMs": 32987,
+    "status": 200,
+    "durationMs": 111.40770000000339
+  },
+  {
+    "phase": "burst",
+    "atMs": 32987,
+    "status": 200,
+    "durationMs": 111.42359999999462
+  },
+  {
+    "phase": "burst",
+    "atMs": 32987,
+    "status": 200,
+    "durationMs": 111.44669999999314
+  },
+  {
+    "phase": "burst",
+    "atMs": 32987,
+    "status": 200,
+    "durationMs": 111.47890000000189
+  },
+  {
+    "phase": "burst",
+    "atMs": 32987,
+    "status": 200,
+    "durationMs": 111.50219999999536
+  },
+  {
+    "phase": "burst",
+    "atMs": 33095,
+    "status": 200,
+    "durationMs": 103.46710000000166
+  },
+  {
+    "phase": "burst",
+    "atMs": 33095,
+    "status": 200,
+    "durationMs": 103.26350000000093
+  },
+  {
+    "phase": "burst",
+    "atMs": 33095,
+    "status": 200,
+    "durationMs": 103.24980000000505
+  },
+  {
+    "phase": "burst",
+    "atMs": 33095,
+    "status": 200,
+    "durationMs": 103.26250000000437
+  },
+  {
+    "phase": "burst",
+    "atMs": 33096,
+    "status": 200,
+    "durationMs": 104.0766999999978
+  },
+  {
+    "phase": "burst",
+    "atMs": 33096,
+    "status": 200,
+    "durationMs": 104.12670000000071
+  },
+  {
+    "phase": "burst",
+    "atMs": 33096,
+    "status": 200,
+    "durationMs": 104.16240000000107
+  },
+  {
+    "phase": "burst",
+    "atMs": 33096,
+    "status": 200,
+    "durationMs": 104.19910000000527
+  },
+  {
+    "phase": "burst",
+    "atMs": 33195,
+    "status": 200,
+    "durationMs": 105.28100000000268
+  },
+  {
+    "phase": "burst",
+    "atMs": 33195,
+    "status": 200,
+    "durationMs": 104.85139999999956
+  },
+  {
+    "phase": "burst",
+    "atMs": 33195,
+    "status": 200,
+    "durationMs": 105.03940000000148
+  },
+  {
+    "phase": "burst",
+    "atMs": 33196,
+    "status": 200,
+    "durationMs": 105.04839999999967
+  },
+  {
+    "phase": "burst",
+    "atMs": 33196,
+    "status": 200,
+    "durationMs": 105.03809999999794
+  },
+  {
+    "phase": "burst",
+    "atMs": 33196,
+    "status": 200,
+    "durationMs": 105.06329999999434
+  },
+  {
+    "phase": "burst",
+    "atMs": 33196,
+    "status": 200,
+    "durationMs": 105.0772999999972
+  },
+  {
+    "phase": "burst",
+    "atMs": 33196,
+    "status": 200,
+    "durationMs": 105.08529999999882
+  },
+  {
+    "phase": "burst",
+    "atMs": 33295,
+    "status": 200,
+    "durationMs": 104.42510000000038
+  },
+  {
+    "phase": "burst",
+    "atMs": 33296,
+    "status": 200,
+    "durationMs": 104.2135000000053
+  },
+  {
+    "phase": "burst",
+    "atMs": 33296,
+    "status": 200,
+    "durationMs": 104.16350000000239
+  },
+  {
+    "phase": "burst",
+    "atMs": 33296,
+    "status": 200,
+    "durationMs": 104.1984999999986
+  },
+  {
+    "phase": "burst",
+    "atMs": 33296,
+    "status": 200,
+    "durationMs": 104.21929999999702
+  },
+  {
+    "phase": "burst",
+    "atMs": 33296,
+    "status": 200,
+    "durationMs": 104.24039999999513
+  },
+  {
+    "phase": "burst",
+    "atMs": 33296,
+    "status": 200,
+    "durationMs": 104.27279999999882
+  },
+  {
+    "phase": "burst",
+    "atMs": 33296,
+    "status": 200,
+    "durationMs": 104.25819999999658
+  },
+  {
+    "phase": "burst",
+    "atMs": 33396,
+    "status": 200,
+    "durationMs": 112.31239999999525
+  },
+  {
+    "phase": "burst",
+    "atMs": 33396,
+    "status": 200,
+    "durationMs": 111.93039999999746
+  },
+  {
+    "phase": "burst",
+    "atMs": 33397,
+    "status": 200,
+    "durationMs": 111.81160000000091
+  },
+  {
+    "phase": "burst",
+    "atMs": 33397,
+    "status": 200,
+    "durationMs": 111.7902000000031
+  },
+  {
+    "phase": "burst",
+    "atMs": 33397,
+    "status": 200,
+    "durationMs": 111.80159999999887
+  },
+  {
+    "phase": "burst",
+    "atMs": 33397,
+    "status": 200,
+    "durationMs": 111.83499999999913
+  },
+  {
+    "phase": "burst",
+    "atMs": 33397,
+    "status": 200,
+    "durationMs": 111.85800000000017
+  },
+  {
+    "phase": "burst",
+    "atMs": 33397,
+    "status": 200,
+    "durationMs": 111.87650000000576
+  },
+  {
+    "phase": "burst",
+    "atMs": 33505,
+    "status": 200,
+    "durationMs": 114.86399999999412
+  },
+  {
+    "phase": "burst",
+    "atMs": 33505,
+    "status": 200,
+    "durationMs": 114.62539999999717
+  },
+  {
+    "phase": "burst",
+    "atMs": 33505,
+    "status": 200,
+    "durationMs": 114.48630000000412
+  },
+  {
+    "phase": "burst",
+    "atMs": 33505,
+    "status": 200,
+    "durationMs": 114.44460000000254
+  },
+  {
+    "phase": "burst",
+    "atMs": 33506,
+    "status": 200,
+    "durationMs": 114.46590000000288
+  },
+  {
+    "phase": "burst",
+    "atMs": 33506,
+    "status": 200,
+    "durationMs": 114.49029999999766
+  },
+  {
+    "phase": "burst",
+    "atMs": 33506,
+    "status": 200,
+    "durationMs": 114.52180000000226
+  },
+  {
+    "phase": "burst",
+    "atMs": 33506,
+    "status": 200,
+    "durationMs": 114.54460000000108
+  },
+  {
+    "phase": "burst",
+    "atMs": 33616,
+    "status": 200,
+    "durationMs": 114.35650000000169
+  },
+  {
+    "phase": "burst",
+    "atMs": 33616,
+    "status": 200,
+    "durationMs": 114.16210000000137
+  },
+  {
+    "phase": "burst",
+    "atMs": 33617,
+    "status": 200,
+    "durationMs": 114.1339999999982
+  },
+  {
+    "phase": "burst",
+    "atMs": 33617,
+    "status": 200,
+    "durationMs": 114.09300000000076
+  },
+  {
+    "phase": "burst",
+    "atMs": 33617,
+    "status": 200,
+    "durationMs": 114.04349999999977
+  },
+  {
+    "phase": "burst",
+    "atMs": 33617,
+    "status": 200,
+    "durationMs": 114.0679999999993
+  },
+  {
+    "phase": "burst",
+    "atMs": 33617,
+    "status": 200,
+    "durationMs": 114.09500000000116
+  },
+  {
+    "phase": "burst",
+    "atMs": 33617,
+    "status": 200,
+    "durationMs": 114.09139999999752
+  },
+  {
+    "phase": "burst",
+    "atMs": 33726,
+    "status": 200,
+    "durationMs": 114.42169999999896
+  },
+  {
+    "phase": "burst",
+    "atMs": 33727,
+    "status": 200,
+    "durationMs": 113.89389999999548
+  },
+  {
+    "phase": "burst",
+    "atMs": 33727,
+    "status": 200,
+    "durationMs": 113.77790000000095
+  },
+  {
+    "phase": "burst",
+    "atMs": 33727,
+    "status": 200,
+    "durationMs": 113.78560000000289
+  },
+  {
+    "phase": "burst",
+    "atMs": 33727,
+    "status": 200,
+    "durationMs": 113.80769999999757
+  },
+  {
+    "phase": "burst",
+    "atMs": 33727,
+    "status": 200,
+    "durationMs": 113.83120000000054
+  },
+  {
+    "phase": "burst",
+    "atMs": 33728,
+    "status": 200,
+    "durationMs": 113.85659999999916
+  },
+  {
+    "phase": "burst",
+    "atMs": 33728,
+    "status": 200,
+    "durationMs": 113.91600000000471
+  },
+  {
+    "phase": "burst",
+    "atMs": 33837,
+    "status": 200,
+    "durationMs": 113.93820000000414
+  },
+  {
+    "phase": "burst",
+    "atMs": 33838,
+    "status": 200,
+    "durationMs": 113.65120000000024
+  },
+  {
+    "phase": "burst",
+    "atMs": 33838,
+    "status": 200,
+    "durationMs": 113.57920000000013
+  },
+  {
+    "phase": "burst",
+    "atMs": 33838,
+    "status": 200,
+    "durationMs": 113.5702999999994
+  },
+  {
+    "phase": "burst",
+    "atMs": 33838,
+    "status": 200,
+    "durationMs": 113.58750000000146
+  },
+  {
+    "phase": "burst",
+    "atMs": 33838,
+    "status": 200,
+    "durationMs": 113.61200000000099
+  },
+  {
+    "phase": "burst",
+    "atMs": 33838,
+    "status": 200,
+    "durationMs": 113.73329999999987
+  },
+  {
+    "phase": "burst",
+    "atMs": 33838,
+    "status": 200,
+    "durationMs": 113.83400000000256
+  },
+  {
+    "phase": "burst",
+    "atMs": 33947,
+    "status": 200,
+    "durationMs": 114.00110000000132
+  },
+  {
+    "phase": "burst",
+    "atMs": 33948,
+    "status": 200,
+    "durationMs": 113.58380000000034
+  },
+  {
+    "phase": "burst",
+    "atMs": 33948,
+    "status": 200,
+    "durationMs": 113.4580999999962
+  },
+  {
+    "phase": "burst",
+    "atMs": 33948,
+    "status": 200,
+    "durationMs": 113.42510000000038
+  },
+  {
+    "phase": "burst",
+    "atMs": 33949,
+    "status": 200,
+    "durationMs": 113.45100000000093
+  },
+  {
+    "phase": "burst",
+    "atMs": 33949,
+    "status": 200,
+    "durationMs": 113.47589999999764
+  },
+  {
+    "phase": "burst",
+    "atMs": 33949,
+    "status": 200,
+    "durationMs": 113.4997000000003
+  },
+  {
+    "phase": "burst",
+    "atMs": 33949,
+    "status": 200,
+    "durationMs": 113.53219999999419
+  },
+  {
+    "phase": "burst",
+    "atMs": 34058,
+    "status": 200,
+    "durationMs": 114.41010000000097
+  },
+  {
+    "phase": "burst",
+    "atMs": 34058,
+    "status": 200,
+    "durationMs": 114.14280000000144
+  },
+  {
+    "phase": "burst",
+    "atMs": 34058,
+    "status": 200,
+    "durationMs": 113.98460000000341
+  },
+  {
+    "phase": "burst",
+    "atMs": 34059,
+    "status": 200,
+    "durationMs": 113.91289999999572
+  },
+  {
+    "phase": "burst",
+    "atMs": 34059,
+    "status": 200,
+    "durationMs": 113.92280000000028
+  },
+  {
+    "phase": "burst",
+    "atMs": 34059,
+    "status": 200,
+    "durationMs": 114.02500000000146
+  },
+  {
+    "phase": "burst",
+    "atMs": 34059,
+    "status": 200,
+    "durationMs": 114.05720000000292
+  },
+  {
+    "phase": "burst",
+    "atMs": 34059,
+    "status": 200,
+    "durationMs": 114.04909999999654
+  },
+  {
+    "phase": "burst",
+    "atMs": 34168,
+    "status": 200,
+    "durationMs": 112.72290000000066
+  },
+  {
+    "phase": "burst",
+    "atMs": 34169,
+    "status": 200,
+    "durationMs": 112.28010000000359
+  },
+  {
+    "phase": "burst",
+    "atMs": 34169,
+    "status": 200,
+    "durationMs": 112.18339999999444
+  },
+  {
+    "phase": "burst",
+    "atMs": 34169,
+    "status": 200,
+    "durationMs": 112.17649999999412
+  },
+  {
+    "phase": "burst",
+    "atMs": 34170,
+    "status": 200,
+    "durationMs": 112.204899999997
+  },
+  {
+    "phase": "burst",
+    "atMs": 34170,
+    "status": 200,
+    "durationMs": 112.23629999999685
+  },
+  {
+    "phase": "burst",
+    "atMs": 34170,
+    "status": 200,
+    "durationMs": 112.26570000000356
+  },
+  {
+    "phase": "burst",
+    "atMs": 34170,
+    "status": 200,
+    "durationMs": 112.29370000000199
+  },
+  {
+    "phase": "burst",
+    "atMs": 34277,
+    "status": 200,
+    "durationMs": 115.07200000000012
+  },
+  {
+    "phase": "burst",
+    "atMs": 34278,
+    "status": 200,
+    "durationMs": 114.30489999999554
+  },
+  {
+    "phase": "burst",
+    "atMs": 34278,
+    "status": 200,
+    "durationMs": 114.17629999999917
+  },
+  {
+    "phase": "burst",
+    "atMs": 34278,
+    "status": 200,
+    "durationMs": 114.13870000000315
+  },
+  {
+    "phase": "burst",
+    "atMs": 34278,
+    "status": 200,
+    "durationMs": 114.03719999999885
+  },
+  {
+    "phase": "burst",
+    "atMs": 34279,
+    "status": 200,
+    "durationMs": 114.02900000000227
+  },
+  {
+    "phase": "burst",
+    "atMs": 34279,
+    "status": 200,
+    "durationMs": 114.17400000000634
+  },
+  {
+    "phase": "burst",
+    "atMs": 34279,
+    "status": 200,
+    "durationMs": 114.27369999999792
+  },
+  {
+    "phase": "burst",
+    "atMs": 34388,
+    "status": 200,
+    "durationMs": 113.9690000000046
+  },
+  {
+    "phase": "burst",
+    "atMs": 34389,
+    "status": 200,
+    "durationMs": 113.57710000000225
+  },
+  {
+    "phase": "burst",
+    "atMs": 34389,
+    "status": 200,
+    "durationMs": 113.46740000000136
+  },
+  {
+    "phase": "burst",
+    "atMs": 34389,
+    "status": 200,
+    "durationMs": 113.44999999999709
+  },
+  {
+    "phase": "burst",
+    "atMs": 34389,
+    "status": 200,
+    "durationMs": 113.47890000000189
+  },
+  {
+    "phase": "burst",
+    "atMs": 34389,
+    "status": 200,
+    "durationMs": 113.50270000000455
+  },
+  {
+    "phase": "burst",
+    "atMs": 34390,
+    "status": 200,
+    "durationMs": 113.5138999999981
+  },
+  {
+    "phase": "burst",
+    "atMs": 34390,
+    "status": 200,
+    "durationMs": 113.53899999999703
+  },
+  {
+    "phase": "burst",
+    "atMs": 34499,
+    "status": 200,
+    "durationMs": 114.83950000000186
+  },
+  {
+    "phase": "burst",
+    "atMs": 34499,
+    "status": 200,
+    "durationMs": 114.57819999999629
+  },
+  {
+    "phase": "burst",
+    "atMs": 34500,
+    "status": 200,
+    "durationMs": 114.48139999999694
+  },
+  {
+    "phase": "burst",
+    "atMs": 34500,
+    "status": 200,
+    "durationMs": 114.52620000000024
+  },
+  {
+    "phase": "burst",
+    "atMs": 34500,
+    "status": 200,
+    "durationMs": 114.54429999999411
+  },
+  {
+    "phase": "burst",
+    "atMs": 34500,
+    "status": 200,
+    "durationMs": 114.57759999999689
+  },
+  {
+    "phase": "burst",
+    "atMs": 34500,
+    "status": 200,
+    "durationMs": 114.60829999999987
+  },
+  {
+    "phase": "burst",
+    "atMs": 34500,
+    "status": 200,
+    "durationMs": 114.63650000000052
+  },
+  {
+    "phase": "burst",
+    "atMs": 34610,
+    "status": 200,
+    "durationMs": 114.68839999999909
+  },
+  {
+    "phase": "burst",
+    "atMs": 34610,
+    "status": 200,
+    "durationMs": 114.29500000000553
+  },
+  {
+    "phase": "burst",
+    "atMs": 34611,
+    "status": 200,
+    "durationMs": 114.07749999999942
+  },
+  {
+    "phase": "burst",
+    "atMs": 34611,
+    "status": 200,
+    "durationMs": 114.08610000000044
+  },
+  {
+    "phase": "burst",
+    "atMs": 34611,
+    "status": 200,
+    "durationMs": 114.10870000000432
+  },
+  {
+    "phase": "burst",
+    "atMs": 34611,
+    "status": 200,
+    "durationMs": 114.12750000000233
+  },
+  {
+    "phase": "burst",
+    "atMs": 34611,
+    "status": 200,
+    "durationMs": 114.11419999999634
+  },
+  {
+    "phase": "burst",
+    "atMs": 34611,
+    "status": 200,
+    "durationMs": 114.17820000000211
+  },
+  {
+    "phase": "burst",
+    "atMs": 34721,
+    "status": 200,
+    "durationMs": 114.42470000000321
+  },
+  {
+    "phase": "burst",
+    "atMs": 34722,
+    "status": 200,
+    "durationMs": 114.24850000000151
+  },
+  {
+    "phase": "burst",
+    "atMs": 34722,
+    "status": 200,
+    "durationMs": 114.20219999999972
+  },
+  {
+    "phase": "burst",
+    "atMs": 34722,
+    "status": 200,
+    "durationMs": 114.20070000000123
+  },
+  {
+    "phase": "burst",
+    "atMs": 34722,
+    "status": 200,
+    "durationMs": 114.20829999999842
+  },
+  {
+    "phase": "burst",
+    "atMs": 34722,
+    "status": 200,
+    "durationMs": 114.24629999999888
+  },
+  {
+    "phase": "burst",
+    "atMs": 34722,
+    "status": 200,
+    "durationMs": 114.27449999999953
+  },
+  {
+    "phase": "burst",
+    "atMs": 34722,
+    "status": 200,
+    "durationMs": 114.30230000000302
+  },
+  {
+    "phase": "burst",
+    "atMs": 34832,
+    "status": 200,
+    "durationMs": 114.87190000000555
+  },
+  {
+    "phase": "burst",
+    "atMs": 34833,
+    "status": 200,
+    "durationMs": 114.35960000000341
+  },
+  {
+    "phase": "burst",
+    "atMs": 34833,
+    "status": 200,
+    "durationMs": 114.22359999999753
+  },
+  {
+    "phase": "burst",
+    "atMs": 34833,
+    "status": 200,
+    "durationMs": 114.23549999999523
+  },
+  {
+    "phase": "burst",
+    "atMs": 34833,
+    "status": 200,
+    "durationMs": 114.21530000000348
+  },
+  {
+    "phase": "burst",
+    "atMs": 34833,
+    "status": 200,
+    "durationMs": 114.20880000000034
+  },
+  {
+    "phase": "burst",
+    "atMs": 34833,
+    "status": 200,
+    "durationMs": 114.2393000000011
+  },
+  {
+    "phase": "burst",
+    "atMs": 34833,
+    "status": 200,
+    "durationMs": 114.33179999999993
+  },
+  {
+    "phase": "burst",
+    "atMs": 34941,
+    "status": 200,
+    "durationMs": 113.48289999999542
+  },
+  {
+    "phase": "burst",
+    "atMs": 34942,
+    "status": 200,
+    "durationMs": 113.13519999999698
+  },
+  {
+    "phase": "burst",
+    "atMs": 34942,
+    "status": 200,
+    "durationMs": 113.04839999999967
+  },
+  {
+    "phase": "burst",
+    "atMs": 34942,
+    "status": 200,
+    "durationMs": 113.02180000000226
+  },
+  {
+    "phase": "burst",
+    "atMs": 34942,
+    "status": 200,
+    "durationMs": 113.03710000000137
+  },
+  {
+    "phase": "burst",
+    "atMs": 34942,
+    "status": 200,
+    "durationMs": 113.06700000000274
+  },
+  {
+    "phase": "burst",
+    "atMs": 34942,
+    "status": 200,
+    "durationMs": 113.09479999999894
+  },
+  {
+    "phase": "burst",
+    "atMs": 34942,
+    "status": 200,
+    "durationMs": 113.14189999999508
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 35053,
+    "status": 429,
+    "durationMs": 3.309900000000198
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 35053,
+    "status": 429,
+    "durationMs": 2.9680000000007567
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 35163,
+    "status": 429,
+    "durationMs": 1.1881999999968684
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 35164,
+    "status": 429,
+    "durationMs": 0.906699999999546
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 35274,
+    "status": 429,
+    "durationMs": 1.3306999999986147
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 35274,
+    "status": 429,
+    "durationMs": 1.0297999999966123
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 35383,
+    "status": 429,
+    "durationMs": 1.437899999997171
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 35384,
+    "status": 429,
+    "durationMs": 1.2597999999998137
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 35493,
+    "status": 429,
+    "durationMs": 1.4305999999996857
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 35493,
+    "status": 429,
+    "durationMs": 1.079700000002049
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 35604,
+    "status": 429,
+    "durationMs": 1.1251000000047497
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 35604,
+    "status": 429,
+    "durationMs": 0.9150000000008731
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 35714,
+    "status": 429,
+    "durationMs": 1.6701000000030035
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 35715,
+    "status": 429,
+    "durationMs": 1.337100000004284
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 35824,
+    "status": 429,
+    "durationMs": 1.2681000000011409
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 35825,
+    "status": 429,
+    "durationMs": 0.9946999999956461
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 35934,
+    "status": 429,
+    "durationMs": 1.1727000000028056
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 35935,
+    "status": 429,
+    "durationMs": 0.8986999999979162
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 36043,
+    "status": 429,
+    "durationMs": 1.7186000000001513
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 36044,
+    "status": 429,
+    "durationMs": 1.1484999999956926
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 36152,
+    "status": 429,
+    "durationMs": 1.25
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 36152,
+    "status": 429,
+    "durationMs": 0.9795999999987544
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 36261,
+    "status": 429,
+    "durationMs": 1.1298999999999069
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 36261,
+    "status": 429,
+    "durationMs": 0.8747000000003027
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 36371,
+    "status": 429,
+    "durationMs": 1.2439000000013039
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 36371,
+    "status": 429,
+    "durationMs": 0.926500000001397
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 36480,
+    "status": 429,
+    "durationMs": 1.1288999999960652
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 36480,
+    "status": 429,
+    "durationMs": 0.7876999999934924
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 36590,
+    "status": 429,
+    "durationMs": 1.401400000002468
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 36590,
+    "status": 429,
+    "durationMs": 0.9402999999947497
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 36700,
+    "status": 429,
+    "durationMs": 1.2841999999945983
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 36701,
+    "status": 429,
+    "durationMs": 0.948099999994156
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 36811,
+    "status": 429,
+    "durationMs": 1.073499999998603
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 36811,
+    "status": 429,
+    "durationMs": 0.7888999999995576
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 36921,
+    "status": 429,
+    "durationMs": 1.1415000000051805
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 36922,
+    "status": 429,
+    "durationMs": 0.9009999999980209
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 37032,
+    "status": 429,
+    "durationMs": 1.4426999999996042
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 37032,
+    "status": 429,
+    "durationMs": 0.9245999999984633
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 37142,
+    "status": 429,
+    "durationMs": 1.63119999999617
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 37142,
+    "status": 429,
+    "durationMs": 1.3224999999947613
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 37253,
+    "status": 429,
+    "durationMs": 1.588900000002468
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 37253,
+    "status": 429,
+    "durationMs": 1.1133999999947264
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 37362,
+    "status": 429,
+    "durationMs": 1.3263999999981024
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 37362,
+    "status": 429,
+    "durationMs": 0.9726000000009662
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 37462,
+    "status": 429,
+    "durationMs": 0.8921000000045751
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 37462,
+    "status": 429,
+    "durationMs": 0.7736999999979162
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 37568,
+    "status": 429,
+    "durationMs": 1.2660000000032596
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 37568,
+    "status": 429,
+    "durationMs": 0.8982000000032713
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 37677,
+    "status": 429,
+    "durationMs": 1.3326999999990221
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 37678,
+    "status": 429,
+    "durationMs": 0.8701000000000931
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 37786,
+    "status": 429,
+    "durationMs": 1.444100000000617
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 37787,
+    "status": 429,
+    "durationMs": 0.9363000000012107
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 37897,
+    "status": 429,
+    "durationMs": 1.2832999999955064
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 37897,
+    "status": 429,
+    "durationMs": 1.0701999999946565
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 38008,
+    "status": 429,
+    "durationMs": 2.0698000000047614
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 38009,
+    "status": 429,
+    "durationMs": 2.0494000000035157
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 38120,
+    "status": 429,
+    "durationMs": 1.1617000000042026
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 38120,
+    "status": 429,
+    "durationMs": 0.9893999999985681
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 38230,
+    "status": 429,
+    "durationMs": 1.474000000001979
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 38230,
+    "status": 429,
+    "durationMs": 1.1776000000027125
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 38339,
+    "status": 429,
+    "durationMs": 1.3597999999983585
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 38339,
+    "status": 429,
+    "durationMs": 1.0296000000016647
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 38449,
+    "status": 429,
+    "durationMs": 1.251799999998184
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 38450,
+    "status": 429,
+    "durationMs": 1.0390000000043074
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 38560,
+    "status": 429,
+    "durationMs": 1.3424999999988358
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 38560,
+    "status": 429,
+    "durationMs": 0.9475999999995111
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 38671,
+    "status": 429,
+    "durationMs": 1.3185999999986961
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 38671,
+    "status": 429,
+    "durationMs": 0.9771999999938998
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 38781,
+    "status": 429,
+    "durationMs": 1.173800000004121
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 38782,
+    "status": 429,
+    "durationMs": 0.8355999999985215
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 38891,
+    "status": 429,
+    "durationMs": 1.2508000000016182
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 38891,
+    "status": 429,
+    "durationMs": 0.9627000000036787
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 38999,
+    "status": 429,
+    "durationMs": 1.1946000000025379
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 39000,
+    "status": 429,
+    "durationMs": 0.9818000000013853
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 39109,
+    "status": 429,
+    "durationMs": 1.9513000000006286
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 39109,
+    "status": 429,
+    "durationMs": 1.3291000000026543
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 39221,
+    "status": 429,
+    "durationMs": 1.1204999999972642
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 39221,
+    "status": 429,
+    "durationMs": 0.9663000000000466
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 39332,
+    "status": 429,
+    "durationMs": 1.7177000000010594
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 39332,
+    "status": 429,
+    "durationMs": 1.349900000001071
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 39442,
+    "status": 429,
+    "durationMs": 1.9122999999963213
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 39443,
+    "status": 429,
+    "durationMs": 1.3326000000015483
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 39555,
+    "status": 429,
+    "durationMs": 1.3298999999969965
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 39555,
+    "status": 429,
+    "durationMs": 0.9907000000021071
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 39664,
+    "status": 429,
+    "durationMs": 1.0181999999986147
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 39664,
+    "status": 429,
+    "durationMs": 0.8572000000058324
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 39764,
+    "status": 429,
+    "durationMs": 1.0390000000043074
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 39764,
+    "status": 429,
+    "durationMs": 0.9415999999982887
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 39866,
+    "status": 429,
+    "durationMs": 1.3205999999991036
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 39866,
+    "status": 429,
+    "durationMs": 1.102599999998347
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 39976,
+    "status": 429,
+    "durationMs": 1.7208000000027823
+  },
+  {
+    "phase": "rate-limit",
+    "atMs": 39977,
+    "status": 429,
+    "durationMs": 1.1903000000020256
+  },
+  {
+    "phase": "recovery",
+    "atMs": 40087,
+    "status": 200,
+    "durationMs": 1.243799999996554
+  },
+  {
+    "phase": "recovery",
+    "atMs": 40198,
+    "status": 200,
+    "durationMs": 1.1463000000003376
+  },
+  {
+    "phase": "recovery",
+    "atMs": 40308,
+    "status": 200,
+    "durationMs": 1.4495000000024447
+  },
+  {
+    "phase": "recovery",
+    "atMs": 40418,
+    "status": 200,
+    "durationMs": 1.2446000000054482
+  },
+  {
+    "phase": "recovery",
+    "atMs": 40527,
+    "status": 200,
+    "durationMs": 1.1340000000054715
+  },
+  {
+    "phase": "recovery",
+    "atMs": 40638,
+    "status": 200,
+    "durationMs": 1.1429999999963911
+  },
+  {
+    "phase": "recovery",
+    "atMs": 40749,
+    "status": 200,
+    "durationMs": 1.624600000002829
+  },
+  {
+    "phase": "recovery",
+    "atMs": 40859,
+    "status": 200,
+    "durationMs": 1.326600000000326
+  },
+  {
+    "phase": "recovery",
+    "atMs": 40970,
+    "status": 200,
+    "durationMs": 1.0512999999991735
+  },
+  {
+    "phase": "recovery",
+    "atMs": 41081,
+    "status": 200,
+    "durationMs": 1.2241999999969266
+  },
+  {
+    "phase": "recovery",
+    "atMs": 41191,
+    "status": 200,
+    "durationMs": 1.6610000000000582
+  },
+  {
+    "phase": "recovery",
+    "atMs": 41302,
+    "status": 200,
+    "durationMs": 1.1244999999980791
+  },
+  {
+    "phase": "recovery",
+    "atMs": 41413,
+    "status": 200,
+    "durationMs": 1.3274000000019441
+  },
+  {
+    "phase": "recovery",
+    "atMs": 41524,
+    "status": 200,
+    "durationMs": 1.0071000000025379
+  },
+  {
+    "phase": "recovery",
+    "atMs": 41634,
+    "status": 200,
+    "durationMs": 1.3917999999976018
+  },
+  {
+    "phase": "recovery",
+    "atMs": 41744,
+    "status": 200,
+    "durationMs": 1.0020999999978812
+  },
+  {
+    "phase": "recovery",
+    "atMs": 41855,
+    "status": 200,
+    "durationMs": 1.2759000000005472
+  },
+  {
+    "phase": "recovery",
+    "atMs": 41966,
+    "status": 200,
+    "durationMs": 1.1743999999962398
+  },
+  {
+    "phase": "recovery",
+    "atMs": 42075,
+    "status": 200,
+    "durationMs": 1.6503999999986263
+  },
+  {
+    "phase": "recovery",
+    "atMs": 42187,
+    "status": 200,
+    "durationMs": 1.0859999999956926
+  },
+  {
+    "phase": "recovery",
+    "atMs": 42297,
+    "status": 200,
+    "durationMs": 1.2837999999974272
+  },
+  {
+    "phase": "recovery",
+    "atMs": 42407,
+    "status": 200,
+    "durationMs": 1.440999999998894
+  },
+  {
+    "phase": "recovery",
+    "atMs": 42518,
+    "status": 200,
+    "durationMs": 1.3277000000016415
+  },
+  {
+    "phase": "recovery",
+    "atMs": 42628,
+    "status": 200,
+    "durationMs": 0.9164000000018859
+  },
+  {
+    "phase": "recovery",
+    "atMs": 42738,
+    "status": 200,
+    "durationMs": 1.1131999999997788
+  },
+  {
+    "phase": "recovery",
+    "atMs": 42849,
+    "status": 200,
+    "durationMs": 1.1860999999989872
+  },
+  {
+    "phase": "recovery",
+    "atMs": 42959,
+    "status": 200,
+    "durationMs": 1.8096999999979744
+  },
+  {
+    "phase": "recovery",
+    "atMs": 43069,
+    "status": 200,
+    "durationMs": 1.1459000000031665
+  },
+  {
+    "phase": "recovery",
+    "atMs": 43178,
+    "status": 200,
+    "durationMs": 1.0252000000036787
+  },
+  {
+    "phase": "recovery",
+    "atMs": 43289,
+    "status": 200,
+    "durationMs": 1.2569000000003143
+  },
+  {
+    "phase": "recovery",
+    "atMs": 43399,
+    "status": 200,
+    "durationMs": 1.6875999999974738
+  },
+  {
+    "phase": "recovery",
+    "atMs": 43508,
+    "status": 200,
+    "durationMs": 1.476199999997334
+  },
+  {
+    "phase": "recovery",
+    "atMs": 43618,
+    "status": 200,
+    "durationMs": 1.4081000000005588
+  },
+  {
+    "phase": "recovery",
+    "atMs": 43726,
+    "status": 200,
+    "durationMs": 1.2112000000051921
+  },
+  {
+    "phase": "recovery",
+    "atMs": 43836,
+    "status": 200,
+    "durationMs": 1.4254000000000815
+  },
+  {
+    "phase": "recovery",
+    "atMs": 43936,
+    "status": 200,
+    "durationMs": 0.9544999999998254
+  },
+  {
+    "phase": "recovery",
+    "atMs": 44042,
+    "status": 200,
+    "durationMs": 1.8143999999956577
+  },
+  {
+    "phase": "recovery",
+    "atMs": 44154,
+    "status": 200,
+    "durationMs": 1.2594000000026426
+  },
+  {
+    "phase": "recovery",
+    "atMs": 44263,
+    "status": 200,
+    "durationMs": 1.1947000000000116
+  },
+  {
+    "phase": "recovery",
+    "atMs": 44371,
+    "status": 200,
+    "durationMs": 1.182200000002922
+  },
+  {
+    "phase": "recovery",
+    "atMs": 44482,
+    "status": 200,
+    "durationMs": 1.144399999997404
+  },
+  {
+    "phase": "recovery",
+    "atMs": 44591,
+    "status": 200,
+    "durationMs": 1.5014999999984866
+  },
+  {
+    "phase": "recovery",
+    "atMs": 44703,
+    "status": 200,
+    "durationMs": 1.033000000003085
+  },
+  {
+    "phase": "recovery",
+    "atMs": 44813,
+    "status": 200,
+    "durationMs": 1.1491000000023632
+  },
+  {
+    "phase": "recovery",
+    "atMs": 44924,
+    "status": 200,
+    "durationMs": 1.099499999996624
+  },
+  {
+    "phase": "recovery",
+    "atMs": 45033,
+    "status": 200,
+    "durationMs": 1.371500000001106
+  },
+  {
+    "phase": "recovery",
+    "atMs": 45143,
+    "status": 200,
+    "durationMs": 1.019399999997404
+  },
+  {
+    "phase": "recovery",
+    "atMs": 45254,
+    "status": 200,
+    "durationMs": 1.0978000000031898
+  },
+  {
+    "phase": "recovery",
+    "atMs": 45365,
+    "status": 200,
+    "durationMs": 1.110899999999674
+  },
+  {
+    "phase": "recovery",
+    "atMs": 45474,
+    "status": 200,
+    "durationMs": 1.8810999999986961
+  },
+  {
+    "phase": "recovery",
+    "atMs": 45586,
+    "status": 200,
+    "durationMs": 1.6036999999996624
+  },
+  {
+    "phase": "recovery",
+    "atMs": 45697,
+    "status": 200,
+    "durationMs": 1.1376999999993131
+  },
+  {
+    "phase": "recovery",
+    "atMs": 45808,
+    "status": 200,
+    "durationMs": 1.3995999999970081
+  },
+  {
+    "phase": "recovery",
+    "atMs": 45919,
+    "status": 200,
+    "durationMs": 1.5263000000049942
+  },
+  {
+    "phase": "recovery",
+    "atMs": 46031,
+    "status": 200,
+    "durationMs": 1.1731999999974505
+  },
+  {
+    "phase": "recovery",
+    "atMs": 46140,
+    "status": 200,
+    "durationMs": 1.0771000000022468
+  },
+  {
+    "phase": "recovery",
+    "atMs": 46251,
+    "status": 200,
+    "durationMs": 1.1773000000030152
+  },
+  {
+    "phase": "recovery",
+    "atMs": 46360,
+    "status": 200,
+    "durationMs": 1.6802000000025146
+  },
+  {
+    "phase": "recovery",
+    "atMs": 46471,
+    "status": 200,
+    "durationMs": 1.0498000000006869
+  },
+  {
+    "phase": "recovery",
+    "atMs": 46583,
+    "status": 200,
+    "durationMs": 1.0342000000018743
+  },
+  {
+    "phase": "recovery",
+    "atMs": 46694,
+    "status": 200,
+    "durationMs": 1.1274999999950523
+  },
+  {
+    "phase": "recovery",
+    "atMs": 46804,
+    "status": 200,
+    "durationMs": 1.5456999999951222
+  },
+  {
+    "phase": "recovery",
+    "atMs": 46915,
+    "status": 200,
+    "durationMs": 1.0757999999987078
+  },
+  {
+    "phase": "recovery",
+    "atMs": 47025,
+    "status": 200,
+    "durationMs": 1.449800000002142
+  },
+  {
+    "phase": "recovery",
+    "atMs": 47135,
+    "status": 200,
+    "durationMs": 1.3369999999995343
+  },
+  {
+    "phase": "recovery",
+    "atMs": 47246,
+    "status": 200,
+    "durationMs": 1.4593999999997322
+  },
+  {
+    "phase": "recovery",
+    "atMs": 47356,
+    "status": 200,
+    "durationMs": 1.3986000000004424
+  },
+  {
+    "phase": "recovery",
+    "atMs": 47466,
+    "status": 200,
+    "durationMs": 1.2373999999981606
+  },
+  {
+    "phase": "recovery",
+    "atMs": 47575,
+    "status": 200,
+    "durationMs": 1.8764000000010128
+  },
+  {
+    "phase": "recovery",
+    "atMs": 47684,
+    "status": 200,
+    "durationMs": 1.1728000000002794
+  },
+  {
+    "phase": "recovery",
+    "atMs": 47794,
+    "status": 200,
+    "durationMs": 1.1388999999981024
+  },
+  {
+    "phase": "recovery",
+    "atMs": 47903,
+    "status": 200,
+    "durationMs": 1.1068000000013853
+  },
+  {
+    "phase": "recovery",
+    "atMs": 48013,
+    "status": 200,
+    "durationMs": 1.0540000000037253
+  },
+  {
+    "phase": "recovery",
+    "atMs": 48124,
+    "status": 200,
+    "durationMs": 1.900999999998021
+  },
+  {
+    "phase": "recovery",
+    "atMs": 48235,
+    "status": 200,
+    "durationMs": 1.8082999999969616
+  },
+  {
+    "phase": "recovery",
+    "atMs": 48335,
+    "status": 200,
+    "durationMs": 1.0772999999971944
+  },
+  {
+    "phase": "recovery",
+    "atMs": 48439,
+    "status": 200,
+    "durationMs": 1.6235000000015134
+  },
+  {
+    "phase": "recovery",
+    "atMs": 48548,
+    "status": 200,
+    "durationMs": 1.188800000003539
+  },
+  {
+    "phase": "recovery",
+    "atMs": 48656,
+    "status": 200,
+    "durationMs": 1.4354000000021188
+  },
+  {
+    "phase": "recovery",
+    "atMs": 48766,
+    "status": 200,
+    "durationMs": 1.1392999999952735
+  },
+  {
+    "phase": "recovery",
+    "atMs": 48876,
+    "status": 200,
+    "durationMs": 1.3611000000018976
+  },
+  {
+    "phase": "recovery",
+    "atMs": 48986,
+    "status": 200,
+    "durationMs": 1.1183000000019092
+  },
+  {
+    "phase": "recovery",
+    "atMs": 49098,
+    "status": 200,
+    "durationMs": 1.0303000000058091
+  },
+  {
+    "phase": "recovery",
+    "atMs": 49208,
+    "status": 200,
+    "durationMs": 2.1042000000015832
+  },
+  {
+    "phase": "recovery",
+    "atMs": 49320,
+    "status": 200,
+    "durationMs": 1.4337000000014086
+  },
+  {
+    "phase": "recovery",
+    "atMs": 49430,
+    "status": 200,
+    "durationMs": 0.9887999999991735
+  },
+  {
+    "phase": "recovery",
+    "atMs": 49542,
+    "status": 200,
+    "durationMs": 1.5015999999959604
+  },
+  {
+    "phase": "recovery",
+    "atMs": 49653,
+    "status": 200,
+    "durationMs": 2.6507000000055996
+  },
+  {
+    "phase": "recovery",
+    "atMs": 49763,
+    "status": 200,
+    "durationMs": 2.6074999999982538
+  },
+  {
+    "phase": "recovery",
+    "atMs": 49874,
+    "status": 200,
+    "durationMs": 2.014899999994668
+  },
+  {
+    "phase": "recovery",
+    "atMs": 49984,
+    "status": 200,
+    "durationMs": 0.9510000000009313
+  },
+  {
+    "phase": "recovery",
+    "atMs": 50094,
+    "status": 200,
+    "durationMs": 1.3502999999982421
+  },
+  {
+    "phase": "recovery",
+    "atMs": 50204,
+    "status": 200,
+    "durationMs": 1.7155999999959022
+  },
+  {
+    "phase": "recovery",
+    "atMs": 50315,
+    "status": 200,
+    "durationMs": 1.1310999999986961
+  },
+  {
+    "phase": "recovery",
+    "atMs": 50415,
+    "status": 200,
+    "durationMs": 0.7920999999987544
+  },
+  {
+    "phase": "recovery",
+    "atMs": 50520,
+    "status": 200,
+    "durationMs": 1.3844000000026426
+  },
+  {
+    "phase": "recovery",
+    "atMs": 50631,
+    "status": 200,
+    "durationMs": 1.1103000000002794
+  },
+  {
+    "phase": "recovery",
+    "atMs": 50742,
+    "status": 200,
+    "durationMs": 1.642200000002049
+  },
+  {
+    "phase": "recovery",
+    "atMs": 50852,
+    "status": 200,
+    "durationMs": 1.1720000000059372
+  },
+  {
+    "phase": "recovery",
+    "atMs": 50964,
+    "status": 200,
+    "durationMs": 1.6964999999981956
+  },
+  {
+    "phase": "recovery",
+    "atMs": 51074,
+    "status": 200,
+    "durationMs": 1.7903999999980442
+  },
+  {
+    "phase": "recovery",
+    "atMs": 51184,
+    "status": 200,
+    "durationMs": 1.0931999999957043
+  },
+  {
+    "phase": "recovery",
+    "atMs": 51295,
+    "status": 200,
+    "durationMs": 1.1792000000059488
+  },
+  {
+    "phase": "recovery",
+    "atMs": 51406,
+    "status": 200,
+    "durationMs": 1.3423000000038883
+  },
+  {
+    "phase": "recovery",
+    "atMs": 51518,
+    "status": 200,
+    "durationMs": 1.1529999999984284
+  },
+  {
+    "phase": "recovery",
+    "atMs": 51628,
+    "status": 200,
+    "durationMs": 1.1362999999983003
+  },
+  {
+    "phase": "recovery",
+    "atMs": 51740,
+    "status": 200,
+    "durationMs": 1.346399999994901
+  },
+  {
+    "phase": "recovery",
+    "atMs": 51850,
+    "status": 200,
+    "durationMs": 1.411500000001979
+  },
+  {
+    "phase": "recovery",
+    "atMs": 51961,
+    "status": 200,
+    "durationMs": 1.1428999999989173
+  },
+  {
+    "phase": "recovery",
+    "atMs": 52071,
+    "status": 200,
+    "durationMs": 1.1763999999966472
+  },
+  {
+    "phase": "recovery",
+    "atMs": 52182,
+    "status": 200,
+    "durationMs": 1.2789999999949941
+  },
+  {
+    "phase": "recovery",
+    "atMs": 52290,
+    "status": 200,
+    "durationMs": 1.594199999999546
+  },
+  {
+    "phase": "recovery",
+    "atMs": 52403,
+    "status": 200,
+    "durationMs": 1.1282000000064727
+  },
+  {
+    "phase": "recovery",
+    "atMs": 52513,
+    "status": 200,
+    "durationMs": 1.6476000000038766
+  },
+  {
+    "phase": "recovery",
+    "atMs": 52624,
+    "status": 200,
+    "durationMs": 1.754000000000815
+  },
+  {
+    "phase": "recovery",
+    "atMs": 52734,
+    "status": 200,
+    "durationMs": 1.093300000000454
+  },
+  {
+    "phase": "recovery",
+    "atMs": 52843,
+    "status": 200,
+    "durationMs": 0.9726000000009662
+  },
+  {
+    "phase": "recovery",
+    "atMs": 52952,
+    "status": 200,
+    "durationMs": 0.9897999999957392
+  },
+  {
+    "phase": "recovery",
+    "atMs": 53062,
+    "status": 200,
+    "durationMs": 1.2752999999938766
+  },
+  {
+    "phase": "recovery",
+    "atMs": 53171,
+    "status": 200,
+    "durationMs": 1.805899999999383
+  },
+  {
+    "phase": "recovery",
+    "atMs": 53283,
+    "status": 200,
+    "durationMs": 1.2721000000019558
+  },
+  {
+    "phase": "recovery",
+    "atMs": 53392,
+    "status": 200,
+    "durationMs": 1.0581999999994878
+  },
+  {
+    "phase": "recovery",
+    "atMs": 53503,
+    "status": 200,
+    "durationMs": 1.2067999999999302
+  },
+  {
+    "phase": "recovery",
+    "atMs": 53614,
+    "status": 200,
+    "durationMs": 1.4671999999991385
+  },
+  {
+    "phase": "recovery",
+    "atMs": 53727,
+    "status": 200,
+    "durationMs": 0.9850000000005821
+  },
+  {
+    "phase": "recovery",
+    "atMs": 53836,
+    "status": 200,
+    "durationMs": 1.3026000000027125
+  },
+  {
+    "phase": "recovery",
+    "atMs": 53946,
+    "status": 200,
+    "durationMs": 2.176900000005844
+  },
+  {
+    "phase": "recovery",
+    "atMs": 54055,
+    "status": 200,
+    "durationMs": 1.8379999999961
+  },
+  {
+    "phase": "recovery",
+    "atMs": 54166,
+    "status": 200,
+    "durationMs": 0.968300000000454
+  },
+  {
+    "phase": "recovery",
+    "atMs": 54277,
+    "status": 200,
+    "durationMs": 1.0875000000014552
+  },
+  {
+    "phase": "recovery",
+    "atMs": 54388,
+    "status": 200,
+    "durationMs": 1.2211000000024796
+  },
+  {
+    "phase": "recovery",
+    "atMs": 54500,
+    "status": 200,
+    "durationMs": 1.5936000000001513
+  },
+  {
+    "phase": "recovery",
+    "atMs": 54611,
+    "status": 200,
+    "durationMs": 1.1143000000010943
+  },
+  {
+    "phase": "recovery",
+    "atMs": 54711,
+    "status": 200,
+    "durationMs": 0.7998999999981606
+  },
+  {
+    "phase": "recovery",
+    "atMs": 54816,
+    "status": 200,
+    "durationMs": 1.2785000000003492
+  },
+  {
+    "phase": "recovery",
+    "atMs": 54927,
+    "status": 200,
+    "durationMs": 0.9539000000004307
+  },
+  {
+    "phase": "recovery",
+    "atMs": 55036,
+    "status": 200,
+    "durationMs": 1.3611999999993714
+  },
+  {
+    "phase": "recovery",
+    "atMs": 55147,
+    "status": 200,
+    "durationMs": 1.1053999999930966
+  },
+  {
+    "phase": "recovery",
+    "atMs": 55258,
+    "status": 200,
+    "durationMs": 1.5889999999999418
+  },
+  {
+    "phase": "recovery",
+    "atMs": 55370,
+    "status": 200,
+    "durationMs": 1.1913999999960652
+  },
+  {
+    "phase": "recovery",
+    "atMs": 55482,
+    "status": 200,
+    "durationMs": 1.2577000000019325
+  },
+  {
+    "phase": "recovery",
+    "atMs": 55591,
+    "status": 200,
+    "durationMs": 1.813399999999092
+  },
+  {
+    "phase": "recovery",
+    "atMs": 55700,
+    "status": 200,
+    "durationMs": 1.7617000000027474
+  },
+  {
+    "phase": "recovery",
+    "atMs": 55808,
+    "status": 200,
+    "durationMs": 1.5521999999982654
+  },
+  {
+    "phase": "recovery",
+    "atMs": 55919,
+    "status": 200,
+    "durationMs": 1.074800000002142
+  },
+  {
+    "phase": "recovery",
+    "atMs": 56030,
+    "status": 200,
+    "durationMs": 1.204200000000128
+  },
+  {
+    "phase": "recovery",
+    "atMs": 56140,
+    "status": 200,
+    "durationMs": 1.7573999999949592
+  },
+  {
+    "phase": "recovery",
+    "atMs": 56252,
+    "status": 200,
+    "durationMs": 1.1652000000030966
+  },
+  {
+    "phase": "recovery",
+    "atMs": 56363,
+    "status": 200,
+    "durationMs": 1.0984000000025844
+  },
+  {
+    "phase": "recovery",
+    "atMs": 56474,
+    "status": 200,
+    "durationMs": 1.2006000000037602
+  },
+  {
+    "phase": "recovery",
+    "atMs": 56587,
+    "status": 200,
+    "durationMs": 1.2914999999993597
+  },
+  {
+    "phase": "recovery",
+    "atMs": 56697,
+    "status": 200,
+    "durationMs": 1.3070999999981723
+  },
+  {
+    "phase": "recovery",
+    "atMs": 56807,
+    "status": 200,
+    "durationMs": 1.2087000000028638
+  },
+  {
+    "phase": "recovery",
+    "atMs": 56917,
+    "status": 200,
+    "durationMs": 1.2969000000011874
+  },
+  {
+    "phase": "recovery",
+    "atMs": 57026,
+    "status": 200,
+    "durationMs": 1.8971000000019558
+  },
+  {
+    "phase": "recovery",
+    "atMs": 57137,
+    "status": 200,
+    "durationMs": 0.8942000000024564
+  },
+  {
+    "phase": "recovery",
+    "atMs": 57247,
+    "status": 200,
+    "durationMs": 1.1411999999982072
+  },
+  {
+    "phase": "recovery",
+    "atMs": 57357,
+    "status": 200,
+    "durationMs": 1.3655999999973574
+  },
+  {
+    "phase": "recovery",
+    "atMs": 57468,
+    "status": 200,
+    "durationMs": 1.4350000000049477
+  },
+  {
+    "phase": "recovery",
+    "atMs": 57577,
+    "status": 200,
+    "durationMs": 1.4104999999981374
+  },
+  {
+    "phase": "recovery",
+    "atMs": 57688,
+    "status": 200,
+    "durationMs": 1.5389999999970314
+  },
+  {
+    "phase": "recovery",
+    "atMs": 57798,
+    "status": 200,
+    "durationMs": 1.1423999999969965
+  },
+  {
+    "phase": "recovery",
+    "atMs": 57908,
+    "status": 200,
+    "durationMs": 1.7881000000052154
+  },
+  {
+    "phase": "recovery",
+    "atMs": 58016,
+    "status": 200,
+    "durationMs": 1.6115000000063446
+  },
+  {
+    "phase": "recovery",
+    "atMs": 58125,
+    "status": 200,
+    "durationMs": 0.9262000000016997
+  },
+  {
+    "phase": "recovery",
+    "atMs": 58237,
+    "status": 200,
+    "durationMs": 1.7874999999985448
+  },
+  {
+    "phase": "recovery",
+    "atMs": 58348,
+    "status": 200,
+    "durationMs": 1.4410999999963678
+  },
+  {
+    "phase": "recovery",
+    "atMs": 58457,
+    "status": 200,
+    "durationMs": 1.5036000000036438
+  },
+  {
+    "phase": "recovery",
+    "atMs": 58568,
+    "status": 200,
+    "durationMs": 1.2220000000015716
+  },
+  {
+    "phase": "recovery",
+    "atMs": 58678,
+    "status": 200,
+    "durationMs": 1.1735999999946216
+  },
+  {
+    "phase": "recovery",
+    "atMs": 58788,
+    "status": 200,
+    "durationMs": 1.3044999999983702
+  },
+  {
+    "phase": "recovery",
+    "atMs": 58900,
+    "status": 200,
+    "durationMs": 0.974499999996624
+  },
+  {
+    "phase": "recovery",
+    "atMs": 59008,
+    "status": 200,
+    "durationMs": 1.163699999997334
+  },
+  {
+    "phase": "recovery",
+    "atMs": 59108,
+    "status": 200,
+    "durationMs": 1.0587000000014086
+  },
+  {
+    "phase": "recovery",
+    "atMs": 59214,
+    "status": 200,
+    "durationMs": 1.0896000000066124
+  },
+  {
+    "phase": "recovery",
+    "atMs": 59323,
+    "status": 200,
+    "durationMs": 1.7520000000004075
+  },
+  {
+    "phase": "recovery",
+    "atMs": 59434,
+    "status": 200,
+    "durationMs": 1.174299999998766
+  },
+  {
+    "phase": "recovery",
+    "atMs": 59543,
+    "status": 200,
+    "durationMs": 1.0987999999997555
+  },
+  {
+    "phase": "recovery",
+    "atMs": 59653,
+    "status": 200,
+    "durationMs": 1.3171999999976833
+  },
+  {
+    "phase": "recovery",
+    "atMs": 59764,
+    "status": 200,
+    "durationMs": 1.5763000000006286
+  },
+  {
+    "phase": "recovery",
+    "atMs": 59876,
+    "status": 200,
+    "durationMs": 0.9358999999967637
+  },
+  {
+    "phase": "recovery",
+    "atMs": 59985,
+    "status": 200,
+    "durationMs": 1.4648999999990338
+  },
+  {
+    "phase": "recovery",
+    "atMs": 60097,
+    "status": 200,
+    "durationMs": 1.0247999999992317
+  },
+  {
+    "phase": "recovery",
+    "atMs": 60208,
+    "status": 200,
+    "durationMs": 1.5046000000002095
+  },
+  {
+    "phase": "recovery",
+    "atMs": 60318,
+    "status": 200,
+    "durationMs": 1.3479999999981374
+  },
+  {
+    "phase": "recovery",
+    "atMs": 60427,
+    "status": 200,
+    "durationMs": 1.561600000000908
+  },
+  {
+    "phase": "recovery",
+    "atMs": 60539,
+    "status": 200,
+    "durationMs": 1.4860999999946216
+  },
+  {
+    "phase": "recovery",
+    "atMs": 60650,
+    "status": 200,
+    "durationMs": 1.2550000000046566
+  },
+  {
+    "phase": "recovery",
+    "atMs": 60762,
+    "status": 200,
+    "durationMs": 1.0909000000028755
+  },
+  {
+    "phase": "recovery",
+    "atMs": 60871,
+    "status": 200,
+    "durationMs": 1.487199999995937
+  },
+  {
+    "phase": "recovery",
+    "atMs": 60982,
+    "status": 200,
+    "durationMs": 1.0457000000023982
+  },
+  {
+    "phase": "recovery",
+    "atMs": 61093,
+    "status": 200,
+    "durationMs": 1.059900000000198
+  },
+  {
+    "phase": "recovery",
+    "atMs": 61204,
+    "status": 200,
+    "durationMs": 1.3676000000050408
+  },
+  {
+    "phase": "recovery",
+    "atMs": 61315,
+    "status": 200,
+    "durationMs": 1.2797999999966123
+  },
+  {
+    "phase": "recovery",
+    "atMs": 61424,
+    "status": 200,
+    "durationMs": 1.3272999999971944
+  },
+  {
+    "phase": "recovery",
+    "atMs": 61534,
+    "status": 200,
+    "durationMs": 1.3548000000009779
+  },
+  {
+    "phase": "recovery",
+    "atMs": 61644,
+    "status": 200,
+    "durationMs": 2.0054999999993015
+  },
+  {
+    "phase": "recovery",
+    "atMs": 61753,
+    "status": 200,
+    "durationMs": 1.3220999999975902
+  },
+  {
+    "phase": "recovery",
+    "atMs": 61865,
+    "status": 200,
+    "durationMs": 1.1779999999998836
+  },
+  {
+    "phase": "recovery",
+    "atMs": 61974,
+    "status": 200,
+    "durationMs": 1.4331999999994878
+  },
+  {
+    "phase": "recovery",
+    "atMs": 62084,
+    "status": 200,
+    "durationMs": 1.1304999999993015
+  },
+  {
+    "phase": "recovery",
+    "atMs": 62194,
+    "status": 200,
+    "durationMs": 1.1103999999977532
+  },
+  {
+    "phase": "recovery",
+    "atMs": 62305,
+    "status": 200,
+    "durationMs": 1.2207999999955064
+  },
+  {
+    "phase": "recovery",
+    "atMs": 62414,
+    "status": 200,
+    "durationMs": 1.1829999999972642
+  },
+  {
+    "phase": "recovery",
+    "atMs": 62524,
+    "status": 200,
+    "durationMs": 1.5216999999975087
+  },
+  {
+    "phase": "recovery",
+    "atMs": 62635,
+    "status": 200,
+    "durationMs": 1.370599999994738
+  },
+  {
+    "phase": "recovery",
+    "atMs": 62747,
+    "status": 200,
+    "durationMs": 1.1828000000023167
+  },
+  {
+    "phase": "recovery",
+    "atMs": 62856,
+    "status": 200,
+    "durationMs": 1.0923000000038883
+  },
+  {
+    "phase": "recovery",
+    "atMs": 62967,
+    "status": 200,
+    "durationMs": 1.264499999997497
+  },
+  {
+    "phase": "recovery",
+    "atMs": 63077,
+    "status": 200,
+    "durationMs": 1.3960000000006403
+  },
+  {
+    "phase": "recovery",
+    "atMs": 63187,
+    "status": 200,
+    "durationMs": 1.0455000000001746
+  },
+  {
+    "phase": "recovery",
+    "atMs": 63299,
+    "status": 200,
+    "durationMs": 1.2122000000017579
+  },
+  {
+    "phase": "recovery",
+    "atMs": 63398,
+    "status": 200,
+    "durationMs": 0.909799999993993
+  },
+  {
+    "phase": "recovery",
+    "atMs": 63505,
+    "status": 200,
+    "durationMs": 1.1498999999967054
+  },
+  {
+    "phase": "recovery",
+    "atMs": 63615,
+    "status": 200,
+    "durationMs": 1.556299999996554
+  },
+  {
+    "phase": "recovery",
+    "atMs": 63726,
+    "status": 200,
+    "durationMs": 1.2511999999987893
+  },
+  {
+    "phase": "recovery",
+    "atMs": 63837,
+    "status": 200,
+    "durationMs": 1.5380000000004657
+  },
+  {
+    "phase": "recovery",
+    "atMs": 63947,
+    "status": 200,
+    "durationMs": 1.1891000000032363
+  },
+  {
+    "phase": "recovery",
+    "atMs": 64059,
+    "status": 200,
+    "durationMs": 0.9387999999962631
+  },
+  {
+    "phase": "recovery",
+    "atMs": 64170,
+    "status": 200,
+    "durationMs": 1.0930000000007567
+  },
+  {
+    "phase": "recovery",
+    "atMs": 64281,
+    "status": 200,
+    "durationMs": 1.4654999999984284
+  },
+  {
+    "phase": "recovery",
+    "atMs": 64391,
+    "status": 200,
+    "durationMs": 1.4719000000040978
+  },
+  {
+    "phase": "recovery",
+    "atMs": 64503,
+    "status": 200,
+    "durationMs": 1.13289999999688
+  },
+  {
+    "phase": "recovery",
+    "atMs": 64612,
+    "status": 200,
+    "durationMs": 1.2274999999935972
+  },
+  {
+    "phase": "recovery",
+    "atMs": 64722,
+    "status": 200,
+    "durationMs": 1.4176000000006752
+  },
+  {
+    "phase": "recovery",
+    "atMs": 64831,
+    "status": 200,
+    "durationMs": 1.2670000000071013
+  },
+  {
+    "phase": "recovery",
+    "atMs": 64940,
+    "status": 200,
+    "durationMs": 1.4008000000030734
+  },
+  {
+    "phase": "recovery",
+    "atMs": 65050,
+    "status": 200,
+    "durationMs": 1.2029999999940628
+  },
+  {
+    "phase": "recovery",
+    "atMs": 65160,
+    "status": 200,
+    "durationMs": 1.318700000003446
+  },
+  {
+    "phase": "recovery",
+    "atMs": 65270,
+    "status": 200,
+    "durationMs": 1.1739999999990687
+  },
+  {
+    "phase": "recovery",
+    "atMs": 65380,
+    "status": 200,
+    "durationMs": 1.198999999993248
+  },
+  {
+    "phase": "recovery",
+    "atMs": 65489,
+    "status": 200,
+    "durationMs": 1.212199999994482
+  },
+  {
+    "phase": "recovery",
+    "atMs": 65600,
+    "status": 200,
+    "durationMs": 1.3214000000007218
+  },
+  {
+    "phase": "recovery",
+    "atMs": 65711,
+    "status": 200,
+    "durationMs": 1.1263999999937369
+  },
+  {
+    "phase": "recovery",
+    "atMs": 65821,
+    "status": 200,
+    "durationMs": 1.11359999999695
+  },
+  {
+    "phase": "recovery",
+    "atMs": 65931,
+    "status": 200,
+    "durationMs": 1.1261000000085915
+  },
+  {
+    "phase": "recovery",
+    "atMs": 66041,
+    "status": 200,
+    "durationMs": 2.3034000000043306
+  },
+  {
+    "phase": "recovery",
+    "atMs": 66152,
+    "status": 200,
+    "durationMs": 1.1110000000044238
+  },
+  {
+    "phase": "recovery",
+    "atMs": 66263,
+    "status": 200,
+    "durationMs": 1.0617000000056578
+  },
+  {
+    "phase": "recovery",
+    "atMs": 66373,
+    "status": 200,
+    "durationMs": 1.5454999999928987
+  },
+  {
+    "phase": "recovery",
+    "atMs": 66484,
+    "status": 200,
+    "durationMs": 1.3867000000027474
+  },
+  {
+    "phase": "recovery",
+    "atMs": 66595,
+    "status": 200,
+    "durationMs": 1.0736000000033528
+  },
+  {
+    "phase": "recovery",
+    "atMs": 66705,
+    "status": 200,
+    "durationMs": 1.2207000000053085
+  },
+  {
+    "phase": "recovery",
+    "atMs": 66815,
+    "status": 200,
+    "durationMs": 1.1353000000090105
+  },
+  {
+    "phase": "recovery",
+    "atMs": 66926,
+    "status": 200,
+    "durationMs": 1.2342000000062399
+  },
+  {
+    "phase": "recovery",
+    "atMs": 67037,
+    "status": 200,
+    "durationMs": 1.4170000000012806
+  },
+  {
+    "phase": "recovery",
+    "atMs": 67147,
+    "status": 200,
+    "durationMs": 1.103000000002794
+  },
+  {
+    "phase": "recovery",
+    "atMs": 67257,
+    "status": 200,
+    "durationMs": 1.383799999995972
+  },
+  {
+    "phase": "recovery",
+    "atMs": 67368,
+    "status": 200,
+    "durationMs": 1.2885000000096625
+  },
+  {
+    "phase": "recovery",
+    "atMs": 67478,
+    "status": 200,
+    "durationMs": 1.0850999999966007
+  },
+  {
+    "phase": "recovery",
+    "atMs": 67578,
+    "status": 200,
+    "durationMs": 1.0218999999924563
+  },
+  {
+    "phase": "recovery",
+    "atMs": 67684,
+    "status": 200,
+    "durationMs": 1.5288999999902444
+  },
+  {
+    "phase": "recovery",
+    "atMs": 67795,
+    "status": 200,
+    "durationMs": 0.9355999999970663
+  },
+  {
+    "phase": "recovery",
+    "atMs": 67904,
+    "status": 200,
+    "durationMs": 1.1018999999942025
+  },
+  {
+    "phase": "recovery",
+    "atMs": 68015,
+    "status": 200,
+    "durationMs": 1.6719000000011874
+  },
+  {
+    "phase": "recovery",
+    "atMs": 68126,
+    "status": 200,
+    "durationMs": 1.4694000000017695
+  },
+  {
+    "phase": "recovery",
+    "atMs": 68236,
+    "status": 200,
+    "durationMs": 1.19890000000305
+  },
+  {
+    "phase": "recovery",
+    "atMs": 68345,
+    "status": 200,
+    "durationMs": 1.2158000000054017
+  },
+  {
+    "phase": "recovery",
+    "atMs": 68455,
+    "status": 200,
+    "durationMs": 1.1515999999974156
+  },
+  {
+    "phase": "recovery",
+    "atMs": 68566,
+    "status": 200,
+    "durationMs": 1.285699999993085
+  },
+  {
+    "phase": "recovery",
+    "atMs": 68678,
+    "status": 200,
+    "durationMs": 1.2638999999908265
+  },
+  {
+    "phase": "recovery",
+    "atMs": 68786,
+    "status": 200,
+    "durationMs": 1.0568999999959487
+  },
+  {
+    "phase": "recovery",
+    "atMs": 68896,
+    "status": 200,
+    "durationMs": 1.1294999999954598
+  },
+  {
+    "phase": "recovery",
+    "atMs": 69007,
+    "status": 200,
+    "durationMs": 1.5160000000032596
+  },
+  {
+    "phase": "recovery",
+    "atMs": 69118,
+    "status": 200,
+    "durationMs": 1.19890000000305
+  },
+  {
+    "phase": "recovery",
+    "atMs": 69229,
+    "status": 200,
+    "durationMs": 1.2991000000038184
+  },
+  {
+    "phase": "recovery",
+    "atMs": 69339,
+    "status": 200,
+    "durationMs": 1.6085999999922933
+  },
+  {
+    "phase": "recovery",
+    "atMs": 69450,
+    "status": 200,
+    "durationMs": 1.3123000000050524
+  },
+  {
+    "phase": "recovery",
+    "atMs": 69560,
+    "status": 200,
+    "durationMs": 1.0886999999929685
+  },
+  {
+    "phase": "recovery",
+    "atMs": 69671,
+    "status": 200,
+    "durationMs": 1.4094999999942956
+  },
+  {
+    "phase": "recovery",
+    "atMs": 69781,
+    "status": 200,
+    "durationMs": 1.4582999999984168
+  },
+  {
+    "phase": "recovery",
+    "atMs": 69890,
+    "status": 200,
+    "durationMs": 1.2479999999923166
+  },
+  {
+    "phase": "recovery",
+    "atMs": 70002,
+    "status": 200,
+    "durationMs": 1.102599999998347
+  },
+  {
+    "phase": "recovery",
+    "atMs": 70112,
+    "status": 200,
+    "durationMs": 1.1137000000016997
+  },
+  {
+    "phase": "recovery",
+    "atMs": 70222,
+    "status": 200,
+    "durationMs": 1.2615000000077998
+  },
+  {
+    "phase": "recovery",
+    "atMs": 70332,
+    "status": 200,
+    "durationMs": 1.4588000000076136
+  },
+  {
+    "phase": "recovery",
+    "atMs": 70441,
+    "status": 200,
+    "durationMs": 0.9209000000118976
+  },
+  {
+    "phase": "recovery",
+    "atMs": 70552,
+    "status": 200,
+    "durationMs": 1.0486000000091735
+  },
+  {
+    "phase": "recovery",
+    "atMs": 70663,
+    "status": 200,
+    "durationMs": 1.2413999999989755
+  },
+  {
+    "phase": "recovery",
+    "atMs": 70772,
+    "status": 200,
+    "durationMs": 1.6306000000040513
+  },
+  {
+    "phase": "recovery",
+    "atMs": 70884,
+    "status": 200,
+    "durationMs": 1.2367000000085682
+  },
+  {
+    "phase": "recovery",
+    "atMs": 70993,
+    "status": 200,
+    "durationMs": 1.6051000000006752
+  },
+  {
+    "phase": "recovery",
+    "atMs": 71102,
+    "status": 200,
+    "durationMs": 1.225300000005518
+  },
+  {
+    "phase": "recovery",
+    "atMs": 71211,
+    "status": 200,
+    "durationMs": 1.5423000000009779
+  },
+  {
+    "phase": "recovery",
+    "atMs": 71322,
+    "status": 200,
+    "durationMs": 1.1977999999944586
+  },
+  {
+    "phase": "recovery",
+    "atMs": 71432,
+    "status": 200,
+    "durationMs": 1.404500000004191
+  },
+  {
+    "phase": "recovery",
+    "atMs": 71540,
+    "status": 200,
+    "durationMs": 1.600800000000163
+  },
+  {
+    "phase": "recovery",
+    "atMs": 71651,
+    "status": 200,
+    "durationMs": 1.3331000000034692
+  },
+  {
+    "phase": "recovery",
+    "atMs": 71762,
+    "status": 200,
+    "durationMs": 1.0598000000027241
+  },
+  {
+    "phase": "recovery",
+    "atMs": 71873,
+    "status": 200,
+    "durationMs": 1.834499999997206
+  },
+  {
+    "phase": "recovery",
+    "atMs": 71985,
+    "status": 200,
+    "durationMs": 1.2845000000088476
+  },
+  {
+    "phase": "recovery",
+    "atMs": 72094,
+    "status": 200,
+    "durationMs": 2.3681000000069616
+  },
+  {
+    "phase": "recovery",
+    "atMs": 72204,
+    "status": 200,
+    "durationMs": 1.0388000000093598
+  },
+  {
+    "phase": "recovery",
+    "atMs": 72314,
+    "status": 200,
+    "durationMs": 1.0472000000008848
+  },
+  {
+    "phase": "recovery",
+    "atMs": 72424,
+    "status": 200,
+    "durationMs": 1.7541999999957625
+  },
+  {
+    "phase": "recovery",
+    "atMs": 72534,
+    "status": 200,
+    "durationMs": 1.5380000000004657
+  },
+  {
+    "phase": "recovery",
+    "atMs": 72645,
+    "status": 200,
+    "durationMs": 1.2952000000077533
+  },
+  {
+    "phase": "recovery",
+    "atMs": 72755,
+    "status": 200,
+    "durationMs": 1.4513000000006286
+  },
+  {
+    "phase": "recovery",
+    "atMs": 72866,
+    "status": 200,
+    "durationMs": 1.1061999999947147
+  },
+  {
+    "phase": "recovery",
+    "atMs": 72976,
+    "status": 200,
+    "durationMs": 1.342000000004191
+  },
+  {
+    "phase": "recovery",
+    "atMs": 73085,
+    "status": 200,
+    "durationMs": 1.2133999999932712
+  },
+  {
+    "phase": "recovery",
+    "atMs": 73195,
+    "status": 200,
+    "durationMs": 1.145699999993667
+  },
+  {
+    "phase": "recovery",
+    "atMs": 73306,
+    "status": 200,
+    "durationMs": 1.4294999999983702
+  },
+  {
+    "phase": "recovery",
+    "atMs": 73419,
+    "status": 200,
+    "durationMs": 1.4085000000050059
+  },
+  {
+    "phase": "recovery",
+    "atMs": 73528,
+    "status": 200,
+    "durationMs": 1.1821000000054482
+  },
+  {
+    "phase": "recovery",
+    "atMs": 73638,
+    "status": 200,
+    "durationMs": 1.267100000011851
+  },
+  {
+    "phase": "recovery",
+    "atMs": 73749,
+    "status": 200,
+    "durationMs": 1.1499000000039814
+  },
+  {
+    "phase": "recovery",
+    "atMs": 73859,
+    "status": 200,
+    "durationMs": 1.8548999999911757
+  },
+  {
+    "phase": "recovery",
+    "atMs": 73969,
+    "status": 200,
+    "durationMs": 1.013200000001234
+  },
+  {
+    "phase": "recovery",
+    "atMs": 74080,
+    "status": 200,
+    "durationMs": 1.1614000000117812
+  },
+  {
+    "phase": "recovery",
+    "atMs": 74189,
+    "status": 200,
+    "durationMs": 1.007500000006985
+  },
+  {
+    "phase": "recovery",
+    "atMs": 74300,
+    "status": 200,
+    "durationMs": 1.2432000000117114
+  },
+  {
+    "phase": "recovery",
+    "atMs": 74411,
+    "status": 200,
+    "durationMs": 1.1487000000051921
+  },
+  {
+    "phase": "recovery",
+    "atMs": 74521,
+    "status": 200,
+    "durationMs": 1.1339000000007218
+  },
+  {
+    "phase": "recovery",
+    "atMs": 74632,
+    "status": 200,
+    "durationMs": 1.2436000000016065
+  },
+  {
+    "phase": "recovery",
+    "atMs": 74742,
+    "status": 200,
+    "durationMs": 1.3473999999987427
+  },
+  {
+    "phase": "recovery",
+    "atMs": 74853,
+    "status": 200,
+    "durationMs": 1.2370999999984633
+  },
+  {
+    "phase": "recovery",
+    "atMs": 74964,
+    "status": 200,
+    "durationMs": 1.3343999999924563
+  },
+  {
+    "phase": "recovery",
+    "atMs": 75074,
+    "status": 200,
+    "durationMs": 0.940100000007078
+  },
+  {
+    "phase": "recovery",
+    "atMs": 75185,
+    "status": 200,
+    "durationMs": 1.3153000000020256
+  },
+  {
+    "phase": "recovery",
+    "atMs": 75296,
+    "status": 200,
+    "durationMs": 1.092900000003283
+  },
+  {
+    "phase": "recovery",
+    "atMs": 75405,
+    "status": 200,
+    "durationMs": 1.3533999999926891
+  },
+  {
+    "phase": "recovery",
+    "atMs": 75516,
+    "status": 200,
+    "durationMs": 1.1826000000000931
+  },
+  {
+    "phase": "recovery",
+    "atMs": 75627,
+    "status": 200,
+    "durationMs": 1.524699999994482
+  },
+  {
+    "phase": "recovery",
+    "atMs": 75737,
+    "status": 200,
+    "durationMs": 1.0130000000062864
+  },
+  {
+    "phase": "recovery",
+    "atMs": 75849,
+    "status": 200,
+    "durationMs": 1.201199999995879
+  },
+  {
+    "phase": "recovery",
+    "atMs": 75959,
+    "status": 200,
+    "durationMs": 1.1907999999966705
+  },
+  {
+    "phase": "recovery",
+    "atMs": 76070,
+    "status": 200,
+    "durationMs": 1.5091000000102213
+  },
+  {
+    "phase": "recovery",
+    "atMs": 76182,
+    "status": 200,
+    "durationMs": 1.0591999999887776
+  },
+  {
+    "phase": "recovery",
+    "atMs": 76291,
+    "status": 200,
+    "durationMs": 1.251300000003539
+  },
+  {
+    "phase": "recovery",
+    "atMs": 76402,
+    "status": 200,
+    "durationMs": 1.3139000000082888
+  },
+  {
+    "phase": "recovery",
+    "atMs": 76513,
+    "status": 200,
+    "durationMs": 1.1824000000051456
+  },
+  {
+    "phase": "recovery",
+    "atMs": 76622,
+    "status": 200,
+    "durationMs": 1.6072999999887543
+  },
+  {
+    "phase": "recovery",
+    "atMs": 76734,
+    "status": 200,
+    "durationMs": 1.0944000000017695
+  },
+  {
+    "phase": "recovery",
+    "atMs": 76844,
+    "status": 200,
+    "durationMs": 1.3619000000035157
+  },
+  {
+    "phase": "recovery",
+    "atMs": 76953,
+    "status": 200,
+    "durationMs": 1.631999999997788
+  },
+  {
+    "phase": "recovery",
+    "atMs": 77063,
+    "status": 200,
+    "durationMs": 1.0969000000040978
+  },
+  {
+    "phase": "recovery",
+    "atMs": 77172,
+    "status": 200,
+    "durationMs": 1.4496000000071945
+  },
+  {
+    "phase": "recovery",
+    "atMs": 77282,
+    "status": 200,
+    "durationMs": 1.155400000003283
+  },
+  {
+    "phase": "recovery",
+    "atMs": 77391,
+    "status": 200,
+    "durationMs": 1.5617000000056578
+  },
+  {
+    "phase": "recovery",
+    "atMs": 77502,
+    "status": 200,
+    "durationMs": 1.1710000000020955
+  },
+  {
+    "phase": "recovery",
+    "atMs": 77613,
+    "status": 200,
+    "durationMs": 1.0685000000084983
+  },
+  {
+    "phase": "recovery",
+    "atMs": 77723,
+    "status": 200,
+    "durationMs": 1.8990000000048894
+  },
+  {
+    "phase": "recovery",
+    "atMs": 77835,
+    "status": 200,
+    "durationMs": 1.4514999999955762
+  },
+  {
+    "phase": "recovery",
+    "atMs": 77945,
+    "status": 200,
+    "durationMs": 1.2947000000131084
+  },
+  {
+    "phase": "recovery",
+    "atMs": 78054,
+    "status": 200,
+    "durationMs": 1.3760000000038417
+  },
+  {
+    "phase": "recovery",
+    "atMs": 78163,
+    "status": 200,
+    "durationMs": 1.2710000000079162
+  },
+  {
+    "phase": "recovery",
+    "atMs": 78272,
+    "status": 200,
+    "durationMs": 1.4659000000101514
+  },
+  {
+    "phase": "recovery",
+    "atMs": 78382,
+    "status": 200,
+    "durationMs": 1.0023000000073807
+  },
+  {
+    "phase": "recovery",
+    "atMs": 78481,
+    "status": 200,
+    "durationMs": 1.0140000000101281
+  },
+  {
+    "phase": "recovery",
+    "atMs": 78588,
+    "status": 200,
+    "durationMs": 1.548399999999674
+  },
+  {
+    "phase": "recovery",
+    "atMs": 78699,
+    "status": 200,
+    "durationMs": 1.4116000000067288
+  },
+  {
+    "phase": "recovery",
+    "atMs": 78810,
+    "status": 200,
+    "durationMs": 1.1581000000005588
+  },
+  {
+    "phase": "recovery",
+    "atMs": 78922,
+    "status": 200,
+    "durationMs": 1.31600000000617
+  },
+  {
+    "phase": "recovery",
+    "atMs": 79032,
+    "status": 200,
+    "durationMs": 1.1830000000045402
+  },
+  {
+    "phase": "recovery",
+    "atMs": 79143,
+    "status": 200,
+    "durationMs": 1.1138000000064494
+  },
+  {
+    "phase": "recovery",
+    "atMs": 79254,
+    "status": 200,
+    "durationMs": 1.180400000012014
+  },
+  {
+    "phase": "recovery",
+    "atMs": 79364,
+    "status": 200,
+    "durationMs": 1.3551000000006752
+  },
+  {
+    "phase": "recovery",
+    "atMs": 79474,
+    "status": 200,
+    "durationMs": 1.2127000000036787
+  },
+  {
+    "phase": "recovery",
+    "atMs": 79583,
+    "status": 200,
+    "durationMs": 1.077000000004773
+  },
+  {
+    "phase": "recovery",
+    "atMs": 79694,
+    "status": 200,
+    "durationMs": 1.1156999999948312
+  },
+  {
+    "phase": "recovery",
+    "atMs": 79804,
+    "status": 200,
+    "durationMs": 1.2779999999911524
+  },
+  {
+    "phase": "recovery",
+    "atMs": 79913,
+    "status": 200,
+    "durationMs": 1.2687999999907333
+  },
+  {
+    "phase": "recovery",
+    "atMs": 80024,
+    "status": 200,
+    "durationMs": 0.887300000002142
+  },
+  {
+    "phase": "recovery",
+    "atMs": 80134,
+    "status": 200,
+    "durationMs": 1.3748000000050524
+  },
+  {
+    "phase": "recovery",
+    "atMs": 80244,
+    "status": 200,
+    "durationMs": 1.176000000006752
+  },
+  {
+    "phase": "recovery",
+    "atMs": 80354,
+    "status": 200,
+    "durationMs": 1.2296999999962281
+  },
+  {
+    "phase": "recovery",
+    "atMs": 80464,
+    "status": 200,
+    "durationMs": 1.059899999992922
+  },
+  {
+    "phase": "recovery",
+    "atMs": 80575,
+    "status": 200,
+    "durationMs": 1.1563000000023749
+  }
+]

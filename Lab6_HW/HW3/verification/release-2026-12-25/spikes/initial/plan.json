@@ -1,0 +1,50 @@
+{
+  "createdAt": "2026-12-24T18:08:54.642Z",
+  "source": "e8df26f024b58a0a27fa58ffcb1308cfad02a76a",
+  "scope": "Owned loopback server, original fictional replay, enabled native Sentry SDK, 100% trace sampling, local envelopes only",
+  "phases": [
+    {
+      "name": "baseline",
+      "start": 0,
+      "end": 10,
+      "requestsPerSecond": 5
+    },
+    {
+      "name": "ramp",
+      "start": 10,
+      "end": 20,
+      "requestsPerSecond": 20
+    },
+    {
+      "name": "burst",
+      "start": 20,
+      "end": 35,
+      "requestsPerSecond": 80
+    },
+    {
+      "name": "rate-limit",
+      "start": 35,
+      "end": 40,
+      "requestsPerSecond": 20
+    },
+    {
+      "name": "recovery",
+      "start": 40,
+      "end": 80,
+      "requestsPerSecond": 10
+    }
+  ],
+  "concurrencyCap": 16,
+  "requestTimeoutMs": 3000,
+  "stopAfterMs": 80000,
+  "maxRequests": 5000,
+  "maxRssBytes": 536870912,
+  "browserSessions": 1,
+  "interactionsEveryMs": 2000,
+  "budgets": {
+    "lcpMs": 2500,
+    "inpMs": 200,
+    "cls": 0.1
+  },
+  "limitations": "One synthetic browser session, not field p75; HTTP generator throughput is not real supporter traffic."
+}
