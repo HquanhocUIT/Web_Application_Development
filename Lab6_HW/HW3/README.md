@@ -86,6 +86,7 @@ Repository-root [ci.yml](../../.github/workflows/ci.yml) runs npm ci, no-emit Ty
 | Typecheck / ESLint / production build | Passed |
 | Vitest | 88 passed,0 failed/pending |
 | Production Chromium UI/AA | 13 passed,0 skipped/flaky;13 empty browser diagnostic records |
+| Development Chromium UI/AA | 13 passed,0 skipped/flaky;13 empty browser diagnostic records |
 | Native SDK / security Chromium | 3 passed,0 skipped/flaky;native LCP/INP/CLS and scrubbed runtime error observed |
 | axe / contrast | 10 scans,0 violations;23 repeated incomplete nodes retained;15 computed contrast samples pass |
 | npm audit | 0 known vulnerabilities at execution |
@@ -93,6 +94,6 @@ Repository-root [ci.yml](../../.github/workflows/ci.yml) runs npm ci, no-emit Ty
 | Lighthouse desktop | **100/100/100/100**, LCP164.29ms, CLS0.001291, TBT0ms |
 | Controlled final spike | 1772 requests/max16 concurrent; native LCP1312ms,INP120ms,CLS0.025544;all strict target budgets met |
 
-Raw [final regression](verification/release-2026-12-25/final-local/README.md), [all Lighthouse runs](verification/release-2026-12-25/lighthouse/README.md), [final spike](verification/release-2026-12-25/spikes/final/summary.json), [AI Failure Audit](AI_Failure_Audit.md) and [WBS](TASK_DECOMPOSITION.md) distinguish before/failure/intermediate/final evidence with hashes and actual timestamps. Native spike vitals are one synthetic session, not field p75 or hosted matchday capacity. Lighthouse navigation does not measure INP. Mobile Performance remains one point below target;147.5ms simulated blocking/retained framework-SDK code is documented, with every intermediate run preserved.
+Final [requirement review](verification/release-2026-12-25/REQUIREMENT_REVIEW.md) and [fresh development/unit checks](verification/release-2026-12-25/final-review-checks/summary.json) retain final scope/history/security findings. Raw [final regression](verification/release-2026-12-25/final-local/README.md), [all Lighthouse runs](verification/release-2026-12-25/lighthouse/README.md), [final spike](verification/release-2026-12-25/spikes/final/summary.json), [AI Failure Audit](AI_Failure_Audit.md) and [WBS](TASK_DECOMPOSITION.md) distinguish before/failure/intermediate/final evidence with hashes and actual timestamps. Native spike vitals are one synthetic session, not field p75 or hosted matchday capacity. Lighthouse navigation does not measure INP. Mobile Performance remains one point below target;147.5ms simulated blocking/retained framework-SDK code is documented, with every intermediate run preserved.
 
 Required external acceptance remains Blocked in WBS3.3/7.3: real club/feed and authorized hosted Sentry ingestion. Owner-private authentication prevents unauthenticated live UI/header verification. Source Part 2 Slide 32 was unavailable. Full human assistive-technology/cross-browser review, real-user percentiles, private source-map upload and rollback execution remain unverified. The honest final review does not declare these unavailable checks passed.

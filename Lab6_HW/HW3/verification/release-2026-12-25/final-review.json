@@ -1,0 +1,188 @@
+{
+  "reviewedAt": "2026-12-25 Asia/Saigon",
+  "wbs": [
+    {
+      "id": "0.1",
+      "task": "Inspect requirements, source materials and reuse; create WBS",
+      "status": "Done.",
+      "commits": [
+        "84e12e5fa373e4e1fba40c9d7cc139c5770487be docs(hw3): WBS 0.1 plan streak tracker CI and observability"
+      ]
+    },
+    {
+      "id": "1.1",
+      "task": "Define football, live-data, Stories and observability contracts",
+      "status": "Done.",
+      "commits": [
+        "5f331c99b212e836e075eabb447f933972d7be45 feat(hw3): WBS 1.1 define football and source contracts"
+      ]
+    },
+    {
+      "id": "1.2",
+      "task": "Set up isolated strict TypeScript package and clean architecture",
+      "status": "Done.",
+      "commits": [
+        "e5e4c62d4c8e9837fab4f8c3dea775ffaecec7bb feat(hw3): WBS 1.2 set up strict React 19 package and validation"
+      ]
+    },
+    {
+      "id": "2.1",
+      "task": "Normalize and validate match/table snapshots",
+      "status": "Done.",
+      "commits": [
+        "e308343a60f2238f7d1ba05016f31c818a7dd183 feat(hw3): WBS 2.1 validate and normalize football snapshots"
+      ]
+    },
+    {
+      "id": "2.2",
+      "task": "Implement pure consecutive-loss counter with edge tests",
+      "status": "Done.",
+      "commits": [
+        "873af1a480da80f0a0b6a15bfd191003ee48d22c feat(hw3): WBS 2.2 derive consecutive final losses with regressions"
+      ]
+    },
+    {
+      "id": "2.3",
+      "task": "Implement official standings, second-from-bottom and delta logic",
+      "status": "Done.",
+      "commits": [
+        "e743c5d428fb2d06eb9e5e1ed17744a2778d6c4b feat(hw3): WBS 2.3 derive official standings and signed position changes"
+      ]
+    },
+    {
+      "id": "3.1",
+      "task": "Implement validated same-origin feed adapter and offline fixtures",
+      "status": "Done.",
+      "commits": [
+        "d3f282580a4028fd6e2a33e3770c351041d8377c feat(hw3): WBS 3.1 integrate validated football feed and labeled demo"
+      ]
+    },
+    {
+      "id": "3.2",
+      "task": "Implement live state orchestration, recovery and cleanup",
+      "status": "Done.",
+      "commits": [
+        "4f7a1686dedcd27475fcbc6b55fd267409689c59 feat(hw3): WBS 3.2 refresh football state with cleanup and recovery"
+      ]
+    },
+    {
+      "id": "3.3",
+      "task": "Verify authorized upstream live football data",
+      "status": "Blocked. Complete authorized live feed not available; no invented provider/team mapping or results.",
+      "commits": []
+    },
+    {
+      "id": "4.1",
+      "task": "Build responsive streak and league dashboard",
+      "status": "Done.",
+      "commits": [
+        "654b1ae055da646f448debf3d5c3ab31aacf1a3b feat(hw3): WBS 4.1 build responsive matchday dashboard and results"
+      ]
+    },
+    {
+      "id": "4.2",
+      "task": "Adapt interactive fan-reaction Stories for completed matches",
+      "status": "Done.",
+      "commits": [
+        "1dafa2f498ea8cbf678d31e1d0d1b02515e1f61f feat(hw3): WBS 4.2 adapt accessible match-linked fan Stories"
+      ]
+    },
+    {
+      "id": "4.3",
+      "task": "Verify WCAG 2.2 AA, responsiveness and console cleanliness",
+      "status": "Done.",
+      "commits": [
+        "3414fd9c357e39da8d6252c5cd48983ad96e3e62 feat(hw3): WBS 4.3 verify responsive accessibility and local regressions"
+      ]
+    },
+    {
+      "id": "5.1",
+      "task": "Integrate Sentry React tracing and privacy-safe configuration",
+      "status": "Done.",
+      "commits": [
+        "076156761d25389b78d040a81ce9d7ed7067c6a1 feat(hw3): WBS 5.1 integrate typed Sentry tracing and privacy boundaries"
+      ]
+    },
+    {
+      "id": "5.2",
+      "task": "Verify LCP, INP and CLS collection and lifecycle",
+      "status": "Done.",
+      "commits": [
+        "48b717666f32ea39e342aaaf4b3c9cb676062b7b feat(hw3): WBS 5.2 verify native Web Vitals and runtime error delivery locally"
+      ]
+    },
+    {
+      "id": "5.3",
+      "task": "Exercise controlled matchday baseline, spike and recovery",
+      "status": "Done.",
+      "commits": [
+        "dcf3d78611c0837d60f3d40c2d72dc58f161a13d feat(hw3): WBS 5.3 measure controlled matchday spike recovery and native vitals"
+      ]
+    },
+    {
+      "id": "6.1",
+      "task": "Create the exact CI workflow and mandatory gates",
+      "status": "Done.",
+      "commits": [
+        "8ec683df4dae05cd1546e085cc9038ff0e88f96a feat(hw3): WBS 6.1 run required HW3 checks on every push and PR"
+      ]
+    },
+    {
+      "id": "6.2",
+      "task": "Verify actual CI pass/fail behavior and artifacts",
+      "status": "Done.",
+      "commits": [
+        "e8df26f024b58a0a27fa58ffcb1308cfad02a76a feat(hw3): WBS 6.2 verify hosted CI pass failure recovery and docs triggers"
+      ]
+    },
+    {
+      "id": "7.1",
+      "task": "Prepare trusted CD and deployable release artifacts",
+      "status": "Done.",
+      "commits": [
+        "965eb8812a69bc56d11ef586bf3c5c31cadb7db1 feat(hw3): WBS 7.1 prepare secure CI release artifacts and Sites configuration"
+      ]
+    },
+    {
+      "id": "7.2",
+      "task": "Verify the intended-access HTTPS deployment",
+      "status": "Done.",
+      "commits": [
+        "5b9df542bf1dce6c2774d77313b64d02b3611ed7 feat(hw3): WBS 7.2 publish verified owner-private HW3 demo release"
+      ]
+    },
+    {
+      "id": "7.3",
+      "task": "Verify real-provider feed and hosted Sentry ingestion",
+      "status": "Blocked. No complete real football source or authorized Sentry project configuration/receipt is available; the user was asked for its setup location. No values/results fabricated.",
+      "commits": []
+    },
+    {
+      "id": "8.1",
+      "task": "Measure production Lighthouse and finish accessibility review",
+      "status": "Done.",
+      "commits": [
+        "06fe789b94a5eceda0899aa1d494854022daf684 feat(hw3): WBS 8.1 optimize measured production delivery and verify lab budgets"
+      ]
+    },
+    {
+      "id": "8.2",
+      "task": "Complete architecture README, env example and verified AI Failure Audit",
+      "status": "Done.",
+      "commits": [
+        "9d960d21cd4887c17ed31d5a21f02c379a1ea1ed feat(hw3): WBS 8.2 finalize architecture audit and verified optimized release evidence"
+      ]
+    },
+    {
+      "id": "8.3",
+      "task": "Final requirements, regression and per-task Git review",
+      "status": "In progress.",
+      "commits": []
+    }
+  ],
+  "trackedPrivateEnvironmentOrDependencyBuildFiles": [],
+  "forbiddenPublicOutput": [],
+  "existingWorkflowPreserved": true,
+  "unchangedHomeworks": [],
+  "limits": "Text/asset/config review is not a penetration test. No actual secret values were read. WBS8.3 is currently in review; its final scoped commit follows."
+}
