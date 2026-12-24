@@ -4,7 +4,7 @@
 
 Planning baseline: 2026-12-24. Assignment weight: **20%**; verified AI Failure Audit component: **15%**, as supplied. Governing documents: [project_rules.md](../project_rules.md) and [repository AGENTS.md](../../AGENTS.md).
 
-Planning baseline was committed before implementation. On 2026-12-25 the user authorized setup, football data/domain integration, live refresh, responsive dashboard and Stories. CI/CD, Sentry and deployment remain later tasks. Statuses below track actual work. Required future integration file: repository-root `.github/workflows/ci.yml`. It does not currently exist; `.github/workflows/lab6-pr.yml` already serves other labs and must be preserved.
+Planning baseline was committed before implementation. On 2026-12-25 the user authorized setup, football data/domain integration, live refresh, responsive dashboard and Stories. The current request additionally authorizes CI, Sentry, controlled spikes, deployment when access exists, Lighthouse and final review. Statuses below track actual work. Required integration file: repository-root `.github/workflows/ci.yml`. It does not currently exist; `.github/workflows/lab6-pr.yml` already serves other labs and must be preserved.
 
 Implement in `Lab6_HW/HW3` as an independently owned package. Adapt compatible code into HW3; preserve HW1, HW2, previous labs and unrelated working-tree changes. The specifically requested root CI file is the future shared-file exception; add scoped HW3 jobs without replacing other workflows. Do not add user accounts, uploads or unrelated platform features merely because HW1 has them.
 
@@ -175,9 +175,9 @@ These sources were read on 2026-12-24. No HW3 dependencies were installed, SDK c
 #### 6.1 - Create the exact CI workflow and mandatory gates
 
 - **Dependencies:** 1.2, 2.2, 4.2.
-- **Scope / acceptance:** Add `.github/workflows/ci.yml` without replacing `lab6-pr.yml`. Every PR triggers `tsc --noEmit`, ESLint, Vitest streak-edge regressions and headless Playwright E2E, including docs-only/fork PRs; no path/branch filter or skip condition removes the required gates. Use HW3 working directories/lockfile, supported pinned Node/action revisions, deterministic provider/Sentry fixtures, Chromium dependencies, read-only contents permission and bounded jobs. No continue-on-error for required checks or secrets in PR execution; preserve failure reports/traces safely.
+- **Scope / acceptance:** Add `.github/workflows/ci.yml` without replacing `lab6-pr.yml`. Every push and PR triggers `tsc --noEmit`, ESLint, Vitest streak-edge regressions and headless Playwright E2E, including docs-only/fork PRs; no path/branch filter or skip condition removes the required gates. Use HW3 working directories/lockfile, supported pinned Node/action revisions, deterministic provider/Sentry fixtures, Chromium dependencies, read-only contents permission and bounded jobs. No continue-on-error for required checks or secrets in PR execution; preserve failure reports/traces safely.
 - **Tests:** Validate YAML/workflow semantics, action revisions and exact scripts; run the same commands locally from a clean install. Review docs-only/fork event cases and ensure all four checks have stable names and propagate failures. Installation failures must fail visibly, not masquerade as passing test gates. Credentialed deploy code does not run with untrusted PR checkout via pull_request_target.
-- **Status:** Not started.
+- **Status:** Done.
 
 #### 6.2 - Verify actual CI pass/fail behavior and artifacts
 
@@ -299,3 +299,7 @@ npm run typecheck, npm run lint, npm test (72/72 across 10 files), npm run build
 ### 4.3 implementation evidence - 2026-12-25
 
 Final source passes npm run typecheck, npm run lint, npm run build, 74 Vitest tests (0 failed/pending), 13 production and 13 development headless Playwright tests. All 26 browser diagnostic arrays are empty. Ten final production axe scans have zero violations; 23 contrast-incomplete node occurrences remain explicitly documented with 15 computed contrast samples (minimum 5.9197:1) and screenshot/keyboard review. Corrected label-in-name, missing group semantics, text scaling, long-value reflow and two data regressions found during review; actual failures/fixes are in AI_Failure_Audit.md. npm audit --json: zero vulnerabilities. Actual raw before/intermediate/reviewed reports, source/build hashes, versions, commands, screenshots and remaining limits: verification/ui-2026-12-25/README.md and manifest.json. README/.env.example and audit reflect current scope. Source/build hashes and documentation links checked. Full human screen-reader/cross-browser certification, real upstream feed, Sentry, CI/CD, deployment and Lighthouse remain unverified/later gates; no scores fabricated. Scoped staged-path/whitespace review required before this commit.
+
+### 6.1 implementation evidence - 2026-12-25
+
+Created exact repository-root ci.yml for every push and PR, no branch/path filters; Node24.12/npm11.7, HW3 working directory/lockfile, least-privilege credential-free checks, SHA-pinned reviewed actions, explicit no-emit/lint/Vitest/build/headless E2E gates and failure artifacts. Preserved lab6-pr.yml byte-for-byte. Fresh npm ci, typecheck/lint/build passed; 75 Vitest tests and 13 headless production E2E passed locally. YAML/trigger/security regression passed. Actual local JSON: verification/release-2026-12-25/ci-local. Hosted results are a separate 6.2 acceptance, not inferred from local checks.
