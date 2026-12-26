@@ -72,7 +72,7 @@ Cloudinary documentation https://cloudinary.com/documentation/authentication_sig
 - Dependencies: 5.1; live3.2 tracked independently.
 - Acceptance: architecture README, .env.example and verified AI failure audit, final requirement/security/history review; target Lighthouse100/100/100/100 where applicable, mobile/desktop actual reports and honest remaining limits.
 - Tests: final unit/integration/browser/AA/no-emit/lint/build; source/evidence links, secret/build tracking, scoped Git review. Do not claim whole HW4 complete while live or UI requirements remain unsupported.
-- Status: Not started.
+- Status: Done.
 
 ## Execution
 
@@ -109,3 +109,7 @@ Actual production-bundled browser verification:12/12 headless Chromium tests,0 s
 ## 5.1 execution evidence
 
 Captured actual18 mobile/desktop Lighthouse JSON+HTML reports across baseline/optimizations and predeclared repeated samples; all retained. Final-source mobile81/99/99 median99, desktop100/100/100, all A/BP/SEO100. Mobile Performance100 target remains missed; unattributed main-thread blocking outlier cause unresolved, no best-only claim. Optimized normal compression, module preloads/chunks, equivalent Zod Mini validation (85.61->23.53kB), exact-CSP-hashed inline styles, ISO UTC formatting and panel layout; no weakened security or removed functionality. Fresh npm ci, no-emit/lint,48 tests, production+verification builds and12 headless browser regressions pass; audit0 known vulnerabilities. Rebuilt production bytes exactly match reviewed-3 Lighthouse build hashes. Raw evidence verification/lighthouse and verification/final; manual AA and real-provider3.2 limits remain explicit.
+
+## 5.2 execution evidence
+
+Finalized architecture/setup/reuse README, all9 safe environment settings, exact-contract/security review, actual AI failure audit and current42-file fingerprints (old backend-only fingerprint retained separately). Checked42 local Markdown links, no broken paths; every environment name documented. Final source already passed fresh npm ci,48 unit/integration,12 E2E, production/verification builds, no-emit/lint and audit0 vulnerabilities; repeated no-emit/lint and exact source/build comparisons pass. Bounded runtime/dependency review:0 GridFS/herokuapp.com matches,0 private-key blocks/server-secret markers/Admin SDK/maps/env in public bundle,0 unsafe tracked env/build/dependency artifacts. Reviewed10 WBS leaves/history; planning preceded implementation, all completed prior leaves have scoped commits. HW1-HW3/workflows and unrelated dirty files unchanged. Local contracts/review are Done;3.2 remains Blocked, mobile median99 range81-99 below target100, manual/cross-browser/live/deployment limits explicit. Actual final evidence verification/final, lighthouse, REQUIREMENT_REVIEW.md, security-history-review.json and documentation-check.json.

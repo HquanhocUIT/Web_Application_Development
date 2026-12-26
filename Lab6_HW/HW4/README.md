@@ -1,41 +1,99 @@
-# HW4 signed evidence feed: backend increment
+# HW4 Evidence Feed
 
-Independent strict-TypeScript package adapting HW1 authentication and direct-upload lifecycle, plus Lab5 named Firebase middleware. HW1 S3 signing is incompatible with the exact HW4 Cloudinary contract. EvidencePostCard is planned, not implemented in this increment. See TASK_DECOMPOSITION.md.
+A React 19/strict TypeScript social feed for **#JusticeForHimassTanVuu**, with original fictional illustrations, interactive Stories, accessible post cards and Firebase-authenticated direct Cloudinary uploads. The required verification toggle is **local UI state only**, not evidence authentication. Demo content makes no claims about real people. Uploaded posts live only in the current tab; there is no post database.
 
-Use Node24.12+ and npm11.7+, run npm ci, npm run typecheck, npm run lint, npm test, npm run build. Copy .env.example to ignored .env, configure Cloudinary server credentials and Firebase Admin Application Default Credentials, then npm start. Never commit the service-account file. No browser Firebase configuration or login UI is supplied yet.
+The exact signing route and card contracts are implemented. All local implementation/review tasks are complete; **live Firebase/Cloudinary upload and provider expiry acceptance remain Blocked** because the user confirmed no authorized configuration. No deployment or live service result is claimed.
 
-## Exact signing contract
+## Setup
 
-Mount path is POST /sign-cloudinary (no implicit /api prefix). Send Authorization: Bearer <Firebase ID token> with an empty JSON object or no body. The route uses verifyFirebaseToken and Cloudinary v2 api_sign_request over only server timestamp (Unix seconds) and folder=evidence-feed. JSON returns exactly signature,timestamp,folder,apiKey,cloudName,ttl:3600. The public key/cloud name are not API secrets. Overrides receive400, missing/invalid/expired/revoked tokens401, auth outages503. Responses are no-store; authenticated signing is limited to20 requests/minute/IP; JSON is bounded to1KiB. Startup validates credentials and logs only a generic configuration error. The server binds127.0.0.1; an operator HTTPS reverse proxy is needed for external use, and deployment is outside this increment.
+Use Node **24.12+** and npm **11.7+** with this directory's lockfile. On Windows check the runtime actually used by npm as well as node. From `Lab6_HW/HW4`:
 
-## Direct browser upload integration
-
-Import uploadEvidence from src/upload/direct.ts in the future bundled frontend. Pass the selected native File, an AbortController signal, the current Firebase user's ID-token callback and an onProgress callback. No API secret or Cloudinary SDK belongs in that frontend.
-
-```ts
-const controller = new AbortController()
-const mediaUrl = await uploadEvidence(file, {
-  getToken: () => firebaseUser.getIdToken(),
-  signal: controller.signal,
-  onProgress: ({ loaded, total, percent }) => {
-    // Update your UI from actual XHR byte events; null percent means unknown total.
-    updateProgress({ loaded, total, percent })
-  },
-})
-// controller.abort() cancels. On failure display the error and let the user retry
-// uploadEvidence again; each invocation obtains a fresh signing response.
+```sh
+npm ci --ignore-scripts
+npx --no-install playwright install chromium
+npm run dev
 ```
 
-The library first checks a nonempty JPEG/PNG/WebP up to10MiB, signs through the same-origin endpoint, validates the response/clock and POSTs native FormData timestamp/folder/signature/api_key/file to the fixed HTTPS Cloudinary image/upload URL. The browser sets multipart boundaries; neither Authorization nor cookies is sent to storage. Completion requires a2xx storage result and a validated HTTPS media URL in the expected cloud path. Progress100 means bytes transferred, not provider acceptance. Cancel/network/timeout/error paths clean up listeners. This increment supplies the upload adapter and HTTP integration, not a rendered upload page or completed PostCard.
+Development serves the frontend with a signing-route proxy to loopback port3004. With no Firebase settings, sign-in is disabled and the original fictional feed remains usable. For production output run `npm run build`; `npm run preview` is a static local preview and does not supply authentication/signing APIs or Express security headers.
 
-## Expiry and security limits
+For full operation copy [.env.example](.env.example) to ignored `.env`, configure Firebase Admin ADC and Cloudinary on the server, and set all three public Firebase web values **before rebuilding**. Enable email/password accounts in the same Firebase project. `npm start` loads `.env` and serves the built UI plus `/sign-cloudinary` on127.0.0.1:3004. A trusted operator must supply HTTPS/reverse-proxy deployment for external access; no deployment is part of this increment. Development `npm run dev` reads public Vite environment values; running the backend uses `npm start` after building.
 
-[Cloudinary's authentication contract](https://cloudinary.com/documentation/authentication_signatures) specifies one-hour validity from timestamp. ttl:3600 describes that rule; it does not independently revoke a signature. Local deterministic tests accept t+3599999ms and refuse t+3600000ms, plus future timestamps; retry fetches fresh signing instructions. These are local client checks, not an observation of Cloudinary rejecting an aged signature. The user confirmed no authorized Cloudinary/Firebase configuration is available: live upload, real ID-token verification and provider-enforced expiry remain Blocked in WBS3.2. No remote requests/uploads were made with synthetic credentials.
+| Setting | Exposure / purpose |
+| --- | --- |
+| CLOUDINARY_CLOUD_NAME | Server config; public cloud name returned by signing |
+| CLOUDINARY_API_KEY | Server config; public API key returned by signing |
+| CLOUDINARY_API_SECRET | Private server-only signing secret |
+| GOOGLE_APPLICATION_CREDENTIALS | Server path to an ignored service-account file outside the repository; ADC also supports operator-managed workload identity |
+| FIREBASE_PROJECT_ID | Server Firebase project identity |
+| PORT | Server port1?65535, default3004 |
+| VITE_FIREBASE_API_KEY | Public Firebase web API key, not an Admin credential |
+| VITE_FIREBASE_AUTH_DOMAIN | Public hostname without protocol/path |
+| VITE_FIREBASE_PROJECT_ID | Public web project ID matching the Admin project |
 
-Signing timestamp+folder does not bind bytes, filename, MIME/size or guarantee one-time use. Browser checks can be bypassed by another client. Configure Cloudinary account-side format/size/moderation restrictions and avoid treating this minimal assignment contract as server-verified evidence ingestion. Default Cloudinary upload assets may be publicly delivered. The future Evidence Verified toggle is only a local UI mark, not a forensic authenticity claim. No persistence/finalization, moderation, overwrite protection or content verification is provided in this increment.
+Empty public settings deliberately leave live sign-in unconfigured. Never put a service-account JSON, private key, Cloudinary secret, password or ID token in VITE variables. The build rejects private-looking public variable names without printing their values. Local `.env*`, installed dependencies and build directories are ignored. No actual credential values are checked in.
 
-## Actual verification
+## Exact code contracts
 
-Node24.12.0/npm11.7.0 explicitly selected through temporary Windows shims; fresh npm ci --ignore-scripts passed. npm run typecheck, npm run lint, npm test and npm run build pass. Final suite:31 tests across3 files,0 failed/pending. verification/tests.json is the actual Vitest output. Express integration invokes the real Cloudinary SDK with synthetic credentials and an injected Firebase verifier. Upload tests use injected EventTarget/XHR events, inspect native FormData and integrate the real local HTTP signing route; they are not a real browser network-progress or Cloudinary acceptance test. npm audit reports0 known vulnerabilities at execution (verification/npm-audit.json). Source fingerprints are in verification/source-hashes.json. These checks do not certify all security/accessibility requirements.
+[server/routes/cloudinarySign.ts](server/routes/cloudinarySign.ts) exports an Express Router factory whose production default uses the named `verifyFirebaseToken` middleware. `POST /sign-cloudinary` accepts an empty JSON object/no body and requires a Firebase Bearer token. Firebase Admin calls `verifyIdToken(token,true)`; missing/malformed/invalid/expired/revoked/disabled identities return401, service outages503. The server chooses Unix seconds and folder `evidence-feed`, signs only `{ timestamp, folder }` with Cloudinary v2 `utils.api_sign_request`, and returns exactly **signature,timestamp,folder,apiKey,cloudName,ttl:3600**. Input overrides return400; JSON is bounded to1KiB, authenticated signing to20/minute/IP, and responses are no-store. No secret is returned. Production code never accepts the local fixture token.
 
-WCAG UI, zero-browser-console checks, EvidencePostCard, stable rendered list keys and mobile/desktop Lighthouse remain planned for the frontend/full-homework tasks. No UI accessibility scores or browser evidence are fabricated. See AI_Failure_Audit.md and TASK_DECOMPOSITION.md for actual failures and remaining scope. HW1/HW2/HW3 and existing workflows are unchanged.
+[src/components/EvidencePostCard.tsx](src/components/EvidencePostCard.tsx) exports typed `Post` and `PostCardProps`. It renders a semantic article, username, formatted UTC `<time>`, media image, caption and `useState` button with exact labels **Verify Evidence / Evidence Verified** and `aria-pressed`. Image `alt` equals the caption and `loading="lazy"` is retained. Newsfeed parents map cards with `key={post._id}`, preserving each mark after reorder. React text escaping, runtime schemas and a media failure fallback protect/render untrusted content. The displayed mark explicitly disclaims evidence authentication.
+
+## Architecture and compatible reuse
+
+```mermaid
+flowchart LR
+  UI[React feed / card / native Stories dialog] --> Auth[Lazy Firebase email-password client]
+  UI --> Upload[Validated native FormData / XHR lifecycle]
+  Auth --> Firebase[Configured Firebase project]
+  Upload --> Sign[Same-origin POST sign-cloudinary]
+  Sign --> Verify[Firebase Admin revoked-token verification]
+  Sign --> SDK[Server Cloudinary v2 signing]
+  Upload --> Storage[Fixed HTTPS Cloudinary upload API]
+  Storage --> Local[Validated media URL / tab-local feed]
+```
+
+Presentation lives in `src/components` and `App.tsx`; `src/auth.ts` owns the lazy Firebase client, with an in-memory session. `src/upload/direct.ts` validates files/public instructions and owns XHR events/abort cleanup. `shared/signing.ts` is the strict public response contract. Express infrastructure and credentials stay under `server`. Zod Mini is the supported smaller API of the same pinned Zod4.6.7; server configuration/auth/request schemas use regular Zod. Both retain strict TypeScript/runtime validation.
+
+Adapted HW1 `PostCard` article/time/pressed-state patterns, newsfeed stable IDs, `Stories` native dialog/arrows/Home/End/Tab/Escape/focus return, `UploadView` preview object-URL cleanup and `direct.ts` native byte-progress/abort lifecycle. Lab5's named Firebase middleware and HW1's revoked-token/error distinction inform the typed backend. HW1's versioned S3 endpoint/expiry cannot substitute for this Cloudinary contract. HW3's strict CSP/jitless validation and measurement-provenance patterns were adapted. No other homework, workflow or earlier report was changed/reused as HW4 evidence.
+
+## Upload behavior and security
+
+Sign in with an existing configured Firebase account; select a nonempty JPEG/PNG/WebP of at most10MiB and a caption of1?2000 characters. The selected preview is an object URL revoked on replacement/unmount. A pending upload region shows native XHR byte events; unknown totals stay indeterminate, and100% transferred does not mean storage accepted it. Abort/timeouts/network/provider errors remove pending state and leave the file/caption for retry. Each retry requests a fresh signature. Only a2xx storage result with an approved HTTPS Cloudinary media URL adds a post to this tab; there is no persisted server post/finalization endpoint.
+
+The native FormData fields are timestamp,folder,signature,api_key,file. Bearer token goes only to the same-origin signing API. Storage receives neither that token nor cookies; the browser supplies multipart boundaries. Storage destination/response URL and signed policy are validated. A current-hour boundary/future-clock guard runs before storage; local tests accept t+3599999ms and reject t+3600000ms. [Cloudinary documents the one-hour validity](https://cloudinary.com/documentation/authentication_signatures); ttl is metadata, not an extra revocation mechanism. The user-approved blocked live task is tracked separately in WBS3.2.
+
+Signing timestamp+folder does **not** bind bytes/MIME/size, prevent replay or independently enforce one-time use. Browser checks are not a substitute for operator-configured Cloudinary format/size/moderation limits. Cloudinary uploaded assets may be publicly delivered. No claim of forensic authentication, overwrite protection, moderation or immutable persisted evidence is made by this minimal homework contract.
+
+Express serves Helmet security headers with self-only scripts, fixed Firebase/Cloudinary connect origins, no objects/frames and exact SHA256 hashes for the built inline stylesheet. No unsafe-eval/unsafe-inline was added. Zod jitless avoids an eval capability probe. Static responses use normal compression; hashed assets are immutable, HTML is revalidated. API signatures stay no-store and outside static compression. Loopback development uses HTTP; production HTTPS/header enforcement on a real host is not verified.
+
+## Commands and actual verification
+
+```sh
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npm run build:verification
+npm run test:e2e
+npm audit
+npm run measure:lighthouse -- unique-name
+```
+
+`build:verification` creates ignored `verification-dist` with explicitly synthetic public Firebase settings. Playwright owns a loopback4188 Express fixture, injects a verifier accepting only a deliberately unsigned synthetic token, and intercepts Firebase/Cloudinary responses. That verifier/fixture is under `tests`, excluded from production builds. Production always uses real Firebase Admin. No real password/provider request is sent by the fixture suite. XHR/SDK behavior is exercised in a real headless browser against controlled responses, not reported as live provider acceptance. Separate unit tests inspect native FormData and injected byte-event wiring.
+
+| Final check | Actual result |
+| --- | --- |
+| Fresh npm ci --ignore-scripts / no-emit / ESLint / production build | Passed on Node24.12.0/npm11.7.0 |
+| Unit/integration | **48 passed**,0 failed/pending across7 files |
+| Headless Chromium E2E | **12 passed**,0 skipped/flaky; auth success/rejection,401,expiry,upload success/failure/retry/abort,card/Stories keyboard/reorder and responsive UI |
+| axe / contrast |7 scans,0 violations;10 repeated incomplete nodes retained;4 computed contrast samples pass, minimum9.0643:1 |
+| Browser diagnostics | Normal flows empty; expected controlled400/401/403 resource errors retained separately |
+| npm audit |0 known vulnerabilities at recorded execution |
+| Final-source Lighthouse mobile | **99/100/100/100 median**, samples81/99/99; target Performance100 remains missed |
+| Final-source Lighthouse desktop | **100/100/100/100** in all3 samples |
+
+The last Lighthouse report measured mobile LCP628.032ms/TBT99ms/CLS0 and desktop LCP167.213ms/TBT0/CLS0. Navigation Lighthouse does not measure INP or field percentiles. The first final-source mobile sample had a large unattributed blocking task and scored81; the cause is unproven. All18 before/intermediate/repeated raw reports are retained, not only a best score. Normal compression, smaller validation code, module preloads, hashed inline CSS and rendering work reduced delivery cost without removing required functionality or weakening authentication/security. Remaining blocking/unused framework code and variability prevent a mobile100 claim.
+
+Read the [actual Lighthouse ledger](verification/lighthouse/README.md), [immutable final test summary](verification/final/summary.json), [AI Failure Audit](AI_Failure_Audit.md), [WBS](TASK_DECOMPOSITION.md) and [requirement/security review](verification/REQUIREMENT_REVIEW.md). Earlier failures/intermediates remain separate from final source. Rebuilt production bytes match the final Lighthouse build hashes. Current source fingerprints and bounded security/config/history checks are retained under verification.
+
+Real Cloudinary upload/one-hour provider rejection and real Firebase token acceptance remain Blocked. Full human screen-reader/cross-browser WCAG2.2AA certification and public HTTPS deployment/header checks are unverified. Automated scores, synthetic service fixtures and local marks do not establish evidence authenticity or complete live-service acceptance.
