@@ -1,0 +1,37 @@
+{
+  "name": "hw4-signed-evidence-feed",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "packageManager": "npm@11.7.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run --reporter=default --reporter=json --outputFile=verification/tests.json",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/server/index.js"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "firebase-admin": "14.7.0",
+    "cloudinary": "2.12.1",
+    "zod": "4.6.7",
+    "helmet": "9.0.0",
+    "express-rate-limit": "8.7.6"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "tsx": "4.23.16",
+    "vitest": "4.1.12",
+    "eslint": "10.17.0",
+    "@eslint/js": "10.0.1",
+    "typescript-eslint": "8.77.0",
+    "@types/node": "22.20.8",
+    "@types/express": "5.0.6",
+    "supertest": "7.3.2",
+    "@types/supertest": "7.2.1"
+  }
+}

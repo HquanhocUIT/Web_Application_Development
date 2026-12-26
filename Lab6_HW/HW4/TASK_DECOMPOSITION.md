@@ -1,4 +1,4 @@
-﻿# HW4 WBS: Signed Evidence Feed
+# HW4 WBS: Signed Evidence Feed
 
 Planning baseline: 2026-12-26. Rules: ../project_rules.md and ../../AGENTS.md. This WBS is committed before implementation. The later instruction in the same request authorizes backend signing and direct upload after planning; the EvidencePostCard stays planned only.
 
@@ -24,7 +24,7 @@ Cloudinary documentation https://cloudinary.com/documentation/authentication_sig
 - Dependencies: 0.1.
 - Acceptance: owning lockfile, supported Node, strict TypeScript/Zod, Express5, lint/test/build scripts, safe .env.example/README/audit, typed injected auth boundary and production Firebase Admin wiring.
 - Tests: clean npm ci, no-emit/lint/build; Bearer parser, invalid/revoked/expired auth401, upstream failure503, configuration validation.
-- Status: Not started.
+- Status: Done.
 
 ### 2.1 Exact Cloudinary signing route
 - Dependencies: 1.1.
@@ -59,3 +59,7 @@ Cloudinary documentation https://cloudinary.com/documentation/authentication_sig
 ## Execution
 
 Mark one ready task In progress, implement/test, record actual results, mark Done and commit with its WBS ID before starting the next. Preserve HW1-HW3 and all unrelated dirty files. Never fabricate tests, metrics, expiry or deployment evidence.
+
+## 1.1 execution evidence
+
+Verified Node24.12/npm11.7; independent pinned install and fresh npm ci --ignore-scripts passed,0 known vulnerabilities. No-emit/lint/build and12 auth/config tests passed; real Firebase Admin wiring uses ADC and verifyIdToken(token,true), synthetic injected identities only in tests. Invalid/missing/revoked credentials401; infrastructure failure sanitized503. Actual report verification/tests.json; frontend component remains planned.
