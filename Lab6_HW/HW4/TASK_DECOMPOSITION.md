@@ -66,7 +66,7 @@ Cloudinary documentation https://cloudinary.com/documentation/authentication_sig
 - Dependencies: 4.3.
 - Acceptance: actual mobile/desktop production audits target100/100/100/100; preserve functionality/security and actual before/after JSON/HTML/configuration; disclose missed targets and manual limits.
 - Tests: Lighthouse, responsive/keyboard/axe regressions, no-emit/lint/build; no invented measurements.
-- Status: Not started.
+- Status: Done.
 
 ### 5.2 Final UI/full-homework verification
 - Dependencies: 5.1; live3.2 tracked independently.
@@ -105,3 +105,7 @@ Implemented responsive React19 newsfeed with stable _id keys and local reorder s
 ## 4.3 execution evidence
 
 Actual production-bundled browser verification:12/12 headless Chromium tests,0 skipped/flaky; native Firebase client with controlled identity HTTP responses, actual Express signing/real Cloudinary SDK with synthetic server credentials, native FormData storage fixtures. Covers login/rejection,401, expired local policy, success/failure/retry/abort, exact card keyboard/state/reorder and Stories modal/focus. Seven axe scans0 violations;10 repeated incomplete short-glyph/avatar nodes retained and4 computed contrast samples pass (minimum9.0643:1). Normal-flow browser diagnostics empty; deliberate400/401/403 resource failures retained separately. No-emit/lint and38 unit tests pass; production build passed. Fixed real200% header overflow and stale-label test locator, actual8-pass/2-fail first run retained. Evidence verification/ui-before, ui-reviewed, ui-final; no remote service acceptance claimed.
+
+## 5.1 execution evidence
+
+Captured actual18 mobile/desktop Lighthouse JSON+HTML reports across baseline/optimizations and predeclared repeated samples; all retained. Final-source mobile81/99/99 median99, desktop100/100/100, all A/BP/SEO100. Mobile Performance100 target remains missed; unattributed main-thread blocking outlier cause unresolved, no best-only claim. Optimized normal compression, module preloads/chunks, equivalent Zod Mini validation (85.61->23.53kB), exact-CSP-hashed inline styles, ISO UTC formatting and panel layout; no weakened security or removed functionality. Fresh npm ci, no-emit/lint,48 tests, production+verification builds and12 headless browser regressions pass; audit0 known vulnerabilities. Rebuilt production bytes exactly match reviewed-3 Lighthouse build hashes. Raw evidence verification/lighthouse and verification/final; manual AA and real-provider3.2 limits remain explicit.

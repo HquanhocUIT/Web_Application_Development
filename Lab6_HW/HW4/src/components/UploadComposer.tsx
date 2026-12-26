@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { User } from 'firebase/auth'
-import { z } from 'zod'
+import * as z from 'zod/mini'
 import { fileSchema, uploadEvidence, type UploadProgress } from '../upload/direct.js'
 import type { Post } from './EvidencePostCard.js'
 
@@ -18,7 +18,7 @@ export function UploadComposer({ user, onPost }: { user: User | null; onPost(pos
   }, [file])
   async function submit(event: FormEvent) {
     event.preventDefault(); if (controller.current) return
-    const media = fileSchema.safeParse(file), text = z.string().trim().min(1).max(2000).safeParse(caption)
+    const media = fileSchema.safeParse(file), text = z.string().check(z.trim(), z.minLength(1), z.maxLength(2000)).safeParse(caption)
     setDone(false)
     if (!media.success || !text.success) { setError('Choose a JPEG, PNG or WebP up to 10 MiB and a caption of 1–2000 characters.'); (!media.success ? input.current : captionInput.current)?.focus(); return }
     if (!user) { setError('Sign in with Firebase before uploading.'); return }

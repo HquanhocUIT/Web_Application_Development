@@ -5,3 +5,5 @@
 
 .brand{min-width:0;max-width:100%}.brand>span{flex-shrink:0}.brand strong{min-width:0;overflow-wrap:anywhere}.site-header nav{flex-wrap:wrap}
 @media(max-width:700px){.brand{flex:1 1 100%}.site-header nav{gap:.4rem 1rem}}
+
+.post-card,.panel{contain:layout style}

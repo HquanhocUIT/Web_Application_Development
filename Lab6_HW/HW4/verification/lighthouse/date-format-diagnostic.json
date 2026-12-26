@@ -1,0 +1,21 @@
+{
+  "scope": "One fresh Chromium page per implementation; two fixture dates, no CPU throttling; diagnostic only, not field evidence.",
+  "result": [
+    {
+      "kind": "intl",
+      "elapsedMs": 15.300000011920929,
+      "values": [
+        "Dec 1, 2026",
+        "Nov 30, 2026"
+      ]
+    },
+    {
+      "kind": "utc",
+      "elapsedMs": 27.399999976158142,
+      "values": [
+        "Dec 1, 2026",
+        "Nov 30, 2026"
+      ]
+    }
+  ]
+}

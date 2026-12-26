@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import * as z from 'zod/mini'
 import { signingSchema, type Signing } from '../../shared/signing.js'
 
 export interface UploadProgress { loaded: number; total: number | null; percent: number | null }
@@ -21,8 +21,8 @@ export interface UploadOptions {
   createRequest?: () => UploadRequest
   now?: () => number
 }
-export const fileSchema = z.instanceof(File).refine((f) => f.size > 0 && f.size <= 10 * 1024 * 1024, 'Choose a file up to10MiB.')
-  .refine((f) => ['image/jpeg', 'image/png', 'image/webp'].includes(f.type), 'Choose JPEG,PNG or WebP.')
+export const fileSchema = z.instanceof(File).check(z.refine((f) => f.size > 0 && f.size <= 10 * 1024 * 1024, 'Choose a file up to10MiB.'),
+  z.refine((f) => ['image/jpeg', 'image/png', 'image/webp'].includes(f.type), 'Choose JPEG,PNG or WebP.'))
 export function assertFresh(policy: Signing, now: number) {
   if (now >= (policy.timestamp + policy.ttl) * 1000 || policy.timestamp * 1000 > now + 30_000) throw new Error('Upload permission expired or clock invalid. Retry for fresh permission.')
 }
@@ -31,7 +31,7 @@ export function assertFresh(policy: Signing, now: number) {
 export async function uploadEvidence(file: File, options: UploadOptions): Promise<string> {
   fileSchema.parse(file)
   options.signal.throwIfAborted()
-  const token = z.string().min(1).max(8192).regex(/^[^\s,]+$/).parse(await options.getToken())
+  const token = z.string().check(z.minLength(1), z.maxLength(8192), z.regex(/^[^\s,]+$/)).parse(await options.getToken())
   options.signal.throwIfAborted()
   const response = await (options.fetch ?? fetch)('/sign-cloudinary', {
     method: 'POST', credentials: 'same-origin', redirect: 'error', cache: 'no-store',
@@ -59,7 +59,7 @@ export async function uploadEvidence(file: File, options: UploadOptions): Promis
     }
     function cancel() { xhr.abort(); finish(new Error('Upload cancelled.')) }
     function progress(event: Event) {
-      const data = z.object({ loaded: z.number().nonnegative(), total: z.number().nonnegative(), lengthComputable: z.boolean() }).safeParse(event)
+      const data = z.object({ loaded: z.number().check(z.nonnegative()), total: z.number().check(z.nonnegative()), lengthComputable: z.boolean() }).safeParse(event)
       if (!data.success || settled) return
       const total = data.data.lengthComputable && data.data.total > 0 ? data.data.total : null
       options.onProgress({ loaded: data.data.loaded, total, percent: total === null ? null : Math.min(100, Math.floor(data.data.loaded / total * 100)) })

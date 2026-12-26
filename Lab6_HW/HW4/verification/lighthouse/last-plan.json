@@ -1,0 +1,10 @@
+{
+  "createdAt": "2026-12-26T16:00:01.619257+00:00",
+  "runs": [
+    "reviewed-1",
+    "reviewed-2",
+    "reviewed-3"
+  ],
+  "reason": "Last rendering adjustments: ISO UTC date formatting avoids needless native locale/date setup, remove unreadable SVG text and contain panel layout/style. Keep every earlier run including mobile80 outlier. Three predeclared unchanged-build repeats; report full range/median, no further score chasing.",
+  "profiles": "Unchanged default mobile and desktop; all security and functionality retained."
+}

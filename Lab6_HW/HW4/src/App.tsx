@@ -4,7 +4,8 @@ import { EvidencePostCard, postSchema, type Post } from './components/EvidencePo
 import { Stories } from './components/Stories.js'
 import { UploadComposer } from './components/UploadComposer.js'
 import { authConfigured, login, logout } from './auth.js'
-const demo = postSchema.array().parse([
+import * as z from 'zod/mini'
+const demo = z.array(postSchema).parse([
   { _id: 'courtyard', username: 'Mira · fictional contributor', createdAt: '2026-12-01T08:00:00Z', mediaUrl: '/media/courtyard.svg', caption: 'A quiet courtyard, drawn for this demo. Keeping the surroundings in frame helps a story keep its context.' },
   { _id: 'plaza', username: 'Owen · fictional contributor', createdAt: '2026-11-30T10:30:00Z', mediaUrl: '/media/plaza.svg', caption: 'An original illustration of a gathering place. Pause, read the context, and make room for another perspective.' },
 ])

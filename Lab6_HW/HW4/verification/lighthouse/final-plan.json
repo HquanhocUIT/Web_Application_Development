@@ -1,0 +1,14 @@
+{
+  "createdAt": "2026-12-26T15:57:23.599271+00:00",
+  "runs": [
+    "final-1",
+    "final-2",
+    "final-3"
+  ],
+  "profiles": [
+    "default mobile",
+    "default desktop preset"
+  ],
+  "reason": "Observed TBT variability, including unattributable browser tasks. Three predeclared final repeats, preserve every result and report ranges/median, never cherry-pick a best run. No audit/throttling/security overrides.",
+  "scope": "Same optimized HW4 production build with required Stories/card/auth/upload code retained; no live-provider claim."
+}
