@@ -29,8 +29,8 @@ Cloudinary documentation https://cloudinary.com/documentation/authentication_sig
 ### 2.1 Exact Cloudinary signing route
 - Dependencies: 1.1.
 - Acceptance: server/routes/cloudinarySign.ts Express Router uses Cloudinary v2 api_sign_request and verifyFirebaseToken; POST /sign-cloudinary signs only server Unix timestamp and folder evidence-feed; returns signature,timestamp,folder,apiKey,cloudName,ttl:3600;401 unauthorized, secrets server-only, no-store and bounded requests.
-- Tests: HTTP integration success/exact fields, real SDK signature generation with synthetic credentials, fresh timestamps, reject input overrides, auth failures, no secret leakage, signed timestamp immutable in returned contract. No attempts to attack cryptographic protection.
-- Status: Not started.
+- Tests: HTTP integration success/exact fields, real SDK signature generation with synthetic credentials, fresh timestamps, reject input overrides, auth failures, no secret leakage, signed timestamp immutable in returned contract.
+- Status: Done.
 
 ### 3.1 Direct upload and real progress adapter
 - Dependencies: 2.1.
@@ -63,3 +63,7 @@ Mark one ready task In progress, implement/test, record actual results, mark Don
 ## 1.1 execution evidence
 
 Verified Node24.12/npm11.7; independent pinned install and fresh npm ci --ignore-scripts passed,0 known vulnerabilities. No-emit/lint/build and12 auth/config tests passed; real Firebase Admin wiring uses ADC and verifyIdToken(token,true), synthetic injected identities only in tests. Invalid/missing/revoked credentials401; infrastructure failure sanitized503. Actual report verification/tests.json; frontend component remains planned.
+
+## 2.1 execution evidence
+
+Implemented exact authenticated POST /sign-cloudinary Router with Cloudinary v2 api_sign_request over server Unix timestamp+evidence-feed folder; exact public fields and ttl3600. No body overrides, no-store,20/min/IP limit and1KiB JSON limit; generic errors. All19 tests, no-emit/lint/build pass. Actual SDK invocation with synthetic credentials verifies contract; timestamp advances using injected clock, not a claim of provider expiry. Missing/expired token401 verified. Observed/fixed Express fourth-argument lint failure documented in audit. Actual report verification/tests.json.
