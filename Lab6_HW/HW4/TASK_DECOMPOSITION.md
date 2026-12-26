@@ -1,6 +1,6 @@
 # HW4 WBS: Signed Evidence Feed
 
-Planning baseline: 2026-12-26. Rules: ../project_rules.md and ../../AGENTS.md. This WBS is committed before implementation. The later instruction in the same request authorizes backend signing and direct upload after planning; the EvidencePostCard stays planned only.
+Planning baseline: 2026-12-26. Rules: ../project_rules.md and ../../AGENTS.md. This WBS is committed before implementation. The later instruction in the same request authorizes backend signing and direct upload after planning; the EvidencePostCard was initially planned only. On the current user request, the card, feed/Stories/upload UI, browser verification, production Lighthouse and final documentation are authorized.
 
 ## Inspection and contract comparison
 
@@ -44,14 +44,32 @@ Cloudinary documentation https://cloudinary.com/documentation/authentication_sig
 - Tests: authorized synthetic media/live account only; record HTTP statuses/timing; absent access means Blocked, not passed. No account mutations beyond an authorized test upload without scope confirmation.
 - Status: Blocked. User confirmed no authorized Cloudinary/Firebase configuration; requested local verification only. Actual remote upload/one-hour expiry acceptance and rejection remain unverified.
 
-### 4.1 EvidencePostCard contract (later implementation)
+### 4.1 EvidencePostCard contract
 - Dependencies: 1.1.
 - Acceptance: src/components/EvidencePostCard.tsx, typed Post interface/PostCardProps, useState; semantic article username/formatted createdAt/mediaUrl/caption; image caption alt/loading=lazy; exact Verify Evidence/Evidence Verified aria-pressed toggle, stable parent _id keys; fictional content, responsive WCAG2.2AA/zero warnings. Verification toggle is a local UI mark, not proof of authenticity.
 - Tests: React state/escaping/formatting, keyboard/toggle/screen-reader names, browser console, AA scans/reflow/contrast and stable identity on reorder.
-- Status: Not started. Not authorized for implementation by this backend increment.
+- Status: Done.
 
-### 5.1 Final UI/full-homework verification (later)
-- Dependencies: 3.1,4.1; live3.2 tracked independently.
+### 4.2 Responsive feed, Stories and upload UI
+- Dependencies: 3.1,4.1.
+- Acceptance: reuse HW1 semantic newsfeed, native-dialog Stories/focus/cleanup and upload preview/progress patterns; stable _id keys, original fictional assets/content, responsive layouts. Connect Firebase email/password sign-in when configured; otherwise explicit demo/unconfigured state. Uploads through existing authenticated adapter, cancellation, failure rollback and retry; no claim of persisted posts or authenticated evidence.
+- Tests: typed UI, browser login fixture, success/failure/progress/abort, Stories/keyboard, reflow/AA and empty diagnostics for normal flows.
+- Status: Not started.
+
+### 4.3 Browser integration and accessibility verification
+- Dependencies: 4.2.
+- Acceptance: headless production Playwright with controlled Firebase/Cloudinary response fixtures, exact401/expiry/failure distinctions; axe AA, keyboard/focus, narrow/tablet/desktop/text resize and console evidence. Real provider3.2 remains Blocked.
+- Tests: unit/integration/E2E, no-emit/lint/build, actual JSON/screenshots; no fixture results represented as live acceptance.
+- Status: Not started.
+
+### 5.1 Production Lighthouse and regression verification
+- Dependencies: 4.3.
+- Acceptance: actual mobile/desktop production audits target100/100/100/100; preserve functionality/security and actual before/after JSON/HTML/configuration; disclose missed targets and manual limits.
+- Tests: Lighthouse, responsive/keyboard/axe regressions, no-emit/lint/build; no invented measurements.
+- Status: Not started.
+
+### 5.2 Final UI/full-homework verification
+- Dependencies: 5.1; live3.2 tracked independently.
 - Acceptance: architecture README, .env.example and verified AI failure audit, final requirement/security/history review; target Lighthouse100/100/100/100 where applicable, mobile/desktop actual reports and honest remaining limits.
 - Tests: final unit/integration/browser/AA/no-emit/lint/build; source/evidence links, secret/build tracking, scoped Git review. Do not claim whole HW4 complete while live or UI requirements remain unsupported.
 - Status: Not started.
@@ -75,3 +93,7 @@ Native FormData direct upload adapter integrated with exact authenticated signin
 ## 3.2 external verification record
 
 User answered: No; complete local verification and record live checks as blocked. No credentials were read, no live Cloudinary upload or Firebase token check was attempted, and no provider expiry result is claimed. Documentation-only status update; local31-test result is separate evidence.
+
+## 4.1 execution evidence
+
+Implemented exact typed EvidencePostCard contract with semantic article/time, username, caption-alt lazy image, useState verification aria-pressed toggle and explicit UI-only disclaimer. Adapted HW1 article/time/pressed patterns. Stable parent _id reorder state, text escaping, failed media and unsafe URL validation tested. React19 dependencies and owning strict JSX setup installed; no-emit/lint/build and34 tests passed. Raw report verification/tests.json; production/browser accessibility follows4.3, not claimed from unit tests.
