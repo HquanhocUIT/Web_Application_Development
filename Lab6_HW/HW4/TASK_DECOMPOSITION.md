@@ -42,7 +42,7 @@ Cloudinary documentation https://cloudinary.com/documentation/authentication_sig
 - Dependencies: 3.1 and authorized Cloudinary/Firebase setup.
 - Acceptance: genuine authenticated signing and upload; dated signature accepted within lifetime and rejected after provider window; preserve sanitized receipts, no secrets/production evidence uploads. Never backdate/advance signature parameters as a substitute for a real aged signature observation.
 - Tests: authorized synthetic media/live account only; record HTTP statuses/timing; absent access means Blocked, not passed. No account mutations beyond an authorized test upload without scope confirmation.
-- Status: Not started.
+- Status: Blocked. User confirmed no authorized Cloudinary/Firebase configuration; requested local verification only. Actual remote upload/one-hour expiry acceptance and rejection remain unverified.
 
 ### 4.1 EvidencePostCard contract (later implementation)
 - Dependencies: 1.1.
@@ -71,3 +71,7 @@ Implemented exact authenticated POST /sign-cloudinary Router with Cloudinary v2 
 ## 3.1 execution evidence
 
 Native FormData direct upload adapter integrated with exact authenticated signing route; fixed Cloudinary HTTPS destination, validated storage response, actual XHR progress callbacks/unknown totals, no Bearer to storage, abort/timeout/network/error cleanup and caller retry re-signing. File validation JPEG/PNG/WebP, nonempty<=10MiB; local expiry boundary t+3599999 accepted/t+3600000 rejected and future clock refusal. All31 tests/no-emit/lint/build pass; npm audit0 known vulnerabilities. Actual report verification/tests.json and source-hashes.json; tests explicitly use synthetic Firebase and injected XHR events, not real Cloudinary/browser throughput. README and audit explain provider-enforced file limits/one-use are not guaranteed by minimal timestamp+folder signing. No new AI failure observed in this task. Frontend card remains unimplemented.
+
+## 3.2 external verification record
+
+User answered: No; complete local verification and record live checks as blocked. No credentials were read, no live Cloudinary upload or Firebase token check was attempted, and no provider expiry result is claimed. Documentation-only status update; local31-test result is separate evidence.
