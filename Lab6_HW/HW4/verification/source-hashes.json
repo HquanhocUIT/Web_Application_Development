@@ -1,0 +1,18 @@
+{
+  "server/app.ts": "d3839ebd597888015c230db36b255fb5579d9112d6f0ff1bb68b394d01823d85",
+  "server/config.ts": "7883af3b2af1ad04b49810c3604a6b94372d8aaf0d768e71981a4eaeaf8bf5d9",
+  "server/index.ts": "a641ac80c7162ea4e71aaaf282f4e2e30c79bd0bf7d6799aedbb143cb45dfd99",
+  "server/middleware/verifyFirebaseToken.ts": "2522dda7499b11aa1ebadf7f7a7bbbc7d88aa99b1ff2a763f51548d7abbb6ca5",
+  "server/routes/cloudinarySign.ts": "14e7e97075d900828c5a344342bfbf19b3a49878db1b9c513dc56399af379b30",
+  "src/upload/direct.ts": "729e7e3096ea9dddd10752cffaea8bfd7fd06f9ab89189d2afa89d9fb00dc22d",
+  "shared/signing.ts": "792b1c21bda6aba57277ec00d3b09102bbb362137a8267a3e1c7af3ef1c8b3bf",
+  "tests/auth.test.ts": "ee7f9e4562c4adcae0560da665eac7250ffd98af1ecb83b17f4d96daadee72af",
+  "tests/signing.test.ts": "f28eda4a551bdc5602c0db1e4ff1183ceab50a0523e5e5c7fdfa77dfcfa59ed8",
+  "tests/upload.test.ts": "2539771d4d132cc63772fdab5dd55a1bed33865bed7df4b71c7e30e6146b071e",
+  "package.json": "dbf070fd6177c3d06b465dab5e00bb7a1c748e03ee4be11cde70bbf653a78355",
+  "package-lock.json": "34572d7e4d83fc3d0945530e78751522730b7a5fbd605adbb4a454c9407c745b",
+  "tsconfig.json": "ed3ef73a528927516cf899823fa995ed1c3995ca217b1490eb5083315cfa859e",
+  "tsconfig.build.json": "950602c4ecd782b9b9dfd365c2be8750b35a72794a637e0e9da6cd985ce22589",
+  "vitest.config.ts": "533b238f9bd2adf2b62cfc0ff181f08e17b9720c526d16c38c7acaa068bf809e",
+  "eslint.config.js": "ea49ec1a5d5f0bff80a7db1ae3563bf232a6069851a7ebe2d23ffc97e08557f2"
+}

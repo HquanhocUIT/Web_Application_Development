@@ -36,7 +36,7 @@ Cloudinary documentation https://cloudinary.com/documentation/authentication_sig
 - Dependencies: 2.1.
 - Acceptance: client library validates file/sign response, obtains authenticated signature, builds native FormData and fixed Cloudinary HTTPS URL, emits actual XHR progress (unknown total stays unknown), cancel/timeout/error cleanup; caller retry gets fresh signature. Bearer token sent only to same-origin signing route. Reject expired/future instructions before upload.
 - Tests: HTTP signing + client orchestration with controlled storage; inspect FormData, actual event-to-progress wiring, abort and listener cleanup, network/timeout/storage errors, expired boundaries, file validation and fresh-sign retry. Fixtures explicitly simulated; no fake success animation.
-- Status: Not started.
+- Status: Done.
 
 ### 3.2 Live provider upload and actual expiry verification
 - Dependencies: 3.1 and authorized Cloudinary/Firebase setup.
@@ -67,3 +67,7 @@ Verified Node24.12/npm11.7; independent pinned install and fresh npm ci --ignore
 ## 2.1 execution evidence
 
 Implemented exact authenticated POST /sign-cloudinary Router with Cloudinary v2 api_sign_request over server Unix timestamp+evidence-feed folder; exact public fields and ttl3600. No body overrides, no-store,20/min/IP limit and1KiB JSON limit; generic errors. All19 tests, no-emit/lint/build pass. Actual SDK invocation with synthetic credentials verifies contract; timestamp advances using injected clock, not a claim of provider expiry. Missing/expired token401 verified. Observed/fixed Express fourth-argument lint failure documented in audit. Actual report verification/tests.json.
+
+## 3.1 execution evidence
+
+Native FormData direct upload adapter integrated with exact authenticated signing route; fixed Cloudinary HTTPS destination, validated storage response, actual XHR progress callbacks/unknown totals, no Bearer to storage, abort/timeout/network/error cleanup and caller retry re-signing. File validation JPEG/PNG/WebP, nonempty<=10MiB; local expiry boundary t+3599999 accepted/t+3600000 rejected and future clock refusal. All31 tests/no-emit/lint/build pass; npm audit0 known vulnerabilities. Actual report verification/tests.json and source-hashes.json; tests explicitly use synthetic Firebase and injected XHR events, not real Cloudinary/browser throughput. README and audit explain provider-enforced file limits/one-use are not guaranteed by minimal timestamp+folder signing. No new AI failure observed in this task. Frontend card remains unimplemented.
