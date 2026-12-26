@@ -54,7 +54,7 @@ Cloudinary documentation https://cloudinary.com/documentation/authentication_sig
 - Dependencies: 3.1,4.1.
 - Acceptance: reuse HW1 semantic newsfeed, native-dialog Stories/focus/cleanup and upload preview/progress patterns; stable _id keys, original fictional assets/content, responsive layouts. Connect Firebase email/password sign-in when configured; otherwise explicit demo/unconfigured state. Uploads through existing authenticated adapter, cancellation, failure rollback and retry; no claim of persisted posts or authenticated evidence.
 - Tests: typed UI, browser login fixture, success/failure/progress/abort, Stories/keyboard, reflow/AA and empty diagnostics for normal flows.
-- Status: Not started.
+- Status: Done.
 
 ### 4.3 Browser integration and accessibility verification
 - Dependencies: 4.2.
@@ -97,3 +97,7 @@ User answered: No; complete local verification and record live checks as blocked
 ## 4.1 execution evidence
 
 Implemented exact typed EvidencePostCard contract with semantic article/time, username, caption-alt lazy image, useState verification aria-pressed toggle and explicit UI-only disclaimer. Adapted HW1 article/time/pressed patterns. Stable parent _id reorder state, text escaping, failed media and unsafe URL validation tested. React19 dependencies and owning strict JSX setup installed; no-emit/lint/build and34 tests passed. Raw report verification/tests.json; production/browser accessibility follows4.3, not claimed from unit tests.
+
+## 4.2 execution evidence
+
+Implemented responsive React19 newsfeed with stable _id keys and local reorder state, original fictional SVG illustrations, adapted HW1 Stories modal/keyboard/focus and upload preview/object-URL cleanup/pending rollback/cancel/retry. Firebase email/password client lazy-loads when configured, uses in-memory session, no fake production credentials. Exact signing/upload adapter integrated; uploaded posts explicitly tab-local. Express serves production assets with stricter self-only script/style CSP and fixed Firebase/Cloudinary connect origins. No-emit/lint/build and37 tests passed, including actual App reorder/validation and Stories controls. Browser conformance and normal-flow diagnostics are next4.3, not inferred from unit checks.

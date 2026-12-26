@@ -11,8 +11,11 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run --reporter=default --reporter=json --outputFile=verification/tests.json",
-    "build": "tsc -p tsconfig.build.json",
-    "start": "node --env-file-if-exists=.env dist/server/index.js"
+    "build": "npm run typecheck && vite build && tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/server/index.js",
+    "dev": "vite --host 127.0.0.1",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "cloudinary": "2.12.1",

@@ -21,7 +21,7 @@ export interface UploadOptions {
   createRequest?: () => UploadRequest
   now?: () => number
 }
-const fileSchema = z.instanceof(File).refine((f) => f.size > 0 && f.size <= 10 * 1024 * 1024, 'Choose a file up to10MiB.')
+export const fileSchema = z.instanceof(File).refine((f) => f.size > 0 && f.size <= 10 * 1024 * 1024, 'Choose a file up to10MiB.')
   .refine((f) => ['image/jpeg', 'image/png', 'image/webp'].includes(f.type), 'Choose JPEG,PNG or WebP.')
 export function assertFresh(policy: Signing, now: number) {
   if (now >= (policy.timestamp + policy.ttl) * 1000 || policy.timestamp * 1000 > now + 30_000) throw new Error('Upload permission expired or clock invalid. Retry for fresh permission.')

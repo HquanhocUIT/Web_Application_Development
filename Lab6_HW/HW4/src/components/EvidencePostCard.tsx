@@ -6,7 +6,7 @@ export interface PostCardProps { post: Post }
 export const postSchema = z.object({
   _id: z.string().min(1).max(128), username: z.string().trim().min(1).max(80), createdAt: z.iso.datetime(),
   mediaUrl: z.string().refine((value) => {
-    try { const url = new URL(value, 'https://local.invalid'); return (url.protocol === 'https:' && !url.username && !url.password) || (value.startsWith('/media/') && !value.includes('..')) }
+    try { const url = new URL(value, 'https://local.invalid'); return (value.startsWith('https://') && url.protocol === 'https:' && !url.username && !url.password) || /^\/media\/[a-zA-Z0-9_.-]+$/.test(value) }
     catch { return false }
   }), caption: z.string().trim().min(1).max(2000),
 })
