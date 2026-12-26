@@ -15,7 +15,8 @@
     "start": "node --env-file-if-exists=.env dist/server/index.js",
     "dev": "vite --host 127.0.0.1",
     "preview": "vite preview --host 127.0.0.1",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "build:verification": "node --import tsx scripts/build-verification.ts"
   },
   "dependencies": {
     "cloudinary": "2.12.1",

@@ -1,0 +1,526 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\eb62d7a9c49ba99e\\node_modules\\node\\bin\\node.exe",
+      "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW4\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW4\\playwright.config.ts",
+    "rootDir": "D:/CODING/Web_Application_Development/Lab6_HW/HW4/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/CODING/Web_Application_Development/Lab6_HW/HW4/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/CODING/Web_Application_Development/Lab6_HW/HW4/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW4\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW4\\tests\\browser",
+        "snapshotDir": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW4\\tests\\browser",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4188",
+          "headless": true,
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node --import tsx tests/fixtures/serve.ts",
+      "url": "http://127.0.0.1:4188",
+      "reuseExistingServer": false
+    }
+  },
+  "suites": [
+    {
+      "title": "feed.spec.ts",
+      "file": "feed.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "card toggles by keyboard and stays with stable _id after actual feed reorder",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6192,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('article').first().getByRole('button', { name: 'Verify Evidence', exact: true })\nExpected: \u001b[32m\"true\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('article').first().getByRole('button', { name: 'Verify Evidence', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('article').first().getByRole('button', { name: 'Verify Evidence', exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('article').first().getByRole('button', { name: 'Verify Evidence', exact: true })\nExpected: \u001b[32m\"true\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('article').first().getByRole('button', { name: 'Verify Evidence', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('article').first().getByRole('button', { name: 'Verify Evidence', exact: true })\u001b[22m\n\n    at D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW4\\tests\\browser\\feed.spec.ts:41:82",
+                    "location": {
+                      "file": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW4\\tests\\browser\\feed.spec.ts",
+                      "column": 82,
+                      "line": 41
+                    },
+                    "snippet": " \u001b[90m 39 |\u001b[39m   \u001b[36mawait\u001b[39m expect(first\u001b[33m.\u001b[39mgetByRole(\u001b[32m'img'\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'loading'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'lazy'\u001b[39m)\n \u001b[90m 40 |\u001b[39m   \u001b[36mconst\u001b[39m button \u001b[33m=\u001b[39m first\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Verify Evidence'\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 41 |\u001b[39m   \u001b[36mawait\u001b[39m button\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Space'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(button)\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'aria-pressed'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'true'\u001b[39m)\n \u001b[90m    |\u001b[39m                                                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 42 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Reverse order'\u001b[39m })\u001b[33m.\u001b[39mclick()\n \u001b[90m 43 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'article'\u001b[39m)\u001b[33m.\u001b[39mlast()\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Evidence Verified'\u001b[39m }))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'aria-pressed'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'true'\u001b[39m)\n \u001b[90m 44 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'article'\u001b[39m)\u001b[33m.\u001b[39mlast()\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m)\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW4\\tests\\browser\\feed.spec.ts",
+                        "column": 82,
+                        "line": 41
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('article').first().getByRole('button', { name: 'Verify Evidence', exact: true })\nExpected: \u001b[32m\"true\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('article').first().getByRole('button', { name: 'Verify Evidence', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('article').first().getByRole('button', { name: 'Verify Evidence', exact: true })\u001b[22m\n\n\n  39 |   await expect(first.getByRole('img')).toHaveAttribute('loading', 'lazy')\n  40 |   const button = first.getByRole('button', { name: 'Verify Evidence', exact: true })\n> 41 |   await button.focus(); await page.keyboard.press('Space'); await expect(button).toHaveAttribute('aria-pressed', 'true')\n     |                                                                                  ^\n  42 |   await page.getByRole('button', { name: 'Reverse order' }).click()\n  43 |   await expect(page.getByRole('article').last().getByRole('button', { name: 'Evidence Verified' })).toHaveAttribute('aria-pressed', 'true')\n  44 |   await page.getByRole('article').last().getByRole('button').press('Enter')\n    at D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW4\\tests\\browser\\feed.spec.ts:41:82"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T15:48:25.011Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW4\\test-results\\feed-card-toggles-by-keybo-316b9-d-after-actual-feed-reorder\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW4\\test-results\\feed-card-toggles-by-keybo-316b9-d-after-actual-feed-reorder\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW4\\tests\\browser\\feed.spec.ts",
+                    "column": 82,
+                    "line": 41
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "02288723d35f41b5ad69-9fc17580e51656512a3b",
+          "file": "feed.spec.ts",
+          "line": 36,
+          "column": 1
+        },
+        {
+          "title": "Stories modal supports arrows Home End Tab Escape and focus restoration",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1216,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T15:48:33.015Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "02288723d35f41b5ad69-21a7f64748faafad13d7",
+          "file": "feed.spec.ts",
+          "line": 47,
+          "column": 1
+        },
+        {
+          "title": "responsive AA feed and modal at 320px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3667,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T15:48:34.431Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "02288723d35f41b5ad69-b8c8100d7132f5d0577a",
+          "file": "feed.spec.ts",
+          "line": 58,
+          "column": 39
+        },
+        {
+          "title": "responsive AA feed and modal at 768px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3346,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T15:48:38.111Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "02288723d35f41b5ad69-45b2a2dd92ae3d84917b",
+          "file": "feed.spec.ts",
+          "line": 58,
+          "column": 39
+        },
+        {
+          "title": "responsive AA feed and modal at 1440px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2372,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T15:48:41.472Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "02288723d35f41b5ad69-d8cd6e765ef484453fa9",
+          "file": "feed.spec.ts",
+          "line": 58,
+          "column": 39
+        },
+        {
+          "title": "skip link, doubled text and form errors remain accessible",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1240,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW4\\tests\\browser\\feed.spec.ts:74:89",
+                    "location": {
+                      "file": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW4\\tests\\browser\\feed.spec.ts",
+                      "column": 89,
+                      "line": 74
+                    },
+                    "snippet": " \u001b[90m 72 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m { document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mstyle\u001b[33m.\u001b[39mfontSize \u001b[33m=\u001b[39m \u001b[32m'200%'\u001b[39m })\n \u001b[90m 73 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Upload media'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 74 |\u001b[39m   expect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth \u001b[33m<=\u001b[39m innerWidth))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\n \u001b[90m    |\u001b[39m                                                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 75 |\u001b[39m   \u001b[36mconst\u001b[39m report \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mAxeBuilder\u001b[39m({ page })\u001b[33m.\u001b[39mwithTags([\u001b[32m'wcag2a'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'wcag2aa'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'wcag21aa'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'wcag22aa'\u001b[39m])\u001b[33m.\u001b[39manalyze()\n \u001b[90m 76 |\u001b[39m   \u001b[36mawait\u001b[39m writeFile(info\u001b[33m.\u001b[39moutputPath(\u001b[32m'axe-doubled-text.json'\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(report\u001b[33m,\u001b[39m \u001b[36mnull\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m))\u001b[33m;\u001b[39m expect(report\u001b[33m.\u001b[39mviolations)\u001b[33m.\u001b[39mtoEqual([])\n \u001b[90m 77 |\u001b[39m })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW4\\tests\\browser\\feed.spec.ts",
+                        "column": 89,
+                        "line": 74
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  72 |   await page.evaluate(() => { document.documentElement.style.fontSize = '200%' })\n  73 |   await page.getByRole('button', { name: 'Upload media' }).click(); await expect(page.getByRole('alert')).toBeVisible()\n> 74 |   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)\n     |                                                                                         ^\n  75 |   const report = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()\n  76 |   await writeFile(info.outputPath('axe-doubled-text.json'), JSON.stringify(report, null, 2)); expect(report.violations).toEqual([])\n  77 | })\n    at D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW4\\tests\\browser\\feed.spec.ts:74:89"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T15:48:43.849Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW4\\test-results\\feed-skip-link-doubled-tex-89e1c-rm-errors-remain-accessible\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW4\\test-results\\feed-skip-link-doubled-tex-89e1c-rm-errors-remain-accessible\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW4\\tests\\browser\\feed.spec.ts",
+                    "column": 89,
+                    "line": 74
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "02288723d35f41b5ad69-337629019e2221b43fbf",
+          "file": "feed.spec.ts",
+          "line": 69,
+          "column": 1
+        },
+        {
+          "title": "Firebase client login, direct FormData upload success and sign out using controlled services",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1894,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T15:48:47.349Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "02288723d35f41b5ad69-aee134d2080495f64cb9",
+          "file": "feed.spec.ts",
+          "line": 78,
+          "column": 1
+        },
+        {
+          "title": "controlled storage failure rolls back pending card and retry obtains fresh signing instructions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1950,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T15:48:49.481Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "02288723d35f41b5ad69-2281e2b63219d6edfd2c",
+          "file": "feed.spec.ts",
+          "line": 93,
+          "column": 1
+        },
+        {
+          "title": "controlled signing401 and expired policy never begin storage upload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2518,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T15:48:51.446Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "02288723d35f41b5ad69-2a90e269e3c49ff6193b",
+          "file": "feed.spec.ts",
+          "line": 102,
+          "column": 1
+        },
+        {
+          "title": "pending upload cancellation cleans up without adding a post",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1237,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T15:48:53.977Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "02288723d35f41b5ad69-638dc1e1e6fec306f941",
+          "file": "feed.spec.ts",
+          "line": 111,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-26T15:48:22.216Z",
+    "duration": 34415.758,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

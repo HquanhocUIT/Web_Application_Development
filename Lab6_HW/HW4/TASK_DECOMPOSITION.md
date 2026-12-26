@@ -60,7 +60,7 @@ Cloudinary documentation https://cloudinary.com/documentation/authentication_sig
 - Dependencies: 4.2.
 - Acceptance: headless production Playwright with controlled Firebase/Cloudinary response fixtures, exact401/expiry/failure distinctions; axe AA, keyboard/focus, narrow/tablet/desktop/text resize and console evidence. Real provider3.2 remains Blocked.
 - Tests: unit/integration/E2E, no-emit/lint/build, actual JSON/screenshots; no fixture results represented as live acceptance.
-- Status: Not started.
+- Status: Done.
 
 ### 5.1 Production Lighthouse and regression verification
 - Dependencies: 4.3.
@@ -101,3 +101,7 @@ Implemented exact typed EvidencePostCard contract with semantic article/time, us
 ## 4.2 execution evidence
 
 Implemented responsive React19 newsfeed with stable _id keys and local reorder state, original fictional SVG illustrations, adapted HW1 Stories modal/keyboard/focus and upload preview/object-URL cleanup/pending rollback/cancel/retry. Firebase email/password client lazy-loads when configured, uses in-memory session, no fake production credentials. Exact signing/upload adapter integrated; uploaded posts explicitly tab-local. Express serves production assets with stricter self-only script/style CSP and fixed Firebase/Cloudinary connect origins. No-emit/lint/build and37 tests passed, including actual App reorder/validation and Stories controls. Browser conformance and normal-flow diagnostics are next4.3, not inferred from unit checks.
+
+## 4.3 execution evidence
+
+Actual production-bundled browser verification:12/12 headless Chromium tests,0 skipped/flaky; native Firebase client with controlled identity HTTP responses, actual Express signing/real Cloudinary SDK with synthetic server credentials, native FormData storage fixtures. Covers login/rejection,401, expired local policy, success/failure/retry/abort, exact card keyboard/state/reorder and Stories modal/focus. Seven axe scans0 violations;10 repeated incomplete short-glyph/avatar nodes retained and4 computed contrast samples pass (minimum9.0643:1). Normal-flow browser diagnostics empty; deliberate400/401/403 resource failures retained separately. No-emit/lint and38 unit tests pass; production build passed. Fixed real200% header overflow and stale-label test locator, actual8-pass/2-fail first run retained. Evidence verification/ui-before, ui-reviewed, ui-final; no remote service acceptance claimed.
