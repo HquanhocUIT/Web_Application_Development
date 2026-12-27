@@ -73,3 +73,25 @@ Exported/invoked trackCoreWebVitals uses supported web-vitals5.1 onLCP/onINP/onC
 ## 4.1 actual evidence - 2026-12-28
 
 Final review fixes a real env-file/CSP mismatch: actual pre-fix isolated assertion failed; security headers now use Vite production file/shell precedence and public-name guard. New4-child regression verifies file DSN/API, shell/blank overrides, tunnel-only delivery and private-name rejection; default5s fixture timeout reproduced then bounded child5s/case25s corrected. Accepted Node20 typecheck/lint/104 unit/both builds/17 browser/install/audit all8 checks pass,0fail/pending/skip/flaky,0 known advisories. Same owning lock freshly clean-installed in final-2026-12-28; current full acceptance after Node-only fix is accepted-final-2026-12-28. Actual latest LCP288ms INP112ms CLS0.0018308189577526516 meet all strict targets.10 axe scans0 verified violations,25 incomplete node occurrences retained; keyboard/reflow/contrast and AI-viewed responsive screenshots saved. Actual production Lighthouse mobile95/100/100/100 desktop100/100/100/100; mobile TBT249ms/coverage/dependency limits honest, required features retained. External current CLI Node24 only; app/CI/server Node20. Lossless reports/build-hash equivalence verified after header fix.76 source/config/workflow hashes,20 doc links, raw archives/current schema/metrics/error receipts, secure env/config, CI/HW3 preservation/history/staged scope all checked. README/env/WBS/actual failure audit finalized. No remote GitHub/Ubuntu, hosted Sentry/feed/deployment/field-p75/full human AT claim; unrelated work preserved.
+
+## Authorized follow-up - 2026-12-28
+
+Earlier Done tasks record their actual historical scope. This follow-up verifies retained integration, adds portable deployment configuration, measures fresh production performance with Sentry enabled, and reviews HW1-HW6 read-only. No earlier homework implementation is authorized for revision.
+
+### 5.1 Retained integration, deployment configuration and remote availability
+- Dependencies: 4.1.
+- Acceptance: inspect HW3-derived tracker/standings/Stories and current CI/Sentry contracts; add safe portable hosting configuration and operator deployment instructions without copying HW3 identity or publishing local history. Verify remote CI/Sentry only if matching source/config/access exists; record unavailable integrations honestly.
+- Tests: deployment path/header/env validation; relevant regression/typecheck/lint/build; read-only GitHub availability check and configuration-presence checks without secret values.
+- Status: Not started.
+
+### 5.2 Fresh baseline, production optimization and interactive performance
+- Dependencies: 5.1.
+- Acceptance: preserve fresh mobile/desktop before/after Lighthouse JSON/HTML, URL/config/versions/times/hashes; inspect actionable diagnostics and optimize while preserving tracker/Stories/early Sentry tracing and errors. Target all four categories100; LCP<2500ms, INP<200ms, CLS<0.1; honestly document misses. Measure INP through actual interactive web-vitals, never TBT substitution.
+- Tests: actual Lighthouse production monitoring build with real SDK/local synthetic receiver, independent interactive metric envelopes; typecheck/lint/Vitest/Playwright/build regressions; preserve failed attempts as well as accepted reports.
+- Status: Not started.
+
+### 6.1 Final HW6 audit and read-only HW1-HW6 requirement review
+- Dependencies: 5.2.
+- Acceptance: finalize README/env/WBS and actual AI failure audit with affected files/root causes/fixes/evidence; review all HW6 contracts, security/accessibility/history and document read-only coverage/docs/commits/blockers for HW1-HW6. No prior-homework changes or unsupported completion claims.
+- Tests: final typecheck/ESLint/Vitest/Playwright/production builds; source/workflow/env/evidence/hash/link/staged-scope review; preserve historical versus fresh test distinctions and unavailable remote/field/human checks.
+- Status: Not started.
