@@ -54,8 +54,10 @@ test('real MCP tools enforce parent approval, denial, schema rejection and uncha
   allow = false
   assert.equal((await host.call('propose_a11y_patch', { ...input, after: '<button>Cancel</button>' })).isError, true)
   const count = prompts
-  for (const patch of [{ approved: true }, { apply: true }, { path: '../page.html' }, { auditId: '00000000-0000-4000-8000-000000000001' }]) assert.equal((await host.call('propose_a11y_patch', { ...input, ...patch })).isError, true)
+  for (const patch of [{ approved: true }, { path: '../page.html' }, { auditId: '00000000-0000-4000-8000-000000000001' }]) assert.equal((await host.call('propose_a11y_patch', { ...input, ...patch })).isError, true)
   assert.equal(prompts, count)
+  assert.equal((await host.call('propose_a11y_patch', { ...input, apply: true })).isError, true)
+  assert.equal(prompts, count + 1) // New write operation must ask again; old proposal approval grants no write.
   assert.deepEqual(await snapshot(root), before)
   assert.ok(host.transport.messages > 5)
   await host.close()
@@ -102,5 +104,6 @@ test('direct stdio caller without IPC cannot approve a valid evidence-backed pro
   const before = await snapshot(root)
   const result = await client.callTool({ name: 'propose_a11y_patch', arguments: { projectId: 'fixture', path: 'page.html', auditId: audit.auditId, findingId: finding.id, before: '<button></button>', after: '<button>Send</button>' } })
   assert.equal(result.isError, true)
+  assert.equal((await client.callTool({ name: 'propose_a11y_patch', arguments: { projectId: 'fixture', path: 'page.html', auditId: audit.auditId, findingId: finding.id, before: '<button></button>', after: '<button>Send</button>', apply: true } })).isError, true)
   assert.deepEqual(await snapshot(root), before)
 })

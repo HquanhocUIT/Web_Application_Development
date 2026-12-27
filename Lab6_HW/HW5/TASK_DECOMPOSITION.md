@@ -48,7 +48,7 @@ Official SDK v2 docs confirm McpServer/registerTool/schema/output/serveStdio API
 - Dependencies: 3.1.
 - Acceptance: native ToolLoopAgent stopWhen:isStepCount(15), proposal user-approval setting/supported native API and server gate; cumulative budgets across resumes, only two read-only tools autonomous. End-to-end operator/IPC source-apply workflow shows action and exact text; stdio stderr-only diagnostics.
 - Tests: synthetic model loops/approval/denial,15-step termination, direct MCP bypass rejection, actual process stdio/IPC negotiation and safe teardown. No real model/provider receipt claimed without access.
-- Status: Not started.
+- Status: Done.
 
 ### 4.1 Final local contracts, documentation and regression
 - Dependencies: 3.2.
@@ -71,3 +71,7 @@ Added explicit typed scanEnvSecrets registration with readOnlyHint:true, retaine
 ## 3.1 actual evidence - 2026-12-27
 
 Added apply:true operation bound into typed human approval preview; default remains proposal-only. Source-version/expiry/replay gate runs before diff generation and any file effect; direct missing-channel callers fail closed. JSX replacements are exact AST node-range checked and syntax validated without evaluation. Approved existing-file writes use bounded canonical reads, junction/hard-link rejection, revalidation and same-directory atomic replacement; result is schema-validated before writing. Human prompt explicitly warns when source modification is requested. No-emit/lint/build and7 scoped approval/proposal/write tests pass,0fail/skip. Initial6-pass/1-fail Windows file-symlink fixture EPERM was corrected to supported directory junction plus hard-link tests and audited. External uncooperative filesystem races are not claimed OS-level compare-and-swap safe; final docs retain that limit.
+
+## 3.2 actual evidence - 2026-12-27
+
+Native ToolLoopAgent isStepCount(15), user-approval setting and cumulative budgets preserved; read-only calls autonomous. Actual MCP/model/IPC integration11 tests passed including deny-native, deny-server and both-approve JSX application, direct-no-IPC denial and headless human CLI denial. Added operator review-patch CLI with fresh audit, human approval before mutating invocation and separate server source-version-bound approval. Updated misleading no-write error/prompt text. After a real failing BOM test (verification/bom-before.log), fixed UTF8 BOM preservation in source versions/writes, retained CRLF, canonicalized concurrent-write mutex;12 focused agent/approval/writer regressions pass after fix,0fail/skip. No-emit/lint/build pass. Unused CLI destructure lint failure and real BOM regression are audited; final full suite remains4.1 acceptance. No actual user's project was patched; approved effects in tests are isolated synthetic fixtures.

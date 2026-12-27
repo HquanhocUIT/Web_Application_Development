@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { lstat, open, rename, unlink } from 'node:fs/promises'
+import { lstat, open, realpath, rename, unlink } from 'node:fs/promises'
 import { resolve, join } from 'node:path'
 import { readScoped, scopedDirectory, segments } from './files.js'
 import { limits } from '../domain/report.js'
@@ -8,11 +8,12 @@ const active = new Set<string>()
 /** Existing-file atomic replacement after approval; no general write or shell API. */
 export async function applyScoped(root: string, path: string, expected: string, updated: string, signal?: AbortSignal): Promise<void> {
   const parts = segments(path), absolute = resolve(root, ...parts)
-  if (active.has(absolute) || signal?.aborted || Buffer.byteLength(updated) > limits.fileBytes) throw new Error('Source unavailable.')
-  active.add(absolute)
+  const canonical = await realpath(absolute)
+  if (active.has(canonical) || signal?.aborted || Buffer.byteLength(updated) > limits.fileBytes) throw new Error('Source unavailable.')
+  active.add(canonical)
   let temporary: string | undefined
   try {
-    const current = async () => new TextDecoder('utf-8', { fatal: true }).decode(await readScoped(root, absolute))
+    const current = async () => new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(await readScoped(root, absolute))
     if (await current() !== expected) throw new Error('Source changed.')
     const parentPath = parts.slice(0, -1).join('/') || '.'
     const parent = await scopedDirectory(root, parentPath), mode = (await lstat(absolute)).mode & 0o777
@@ -24,6 +25,6 @@ export async function applyScoped(root: string, path: string, expected: string, 
     await rename(temporary, absolute)
   } finally {
     if (temporary) await unlink(temporary).catch(() => {})
-    active.delete(absolute)
+    active.delete(canonical)
   }
 }

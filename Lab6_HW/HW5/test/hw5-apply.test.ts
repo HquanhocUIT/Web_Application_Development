@@ -70,3 +70,17 @@ test('HW5 human prompt explicitly distinguishes source apply from proposal-only'
   const allowed = await confirm({ preview: { apply: true, path: 'Button.tsx', before: input.before, after: input.after } }, { interactive: true, question: async (prompt) => { displayed = prompt; return `APPROVE ${/Type APPROVE ([a-f0-9-]+)/.exec(prompt)?.[1]}` } })
   assert.equal(allowed, true); assert.match(displayed, /APPROVE SOURCE MODIFICATION/); assert.doesNotMatch(displayed, /No source will be written/)
 })
+test('HW5 approved replacement preserves the original UTF8 BOM and CRLF outside the JSX edit', async (t) => {
+  const { root } = await fixture(t), path = join(root, input.path)
+  const source = '\ufeffexport const Button = () => <button />;\r\n'
+  await writeFile(path, source, 'utf8')
+  const proposer = createProposer(new Map([['fixture', root]]), evidence(), new ApprovalGate(async () => true), ports)
+  await proposer({ ...input, apply: true })
+  assert.equal(await readFile(path, 'utf8'), source.replace(input.before, input.after))
+})
+test('HW5 concurrent aliases cannot both replace the same approved source', async (t) => {
+  const { root } = await fixture(t); await writeFile(join(root, input.path), original)
+  const alias = process.platform === 'win32' ? input.path.toLowerCase() : input.path
+  const results = await Promise.allSettled([applyScoped(root, input.path, original, 'first'), applyScoped(root, alias, original, 'second')])
+  assert.equal(results.filter((entry) => entry.status === 'fulfilled').length, 1)
+})

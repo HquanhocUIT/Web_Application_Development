@@ -44,4 +44,4 @@ async function main(): Promise<void> {
     if (fixture) { fixture.closeAllConnections(); await new Promise<void>((resolve) => fixture?.close(() => resolve())) }
   }
 }
-await main().catch(() => { process.stderr.write('HW5 QA unavailable. Check configuration and local prerequisites; no source was modified.\n'); process.exitCode = 1 })
+await main().catch(() => { process.stderr.write('HW5 QA unavailable. Check configuration and inspect operation results before retrying.\n'); process.exitCode = 1 })

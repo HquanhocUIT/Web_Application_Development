@@ -1,0 +1,6 @@
+{
+  "archivedConvertedBytesSha256": "a8a6ac1f0e8419d6dbd475c39cafb923cb12298f5800b052b233337d412c31c6",
+  "archive": "bom-before-original.zip",
+  "readableLog": "bom-before.log",
+  "history": "PowerShell UTF16 stdout was converted to UTF8; Windows newline translation doubled CR. Archive preserves that intermediate byte stream. Readable log normalizes CR/newline/trailing display whitespace only; failure assertions/counts and embedded source BOM are unchanged."
+}

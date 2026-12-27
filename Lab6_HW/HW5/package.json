@@ -12,7 +12,8 @@
     "build": "tsc",
     "test": "npm run build && node --test --test-concurrency=1 dist/test/*.test.js",
     "start": "node dist/src/server.js",
-    "qa": "node dist/src/qa.js"
+    "qa": "node dist/src/qa.js",
+    "review-patch": "node dist/src/review-patch.js"
   },
   "dependencies": {
     "@axe-core/playwright": "4.14.1",

@@ -24,7 +24,7 @@ export function createProposer(projects: ReadonlyMap<string, string>, store: Aud
       if (!root || !/\.(?:html|[jt]sx|css)$/i.test(input.path) || safePath(input.path) !== input.path || !store.finding(input.auditId, input.findingId) || input.before === input.after || signal?.aborted) throw new Error()
       const parts = ports.segments(input.path)
       const absolute = resolve(root, ...parts)
-      const read = async () => new TextDecoder('utf-8', { fatal: true }).decode(await ports.read(root, absolute))
+      const read = async () => new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(await ports.read(root, absolute))
       const original = await read()
       const index = original.indexOf(input.before)
       if (index < 0 || index !== original.lastIndexOf(input.before)) throw new Error()
