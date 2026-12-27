@@ -27,6 +27,6 @@ await cp('dist', 'artifacts/release/dist', { recursive: true })
 await writeFile('artifacts/release/release.json', JSON.stringify({
   sourceCommit: context.GITHUB_SHA, repository: context.GITHUB_REPOSITORY, event: context.GITHUB_EVENT_NAME, ref: context.GITHUB_REF,
   ciRun: `https://github.com/${context.GITHUB_REPOSITORY}/actions/runs/${context.GITHUB_RUN_ID}`,
-  preparedAt: new Date().toISOString(), checksPassedBeforePackaging: true,
-  publication: 'Candidate only. Trusted operator verifies completed CI and promotes matching source through Sites; never auto-publish PR code.', hashes,
+  preparedAt: new Date().toISOString(), checksPassedBeforePackaging: null,
+  publication: 'Candidate only. Packaging does not verify gates. Trusted operator verifies completed CI and promotes matching source through the configured host; never auto-publish PR code.', hashes,
 }, null, 2))

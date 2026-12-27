@@ -19,7 +19,7 @@ test.each(['valid', 'private-map', 'canary'] as const)('release packaging enforc
     if (scenario === 'valid') {
       execute()
       const manifest: unknown = JSON.parse(await readFile(join(directory, 'artifacts/release/release.json'), 'utf8'))
-      expect(manifest).toMatchObject({ sourceCommit: 'a'.repeat(40), publication: expect.stringContaining('Candidate only') })
+      expect(manifest).toMatchObject({ sourceCommit: 'a'.repeat(40), checksPassedBeforePackaging: null, publication: expect.stringContaining('Candidate only') })
       expect(await readFile(join(directory, 'artifacts/release/dist/index.html'), 'utf8')).toContain('Controlled fixture')
     } else {
       let stderr = ''

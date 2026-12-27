@@ -93,3 +93,5 @@ No hosted Sentry, verified real football feed, deployment, remote Actions execut
 Final review also fixes a real env-file/CSP mismatch and tests it in isolated child processes: file-provided public DSN/API, shell precedence, blank API override, tunnel-only self delivery and private-key-name rejection all pass. An actual failing pre-fix assertion and a subsequent case-timeout failure are preserved separately. The measured compiled production asset hashes still match after this Node-only correction. Final source/workflow/evidence review and current accepted results are in the final guide.
 
 The local SDK receiver applies generated _headers for verification. A production host must apply equivalent headers; Vite preview is a local preview and does not itself configure your hosting platform.
+
+Deployment candidate and release verification/rollback: [DEPLOYMENT.md](DEPLOYMENT.md). No HW6 publication receipt is claimed.

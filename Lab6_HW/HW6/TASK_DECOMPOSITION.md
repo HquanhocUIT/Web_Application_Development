@@ -82,7 +82,7 @@ Earlier Done tasks record their actual historical scope. This follow-up verifies
 - Dependencies: 4.1.
 - Acceptance: inspect HW3-derived tracker/standings/Stories and current CI/Sentry contracts; add safe portable hosting configuration and operator deployment instructions without copying HW3 identity or publishing local history. Verify remote CI/Sentry only if matching source/config/access exists; record unavailable integrations honestly.
 - Tests: deployment path/header/env validation; relevant regression/typecheck/lint/build; read-only GitHub availability check and configuration-presence checks without secret values.
-- Status: Not started.
+- Status: Done.
 
 ### 5.2 Fresh baseline, production optimization and interactive performance
 - Dependencies: 5.1.
@@ -95,3 +95,7 @@ Earlier Done tasks record their actual historical scope. This follow-up verifies
 - Acceptance: finalize README/env/WBS and actual AI failure audit with affected files/root causes/fixes/evidence; review all HW6 contracts, security/accessibility/history and document read-only coverage/docs/commits/blockers for HW1-HW6. No prior-homework changes or unsupported completion claims.
 - Tests: final typecheck/ESLint/Vitest/Playwright/production builds; source/workflow/env/evidence/hash/link/staged-scope review; preserve historical versus fresh test distinctions and unavailable remote/field/human checks.
 - Status: Not started.
+
+## 5.1 actual evidence - 2026-12-28
+
+Retained HW3-derived UI/domain/feed and exact CI/Sentry contracts inspected. Portable HW6-only Netlify config/runbook added, parsed via tomllib; Node20 typecheck/lint/build and5 targeted release/CI tests pass. Actual review corrected copied release manifest unsupported checksPassedBeforePackaging:true to null with regression assertion. Public API14 historical HW3 runs do not cover current HW6 SHA (422); no local env file/session Sentry config. No hosted/deployment claim. Evidence verification/deployment-2026-12-28/review.json and logs.

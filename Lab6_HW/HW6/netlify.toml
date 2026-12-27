@@ -1,0 +1,9 @@
+# Select Lab6_HW/HW6 as the site base/package directory in Netlify.
+[build]
+  base = "Lab6_HW/HW6"
+  publish = "dist"
+  command = "npm ci && npm run typecheck && npm run lint && npm run test && npm run build"
+[build.environment]
+  NODE_VERSION = "20.20.2"
+  NPM_VERSION = "10.9.0"
+# No catch-all rewrite: missing API/tunnel paths must not return index.html.
