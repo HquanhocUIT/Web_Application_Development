@@ -1,0 +1,68 @@
+{
+  "scope": "Actual automated scans; incompletes retained, scripted keyboard/reflow/contrast checks are separate. Not full manual WCAG certification.",
+  "scanCount": 10,
+  "verifiedViolationRules": 0,
+  "incompleteNodeOccurrences": 25,
+  "scans": [
+    {
+      "path": "e2e/accessibility-responsive-A-59b6a-d-and-story-dialog-at-320px-ui/axe-dashboard.json",
+      "violations": 0,
+      "incompleteRules": 1,
+      "incompleteNodes": 2
+    },
+    {
+      "path": "e2e/accessibility-responsive-A-59b6a-d-and-story-dialog-at-320px-ui/axe-story-dialog.json",
+      "violations": 0,
+      "incompleteRules": 1,
+      "incompleteNodes": 1
+    },
+    {
+      "path": "e2e/accessibility-responsive-A-a9512-d-and-story-dialog-at-768px-ui/axe-dashboard.json",
+      "violations": 0,
+      "incompleteRules": 1,
+      "incompleteNodes": 3
+    },
+    {
+      "path": "e2e/accessibility-responsive-A-a9512-d-and-story-dialog-at-768px-ui/axe-story-dialog.json",
+      "violations": 0,
+      "incompleteRules": 1,
+      "incompleteNodes": 4
+    },
+    {
+      "path": "e2e/accessibility-responsive-A-d07ac--and-story-dialog-at-1440px-ui/axe-dashboard.json",
+      "violations": 0,
+      "incompleteRules": 0,
+      "incompleteNodes": 0
+    },
+    {
+      "path": "e2e/accessibility-responsive-A-d07ac--and-story-dialog-at-1440px-ui/axe-story-dialog.json",
+      "violations": 0,
+      "incompleteRules": 1,
+      "incompleteNodes": 2
+    },
+    {
+      "path": "e2e/accessibility-responsive-A-d32d7-d-and-story-dialog-at-390px-ui/axe-dashboard.json",
+      "violations": 0,
+      "incompleteRules": 1,
+      "incompleteNodes": 2
+    },
+    {
+      "path": "e2e/accessibility-responsive-A-d32d7-d-and-story-dialog-at-390px-ui/axe-story-dialog.json",
+      "violations": 0,
+      "incompleteRules": 1,
+      "incompleteNodes": 1
+    },
+    {
+      "path": "e2e/accessibility-skip-link-ac-7c2e7--keyboard-access-and-reflow-ui/axe-doubled-text.json",
+      "violations": 0,
+      "incompleteRules": 1,
+      "incompleteNodes": 10
+    },
+    {
+      "path": "e2e/accessibility-validation-e-21321--no-automated-AA-violations-ui/axe-feed-error.json",
+      "violations": 0,
+      "incompleteRules": 0,
+      "incompleteNodes": 0
+    }
+  ]
+}

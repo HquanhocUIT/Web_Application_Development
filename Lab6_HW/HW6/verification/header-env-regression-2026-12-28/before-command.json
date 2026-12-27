@@ -1,0 +1,17 @@
+{
+  "recordedAt": "2026-12-27T17:37:38.221383+00:00",
+  "command": [
+    "C:/Users/me/AppData/Local/npm-cache/_npx/ebaba8b9e55fd0a9/node_modules/node/bin/node.exe",
+    "D:/node/node_modules/npm/bin/npm-cli.js",
+    "run",
+    "test",
+    "--",
+    "src/application/header-env.test.ts",
+    "--reporter=default",
+    "--reporter=json",
+    "--outputFile=D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\verification\\header-env-regression-2026-12-28\\before-results.json"
+  ],
+  "cwd": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6",
+  "exitCode": 1,
+  "scope": "Actual expected failing isolated env-file regression before the header-loader correction. Synthetic config only."
+}

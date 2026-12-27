@@ -1,0 +1,221 @@
+{
+  "reviewedAt": "2026-12-27T17:50:27.547337+00:00",
+  "status": "Passed",
+  "sourceHashFiles": 76,
+  "allCurrentChecksPassed": true,
+  "typedUnitAndBrowserCounts": [
+    104,
+    17
+  ],
+  "exactRootCiContractCheckedByUnit": true,
+  "oldHw3JobByteHashPreserved": true,
+  "lab6PrAndHw3PackageUnchanged": true,
+  "otherHomeworkAndRootGuidanceClean": true,
+  "onlyAuthorizedCommitPaths": true,
+  "strictNode20TypescriptAndNoLocalFileDependency": true,
+  "independentManifestLockAndEnginePolicyMatch": true,
+  "noTrackedDependenciesBuildOrSecretEnv": true,
+  "rawLogArchiveHashesVerified": true,
+  "actualPreFixHeaderRegressionRetained": true,
+  "actualDistributionUnitsAndTargetsVerified": true,
+  "lighthouseCompressedRawHashesVerified": true,
+  "finalMeasuredBuildIdentical": true,
+  "normalBrowserDiagnostics": "Zero unexpected diagnostics in guarded UI/native/explicit metric cases; deliberate runtime ErrorEvent labeled separately.",
+  "automatedAccessibility": {
+    "scope": "Actual automated scans; incompletes retained, scripted keyboard/reflow/contrast checks are separate. Not full manual WCAG certification.",
+    "scanCount": 10,
+    "verifiedViolationRules": 0,
+    "incompleteNodeOccurrences": 25,
+    "scans": [
+      {
+        "path": "e2e/accessibility-responsive-A-59b6a-d-and-story-dialog-at-320px-ui/axe-dashboard.json",
+        "violations": 0,
+        "incompleteRules": 1,
+        "incompleteNodes": 2
+      },
+      {
+        "path": "e2e/accessibility-responsive-A-59b6a-d-and-story-dialog-at-320px-ui/axe-story-dialog.json",
+        "violations": 0,
+        "incompleteRules": 1,
+        "incompleteNodes": 1
+      },
+      {
+        "path": "e2e/accessibility-responsive-A-a9512-d-and-story-dialog-at-768px-ui/axe-dashboard.json",
+        "violations": 0,
+        "incompleteRules": 1,
+        "incompleteNodes": 3
+      },
+      {
+        "path": "e2e/accessibility-responsive-A-a9512-d-and-story-dialog-at-768px-ui/axe-story-dialog.json",
+        "violations": 0,
+        "incompleteRules": 1,
+        "incompleteNodes": 4
+      },
+      {
+        "path": "e2e/accessibility-responsive-A-d07ac--and-story-dialog-at-1440px-ui/axe-dashboard.json",
+        "violations": 0,
+        "incompleteRules": 0,
+        "incompleteNodes": 0
+      },
+      {
+        "path": "e2e/accessibility-responsive-A-d07ac--and-story-dialog-at-1440px-ui/axe-story-dialog.json",
+        "violations": 0,
+        "incompleteRules": 1,
+        "incompleteNodes": 2
+      },
+      {
+        "path": "e2e/accessibility-responsive-A-d32d7-d-and-story-dialog-at-390px-ui/axe-dashboard.json",
+        "violations": 0,
+        "incompleteRules": 1,
+        "incompleteNodes": 2
+      },
+      {
+        "path": "e2e/accessibility-responsive-A-d32d7-d-and-story-dialog-at-390px-ui/axe-story-dialog.json",
+        "violations": 0,
+        "incompleteRules": 1,
+        "incompleteNodes": 1
+      },
+      {
+        "path": "e2e/accessibility-skip-link-ac-7c2e7--keyboard-access-and-reflow-ui/axe-doubled-text.json",
+        "violations": 0,
+        "incompleteRules": 1,
+        "incompleteNodes": 10
+      },
+      {
+        "path": "e2e/accessibility-validation-e-21321--no-automated-AA-violations-ui/axe-feed-error.json",
+        "violations": 0,
+        "incompleteRules": 0,
+        "incompleteNodes": 0
+      }
+    ]
+  },
+  "history": [
+    "9b23edb feat(hw6): WBS 3.2 track real Web Vitals with units privacy and local budget evidence",
+    "2cf725a feat(hw6): WBS 3.1 implement exact Sentry module fixed sampling secure targets and native error coverage",
+    "91ebf59 feat(hw6): WBS 2.1 add exact quality-gate while preserving HW3 jobs and verify local CI",
+    "fc0d578 feat(hw6): WBS 1.1 establish tested independent Node20 tracker foundation",
+    "90b6dd8 docs(hw6): WBS 0.1 compare Node20 CI and Sentry contracts before implementation"
+  ],
+  "envVariables": [
+    "VITE_DATA_MODE",
+    "VITE_REFRESH_MS",
+    "VITE_SENTRY_DSN",
+    "VITE_SENTRY_ENVIRONMENT",
+    "VITE_RELEASE",
+    "VITE_SENTRY_TRACES_SAMPLE_RATE",
+    "VITE_TRACE_API_ORIGIN"
+  ],
+  "limits": [
+    "Remote GitHub/Ubuntu runner",
+    "Hosted Sentry ingestion",
+    "Verified real football feed",
+    "Deployment",
+    "Full human assistive-technology/cross-browser certification",
+    "Production field p75/traffic capacity"
+  ],
+  "localMarkdownLinks": [
+    {
+      "document": "README.md",
+      "target": "../../.github/workflows/ci.yml",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "src/lib/observability.ts",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "TASK_DECOMPOSITION.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "AI_Failure_Audit.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "CONTRACTS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": ".env.example",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "verification/ci-preservation.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "verification/ci-2026-12-28/README.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "verification/explicit-vitals-corrected-2026-12-28/README.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "verification/accepted-final-2026-12-28/README.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "verification/lighthouse-2026-12-28/README.md",
+      "exists": true
+    },
+    {
+      "document": "AI_Failure_Audit.md",
+      "target": "verification/lighthouse-2026-12-28/README.md",
+      "exists": true
+    },
+    {
+      "document": "AI_Failure_Audit.md",
+      "target": "verification/accepted-final-2026-12-28/README.md",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-28/README.md",
+      "target": "summary.json",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-28/README.md",
+      "target": "mobile.report.json.gz",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-28/README.md",
+      "target": "mobile.report.html.gz",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-28/README.md",
+      "target": "desktop.report.json.gz",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-28/README.md",
+      "target": "desktop.report.html.gz",
+      "exists": true
+    },
+    {
+      "document": "verification/accepted-final-2026-12-28/README.md",
+      "target": "../lighthouse-2026-12-28/README.md",
+      "exists": true
+    },
+    {
+      "document": "verification/accepted-final-2026-12-28/README.md",
+      "target": "../header-env-regression-2026-12-28/before.log",
+      "exists": true
+    }
+  ],
+  "realPrivateEnvironmentFilesInspected": false,
+  "stagedScopeOnlyHW6": true,
+  "stagedWhitespaceCheckPassed": true
+}

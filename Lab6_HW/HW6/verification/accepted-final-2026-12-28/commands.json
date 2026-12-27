@@ -1,0 +1,103 @@
+{
+  "startedAt": "2026-12-27T17:41:23.554565+00:00",
+  "node": "v20.20.2",
+  "npm": "10.9.0",
+  "checks": [
+    {
+      "name": "typecheck",
+      "cwd": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6",
+      "command": [
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\ebaba8b9e55fd0a9\\node_modules\\node\\bin\\node.exe",
+        "D:\\node\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "lint",
+      "cwd": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6",
+      "command": [
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\ebaba8b9e55fd0a9\\node_modules\\node\\bin\\node.exe",
+        "D:\\node\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "lint"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "unit",
+      "cwd": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6",
+      "command": [
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\ebaba8b9e55fd0a9\\node_modules\\node\\bin\\node.exe",
+        "D:\\node\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "test",
+        "--",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile=D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\verification\\accepted-final-2026-12-28\\unit-results.json"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "cwd": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6",
+      "command": [
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\ebaba8b9e55fd0a9\\node_modules\\node\\bin\\node.exe",
+        "D:\\node\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "build"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "build-monitoring",
+      "cwd": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6",
+      "command": [
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\ebaba8b9e55fd0a9\\node_modules\\node\\bin\\node.exe",
+        "D:\\node\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "build:monitoring"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "browser-install",
+      "cwd": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6",
+      "command": [
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\ebaba8b9e55fd0a9\\node_modules\\node\\bin\\node.exe",
+        "D:\\node\\node_modules\\npm\\bin\\npx-cli.js",
+        "--no-install",
+        "playwright",
+        "install",
+        "chromium"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "e2e",
+      "cwd": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6",
+      "command": [
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\ebaba8b9e55fd0a9\\node_modules\\node\\bin\\node.exe",
+        "D:\\node\\node_modules\\npm\\bin\\npx-cli.js",
+        "--no-install",
+        "playwright",
+        "test"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "audit",
+      "cwd": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6",
+      "command": [
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\ebaba8b9e55fd0a9\\node_modules\\node\\bin\\node.exe",
+        "D:\\node\\node_modules\\npm\\bin\\npm-cli.js",
+        "audit",
+        "--json"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "finishedAt": "2026-12-27T17:42:43.231339+00:00"
+}

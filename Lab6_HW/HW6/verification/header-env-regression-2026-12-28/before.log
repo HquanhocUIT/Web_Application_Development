@@ -1,0 +1,47 @@
+
+> man-dan-matchday-hw6@0.1.0 test
+> vitest run src/application/header-env.test.ts --reporter=default --reporter=json --outputFile=D:\CODING\Web_Application_Development\Lab6_HW\HW6\verification\header-env-regression-2026-12-28\before-results.json
+
+
+ RUN  v4.1.12 D:/CODING/Web_Application_Development/Lab6_HW/HW6
+
+ ❯ src/application/header-env.test.ts (1 test | 1 failed) 528ms
+   × security headers use the same production env files and shell precedence as the client build 526ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/application/header-env.test.ts > security headers use the same production env files and shell precedence as the client build
+AssertionError: expected '/*\n  Content-Security-Policy: defaul…' to contain 'https://file.ingest.invalid'
+
+- Expected
++ Received
+
+- https://file.ingest.invalid
++ /*
++   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'sha256-zFZMo79PSr4SwN3ueoZ7/hmNQQ+kvT+BwDZTEZCR7Lg='; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'none'
++   X-Content-Type-Options: nosniff
++   Referrer-Policy: no-referrer
++   Permissions-Policy: camera=(), microphone=(), geolocation=()
++ /assets/*
++   Cache-Control: public, max-age=31536000, immutable
++ /demo/football.json
++   Cache-Control: no-store
++
+
+ ❯ src/application/header-env.test.ts:22:22
+     20|     run()
+     21|     const fromFile = await readFile(join(directory, 'dist/_headers'), …
+     22|     expect(fromFile).toContain('https://file.ingest.invalid')
+       |                      ^
+     23|     expect(fromFile).toContain('https://api.s3t-lab6.uit.edu.vn')
+     24|     expect(fromFile).not.toMatch(/unsafe-inline|unsafe-eval/)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  00:37:36
+   Duration  2.15s (transform 46ms, setup 120ms, import 45ms, tests 528ms, environment 1.17s)
+
+JSON report written to D:/CODING/Web_Application_Development/Lab6_HW/HW6/verification/header-env-regression-2026-12-28/before-results.json

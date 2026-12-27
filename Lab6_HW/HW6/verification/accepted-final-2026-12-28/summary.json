@@ -1,0 +1,84 @@
+{
+  "finishedAt": "2026-12-27T17:42:43.231339+00:00",
+  "node": "v20.20.2",
+  "npm": "10.9.0",
+  "checks": {
+    "typecheck": 0,
+    "lint": 0,
+    "unit": 0,
+    "build": 0,
+    "build-monitoring": 0,
+    "browser-install": 0,
+    "e2e": 0,
+    "audit": 0
+  },
+  "unit": {
+    "numPassedTests": 104,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "numTodoTests": 0
+  },
+  "playwright": {
+    "startTime": "2026-12-27T17:42:07.271Z",
+    "duration": 33491.453,
+    "expected": 17,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "latestActualVitals": [
+    {
+      "name": "LCP",
+      "value": 288,
+      "unit": "millisecond",
+      "maxExclusive": 2500,
+      "meetsTarget": true,
+      "timestamp": 1798393358.4966,
+      "wireUnit": "millisecond"
+    },
+    {
+      "name": "INP",
+      "value": 112,
+      "unit": "millisecond",
+      "maxExclusive": 200,
+      "meetsTarget": true,
+      "timestamp": 1798393358.8319,
+      "wireUnit": "millisecond"
+    },
+    {
+      "name": "CLS",
+      "value": 0.0018308189577526516,
+      "unit": "none",
+      "maxExclusive": 0.1,
+      "meetsTarget": true,
+      "timestamp": 1798393358.6269,
+      "wireUnit": "none"
+    }
+  ],
+  "allLatestStrictTargetsMet": true,
+  "knownDependencyAdvisories": 0,
+  "cleanInstallReceipt": "../final-2026-12-28/commands.json (same unchanged manifest/lock; before Node-only header fix)",
+  "lighthouse": {
+    "mobile": [
+      95,
+      100,
+      100,
+      100
+    ],
+    "desktop": [
+      100,
+      100,
+      100,
+      100
+    ],
+    "scope": "Actual production monitoring build, Node20 app/server and separate current Node24 measurement CLI; mobile Performance target100 not achieved."
+  },
+  "unexecuted": [
+    "Remote GitHub/Ubuntu runner",
+    "Hosted Sentry ingestion",
+    "Verified real football feed",
+    "Deployment",
+    "Full human assistive-technology/cross-browser certification",
+    "Production field p75/traffic capacity"
+  ]
+}

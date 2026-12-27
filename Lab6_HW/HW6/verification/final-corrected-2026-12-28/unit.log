@@ -1,0 +1,61 @@
+
+> man-dan-matchday-hw6@0.1.0 test
+> vitest run --reporter=default --reporter=json --outputFile=D:\CODING\Web_Application_Development\Lab6_HW\HW6\verification\final-corrected-2026-12-28\unit-results.json
+
+
+ RUN  v4.1.12 D:/CODING/Web_Application_Development/Lab6_HW/HW6
+
+ ✓ src/domain/contracts.test.ts (12 tests) 181ms
+ ✓ src/adapters/football.test.ts (14 tests) 170ms
+ ✓ src/domain/streak.test.ts (17 tests) 233ms
+ ✓ src/application/preserved-hw3-ci.test.ts (1 test) 176ms
+ ✓ src/application/ci.test.ts (1 test) 242ms
+ ✓ src/application/useFootball.test.tsx (2 tests) 232ms
+ ✓ src/ui/setup.test.tsx (1 test) 1094ms
+   ✓ React 19 strict rendering is available in the owning package  1079ms
+ ✓ src/ui/Dashboard.test.tsx (4 tests) 3222ms
+   ✓ renders actual streak/rank/delta and fictional provenance  2259ms
+   ✓ result controls expose pressed state and show all eight final matches  508ms
+ ✓ src/ui/Stories.test.tsx (4 tests) 3480ms
+   ✓ selection is interactive, pressed and keyboard navigable without autoplay  2382ms
+   ✓ empty Stories retain semantic status and disabled controls  476ms
+   ✓ untrusted text renders as text; feed cannot introduce image URLs or markup  605ms
+ ✓ src/application/release.test.ts (3 tests) 6927ms
+   ✓ release packaging enforces public-asset boundary: valid (synthetic CI context)  2612ms
+   ✓ release packaging enforces public-asset boundary: private-map (synthetic CI context)  2236ms
+   ✓ release packaging enforces public-asset boundary: canary (synthetic CI context)  2067ms
+ ✓ src/application/feed.test.ts (8 tests) 93ms
+ ✓ src/domain/standings.test.ts (11 tests) 99ms
+ ✓ src/observability/vitals-tracker.test.ts (2 tests) 45ms
+ ✓ src/observability/vitals.test.ts (10 tests) 49ms
+ ✓ src/observability/telemetry-contract.test.ts (2 tests) 29ms
+ ✓ src/application/config.test.ts (1 test) 22ms
+ ✓ src/observability/monitoring.test.ts (6 tests) 54ms
+ ✓ src/application/public-env.test.ts (1 test) 15ms
+ ❯ src/application/header-env.test.ts (1 test | 1 failed) 9070ms
+   × security headers use the same production env files and shell precedence as the client build 9056ms
+ ✓ src/lib/observability.test.ts (2 tests) 20ms
+ ✓ src/application/runtime.test.ts (1 test) 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/application/header-env.test.ts > security headers use the same production env files and shell precedence as the client build
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/application/header-env.test.ts:8:1
+      6| import { expect, test } from 'vitest'
+      7|
+      8| test('security headers use the same production env files and shell pre…
+       | ^
+      9|   const directory = await mkdtemp(join(tmpdir(), 'hw6-header-env-'))
+     10|   if (!resolve(directory).startsWith(resolve(join(tmpdir(), 'hw6-heade…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 20 passed (21)
+      Tests  1 failed | 103 passed (104)
+   Start at  00:38:12
+   Duration  20.33s (transform 5.03s, setup 12.16s, import 16.58s, tests 25.46s, environment 111.05s)
+
+JSON report written to D:/CODING/Web_Application_Development/Lab6_HW/HW6/verification/final-corrected-2026-12-28/unit-results.json
