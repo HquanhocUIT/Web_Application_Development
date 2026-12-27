@@ -1,0 +1,8 @@
+{
+  "beforeWorkflowSha256": "41dca7947eeb0c8663ba62e61afee7dd5348b9e1cb556826408cf16e0fb54468",
+  "afterWorkflowSha256": "b8515da5a38c0e8bd8ce357b36d55c4d7f690e2959b5fc211fb0a7e73a5a434f",
+  "oldJobsBytesPreservedAsPrefix": true,
+  "oldJobsSha256": "30445a320e2057a567fedb5639ccd8f6bc3ff5e2af176635d63a57502263b4d6",
+  "lab6PrUnchanged": true,
+  "scope": "Only required workflow display name plus appended HW6 quality-gate. Prior verify job bytes preserved."
+}

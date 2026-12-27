@@ -34,7 +34,7 @@ Primary docs inspected: Sentry React automatic instrumentation and GoogleChrome/
 - Dependencies: 1.1.
 - Acceptance: name Full-Stack CI Quality Pipeline; push and pull_request; add quality-gate on ubuntu-latest with checkout@v4/setup-node@v4, node-version20/cache:npm/cache-dependency-path:Lab6_HW/HW6/package-lock.json and default working-directory:Lab6_HW/HW6. Include exact npm ci, npm run typecheck/lint/test, npx playwright install --with-deps and npx playwright test commands; add required production/monitoring builds. Preserve HW3 verify job and all other workflows. No PR credentials, continue-on-error or skipped quality gates.
 - Tests: YAML schema/contract validation and actionlint when available; compare preserved HW3 job/other workflow bytes; actual Node20 equivalent clean install/typecheck/lint/Vitest/build/headless Playwright. Windows cannot prove Ubuntu system-library installation; record that distinction. Do not claim a remote CI run or push without authorization/evidence.
-- Status: Not started.
+- Status: Done.
 
 ### 3.1 Required Sentry module, configuration and security
 - Dependencies: 2.1.
@@ -57,3 +57,7 @@ Primary docs inspected: Sentry React automatic instrumentation and GoogleChrome/
 ## 1.1 actual evidence - 2026-12-28
 
 Independent HW3-derived React19/strict TypeScript/Zod tracker, standings/delta, Stories, controlled demo/UI/a11y tests and secure build/receiver scaffolding adapted into HW6. Actual portable Node20.20.2/npm10.9.0 used; owning .npmrc engine-strict, safe env/docs/audit, independent C-store manifests/lock and ignored junction. Initial unsupported engines, self file-dependency and Lighthouse12 audit30 failures are retained honestly. Corrected clean npm ci/typecheck/lint/88 Vitest/build/Chromium install/13 production Playwright/audit all8 checks exit0;0 failed/skipped/flaky,0 known advisories. Evidence: verification/foundation-corrected-2026-12-28, raw archives and machine reports. Earlier audit-failing foundation-2026-12-28 is preserved. Node20-compatible ESLint9.39.5 tooling deprecation documented. Root workflows/HW3 unchanged; retained explicit preserved-HW3 job regression. New HW6 CI and exact observability module remain next tasks, not claimed implemented.
+
+## 2.1 actual evidence - 2026-12-28
+
+Root .github/workflows/ci.yml now has exact Full-Stack CI Quality Pipeline name and appended quality-gate ubuntu-latest job, checkout/setup-node@v4 Node20/npm cache, HW6 cwd/lock and exact required npm and Playwright commands plus both builds. Existing HW3 verify job bytes/semantic structure preserved; lab6-pr.yml unchanged. YAML parser/typed contract89 unit tests pass. Node20 typecheck/lint, both builds, exact full-browser install --with-deps,16 combined headless UI/Stories/AA/native-SDK tests and npm audit all pass,0 fail/skip/flaky,0 known advisories. Same owning lockfile clean install passed task1.1. Raw evidence verification/ci-2026-12-28 and ci-preservation.json; local Windows cannot establish Ubuntu OS dependency install or hosted CI. actionlint unavailable, not falsely reported passed; no remote push/run claimed.
