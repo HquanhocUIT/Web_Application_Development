@@ -1,4 +1,7 @@
 import * as Sentry from '@sentry/react'
+import { onCLS, onINP, onLCP } from 'web-vitals'
+import { createVitalTracker } from '../observability/vitals-tracker'
+import type { VitalName } from '../observability/vitals'
 import { readMonitoringConfig, type MonitoringConfig } from '../observability/config'
 import { scrubEvent, scrubSpan } from '../observability/privacy'
 
@@ -42,6 +45,18 @@ export function monitoringOptions(config: MonitoringConfig): Sentry.BrowserOptio
   }
 }
 
+const entryTypes = { LCP: 'largest-contentful-paint', INP: 'event', CLS: 'layout-shift' } as const
+const metricNames = { LCP: 'hw6.web_vital.lcp', INP: 'hw6.web_vital.inp', CLS: 'hw6.web_vital.cls' } as const
+const registerVitals = createVitalTracker({ LCP: onLCP, INP: onINP, CLS: onCLS }, (sample) => {
+  Sentry.metrics.distribution(metricNames[sample.name], sample.value, { unit: sample.unit })
+  // Keep explicit flushing off the visible interaction path. The SDK batches normally;
+  // final page-hidden callbacks flush their small numeric record before unload.
+  if (document.visibilityState === 'hidden') void Promise.resolve(Sentry.flush(2_000)).catch(() => false)
+}, (name) => typeof document !== 'undefined' && typeof PerformanceObserver !== 'undefined' && PerformanceObserver.supportedEntryTypes.includes(entryTypes[name]))
+
+/** Supported web-vitals callbacks; LCP/INP stay in ms and CLS is unitless. */
+export function trackCoreWebVitals(): readonly VitalName[] { return Sentry.getClient() ? registerVitals() : [] }
+
 let initialized = false
 export function initializeObservability(env: Record<string, unknown> = import.meta.env,
   start: (options: Sentry.BrowserOptions) => unknown = (options) => Sentry.init(options)): boolean {
@@ -51,6 +66,7 @@ export function initializeObservability(env: Record<string, unknown> = import.me
     if (!config.dsn || typeof window === 'undefined') return false
     start(monitoringOptions(config))
     initialized = true
+    trackCoreWebVitals()
     return true
   } catch { return false } // Monitoring cannot prevent the football application rendering.
 }

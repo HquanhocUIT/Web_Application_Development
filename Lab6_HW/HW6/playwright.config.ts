@@ -6,7 +6,7 @@ export default defineConfig({
   use: { headless: true, trace: 'retain-on-failure' },
   projects: [
     { name: 'ui', testDir: './tests/browser', use: { baseURL: 'http://127.0.0.1:4196' } },
-    { name: 'observability', testDir: './tests/monitoring', use: { baseURL: 'http://127.0.0.1:4198' } },
+    { name: 'observability', testDir: './tests/monitoring', use: { baseURL: 'http://127.0.0.1:4198', trace: 'off' } },
   ],
   webServer: [
     {

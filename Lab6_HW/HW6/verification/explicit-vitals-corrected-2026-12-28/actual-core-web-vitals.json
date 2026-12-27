@@ -1,0 +1,105 @@
+{
+  "scope": "Actual supported web-vitals callbacks, real Sentry SDK distributions, synthetic DSN/local receiver. One headless session, not hosted ingestion or production field p75.",
+  "support": [
+    "element",
+    "event",
+    "first-input",
+    "interaction-contentful-paint",
+    "largest-contentful-paint",
+    "layout-shift",
+    "long-animation-frame",
+    "longtask",
+    "mark",
+    "measure",
+    "navigation",
+    "paint",
+    "resource",
+    "soft-navigation",
+    "visibility-state"
+  ],
+  "samples": [
+    {
+      "name": "LCP",
+      "value": 412,
+      "unit": "millisecond",
+      "timestamp": 1798392426.1794002
+    },
+    {
+      "name": "CLS",
+      "value": 0.0018308189577526516,
+      "unit": "none",
+      "timestamp": 1798392426.3653
+    },
+    {
+      "name": "INP",
+      "value": 128,
+      "unit": "millisecond",
+      "timestamp": 1798392426.6024
+    }
+  ],
+  "classified": [
+    {
+      "name": "LCP",
+      "value": 412,
+      "unit": "millisecond",
+      "maxExclusive": 2500,
+      "meetsTarget": true,
+      "timestamp": 1798392426.1794002,
+      "wireUnit": "millisecond"
+    },
+    {
+      "name": "CLS",
+      "value": 0.0018308189577526516,
+      "unit": "none",
+      "maxExclusive": 0.1,
+      "meetsTarget": true,
+      "timestamp": 1798392426.3653,
+      "wireUnit": "none"
+    },
+    {
+      "name": "INP",
+      "value": 128,
+      "unit": "millisecond",
+      "maxExclusive": 200,
+      "meetsTarget": true,
+      "timestamp": 1798392426.6024,
+      "wireUnit": "millisecond"
+    }
+  ],
+  "latest": [
+    {
+      "name": "LCP",
+      "value": 412,
+      "unit": "millisecond",
+      "maxExclusive": 2500,
+      "meetsTarget": true,
+      "timestamp": 1798392426.1794002,
+      "wireUnit": "millisecond"
+    },
+    {
+      "name": "INP",
+      "value": 128,
+      "unit": "millisecond",
+      "maxExclusive": 200,
+      "meetsTarget": true,
+      "timestamp": 1798392426.6024,
+      "wireUnit": "millisecond"
+    },
+    {
+      "name": "CLS",
+      "value": 0.0018308189577526516,
+      "unit": "none",
+      "maxExclusive": 0.1,
+      "meetsTarget": true,
+      "timestamp": 1798392426.3653,
+      "wireUnit": "none"
+    }
+  ],
+  "allObservedLatestTargetsMet": true,
+  "diagnostics": [],
+  "targets": {
+    "LCP": "<2500 milliseconds",
+    "INP": "<200 milliseconds",
+    "CLS": "<0.1 unitless"
+  }
+}

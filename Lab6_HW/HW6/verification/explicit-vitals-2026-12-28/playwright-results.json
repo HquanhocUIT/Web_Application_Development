@@ -1,0 +1,829 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\ebaba8b9e55fd0a9\\node_modules\\node\\bin\\node.exe",
+      "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\playwright.config.ts",
+    "rootDir": "D:/CODING/Web_Application_Development/Lab6_HW/HW6",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/CODING/Web_Application_Development/Lab6_HW/HW6/test-results/e2e",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "ui",
+        "name": "ui",
+        "testDir": "D:/CODING/Web_Application_Development/Lab6_HW/HW6/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "D:/CODING/Web_Application_Development/Lab6_HW/HW6/test-results/e2e",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "observability",
+        "name": "observability",
+        "testDir": "D:/CODING/Web_Application_Development/Lab6_HW/HW6/tests/monitoring",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\test-results\\e2e",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "ui",
+        "testDir": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\tests\\browser",
+        "snapshotDir": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\tests\\browser",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 45000,
+        "use": {
+          "headless": true,
+          "trace": "retain-on-failure",
+          "baseURL": "http://127.0.0.1:4196"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "ui"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\test-results\\e2e",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "observability",
+        "testDir": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\tests\\monitoring",
+        "snapshotDir": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\tests\\monitoring",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 45000,
+        "use": {
+          "headless": true,
+          "trace": "retain-on-failure",
+          "baseURL": "http://127.0.0.1:4198"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "observability"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "tests\\browser\\accessibility.spec.ts",
+      "file": "tests/browser/accessibility.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "responsive AA dashboard and story dialog at 320px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "ui",
+              "projectName": "ui",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6905,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T17:20:40.921Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ddd864604af8a6a0198f-eb470ce8bef9a99d142c",
+          "file": "tests/browser/accessibility.spec.ts",
+          "line": 14,
+          "column": 3
+        },
+        {
+          "title": "responsive AA dashboard and story dialog at 390px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "ui",
+              "projectName": "ui",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5656,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T17:20:48.016Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ddd864604af8a6a0198f-63049681603c0e6a29ee",
+          "file": "tests/browser/accessibility.spec.ts",
+          "line": 14,
+          "column": 3
+        },
+        {
+          "title": "responsive AA dashboard and story dialog at 768px",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "ui",
+              "projectName": "ui",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3536,
+                  "error": {
+                    "message": "Error: ENOSPC: no space left on device, write",
+                    "stack": "Error: ENOSPC: no space left on device, write\n    at D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\tests\\browser\\accessibility.spec.ts:31:5",
+                    "location": {
+                      "file": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\tests\\browser\\accessibility.spec.ts",
+                      "column": 5,
+                      "line": 31
+                    },
+                    "snippet": " \u001b[90m 29 |\u001b[39m     \u001b[36mconst\u001b[39m dialog \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\n \u001b[90m 30 |\u001b[39m     expect(\u001b[36mawait\u001b[39m dialog\u001b[33m.\u001b[39mevaluate((element) \u001b[33m=>\u001b[39m element\u001b[33m.\u001b[39mscrollWidth \u001b[33m<=\u001b[39m element\u001b[33m.\u001b[39mclientWidth))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 31 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m info\u001b[33m.\u001b[39moutputPath(\u001b[32m'story-dialog.png'\u001b[39m) })\n \u001b[90m    |\u001b[39m     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 32 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\n \u001b[90m 33 |\u001b[39m     \u001b[36mawait\u001b[39m expect(dialog)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBeVisible()\n \u001b[90m 34 |\u001b[39m   })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\tests\\browser\\accessibility.spec.ts",
+                        "column": 5,
+                        "line": 31
+                      },
+                      "message": "Error: ENOSPC: no space left on device, write\n\n  29 |     const dialog = page.getByRole('dialog')\n  30 |     expect(await dialog.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)\n> 31 |     await page.screenshot({ path: info.outputPath('story-dialog.png') })\n     |     ^\n  32 |     await page.keyboard.press('Escape')\n  33 |     await expect(dialog).not.toBeVisible()\n  34 |   })\n    at D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\tests\\browser\\accessibility.spec.ts:31:5"
+                    },
+                    {
+                      "message": "Error: browserContext._wrapApiCall: ENOSPC: no space left on device, write"
+                    },
+                    {
+                      "message": "Error: ENOSPC: no space left on device, write"
+                    },
+                    {
+                      "message": "Error: ENOSPC: no space left on device, write"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T17:20:53.688Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\tests\\browser\\accessibility.spec.ts",
+                    "column": 5,
+                    "line": 31
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ddd864604af8a6a0198f-c8275fb790788cba0009",
+          "file": "tests/browser/accessibility.spec.ts",
+          "line": 14,
+          "column": 3
+        },
+        {
+          "title": "responsive AA dashboard and story dialog at 1440px",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "ui",
+              "projectName": "ui",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7067,
+                  "error": {
+                    "message": "Error: ENOSPC: no space left on device, write",
+                    "stack": "Error: ENOSPC: no space left on device, write\n    at scan (D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\tests\\browser\\accessibility.spec.ts:10:3)\n    at D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\tests\\browser\\accessibility.spec.ts:28:5",
+                    "location": {
+                      "file": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\tests\\browser\\accessibility.spec.ts",
+                      "column": 3,
+                      "line": 10
+                    },
+                    "snippet": " \u001b[90m  8 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m scan(page\u001b[33m:\u001b[39m \u001b[33mPage\u001b[39m\u001b[33m,\u001b[39m name\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m info\u001b[33m:\u001b[39m \u001b[33mTestInfo\u001b[39m) {\n \u001b[90m  9 |\u001b[39m   \u001b[36mconst\u001b[39m result \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mAxeBuilder\u001b[39m({ page })\u001b[33m.\u001b[39mwithTags([\u001b[32m'wcag2a'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'wcag2aa'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'wcag21a'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'wcag21aa'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'wcag22aa'\u001b[39m])\u001b[33m.\u001b[39manalyze()\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 10 |\u001b[39m   \u001b[36mawait\u001b[39m writeFile(info\u001b[33m.\u001b[39moutputPath(\u001b[32m`${name}.json`\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(result\u001b[33m,\u001b[39m \u001b[36mnull\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m))\n \u001b[90m    |\u001b[39m   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 11 |\u001b[39m   expect(result\u001b[33m.\u001b[39mviolations\u001b[33m,\u001b[39m \u001b[32m`axe AA findings: ${name}`\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\n \u001b[90m 12 |\u001b[39m }\n \u001b[90m 13 |\u001b[39m \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m width \u001b[36mof\u001b[39m [\u001b[35m320\u001b[39m\u001b[33m,\u001b[39m \u001b[35m390\u001b[39m\u001b[33m,\u001b[39m \u001b[35m768\u001b[39m\u001b[33m,\u001b[39m \u001b[35m1440\u001b[39m]) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\tests\\browser\\accessibility.spec.ts",
+                        "column": 3,
+                        "line": 10
+                      },
+                      "message": "Error: ENOSPC: no space left on device, write\n\n   8 | async function scan(page: Page, name: string, info: TestInfo) {\n   9 |   const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()\n> 10 |   await writeFile(info.outputPath(`${name}.json`), JSON.stringify(result, null, 2))\n     |   ^\n  11 |   expect(result.violations, `axe AA findings: ${name}`).toEqual([])\n  12 | }\n  13 | for (const width of [320, 390, 768, 1440]) {\n    at scan (D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\tests\\browser\\accessibility.spec.ts:10:3)\n    at D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\tests\\browser\\accessibility.spec.ts:28:5"
+                    },
+                    {
+                      "message": "Error: apiRequestContext._wrapApiCall: ENOSPC: no space left on device, write"
+                    },
+                    {
+                      "message": "Error: browserContext._wrapApiCall: ENOSPC: no space left on device, write"
+                    },
+                    {
+                      "message": "Error: ENOSPC: no space left on device, write"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T17:21:04.758Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\tests\\browser\\accessibility.spec.ts",
+                    "column": 3,
+                    "line": 10
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ddd864604af8a6a0198f-c1866cbbb902019b166d",
+          "file": "tests/browser/accessibility.spec.ts",
+          "line": 14,
+          "column": 3
+        },
+        {
+          "title": "skip link, actual doubled text, horizontal table keyboard access and reflow",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "ui",
+              "projectName": "ui",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5953,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T17:21:15.357Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ddd864604af8a6a0198f-b4c2954a3b2aee6c992e",
+          "file": "tests/browser/accessibility.spec.ts",
+          "line": 36,
+          "column": 1
+        },
+        {
+          "title": "long provider names and large partial loss runs stay within the mobile page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "ui",
+              "projectName": "ui",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1379,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T17:21:21.646Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ddd864604af8a6a0198f-e0a519c2d101c13b2a76",
+          "file": "tests/browser/accessibility.spec.ts",
+          "line": 60,
+          "column": 1
+        },
+        {
+          "title": "validation error feedback and empty state have no automated AA violations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "ui",
+              "projectName": "ui",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1780,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T17:21:23.047Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ddd864604af8a6a0198f-47965d5a4d10e9e80bd7",
+          "file": "tests/browser/accessibility.spec.ts",
+          "line": 77,
+          "column": 1
+        },
+        {
+          "title": "review computed contrast for short glyphs and decorative-background incomplete findings",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "ui",
+              "projectName": "ui",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 869,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T17:21:24.844Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ddd864604af8a6a0198f-f176867e6d80357c49ea",
+          "file": "tests/browser/accessibility.spec.ts",
+          "line": 84,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "tests\\browser\\dashboard.spec.ts",
+      "file": "tests/browser/dashboard.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "dashboard consumes refreshed corrections without incrementing duplicate losses",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "ui",
+              "projectName": "ui",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 710,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T17:21:25.744Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "90cda532ab82d274b30b-fde847de87a9bb674a34",
+          "file": "tests/browser/dashboard.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "empty, malformed and loading states do not display invented zero results",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "ui",
+              "projectName": "ui",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 911,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T17:21:26.460Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "90cda532ab82d274b30b-eebbd87c66be6fcda254",
+          "file": "tests/browser/dashboard.spec.ts",
+          "line": 27,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "tests\\browser\\smoke.spec.ts",
+      "file": "tests/browser/smoke.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "production entry renders without console diagnostics",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "ui",
+              "projectName": "ui",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 438,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T17:21:27.404Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-3df1b9c01cd1cc5cdc3f",
+          "file": "tests/browser/smoke.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "tests\\browser\\stories.spec.ts",
+      "file": "tests/browser/stories.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "native Story dialog supports keyboard navigation, trapping, Escape and focus return",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "ui",
+              "projectName": "ui",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 834,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T17:21:27.881Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a7870dab9f2beb54560-ccc8cdbe24d7cea3faec",
+          "file": "tests/browser/stories.spec.ts",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "title": "an active Story disappears safely after match-finality correction",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "ui",
+              "projectName": "ui",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 662,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T17:21:28.721Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a7870dab9f2beb54560-26fb470c522a9634d7f2",
+          "file": "tests/browser/stories.spec.ts",
+          "line": 29,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "tests\\monitoring\\vitals.spec.ts",
+      "file": "tests/monitoring/vitals.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "verification receiver restricts origins and paths and serves generated security headers",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "observability",
+              "projectName": "observability",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 210,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T17:21:32.660Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bc487b036a00f2afd487-09539a986fbc424c0310",
+          "file": "tests/monitoring/vitals.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "real enabled SDK sends native LCP, INP and CLS after interaction and page lifecycle",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "observability",
+              "projectName": "observability",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3236,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T17:21:32.952Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bc487b036a00f2afd487-4758ea7479136920b7e4",
+          "file": "tests/monitoring/vitals.spec.ts",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "native global error handler captures a controlled runtime ErrorEvent and redacts its message",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "observability",
+              "projectName": "observability",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1193,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T17:21:36.430Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bc487b036a00f2afd487-7422bea5979a94a620d7",
+          "file": "tests/monitoring/vitals.spec.ts",
+          "line": 60,
+          "column": 1
+        },
+        {
+          "title": "explicit trackCoreWebVitals sends actual distributions with correct units and strict target classifications",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "observability",
+              "projectName": "observability",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2628,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T17:21:37.636Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bc487b036a00f2afd487-39fa62399e890f080f24",
+          "file": "tests/monitoring/vitals.spec.ts",
+          "line": 77,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-27T17:20:36.787Z",
+    "duration": 65421.153999999995,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

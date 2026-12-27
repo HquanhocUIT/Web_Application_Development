@@ -26,3 +26,19 @@ export function vitalSamples(items: unknown[]): { name: 'lcp' | 'inp' | 'cls'; v
   items.forEach(visit)
   return found
 }
+
+
+const customNames = { 'hw6.web_vital.lcp': 'LCP', 'hw6.web_vital.inp': 'INP', 'hw6.web_vital.cls': 'CLS' } as const
+const customMetric = z.object({ name: z.enum(['hw6.web_vital.lcp', 'hw6.web_vital.inp', 'hw6.web_vital.cls']),
+  value: z.number().finite().nonnegative(), unit: z.enum(['millisecond', 'none']), type: z.literal('distribution'), timestamp: z.number().finite().positive() })
+export function applicationVitals(items: unknown[]) {
+  const result: { name: 'LCP' | 'INP' | 'CLS'; value: number; unit: 'millisecond' | 'none'; timestamp: number }[] = []
+  function visit(input: unknown): void {
+    if (!input || typeof input !== 'object') return
+    const metric = customMetric.safeParse(input)
+    if (metric.success) result.push({ name: customNames[metric.data.name], value: metric.data.value, unit: metric.data.unit, timestamp: metric.data.timestamp })
+    for (const value of Object.values(input)) visit(value)
+  }
+  items.forEach(visit)
+  return result
+}

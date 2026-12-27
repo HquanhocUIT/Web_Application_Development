@@ -1,0 +1,7 @@
+{
+  "runtimeOutputs": "C:\\Users\\me\\AppData\\Local\\Temp\\codex-hw6-runtime-20261228\\test-results",
+  "sha256": "44bd964500ce4a2dcced08e646bb6902d874246a22e66a0fcafc84ebd78f37f2",
+  "ignoredJunction": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW6\\test-results",
+  "note": "Actual ENOSPC run:15 passed,2 artifact-write failures. Full generated outputs and failed archive preserved intact on C; source and historical reports untouched.",
+  "preservedArchive": "C:\\Users\\me\\AppData\\Local\\Temp\\codex-hw6-runtime-20261228\\failed-explicit-browser-output.zip"
+}

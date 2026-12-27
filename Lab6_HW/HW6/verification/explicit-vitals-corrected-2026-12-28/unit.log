@@ -1,0 +1,43 @@
+
+> man-dan-matchday-hw6@0.1.0 test
+> vitest run --reporter=default --reporter=json --outputFile=D:\CODING\Web_Application_Development\Lab6_HW\HW6\verification\explicit-vitals-corrected-2026-12-28\unit-results.json
+
+
+ RUN  v4.1.12 D:/CODING/Web_Application_Development/Lab6_HW/HW6
+
+ ✓ src/domain/standings.test.ts (11 tests) 92ms
+ ✓ src/domain/contracts.test.ts (12 tests) 209ms
+ ✓ src/domain/streak.test.ts (17 tests) 293ms
+ ✓ src/adapters/football.test.ts (14 tests) 209ms
+ ✓ src/application/ci.test.ts (1 test) 213ms
+ ✓ src/application/preserved-hw3-ci.test.ts (1 test) 194ms
+ ✓ src/application/useFootball.test.tsx (2 tests) 286ms
+ ✓ src/ui/setup.test.tsx (1 test) 1159ms
+   ✓ React 19 strict rendering is available in the owning package  1150ms
+ ✓ src/ui/Dashboard.test.tsx (4 tests) 3447ms
+   ✓ renders actual streak/rank/delta and fictional provenance  2431ms
+   ✓ result controls expose pressed state and show all eight final matches  580ms
+ ✓ src/ui/Stories.test.tsx (4 tests) 3609ms
+   ✓ selection is interactive, pressed and keyboard navigable without autoplay  2524ms
+   ✓ empty Stories retain semantic status and disabled controls  483ms
+   ✓ untrusted text renders as text; feed cannot introduce image URLs or markup  586ms
+ ✓ src/application/release.test.ts (3 tests) 6535ms
+   ✓ release packaging enforces public-asset boundary: valid (synthetic CI context)  2228ms
+   ✓ release packaging enforces public-asset boundary: private-map (synthetic CI context)  2174ms
+   ✓ release packaging enforces public-asset boundary: canary (synthetic CI context)  2129ms
+ ✓ src/application/feed.test.ts (8 tests) 112ms
+ ✓ src/observability/vitals.test.ts (10 tests) 47ms
+ ✓ src/observability/vitals-tracker.test.ts (2 tests) 52ms
+ ✓ src/observability/telemetry-contract.test.ts (2 tests) 41ms
+ ✓ src/application/config.test.ts (1 test) 26ms
+ ✓ src/application/public-env.test.ts (1 test) 20ms
+ ✓ src/lib/observability.test.ts (2 tests) 32ms
+ ✓ src/observability/monitoring.test.ts (6 tests) 46ms
+ ✓ src/application/runtime.test.ts (1 test) 7ms
+
+ Test Files  20 passed (20)
+      Tests  103 passed (103)
+   Start at  00:25:54
+   Duration  18.50s (transform 3.88s, setup 10.92s, import 15.12s, tests 16.63s, environment 113.82s)
+
+JSON report written to D:/CODING/Web_Application_Development/Lab6_HW/HW6/verification/explicit-vitals-corrected-2026-12-28/unit-results.json

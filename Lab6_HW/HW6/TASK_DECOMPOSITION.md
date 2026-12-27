@@ -46,7 +46,7 @@ Primary docs inspected: Sentry React automatic instrumentation and GoogleChrome/
 - Dependencies: 3.1.
 - Acceptance: export/invoke trackCoreWebVitals for actual LCP, INP, CLS with correct units and explicit strict target classifications; no fabricated absent samples or substitute metrics. Preserve dashboard and Stories while recording real browser interaction/lifecycle metrics and controlled scrubbed runtime errors through real SDK/local collector. Main npx playwright test includes UI plus enabled-observability checks.
 - Tests: unit boundary cases (2500ms/200ms/0.1 fail strict targets, valid zero CLS retained, invalid/absent values not invented), supported observer callback behavior/duplicates, native/browser metric envelopes/units and redaction; retained source/actual value receipts. Report measured budgets honestly as local sessions, not hosted/field claims.
-- Status: Not started.
+- Status: Done.
 
 ### 4.1 Current-scope final review, documentation and evidence
 - Dependencies: 3.2.
@@ -65,3 +65,7 @@ Root .github/workflows/ci.yml now has exact Full-Stack CI Quality Pipeline name 
 ## 3.1 actual evidence - 2026-12-28
 
 Required src/lib/observability.ts now imports Sentry, initializes validated VITE_SENTRY_DSN before createRoot, browserTracingIntegration and exact tracesSampleRate1.0, with anchored localhost/loopback and optional exact configured lab API origin. Independent privacy helpers preserve native numeric vitals and scrub event/span/metric PII; safe no/invalid DSN and idempotent recovery retained. Strict sample1 and origin allowlists, CSP generation and local receiver Host/Origin/path guards tested. Node20 typecheck/lint/91 unit/both builds/16 UI+native-SDK Chromium tests/audit pass,0fail/skip/flaky,0 known advisories. Real native LCP/INP/CLS and scrubbed controlled runtime-error envelopes collected locally with synthetic DSN; no hosted receipt claimed. Evidence: verification/sentry-contract-2026-12-28. Explicit trackCoreWebVitals and budget/unit cases remain3.2.
+
+## 3.2 actual evidence - 2026-12-28
+
+Exported/invoked trackCoreWebVitals uses supported web-vitals5.1 onLCP/onINP/onCLS and actual Sentry11.29 distribution API. Numeric-only runtime validation, original ms/unitless units, strict2500/200/0.1 thresholds, actual zero vs absence, page-lifetime/StrictMode registration and duplicate/failure guards implemented. First full run had2 real ENOSPC artifact failures and a216ms INP miss; full failed archive preserved on C with hash, logs/raw actual sample retained. Ignored runtime output moved to C; archives scoped to current JSON. Removed visible callback forcing of SDK flush; Playwright observation tracing off, Sentry tracing1.0 retained. Corrected Node20 typecheck/lint/103 unit/both builds/17 browser/audit pass,0fail/skip/flaky,0 known advisories. Actual latest local LCP412ms INP128ms CLS0.0018308189577526516 all strictly meet targets. Raw metrics/envelopes/units/errors and reports: verification/explicit-vitals-corrected-2026-12-28. No hosted or field-p75 claim.
