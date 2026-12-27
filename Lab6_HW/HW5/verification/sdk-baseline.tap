@@ -1,0 +1,13 @@
+✔ typed modern SDK imports and explicit client pin are available (3.0954ms)
+✔ configuration requires explicit bounded absolute project roots and sanitizes errors (7.6815ms)
+✔ official client pins modern stdio, discovers server and closes cleanly (1726.4168ms)
+✔ raw stdio rejects legacy requests and emits only JSON-RPC stdout (659.4922ms)
+✔ startup failure returns no stdout or sensitive error details (650.6182ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3629.4903

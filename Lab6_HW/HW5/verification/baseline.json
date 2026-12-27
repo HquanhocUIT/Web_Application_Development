@@ -1,0 +1,15 @@
+{
+  "node": "v24.12.0",
+  "npm": "11.7.0",
+  "initialBaseline": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "build": "passed",
+    "tests": 33,
+    "fail": 0,
+    "skip": 0,
+    "rawOutput": "Original baseline stdout is in the implementation tool transcript; not reconstructed here."
+  },
+  "independentCleanInstall": "npm ci --ignore-scripts --no-audit on the C-drive dependency store passed; owning manifests/lockfile copied from HW5, node_modules junction only in ignored local setup.",
+  "postCleanInstallSdkTransport": "Actual sdk-baseline.tap: typed imports, modern pinned negotiation, framing, startup and cleanup passed."
+}

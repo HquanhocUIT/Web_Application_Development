@@ -24,7 +24,7 @@ Official SDK v2 docs confirm McpServer/registerTool/schema/output/serveStdio API
 - Dependencies: 0.1.
 - Acceptance: own package/lockfile, strict TS, safe .env.example/README/audit, compatible dependencies, bounded roots/stdio/schemas/approval/agent primitives adapted into HW5; preserve source labs. Retained tests must pass in HW5 before counting as evidence.
 - Tests: npm ci, no-emit/lint/build and baseline core/SDK tests, actual modern client/server negotiation. No stdout logs except MCP frames.
-- Status: Not started.
+- Status: Done.
 
 ### 2.1 Exact WCAG registration and snapshot parser
 - Dependencies: 1.1.
@@ -55,3 +55,7 @@ Official SDK v2 docs confirm McpServer/registerTool/schema/output/serveStdio API
 - Acceptance: all tool contracts/rules mapped to actual evidence, architecture/setup/MCP config/demo README and complete safe env, actual AI failures/audit, WBS and per-task scoped commits; preserve unrelated dirty work. No standalone frontend is required; Lighthouse is not applicable to the MCP service itself.
 - Tests: fresh unit/integration/headless Playwright/transport checks, typecheck/lint/build, masking/security/history/docs/evidence review, actual logs/results. State static-document/automated WCAG and synthetic model/concurrent-writer limits; no fabricated tests or metrics.
 - Status: Not started.
+
+## 1.1 actual evidence - 2026-12-27
+
+Adapted HW2 typed core/security/agent and33 baseline tests into independent HW5 sources/package. Original full baseline no-emit/lint/build/33 tests passed (0fail/skip), then independent npm ci on preserved C-drive dependency store passed and actual SDK/stdio tests were reexecuted (verification/sdk-baseline.tap). SDK2.6.0/AI7.1.16/Playwright1.66.1 compiled and real modern protocol negotiation passed. Initial D install ENOSPC and rejected removal are audited; preserving partial files onC plus ignored dependency junction resolved storage without deleting earlier work. No provider key or live model claimed. Metadata: verification/baseline.json.
