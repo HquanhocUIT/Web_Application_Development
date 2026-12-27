@@ -1,0 +1,36 @@
+{
+  "archive": "raw-command-logs.zip",
+  "note": "Archive preserves exact captured bytes. Only trailing blank display lines on npm typecheck/lint/build readable logs were removed to satisfy git diff --check. All other readable logs are byte-identical.",
+  "logs": {
+    "audit.log": {
+      "capturedSha256": "606594db56a3e66e07860443d675b0131320377449605a51746c35c81aac162c",
+      "readableSha256": "606594db56a3e66e07860443d675b0131320377449605a51746c35c81aac162c",
+      "trailingBlankLinesRemoved": false
+    },
+    "build.log": {
+      "capturedSha256": "ad3a323395aaf26607609825ed4cee1a9e1b7cf7c7f903a25f53d9b15190252d",
+      "readableSha256": "c82be9bba5451a0b56cffb76a1d32a95607f1518e18c9421e64f760fee3ec26f",
+      "trailingBlankLinesRemoved": true
+    },
+    "clean-install.log": {
+      "capturedSha256": "be0d5d2477cd71d7bdee9031e4dc8e79111bf366e1115709cf97027ce4bccb95",
+      "readableSha256": "be0d5d2477cd71d7bdee9031e4dc8e79111bf366e1115709cf97027ce4bccb95",
+      "trailingBlankLinesRemoved": false
+    },
+    "lint.log": {
+      "capturedSha256": "149f826def5e100314f182b09970414bf5939fddc721d4386065f3f2ec2e7e8f",
+      "readableSha256": "c30626ed844a37dd9724d9c6a6176596730a803a4755a47e0d62cb0c9945e2cb",
+      "trailingBlankLinesRemoved": true
+    },
+    "tests.log": {
+      "capturedSha256": "d66eb1cbfb3c99f6d48d0851854b34384b193784a152a25f8299cf2e62a7ddb4",
+      "readableSha256": "d66eb1cbfb3c99f6d48d0851854b34384b193784a152a25f8299cf2e62a7ddb4",
+      "trailingBlankLinesRemoved": false
+    },
+    "typecheck.log": {
+      "capturedSha256": "dd6f4a49c6cb3b61f9bbeb755fbd1fb05fd1cc4bb4c82e1d0b0074d4878fc466",
+      "readableSha256": "bc02f6ff6c9911a2df7e7f0b30b8d2980d83122eefc0ff1f70e0505d8ae22eef",
+      "trailingBlankLinesRemoved": true
+    }
+  }
+}

@@ -54,7 +54,7 @@ Official SDK v2 docs confirm McpServer/registerTool/schema/output/serveStdio API
 - Dependencies: 3.2.
 - Acceptance: all tool contracts/rules mapped to actual evidence, architecture/setup/MCP config/demo README and complete safe env, actual AI failures/audit, WBS and per-task scoped commits; preserve unrelated dirty work. No standalone frontend is required; Lighthouse is not applicable to the MCP service itself.
 - Tests: fresh unit/integration/headless Playwright/transport checks, typecheck/lint/build, masking/security/history/docs/evidence review, actual logs/results. State static-document/automated WCAG and synthetic model/concurrent-writer limits; no fabricated tests or metrics.
-- Status: Not started.
+- Status: Done.
 
 ## 1.1 actual evidence - 2026-12-27
 
@@ -75,3 +75,7 @@ Added apply:true operation bound into typed human approval preview; default rema
 ## 3.2 actual evidence - 2026-12-27
 
 Native ToolLoopAgent isStepCount(15), user-approval setting and cumulative budgets preserved; read-only calls autonomous. Actual MCP/model/IPC integration11 tests passed including deny-native, deny-server and both-approve JSX application, direct-no-IPC denial and headless human CLI denial. Added operator review-patch CLI with fresh audit, human approval before mutating invocation and separate server source-version-bound approval. Updated misleading no-write error/prompt text. After a real failing BOM test (verification/bom-before.log), fixed UTF8 BOM preservation in source versions/writes, retained CRLF, canonicalized concurrent-write mutex;12 focused agent/approval/writer regressions pass after fix,0fail/skip. No-emit/lint/build pass. Unused CLI destructure lint failure and real BOM regression are audited; final full suite remains4.1 acceptance. No actual user's project was patched; approved effects in tests are isolated synthetic fixtures.
+
+## 4.1 actual evidence - 2026-12-27
+
+Independent clean npm ci, both strict typechecks, ESLint, build and final explicit-TAP suite passed:44 tests,0fail/cancel/skip/todo (105326.5687ms). npm audit exit0 with0 known advisories. Exact commands and raw archived logs, parsed summary,53 source/config/test hashes and final source/docs/history/scope review are retained under verification/final. Final docs cover architecture, MCP/env/demo and dual human consent; actual failure audit includes ENOSPC, Windows fixture EPERM, CLI lint, BOM loss/fix and corrected JSON example. No runtime sources changed after final suite. All WBS leaf commits through3.2 are HW5-only; final staged paths/whitespace pass. No live provider, full manual WCAG or Lighthouse result claimed; service-only Lighthouse is inapplicable. Unrelated dirty work preserved.

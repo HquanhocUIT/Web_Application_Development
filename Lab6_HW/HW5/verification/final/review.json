@@ -1,0 +1,138 @@
+{
+  "reviewedAt": "2026-12-27T14:57:33.806077+00:00",
+  "testedSourceUnchangedSinceCommit": "a267d1f",
+  "hashedFiles": 53,
+  "strictTypeScript": true,
+  "modernSplitSdkAndSnapshotApi": true,
+  "readOnlyToolAnnotations": 2,
+  "mutatingToolAnnotations": 1,
+  "native15StepAndUserApprovalSettings": true,
+  "independentInstallManifestAndLockMatch": true,
+  "trackedDependenciesBuildOrDotenvFiles": false,
+  "allCommitsSincePlanningScopedToHW5": true,
+  "history": [
+    "a267d1f feat(hw5): WBS 3.2 integrate two-stage approval and preserve bounded agent execution",
+    "14b180b feat(hw5): WBS 3.1 gate JSX proposals and scoped source application on human approval",
+    "e57b841 feat(hw5): WBS 2.2 expose autonomous masked credential scanning",
+    "2adefb3 feat(hw5): WBS 2.1 register exact URL WCAG contract and structural snapshot parsing",
+    "5e232ed feat(hw5): WBS 1.1 establish independent typed MCP security foundation",
+    "8371307 docs(hw5): WBS 0.1 compare MCP contracts and plan approved QA agent"
+  ],
+  "docLinks": [
+    {
+      "document": "README.md",
+      "target": ".env.example",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "mcp-dev-agent/tools/auditWcag.ts",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "verification/final/README.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "TASK_DECOMPOSITION.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "AI_Failure_Audit.md",
+      "exists": true
+    },
+    {
+      "document": "AI_Failure_Audit.md",
+      "target": "verification/final/commands.json",
+      "exists": true
+    },
+    {
+      "document": "AI_Failure_Audit.md",
+      "target": "verification/final/summary.json",
+      "exists": true
+    },
+    {
+      "document": "verification/final/README.md",
+      "target": "commands.json",
+      "exists": true
+    },
+    {
+      "document": "verification/final/README.md",
+      "target": "clean-install.log",
+      "exists": true
+    },
+    {
+      "document": "verification/final/README.md",
+      "target": "typecheck.log",
+      "exists": true
+    },
+    {
+      "document": "verification/final/README.md",
+      "target": "lint.log",
+      "exists": true
+    },
+    {
+      "document": "verification/final/README.md",
+      "target": "build.log",
+      "exists": true
+    },
+    {
+      "document": "verification/final/README.md",
+      "target": "tests.log",
+      "exists": true
+    },
+    {
+      "document": "verification/final/README.md",
+      "target": "audit.log",
+      "exists": true
+    },
+    {
+      "document": "verification/final/README.md",
+      "target": "summary.json",
+      "exists": true
+    },
+    {
+      "document": "verification/final/README.md",
+      "target": "review.json",
+      "exists": true
+    },
+    {
+      "document": "verification/final/README.md",
+      "target": "source-sha256.json",
+      "exists": true
+    },
+    {
+      "document": "verification/final/README.md",
+      "target": "../../AI_Failure_Audit.md",
+      "exists": true
+    },
+    {
+      "document": "verification/final/README.md",
+      "target": "raw-command-logs.zip",
+      "exists": true
+    },
+    {
+      "document": "verification/final/README.md",
+      "target": "log-provenance.json",
+      "exists": true
+    }
+  ],
+  "jsonExamplesParsed": true,
+  "envNames": [
+    "HW5_PROJECT_ROOTS",
+    "HW5_AUDIT_ROUTES",
+    "AI_GATEWAY_API_KEY",
+    "HW5_MODEL",
+    "HW5_QA_PROMPT"
+  ],
+  "securityEvidence": "Final TAP: masked synthetic credentials and unchanged Git/source; scoped traversal/link guards; explicit native/server consent; replay/stale/expiry/cancellation denial; protocol-only stdout. Static review confirmed typed gates, no v1 imports/deprecated snapshot. No real ignored secrets inspected.",
+  "manualConformanceOrLiveProviderClaimed": false,
+  "scopeNote": "Unrelated existing Lab2/Lab3 edits and other untracked files preserved. Final task changes documentation and retained actual evidence only.",
+  "sourceHashesVerified": true,
+  "rawLogArchiveAndReadableHashesVerified": true,
+  "stagedWhitespaceCheckPassed": true,
+  "stagedScopeOnlyHW5": true
+}
