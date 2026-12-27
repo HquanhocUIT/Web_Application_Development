@@ -1,0 +1,7 @@
+npm warn deprecated @opentelemetry/sdk-trace-base@1.30.1: Use @opentelemetry/sdk-trace package
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 429 packages in 2m
+
+78 packages are looking for funding
+  run `npm fund` for details

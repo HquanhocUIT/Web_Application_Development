@@ -28,7 +28,7 @@ Primary docs inspected: Sentry React automatic instrumentation and GoogleChrome/
 - Dependencies: 0.1.
 - Acceptance: independent strict React/TypeScript/Zod package and lockfile; reuse compatible HW3 domain/feed/UI/Stories/build/browser/monitoring scaffolding. Adapt identities/runtime assertions and remove copied deployment claims. README, safe .env.example and actual failure audit exist. Keep fictional demo clearly labeled and earlier labs untouched.
 - Tests: actual Node20/npm versions; clean npm ci; typecheck/lint/Vitest/build; production Playwright dashboard/streak/standings/Stories/a11y and zero-console regressions. Record actual failures and scoped evidence.
-- Status: Not started.
+- Status: Done.
 
 ### 2.1 Exact root GitHub Actions contract and local quality gates
 - Dependencies: 1.1.
@@ -53,3 +53,7 @@ Primary docs inspected: Sentry React automatic instrumentation and GoogleChrome/
 - Acceptance: verify all stated CI/observability contracts, retained tracker/standings/Stories/responsive AA behavior, safe config, source/history/scope. Final README architecture/setup/env/CI/monitoring instructions, real AI failures and results, WBS statuses and per-task commits. Preserve actual reports/logs; distinguish unavailable hosted ingestion/remote CI and full human accessibility review. Target applicable production Lighthouse categories and record actual scores if measured; no fabricated metrics.
 - Tests: final owning-lockfile checks, typecheck/lint/unit/build and headless UI/observability/accessibility; actual metric-unit/budget/error evidence, source/workflow/env/security review and staged diff. No unrelated homework modification or live-service/deployment claim.
 - Status: Not started.
+
+## 1.1 actual evidence - 2026-12-28
+
+Independent HW3-derived React19/strict TypeScript/Zod tracker, standings/delta, Stories, controlled demo/UI/a11y tests and secure build/receiver scaffolding adapted into HW6. Actual portable Node20.20.2/npm10.9.0 used; owning .npmrc engine-strict, safe env/docs/audit, independent C-store manifests/lock and ignored junction. Initial unsupported engines, self file-dependency and Lighthouse12 audit30 failures are retained honestly. Corrected clean npm ci/typecheck/lint/88 Vitest/build/Chromium install/13 production Playwright/audit all8 checks exit0;0 failed/skipped/flaky,0 known advisories. Evidence: verification/foundation-corrected-2026-12-28, raw archives and machine reports. Earlier audit-failing foundation-2026-12-28 is preserved. Node20-compatible ESLint9.39.5 tooling deprecation documented. Root workflows/HW3 unchanged; retained explicit preserved-HW3 job regression. New HW6 CI and exact observability module remain next tasks, not claimed implemented.

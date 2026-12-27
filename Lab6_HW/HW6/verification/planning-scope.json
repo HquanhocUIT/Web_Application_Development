@@ -1,0 +1,6 @@
+{
+  "rootCiSha256": "41dca7947eeb0c8663ba62e61afee7dd5348b9e1cb556826408cf16e0fb54468",
+  "lab6PrSha256": "bc3fa3536b2ab7b52a53ab26b8e08d582e2d58cda9eea2963effe7de5e42a4db",
+  "hw3PackageSha256": "c75f3386397a8c255edfcd80738a5dd5f120063203ead869f201c70b5ffdddcf",
+  "copyScope": "Program/config/tests/public only; no reports, dependencies, build outputs, deployment receipts or prior evidence copied."
+}

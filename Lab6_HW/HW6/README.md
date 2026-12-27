@@ -1,0 +1,11 @@
+# HW6 Man Dan FC CI and observability
+
+Independent React 19/strict TypeScript/Zod tracker adapted from HW3. Default data is explicitly fictional demo content, not verified live football. Retains season-aware losing streak, official second-from-bottom standings/position delta and accessible Stories. No HW3 deployment or verification receipt is claimed for HW6.
+
+Use Node20.19+ (20.x) and npm10 with this owning lockfile. Run npm ci, npm run typecheck, npm run lint, npm run test, npm run build, npm run test:e2e. Install matching Playwright Chromium first. HW6 production UI uses port4196; isolated real-SDK/synthetic-DSN verification uses4198. See .env.example: all VITE variables are public, never credentials. No hosted telemetry destination is configured by default.
+
+The WBS tracks requested root CI and src/lib/observability.ts contract work separately. Initial copied HW3 monitoring defaults are not yet the HW6 fixed-rate/propagation/explicit-vitals implementation. Actual results/failures are recorded incrementally. Existing preserved-hw3-ci.test.ts intentionally checks the unchanged prior root verify job; a separate HW6 contract check will be added with its new job.
+
+Architecture: pure domain; injected application/feed ports; validated HTTP/demo adapters; UI; Sentry config/redaction/boundary; controlled browser receiver. HW3 src/tests/scripts/public and compatible Ex3 quality-gate patterns are reused; prior lab reports/dependencies are not. No external CI, provider, deployment or hosted Sentry receipt is fabricated. The current host has little D-drive space, so own manifests may be clean-installed in an independent C-drive store behind an ignored HW6/node_modules junction.
+
+Accepted Node20 foundation verification: clean npm ci, typecheck/lint,88 Vitest tests, production build,13 Chromium UI/Stories/accessibility tests and npm audit all pass (0 known advisories). Actual corrected logs/reports: verification/foundation-corrected-2026-12-28. Earlier unsupported-engine and30-advisory Lighthouse attempts are retained as failures. The optional old Lighthouse dependency was removed from this Node20 CI graph. ESLint9 tooling is registry-deprecated; the required Node20 compatibility constraint and time-specific zero-advisory result do not imply ongoing maintenance guarantees.
