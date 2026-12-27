@@ -1,4 +1,4 @@
-import { initializeMonitoring } from './monitoring'
+import { initializeObservability } from '../lib/observability'
 
-// Evaluated once before createRoot; React StrictMode does not duplicate SDK initialization.
-initializeMonitoring(import.meta.env)
+// Evaluated before createRoot, once per module; never a StrictMode component effect.
+initializeObservability(import.meta.env)

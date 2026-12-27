@@ -1,0 +1,42 @@
+{
+  "audit.log": {
+    "capturedSha256": "3eba832a40522901e5a29f65a2db94f63e2d060414d8de4e1886d004acaca1ad",
+    "readableSha256": "3eba832a40522901e5a29f65a2db94f63e2d060414d8de4e1886d004acaca1ad",
+    "note": "Only trailing blank display padding normalized; archive retains exact captured bytes."
+  },
+  "browser-install.log": {
+    "capturedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "readableSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "note": "Only trailing blank display padding normalized; archive retains exact captured bytes."
+  },
+  "build-monitoring.log": {
+    "capturedSha256": "2ff18f98e0ca714c54de6c095255961a0633110b4b379bf6c5650d92f488f0e2",
+    "readableSha256": "2ff18f98e0ca714c54de6c095255961a0633110b4b379bf6c5650d92f488f0e2",
+    "note": "Only trailing blank display padding normalized; archive retains exact captured bytes."
+  },
+  "build.log": {
+    "capturedSha256": "3e30959054bb0b1d14fb4f90e728b0c3f1afd0fa764a21123417e31f64e58fac",
+    "readableSha256": "3e30959054bb0b1d14fb4f90e728b0c3f1afd0fa764a21123417e31f64e58fac",
+    "note": "Only trailing blank display padding normalized; archive retains exact captured bytes."
+  },
+  "e2e.log": {
+    "capturedSha256": "1f696dc21ed20a7c9f27c4a16a062a5763b1172825fc6916ab8669aec04b19ee",
+    "readableSha256": "1f696dc21ed20a7c9f27c4a16a062a5763b1172825fc6916ab8669aec04b19ee",
+    "note": "Only trailing blank display padding normalized; archive retains exact captured bytes."
+  },
+  "lint.log": {
+    "capturedSha256": "b6f61766236ebbf899d1fb9f0f5835a02e475d7934ed4dcf79ede731876bf2d3",
+    "readableSha256": "0859e6c03bdc698c32313581edac86b98235b867efe61782c02883e266186921",
+    "note": "Only trailing blank display padding normalized; archive retains exact captured bytes."
+  },
+  "typecheck.log": {
+    "capturedSha256": "be7428cb8fd63f3a1321993de72c1d27ed0e7a4b15bde38b49a187a40d38efd1",
+    "readableSha256": "98d9147b95abb3ca3bab66162c3547255cfdc44cc411da6ca257b72dd0d2f5af",
+    "note": "Only trailing blank display padding normalized; archive retains exact captured bytes."
+  },
+  "unit.log": {
+    "capturedSha256": "3939dfbf74b55531bb8f1d092f95e6276d8c718113555df71424519585260171",
+    "readableSha256": "3939dfbf74b55531bb8f1d092f95e6276d8c718113555df71424519585260171",
+    "note": "Only trailing blank display padding normalized; archive retains exact captured bytes."
+  }
+}

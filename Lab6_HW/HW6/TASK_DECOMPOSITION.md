@@ -40,7 +40,7 @@ Primary docs inspected: Sentry React automatic instrumentation and GoogleChrome/
 - Dependencies: 2.1.
 - Acceptance: src/lib/observability.ts imports @sentry/react, initializes from VITE_SENTRY_DSN before React, browserTracingIntegration(), fixed tracesSampleRate:1.0 and anchored localhost plus optionally configured exact lab API targets. Retain event/span/metric privacy filters, error boundary, safe fail-open app initialization, no secrets/sourcemap disclosure and strict generated CSP. Supported pinned SDK APIs and once-only setup.
 - Tests: strict compilation, unit option/config/allowlist/redaction/idempotency tests; production and enabled-SDK build; default/no/invalid DSN produce no unintended outbound delivery. Header/CSP validation and runtime error collection fixture.
-- Status: Not started.
+- Status: Done.
 
 ### 3.2 Actual Web Vitals tracking and runtime/browser integration
 - Dependencies: 3.1.
@@ -61,3 +61,7 @@ Independent HW3-derived React19/strict TypeScript/Zod tracker, standings/delta, 
 ## 2.1 actual evidence - 2026-12-28
 
 Root .github/workflows/ci.yml now has exact Full-Stack CI Quality Pipeline name and appended quality-gate ubuntu-latest job, checkout/setup-node@v4 Node20/npm cache, HW6 cwd/lock and exact required npm and Playwright commands plus both builds. Existing HW3 verify job bytes/semantic structure preserved; lab6-pr.yml unchanged. YAML parser/typed contract89 unit tests pass. Node20 typecheck/lint, both builds, exact full-browser install --with-deps,16 combined headless UI/Stories/AA/native-SDK tests and npm audit all pass,0 fail/skip/flaky,0 known advisories. Same owning lockfile clean install passed task1.1. Raw evidence verification/ci-2026-12-28 and ci-preservation.json; local Windows cannot establish Ubuntu OS dependency install or hosted CI. actionlint unavailable, not falsely reported passed; no remote push/run claimed.
+
+## 3.1 actual evidence - 2026-12-28
+
+Required src/lib/observability.ts now imports Sentry, initializes validated VITE_SENTRY_DSN before createRoot, browserTracingIntegration and exact tracesSampleRate1.0, with anchored localhost/loopback and optional exact configured lab API origin. Independent privacy helpers preserve native numeric vitals and scrub event/span/metric PII; safe no/invalid DSN and idempotent recovery retained. Strict sample1 and origin allowlists, CSP generation and local receiver Host/Origin/path guards tested. Node20 typecheck/lint/91 unit/both builds/16 UI+native-SDK Chromium tests/audit pass,0fail/skip/flaky,0 known advisories. Real native LCP/INP/CLS and scrubbed controlled runtime-error envelopes collected locally with synthetic DSN; no hosted receipt claimed. Evidence: verification/sentry-contract-2026-12-28. Explicit trackCoreWebVitals and budget/unit cases remain3.2.

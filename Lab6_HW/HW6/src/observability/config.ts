@@ -9,10 +9,11 @@ const monitoringSchema = z.object({
   tunnel: optionalText(z.literal('/monitoring/envelope')),
   environment: z.enum(['development', 'production', 'verification', 'test']).default('production'),
   release: z.string().regex(/^[a-zA-Z0-9_./-]{1,100}$/).default('local-unreleased'),
-  sampleRate: z.coerce.number().min(0).max(1).default(0.1),
+  sampleRate: z.coerce.number().pipe(z.literal(1)).default(1),
+  traceApiOrigin: optionalText(z.enum(['https://api.s3t-lab6.uit.edu.vn', 'https://api.s3t-lab6.uit.edu.vn/']).transform(() => 'https://api.s3t-lab6.uit.edu.vn')),
 })
 export type MonitoringConfig = z.infer<typeof monitoringSchema>
 export function readMonitoringConfig(env: Record<string, unknown>): MonitoringConfig {
   return monitoringSchema.parse({ dsn: env.VITE_SENTRY_DSN, tunnel: env.VITE_SENTRY_TUNNEL,
-    environment: env.VITE_SENTRY_ENVIRONMENT, release: env.VITE_RELEASE, sampleRate: env.VITE_SENTRY_TRACES_SAMPLE_RATE })
+    environment: env.VITE_SENTRY_ENVIRONMENT, release: env.VITE_RELEASE, sampleRate: env.VITE_SENTRY_TRACES_SAMPLE_RATE, traceApiOrigin: env.VITE_TRACE_API_ORIGIN })
 }

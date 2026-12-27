@@ -16,6 +16,7 @@ export async function startMonitoringServer(port = 4198, directory = 'dist-monit
   const server = createServer(async (request, response) => {
     try {
       const url = new URL(request.url ?? '/', origin)
+      if (request.headers.host !== new URL(origin).host || url.origin !== origin) { response.writeHead(403).end(); return }
       response.setHeader('X-Content-Type-Options', 'nosniff')
       response.setHeader('Referrer-Policy', 'no-referrer')
       for (const [name, value] of securityHeaders) response.setHeader(name, value)

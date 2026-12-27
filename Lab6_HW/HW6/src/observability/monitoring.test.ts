@@ -4,7 +4,7 @@ import type { Event } from '@sentry/react'
 import type { StreamedSpan } from './monitoring'
 
 test('public DSN, sample rate, release and fixed tunnel are validated', () => {
-  expect(readMonitoringConfig({}).sampleRate).toBe(0.1)
+  expect(readMonitoringConfig({}).sampleRate).toBe(1)
   expect(readMonitoringConfig({ VITE_SENTRY_DSN: '' }).dsn).toBeUndefined()
   for (const env of [{ VITE_SENTRY_DSN: 'http://public@ingest.invalid/1' }, { VITE_SENTRY_DSN: 'https://public:private@ingest.invalid/1' },
     { VITE_SENTRY_TRACES_SAMPLE_RATE: '2' }, { VITE_SENTRY_TUNNEL: '//evil.invalid' }, { VITE_RELEASE: 'release?token=private' }]) expect(() => readMonitoringConfig(env)).toThrow()
@@ -15,7 +15,8 @@ test('native tracing/global errors are configured with all Web Vitals and narrow
   expect(names).toContain('BrowserTracing')
   expect(names).toContain('GlobalHandlers')
   expect(options.dataCollection?.userInfo).toBe(false)
-  expect(options.tracePropagationTargets?.[0]?.toString()).toBe('/^\\/api\\/football$/')
+  expect(options.tracesSampleRate).toBe(1)
+  expect(options.tracePropagationTargets?.some((target) => target instanceof RegExp && target.test('http://localhost:4196/api/football'))).toBe(true)
   expect(options.beforeBreadcrumb?.({}, {})).toBeNull()
 })
 test('errors drop credentials, raw messages, user/request/DOM breadcrumbs and source context', () => {

@@ -1,0 +1,22 @@
+
+> man-dan-matchday-hw6@0.1.0 build
+> npm run typecheck && vite build && node --import tsx scripts/secure-headers.ts
+
+
+> man-dan-matchday-hw6@0.1.0 typecheck
+> tsc --noEmit
+
+[36mvite v8.4.6 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 290 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                            19.38 kB │ gzip:  5.21 kB
+dist/assets/index-BOGLIO59.css             18.39 kB │ gzip:  4.72 kB
+dist/assets/rolldown-runtime-Dl_DZoUm.js    0.59 kB │ gzip:  0.35 kB
+dist/assets/index-C8ImbiB8.js              32.06 kB │ gzip: 11.08 kB
+dist/assets/validation-BeT_BbjF.js         84.92 kB │ gzip: 23.89 kB
+dist/assets/observability-CqYQsH4o.js     155.13 kB │ gzip: 52.49 kB
+dist/assets/react-D5entB1X.js             217.54 kB │ gzip: 68.02 kB
+
+[32m✓ built in 323ms[39m

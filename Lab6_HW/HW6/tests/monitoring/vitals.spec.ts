@@ -8,6 +8,7 @@ test('verification receiver restricts origins and paths and serves generated sec
   expect(page.headers()['content-security-policy']).toContain("default-src 'self'")
   expect(page.headers()['content-security-policy']).not.toMatch(/unsafe-inline|unsafe-eval/)
   expect((await request.get('/', { headers: { Origin: 'https://untrusted.invalid' } })).status()).toBe(403)
+  expect((await request.get('/', { headers: { Host: 'attacker.invalid' } })).status()).toBe(403)
   expect((await request.post('/monitoring/envelope', { headers: { Origin: 'https://untrusted.invalid' }, data: '{}' })).status()).toBe(403)
   expect((await request.get('/assets/%2f..%2f.env')).status()).toBe(404)
 })
