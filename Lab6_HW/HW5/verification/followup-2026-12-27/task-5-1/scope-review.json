@@ -1,0 +1,7 @@
+{
+  "rootGuidance": "Existing root AGENTS.md is an exact byte prefix of the additive update. Only an HW5 section was appended.",
+  "originalAgentsSha256": "6a397541887010c4c151f56f6a4aaf82eaa2d8e365b37a53d7f9acdf366bbb04",
+  "updatedAgentsSha256": "47fbb13587b15122abcc8c4af07b5dc597020f5fd634dcb3467cb4513f2a6c8b",
+  "unrelatedTrackedDiffSha256ForSubsequentComparison": "2cc2e9f8d5e3d19cbc95f1d88c102ac915c19698e473c85e3ccb75691925e572",
+  "scope": "Root AGENTS.md explicitly authorized by current request; all other edits remain inside HW5. Existing Lab2/Lab3/untracked work is preserved."
+}

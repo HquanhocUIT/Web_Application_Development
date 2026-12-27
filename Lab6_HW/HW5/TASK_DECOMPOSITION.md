@@ -88,7 +88,7 @@ Historical tasks 0.1?4.1 and their evidence remain complete. This follow-up expl
 - Dependencies: 4.1.
 - Acceptance: verify the three typed tools, hints/output/count/masking/cleanup, approval and source-apply contracts; append scoped HW5 root AGENTS guidance without changing existing instructions; review safe env/setup. Preserve unrelated work.
 - Tests: strict typecheck, lint, build and full current integration/browser/agent suite with fresh logs; review root-document diff and staged scope.
-- Status: Not started.
+- Status: Done.
 
 ### 5.2 Controlled fixture and measured review package
 - Dependencies: 5.1.
@@ -107,3 +107,7 @@ Historical tasks 0.1?4.1 and their evidence remain complete. This follow-up expl
 - Acceptance: current README/env/WBS/AI_Failure_Audit cover actual follow-up results, root guidance, MCP compatibility, detection/masking/cleanup/approval/security and Lighthouse fixture-only scope. Verify incremental commits and authorized paths; no fabricated metrics, ignored secrets or provider execution.
 - Tests: final typecheck/lint/build/integration suite; source/report hashes and readable documentation links; actual Git history/diff/scope checks. Retain older evidence as historical, not relabeled current.
 - Status: Not started.
+
+## 5.1 actual evidence - 2026-12-27
+
+Fresh strict main/core typechecks, ESLint, build and full44-test unit/integration/real Chromium/MCP/IPC/native-agent suite pass,0fail/cancel/skip/todo. npm audit reports0 known advisories. Typed structured outputs/counts, masked synthetic credentials, read-only unchanged files/index, browser cleanup, direct bypass denial, both consent stages and actual approved fixture source application are covered. Logs/commands/raw archive: verification/followup-2026-12-27/task-5-1. Root AGENTS.md existing bytes remain an exact prefix; only scoped HW5 guidance added. Safe env/config reviewed; no actual secret file inspected. Current request explicitly authorizes the root document update.

@@ -1,0 +1,281 @@
+TAP version 13
+# Subtest: agent permits autonomous read-only calls and stops at 15 model steps
+ok 1 - agent permits autonomous read-only calls and stops at 15 model steps
+  ---
+  duration_ms: 75.3821
+  type: 'test'
+  ...
+# Subtest: native approval suspends before mutation; explicit deny and approve are distinct
+ok 2 - native approval suspends before mutation; explicit deny and approve are distinct
+  ---
+  duration_ms: 11.4919
+  type: 'test'
+  ...
+# Subtest: approval resumes retain the total step budget and cannot run a sixteenth step
+ok 3 - approval resumes retain the total step budget and cannot run a sixteenth step
+  ---
+  duration_ms: 30.9684
+  type: 'test'
+  ...
+# Subtest: repeated model requests cannot reprompt or execute after human denial
+ok 4 - repeated model requests cannot reprompt or execute after human denial
+  ---
+  duration_ms: 19.8899
+  type: 'test'
+  ...
+# Subtest: approval precedes effect, binds source, expires and is single use
+ok 5 - approval precedes effect, binds source, expires and is single use
+  ---
+  duration_ms: 7.0403
+  type: 'test'
+  ...
+# Subtest: headless/missing channel, denial replay, cancellation and channel errors fail closed
+ok 6 - headless/missing channel, denial replay, cancellation and channel errors fail closed
+  ---
+  duration_ms: 1.4411
+  type: 'test'
+  ...
+# Subtest: structured WCAG audit separates verified violations, heading review and incomplete checks
+ok 7 - structured WCAG audit separates verified violations, heading review and incomplete checks
+  ---
+  duration_ms: 11522.9388
+  type: 'test'
+  ...
+# Subtest: route authorization rejects remote, credentials, query, lookalike and non-HTTP targets
+ok 8 - route authorization rejects remote, credentials, query, lookalike and non-HTTP targets
+  ---
+  duration_ms: 2.1163
+  type: 'test'
+  ...
+# Subtest: headless ARIA inspection restricts navigation and cleans up success, failure and cancellation
+ok 9 - headless ARIA inspection restricts navigation and cleans up success, failure and cancellation
+  ---
+  duration_ms: 9391.6339
+  type: 'test'
+  ...
+# Subtest: AST handles typed multiline literals, object properties, assignments and binding defaults
+ok 10 - AST handles typed multiline literals, object properties, assignments and binding defaults
+  ---
+  duration_ms: 23.5895
+  type: 'test'
+  ...
+# Subtest: regex detects env/JSON credentials, unmasked Bearer and known prefixes without execution
+ok 11 - regex detects env/JSON credentials, unmasked Bearer and known prefixes without execution
+  ---
+  duration_ms: 0.8415
+  type: 'test'
+  ...
+# Subtest: filters placeholders, ordinary values and public non-secret identifiers
+ok 12 - filters placeholders, ordinary values and public non-secret identifiers
+  ---
+  duration_ms: 3.3433
+  type: 'test'
+  ...
+# Subtest: reports public secret-like references, parse failures, and bounded findings honestly
+ok 13 - reports public secret-like references, parse failures, and bounded findings honestly
+  ---
+  duration_ms: 10.6089
+  type: 'test'
+  ...
+# Subtest: rejects traversal, cross-platform absolute/alternate paths and excluded scopes
+ok 14 - rejects traversal, cross-platform absolute/alternate paths and excluded scopes
+  ---
+  duration_ms: 4.9002
+  type: 'test'
+  ...
+# Subtest: bounded reads and walk reject links and preserve fixture contents
+ok 15 - bounded reads and walk reject links and preserve fixture contents
+  ---
+  duration_ms: 48.3468
+  type: 'test'
+  ...
+# Subtest: cancellation and elapsed budget use fixed safe errors
+ok 16 - cancellation and elapsed budget use fixed safe errors
+  ---
+  duration_ms: 0.7796
+  type: 'test'
+  ...
+# HW5 child diagnostic.
+# HW5 child diagnostic.
+# HW5 child diagnostic.
+# Subtest: HW5 actual MCP JSX application requires both native invocation and server execution approval
+ok 17 - HW5 actual MCP JSX application requires both native invocation and server execution approval
+  ---
+  duration_ms: 16747.5431
+  type: 'test'
+  ...
+# Subtest: HW5 direct human CLI refuses a source write without interactive approval
+ok 18 - HW5 direct human CLI refuses a source write without interactive approval
+  ---
+  duration_ms: 6668.1312
+  type: 'test'
+  ...
+# Subtest: HW5 approved JSX proposal is read-only by default; apply mode is explicitly bound and writes exact diff
+ok 19 - HW5 approved JSX proposal is read-only by default; apply mode is explicitly bound and writes exact diff
+  ---
+  duration_ms: 202.2339
+  type: 'test'
+  ...
+# Subtest: HW5 denial/missing channel/stale source/unsafe paths never apply changes
+ok 20 - HW5 denial/missing channel/stale source/unsafe paths never apply changes
+  ---
+  duration_ms: 91.5838
+  type: 'test'
+  ...
+# Subtest: HW5 scoped writer rejects stale/link targets and JSX refactor rejects non-node or malformed replacements
+ok 21 - HW5 scoped writer rejects stale/link targets and JSX refactor rejects non-node or malformed replacements
+  ---
+  duration_ms: 25.5469
+  type: 'test'
+  ...
+# Subtest: HW5 human prompt explicitly distinguishes source apply from proposal-only
+ok 22 - HW5 human prompt explicitly distinguishes source apply from proposal-only
+  ---
+  duration_ms: 2.0425
+  type: 'test'
+  ...
+# Subtest: HW5 approved replacement preserves the original UTF8 BOM and CRLF outside the JSX edit
+ok 23 - HW5 approved replacement preserves the original UTF8 BOM and CRLF outside the JSX edit
+  ---
+  duration_ms: 55.0211
+  type: 'test'
+  ...
+# Subtest: HW5 concurrent aliases cannot both replace the same approved source
+ok 24 - HW5 concurrent aliases cannot both replace the same approved source
+  ---
+  duration_ms: 36.4765
+  type: 'test'
+  ...
+# HW5 child diagnostic.
+# Subtest: HW5 scanner is autonomous/read-only and masks synthetic values through real MCP
+ok 25 - HW5 scanner is autonomous/read-only and masks synthetic values through real MCP
+  ---
+  duration_ms: 2372.313
+  type: 'test'
+  ...
+# Subtest: HW5 parser retains structure, suppresses page names/values and validates URL shape
+ok 26 - HW5 parser retains structure, suppresses page names/values and validates URL shape
+  ---
+  duration_ms: 4.4651
+  type: 'test'
+  ...
+# HW5 child diagnostic.
+# Subtest: HW5 exact URL tool reports named counts, labels and heading review over real MCP/Chromium
+ok 27 - HW5 exact URL tool reports named counts, labels and heading review over real MCP/Chromium
+  ---
+  duration_ms: 6479.7261
+  type: 'test'
+  ...
+# HW5 child diagnostic.
+# Subtest: real MCP tools enforce parent approval, denial, schema rejection and unchanged files/index
+ok 28 - real MCP tools enforce parent approval, denial, schema rejection and unchanged files/index
+  ---
+  duration_ms: 6299.1407
+  type: 'test'
+  ...
+# HW5 child diagnostic.
+# Subtest: native agent and real server require both explicit consent stages for a proposal
+ok 29 - native agent and real server require both explicit consent stages for a proposal
+  ---
+  duration_ms: 5478.3047
+  type: 'test'
+  ...
+# Subtest: direct stdio caller without IPC cannot approve a valid evidence-backed proposal
+ok 30 - direct stdio caller without IPC cannot approve a valid evidence-backed proposal
+  ---
+  duration_ms: 6253.7283
+  type: 'test'
+  ...
+# Subtest: operator prompt requires the exact explicit decision and denies noninteractive/error input
+ok 31 - operator prompt requires the exact explicit decision and denies noninteractive/error input
+  ---
+  duration_ms: 3.3954
+  type: 'test'
+  ...
+# Subtest: headless synthetic demo exercises the real host and refuses proposal invocation
+ok 32 - headless synthetic demo exercises the real host and refuses proposal invocation
+  ---
+  duration_ms: 7154.8772
+  type: 'test'
+  ...
+# Subtest: approved proposals produce exact unified diffs and never alter files or Git
+ok 33 - approved proposals produce exact unified diffs and never alter files or Git
+  ---
+  duration_ms: 96.1303
+  type: 'test'
+  ...
+# Subtest: scanner reports Git env states, masks values, and leaves worktree and index unchanged
+ok 34 - scanner reports Git env states, masks values, and leaves worktree and index unchanged
+  ---
+  duration_ms: 2701.4819
+  type: 'test'
+  ...
+# Subtest: partial scans report unknown Git, binary/unsupported/oversized/syntax skips and restrict subtrees
+ok 35 - partial scans report unknown Git, binary/unsupported/oversized/syntax skips and restrict subtrees
+  ---
+  duration_ms: 235.3546
+  type: 'test'
+  ...
+# Subtest: Git paths remain scoped when the authorized project is nested in a larger repo
+ok 36 - Git paths remain scoped when the authorized project is nested in a larger repo
+  ---
+  duration_ms: 310.6332
+  type: 'test'
+  ...
+# Subtest: total-byte budget is enforced with explicit partial results
+ok 37 - total-byte budget is enforced with explicit partial results
+  ---
+  duration_ms: 241.7041
+  type: 'test'
+  ...
+# Subtest: entry budget bounds traversal and skip output
+ok 38 - entry budget bounds traversal and skip output
+  ---
+  duration_ms: 1409.5366
+  type: 'test'
+  ...
+# Subtest: Git inspection ignores a project-local executable trap even when project is current directory
+ok 39 - Git inspection ignores a project-local executable trap even when project is current directory
+  ---
+  duration_ms: 330.4681
+  type: 'test'
+  ...
+# Subtest: typed modern SDK imports and explicit client pin are available
+ok 40 - typed modern SDK imports and explicit client pin are available
+  ---
+  duration_ms: 4.0246
+  type: 'test'
+  ...
+# Subtest: configuration requires explicit bounded absolute project roots and sanitizes errors
+ok 41 - configuration requires explicit bounded absolute project roots and sanitizes errors
+  ---
+  duration_ms: 10.0269
+  type: 'test'
+  ...
+# Subtest: official client pins modern stdio, discovers server and closes cleanly
+ok 42 - official client pins modern stdio, discovers server and closes cleanly
+  ---
+  duration_ms: 1976.453
+  type: 'test'
+  ...
+# Subtest: raw stdio rejects legacy requests and emits only JSON-RPC stdout
+ok 43 - raw stdio rejects legacy requests and emits only JSON-RPC stdout
+  ---
+  duration_ms: 739.3869
+  type: 'test'
+  ...
+# Subtest: startup failure returns no stdout or sensitive error details
+ok 44 - startup failure returns no stdout or sensitive error details
+  ---
+  duration_ms: 752.5609
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 104275.6965

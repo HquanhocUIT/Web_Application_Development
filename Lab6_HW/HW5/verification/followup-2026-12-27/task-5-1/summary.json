@@ -1,0 +1,13 @@
+{
+  "tests": {
+    "tests": 44,
+    "pass": 44,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "checks": "all five exit 0",
+  "knownDependencyAdvisories": 0,
+  "rootGuidance": "additive HW5 only"
+}
