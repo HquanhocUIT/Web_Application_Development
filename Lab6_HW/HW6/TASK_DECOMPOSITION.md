@@ -94,7 +94,13 @@ Earlier Done tasks record their actual historical scope. This follow-up verifies
 - Dependencies: 5.2.
 - Acceptance: finalize README/env/WBS and actual AI failure audit with affected files/root causes/fixes/evidence; review all HW6 contracts, security/accessibility/history and document read-only coverage/docs/commits/blockers for HW1-HW6. No prior-homework changes or unsupported completion claims.
 - Tests: final typecheck/ESLint/Vitest/Playwright/production builds; source/workflow/env/evidence/hash/link/staged-scope review; preserve historical versus fresh test distinctions and unavailable remote/field/human checks.
-- Status: Not started.
+- Status: Done.
+
+### 7.1 Hosted and external acceptance
+- Dependencies: 6.1 and authorized complete live feed, actual Sentry project configuration/receipts, deployment identity/access and matching published HW6 source/run.
+- Acceptance: actual hosted quality-gate result on matching source, real feed provenance, hosted Sentry errors/vitals, deployment URL/HTTPS/header/browser checks. Full human assistive-technology/field performance review is separate from local automation.
+- Tests: execute only when access/source is available; retain actual receipts and never relabel local fixtures or historical HW3 runs.
+- Status: Blocked. Public GitHub has historical HW3 results but cannot find current HW6 source; no real HW6 feed/Sentry/deployment configuration or hosted receipt is available. Local configuration, contract tests, synthetic real-SDK collection and controlled production measurements are complete; they do not satisfy this external acceptance.
 
 ## 5.1 corrected actual evidence - 2026-12-28
 
@@ -103,3 +109,7 @@ The initial c076c42 completion note was premature: default Python3.10 could not 
 ## 5.2 actual evidence - 2026-12-28
 
 Fresh real-SDK production Lighthouse baseline mobile93/desktop100; preserved layout94/bootstrap96/UTC98 intermediates and final after-stories mobile/desktop100/100/100/100 with20 lossless reports, hashes/config/URL/version/time and exact diff. Retained early Sentry/tracing1.0 and features; semantic offscreen containment, module bootstrap, equivalent UTC formatting and modal scroll/blur work optimized. One real child ETIMEDOUT failure107/108 retained; bounded2-worker corrected108/17 passes. Final own-lock clean Node20 run all9 checks0,108 unit/17 browser,10 axe0 violations/25 incomplete nodes, audit0; final build hashes equal Lighthouse. Current explicit LCP292ms/INP56ms/CLS0.0018308189577526516; separate pre-Story viewport sessions retained. First replay INP200 fails target despite old functional exit0; strict budget gate now enforced. Corrected1774 requests/max16,1096ms/40ms/0.025482455873842593 and scrubbed error pass. All evidence under verification/lighthouse-followup-2026-12-28, final-followup-2026-12-28 and matchday; no hosted/field guarantee.
+
+## 6.1 actual evidence - 2026-12-28
+
+Finalized README/env/deployment guidance, actual AI failure audit and REPOSITORY_REVIEW.md requirement/history/blocker matrix for all six. Read-only HW1-HW5 docs/source/history review, no old tests relabeled fresh and no earlier-homework changes. Current implementation e48afac retains just-executed final clean108 Vitest/17 Playwright/all9 gates0, real SDK errors/vitals and actual all100 mobile/desktop reports. Final read-only harness verified79 source/config fingerprints,34 local doc links,20 lossless report hashes, compiled-byte equivalence, own clean-store manifest/lock equality/no file links, strict/noEmit config, bounded public-output secret/map/env checks and Git connectivity0. Fresh GitHub availability still no matching HW6 commit/run; HW3 private URL401. Final review changes only docs/evidence; current tested source unchanged. WBS7.1 explicitly Blocked for hosted CI/Sentry/feed/deployment and external human/field acceptance. Unrelated dirty work remains unstaged. Evidence verification/final-review-2026-12-28, final-followup-2026-12-28 and linked original reports; no fabricated evidence or external pass.

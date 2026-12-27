@@ -1,0 +1,326 @@
+{
+  "reviewedAt": "2026-12-27T18:29:25.115216+00:00",
+  "testedImplementationCommit": "e48afacee6a4024b99ebd6c0a9fdce61bf730991",
+  "scope": "HW6 documentation/evidence only since final tested implementation; HW1-HW5 read-only, no older tests rerun.",
+  "sourceConfigFiles": 79,
+  "localDocumentationLinks": [
+    {
+      "file": "README.md",
+      "target": "TASK_DECOMPOSITION.md"
+    },
+    {
+      "file": "README.md",
+      "target": "AI_Failure_Audit.md"
+    },
+    {
+      "file": "README.md",
+      "target": "REPOSITORY_REVIEW.md"
+    },
+    {
+      "file": "README.md",
+      "target": ".env.example"
+    },
+    {
+      "file": "README.md",
+      "target": "CONTRACTS.md"
+    },
+    {
+      "file": "README.md",
+      "target": "../../.github/workflows/ci.yml"
+    },
+    {
+      "file": "README.md",
+      "target": "src/lib/observability.ts"
+    },
+    {
+      "file": "README.md",
+      "target": "verification/final-followup-2026-12-28/README.md"
+    },
+    {
+      "file": "README.md",
+      "target": "verification/lighthouse-followup-2026-12-28/README.md"
+    },
+    {
+      "file": "README.md",
+      "target": "verification/matchday/README.md"
+    },
+    {
+      "file": "README.md",
+      "target": "verification/interactive-2026-12-28/README.md"
+    },
+    {
+      "file": "README.md",
+      "target": "DEPLOYMENT.md"
+    },
+    {
+      "file": "README.md",
+      "target": "verification/deployment-2026-12-28/review.json"
+    },
+    {
+      "file": "AI_Failure_Audit.md",
+      "target": "verification/final-followup-2026-12-28/README.md"
+    },
+    {
+      "file": "AI_Failure_Audit.md",
+      "target": "verification/lighthouse-followup-2026-12-28/README.md"
+    },
+    {
+      "file": "AI_Failure_Audit.md",
+      "target": "verification/matchday/README.md"
+    },
+    {
+      "file": "AI_Failure_Audit.md",
+      "target": "REPOSITORY_REVIEW.md"
+    },
+    {
+      "file": "AI_Failure_Audit.md",
+      "target": "verification/lighthouse-2026-12-28/README.md"
+    },
+    {
+      "file": "AI_Failure_Audit.md",
+      "target": "verification/accepted-final-2026-12-28/README.md"
+    },
+    {
+      "file": "REPOSITORY_REVIEW.md",
+      "target": "../HW1/README.md"
+    },
+    {
+      "file": "REPOSITORY_REVIEW.md",
+      "target": "../HW1/verification/final-review.md"
+    },
+    {
+      "file": "REPOSITORY_REVIEW.md",
+      "target": "../HW2/README.md"
+    },
+    {
+      "file": "REPOSITORY_REVIEW.md",
+      "target": "../HW2/verification/lighthouse-2026-12-24/README.md"
+    },
+    {
+      "file": "REPOSITORY_REVIEW.md",
+      "target": "../HW3/README.md"
+    },
+    {
+      "file": "REPOSITORY_REVIEW.md",
+      "target": "../HW3/verification/release-2026-12-25/REQUIREMENT_REVIEW.md"
+    },
+    {
+      "file": "REPOSITORY_REVIEW.md",
+      "target": "../HW4/README.md"
+    },
+    {
+      "file": "REPOSITORY_REVIEW.md",
+      "target": "../HW4/verification/REQUIREMENT_REVIEW.md"
+    },
+    {
+      "file": "REPOSITORY_REVIEW.md",
+      "target": "../HW5/README.md"
+    },
+    {
+      "file": "REPOSITORY_REVIEW.md",
+      "target": "../HW5/verification/followup-2026-12-27/task-6-1/README.md"
+    },
+    {
+      "file": "REPOSITORY_REVIEW.md",
+      "target": "README.md"
+    },
+    {
+      "file": "REPOSITORY_REVIEW.md",
+      "target": "verification/final-followup-2026-12-28/README.md"
+    },
+    {
+      "file": "REPOSITORY_REVIEW.md",
+      "target": "verification/lighthouse-followup-2026-12-28/README.md"
+    },
+    {
+      "file": "REPOSITORY_REVIEW.md",
+      "target": "../../.github/workflows/ci.yml"
+    },
+    {
+      "file": "REPOSITORY_REVIEW.md",
+      "target": "src/lib/observability.ts"
+    }
+  ],
+  "verifiedLosslessLighthouseReports": 20,
+  "compiledMonitoringBuildMatchesFinalLighthouse": true,
+  "ownLockMatchesCleanIndependentStore": true,
+  "noLocalFileLinkDependencies": true,
+  "publicOutputChecks": {
+    "filesWithKnownPrivateMarkersOrPatterns": [],
+    "limitations": "Bounded known-marker/pattern/filename inspection, not a proof of absence of every possible secret."
+  },
+  "olderHomeworksUnchangedFromPlanningAndClean": true,
+  "olderDocsMatchReadOnlySnapshot": true,
+  "gitConnectivityExitCode": 0,
+  "danglingObjectLines": 62,
+  "github": [
+    {
+      "url": "https://api.github.com/repos/HquanhocUIT/Web_Application_Development/actions/runs?per_page=100",
+      "status": 200,
+      "totalCount": 14,
+      "matchingSourceRuns": 0,
+      "runs": [
+        {
+          "id": 51647331588,
+          "head_sha": "190869125e6efaea8b8116532ea731993c693edc",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51647331588"
+        },
+        {
+          "id": 51647324739,
+          "head_sha": "190869125e6efaea8b8116532ea731993c693edc",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51647324739"
+        },
+        {
+          "id": 51646134539,
+          "head_sha": "189d988ba2279a8fe34c82f96a625fcb4664beb8",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51646134539"
+        },
+        {
+          "id": 51646128689,
+          "head_sha": "189d988ba2279a8fe34c82f96a625fcb4664beb8",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51646128689"
+        },
+        {
+          "id": 51643227868,
+          "head_sha": "e53e3a21ecb585b173b6f2e33b264c2f2d4aa5cf",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51643227868"
+        },
+        {
+          "id": 51643219281,
+          "head_sha": "e53e3a21ecb585b173b6f2e33b264c2f2d4aa5cf",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51643219281"
+        },
+        {
+          "id": 51640262577,
+          "head_sha": "ed3915e43cd06dcaa8fb2f3cfc57c7e4f420229c",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51640262577"
+        },
+        {
+          "id": 51639967403,
+          "head_sha": "cd854a0fb74ade2d1eace40b6c41f9d250e693ef",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51639967403"
+        },
+        {
+          "id": 51639953561,
+          "head_sha": "cd854a0fb74ade2d1eace40b6c41f9d250e693ef",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51639953561"
+        },
+        {
+          "id": 51639943442,
+          "head_sha": "9808dd5aa4e8a3a190182187762ce865ad77f2d9",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51639943442"
+        },
+        {
+          "id": 51639844797,
+          "head_sha": "e86ef0179768f4be95a64777bc85e6ba03550200",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51639844797"
+        },
+        {
+          "id": 51639839048,
+          "head_sha": "e86ef0179768f4be95a64777bc85e6ba03550200",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51639839048"
+        },
+        {
+          "id": 51637989568,
+          "head_sha": "12932f435bddaa50d6db30438c0a96c3c36ae750",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51637989568"
+        },
+        {
+          "id": 51637989514,
+          "head_sha": "12932f435bddaa50d6db30438c0a96c3c36ae750",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51637989514"
+        }
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/HquanhocUIT/Web_Application_Development/commits/e48afacee6a4024b99ebd6c0a9fdce61bf730991/check-runs",
+      "status": 422
+    }
+  ],
+  "configurationPresence": {
+    "VITE_SENTRY_DSN": false,
+    "SENTRY_AUTH_TOKEN": false,
+    "GITHUB_TOKEN": false,
+    "GH_TOKEN": false,
+    "NETLIFY_AUTH_TOKEN": false
+  },
+  "localEnvFilenames": [],
+  "unrelatedStatusLeftUnstaged": [
+    "D Lab2_Ex/project_rules.md",
+    " M Lab3_Ex/Exercise1/index.html",
+    " M Lab3_Ex/Exercise1/src/App.jsx",
+    " M Lab3_Ex/Exercise2/TASK_DECOMPOSITION.md",
+    " M Lab3_Ex/Exercise2/index.html",
+    " M Lab3_Ex/Exercise2/src/components/ScientistDirectory.css",
+    " M Lab3_Ex/Exercise2/src/components/ScientistDirectory.jsx",
+    " M Lab3_Ex/Exercise3/TASK_DECOMPOSITION.md",
+    " M Lab3_Ex/Exercise3/index.html",
+    " M Lab3_Ex/Exercise3/src/components/PubgMatchTelemetry.jsx",
+    " M Lab3_Ex/Exercise3/src/index.css",
+    "?? Lab2_Ex/Exercise1/project_rules.md",
+    "?? Lab2_HW/reports/",
+    "?? Lab3_Ex/Exercise1/src/App.module.css",
+    "?? Lab6_Ex/Lab6_Ex_Bao_cao_anh.docx",
+    "?? debug.log"
+  ],
+  "history": [
+    "e48afac feat(hw6): WBS 5.2 optimize measured startup and Stories with real Lighthouse and INP evidence",
+    "4e268b2 fix(hw6): WBS 5.1 replace premature claim with executed deployment verification",
+    "c076c42 feat(hw6): WBS 5.1 add deployment candidate and verify remote availability",
+    "8ef1ae9 docs(hw6): plan WBS 5.1-6.1 deployment performance and final review",
+    "a628706 feat(hw6): WBS 4.1 verify env-aware headers and finalize audited CI observability evidence",
+    "9b23edb feat(hw6): WBS 3.2 track real Web Vitals with units privacy and local budget evidence",
+    "2cf725a feat(hw6): WBS 3.1 implement exact Sentry module fixed sampling secure targets and native error coverage",
+    "91ebf59 feat(hw6): WBS 2.1 add exact quality-gate while preserving HW3 jobs and verify local CI",
+    "fc0d578 feat(hw6): WBS 1.1 establish tested independent Node20 tracker foundation",
+    "90b6dd8 docs(hw6): WBS 0.1 compare Node20 CI and Sentry contracts before implementation"
+  ],
+  "limitations": [
+    "No matching hosted HW6 CI run; remote commit unavailable.",
+    "No real feed, hosted Sentry project/receipt or HW6 publication/URL.",
+    "Local Chromium/Windows/synthetic sessions are not Ubuntu/physical-device/field-p75/full human WCAG certification.",
+    "Historical HW1-HW5 findings are not fresh test/audit execution; documented HW1 critical advisories remain unresolved."
+  ]
+}

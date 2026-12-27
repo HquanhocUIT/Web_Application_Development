@@ -1,6 +1,12 @@
 # HW6 actual AI failure audit and final review
 
-Review: 2026-12-28 Asia/Saigon. Scope: HW6 plus the explicitly requested root ci.yml change. HW3/other homeworks and unrelated dirty work are preserved. Planning90b6dd8 preceded implementation. HW3 domain/feed/UI/Stories/privacy/browser code and compatible Ex3 quality patterns were adapted, then actually reexecuted in HW6; no earlier lab result or deployment receipt is reused as evidence.
+Initial task4.1 review and subsequent follow-up:2026-12-28 Asia/Saigon. Scope: HW6 plus the explicitly requested root ci.yml change. HW3/other homeworks and unrelated dirty work are preserved. Planning90b6dd8 preceded implementation. HW3 domain/feed/UI/Stories/privacy/browser code and compatible Ex3 quality patterns were adapted, then actually reexecuted in HW6; no earlier lab result or deployment receipt is reused as evidence.
+
+## Current accepted result - WBS5.2/6.1
+
+Actual clean current-source verification:108 Vitest/17 Playwright, all9 commands exit0, audit0,10 axe scans0 confirmed violations/25 incomplete nodes. SDK callbacks measured292ms LCP/56ms INP/0.0018308189577526516 CLS. Corrected controlled replay1774 requests/max16 measured1096ms/40ms/0.025482455873842593 and one captured controlled error. Both final Lighthouse presets scored100/100/100/100; all earlier misses remain saved. [Final checks](verification/final-followup-2026-12-28/README.md), [20 lossless fresh reports](verification/lighthouse-followup-2026-12-28/README.md), [replay](verification/matchday/README.md), [read-only requirement/history/blocker review](REPOSITORY_REVIEW.md).
+
+No hosted HW6 CI/Sentry/deployment/real feed/field p75/full human WCAG certificate. Source/API/config/privacy contracts and Windows local execution are verified; external acceptance is WBS7.1 Blocked. Following historical sections retain their original values as historical evidence, not current metrics.
 
 ## Observed failures, causes and corrections
 
@@ -20,7 +26,7 @@ Review: 2026-12-28 Asia/Saigon. Scope: HW6 plus the explicitly requested root ci
 
 ESLint9 is registry-deprecated; the exact Node20 assignment contract and time-specific zero-advisory result are not ongoing maintenance guarantees. This limitation is disclosed rather than mislabeled a browser-console error or silently bypassed by running app checks on Node24.
 
-## Actual verification history
+## Historical verification history (through task4.1)
 
 | Execution | Actual outcome / evidence directory under verification |
 | --- | --- |
@@ -41,20 +47,20 @@ Node20.20.2/npm10.9.0 were actually used for app/quality commands; engine-strict
 - Root .github/workflows/ci.yml has exact name Full-Stack CI Quality Pipeline, push/pull_request, quality-gate ubuntu-latest, checkout/setup-node@v4, Node20/npm cache, HW6 cwd/lock path and exact npm ci/typecheck/lint/test and npx playwright install --with-deps/test commands. Both builds precede the browser tests. Old HW3 verify job bytes/semantics and lab6-pr.yml are preserved; actual typed YAML/command/preservation regressions and hashes pass. actionlint and a hosted Ubuntu/GitHub run were not executed/claimed.
 - Required src/lib/observability.ts imports Sentry, initializes validated VITE_SENTRY_DSN before createRoot, browserTracingIntegration and exact tracesSampleRate1.0. Anchored localhost/loopback/relative targets and optional exact configured HTTPS lab API reject substring/lookalike/private/unconfigured destinations. No/invalid DSN does not break football runtime; production headers reject invalid config. Event/span/metric privacy, strict generated CSP, Host/Origin/path/payload limits, ErrorBoundary and actual controlled native ErrorEvent capture are tested. No hosted ingestion receipt or private source-map upload is claimed.
 - trackCoreWebVitals uses actual supported web-vitals5.1 callbacks and Sentry11.29 distribution API. Names/values/units validated, numeric-only privacy, once-per-page/StrictMode guards, duplicate/unsupported/failing callbacks tested. LCP/INP stay milliseconds; CLS unitless. Strict boundaries2500/200/0.1 fail; no rounding, absent-zero or FID/TBT substitution. Browser input/page lifecycle produces real wire records. Unit policy checks and actual local comparisons are not a field-performance SLO gate.
-- Final observed latest explicit values: **LCP288ms, INP112ms, CLS0.0018308189577526516**, all below strict targets in one session; actual raw metric/envelope/native-vital/error receipts are in accepted-final. Native SDK and explicit metrics are separately named, not mixed into a fabricated percentile.
+- Task4.1 observed explicit values: **LCP288ms, INP112ms, CLS0.0018308189577526516**, all below strict targets in one session; actual raw metric/envelope/native-vital/error receipts are in accepted-final. Native SDK and explicit metrics are separately named, not mixed into a fabricated percentile.
 - Retained football/streak/season/duplicate/standings/delta/Story behavior passes original adapted regressions.17 browser cases include13 responsive/keyboard/AA UI and4 security/native/error/explicit-vital cases.10 axe scans report0 verified violations;25 incomplete node occurrences remain raw. Scripted contrast/keyboard/reflow and AI visual inspection of final mobile/desktop screenshots support the tested layout, not full human screen-reader/cross-browser certification. Intended horizontal table/carousel regions remain keyboard-accessible. Normal tested UI/vitals flows have no unexpected browser warnings/errors; the deliberate ErrorEvent is labeled separately.
 
-## Actual Lighthouse and limitations
+## Historical task4.1 Lighthouse and limitations
 
 [Lossless production reports](verification/lighthouse-2026-12-28/README.md): mobile **95/100/100/100**, desktop **100/100/100/100**. Actual Lighthouse13.9.1/HeadlessChrome161, default mobile and desktop preset, all four categories, sandbox/security retained, no runtime warnings. App/build/local collector use Node20; current measurement CLI uses separate Node24.12 to keep the obsolete vulnerable Lighthouse tree out of app/CI. No previous homework scores were reused or its source modified.
 
-Mobile LCP715.8881ms/CLS0.0012741904104281/TBT249ms; desktop LCP165.664ms/CLS0.001291080378772888/TBT0. Mobile Performance remains5 points below target; blocking time and roughly60KiB estimated unused required framework/SDK code/dependency diagnostics remain. Required tracing/error/Stories behavior was not removed for scores. Navigation Lighthouse does not measure INP and neither TBT nor its legacy FID diagnostic is substituted. Compiled build hashes remain identical after the Node-only env-header correction; final integrity review validates the exact measured build.
+Mobile LCP715.8881ms/CLS0.0012741904104281/TBT249ms; desktop LCP165.664ms/CLS0.001291080378772888/TBT0. At task4.1 mobile Performance was5 points below target; blocking time and roughly60KiB estimated unused required framework/SDK code/dependency diagnostics remain. Required tracing/error/Stories behavior was not removed for scores. Navigation Lighthouse does not measure INP and neither TBT nor its legacy FID diagnostic is substituted. Compiled build hashes remain identical after the Node-only env-header correction; final integrity review validates the exact measured build.
 
 No remote Actions execution, verified real football feed, deployment, hosted Sentry acceptance, field p75/traffic capacity, private source-map upload, full human assistive-technology session or Linux runtime is claimed. Default content is fictional; live adapter requires an authorized same-origin canonical feed. SDK disabled by default until public DSN supplied. Server secrets never enter VITE values. Public config/file precedence is verified with synthetic fixtures, not real ignored credentials.
 
 Host-local storage: own dependencies at C:/Users/me/AppData/Local/Temp/codex-hw6-dependencies-20261227 and generated browser output at codex-hw6-runtime-20261228 behind ignored junctions. Failed full browser archive is preserved there with SHA256; critical failed logs/metrics are committed. Normal setup requires enough disk; temporary host paths are not portable dependency instructions. No source/user data was deleted to fix space. Raw Lighthouse reports are losslessly compressed with verified original/gzip hashes.
 
-## Git and final evidence
+## Original implementation Git and task4.1 evidence
 
 Planning90b6dd8; foundation fc0d578; root CI91ebf59; required Sentry module2cf725a; explicit vitals9b23edb. Final4.1 commit contains current-scope review/header fix/tests/docs/evidence after actual passing checks; its own hash is intentionally not embedded in itself. [Final evidence guide](verification/accepted-final-2026-12-28/README.md) links source/report/archive/config/workflow/scope/history/link checks. All changes are HW6-only except the explicitly authorized root CI change. Earlier homeworks and unrelated dirty work remain untouched.
 
@@ -72,3 +78,5 @@ Planning90b6dd8; foundation fc0d578; root CI91ebf59; required Sentry module2cf72
 - The copied spike helper retained HW3's historical release-date output directory. Inspection corrected its output to verification/matchday with fresh bounded run IDs and no overwrite; no HW3 evidence was written or relabeled.
 
 Corrected current-source traffic replay:1774 requests/max16; actual native LCP1096ms, INP40ms, CLS0.025482455873842593, one scrubbed controlled error; all strict budgets and harness assertions pass. Final clean SDK explicit callback session separately measured292ms/56ms/0.0018308189577526516. Neither is a field percentile or hosted receipt.
+
+WBS6.1 final review explicitly retains the c076c42 unsupported completion claim and correcting4e268b2 commit. The first Python import failure is transcript-only; review.json records that observation, not a reconstructed raw log. All later success claims link actual executed outputs. This review changes documentation/evidence only after the final tested implementation e48afac.

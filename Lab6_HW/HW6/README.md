@@ -1,12 +1,12 @@
 # HW6: Man Dan FC CI and observability
 
-React19/createRoot, strict TypeScript/Zod football dashboard with consecutive losing streak, official second-from-bottom standings/position delta, recent results and accessible post-match Stories. Default content is explicitly fictional demo data, not verified live football. Compatible HW3 domain/feed/UI/Stories/privacy/browser patterns were adapted into an independent package; prior homework evidence or deployment receipts are not HW6 results.
+React19/createRoot, strict TypeScript/Zod football dashboard with a consecutive losing-streak counter, official second-from-bottom standings/position delta, recent results and accessible post-match Stories. Default clubs/results/reactions are clearly labeled fictional demo content. Compatible HW3 domain/feed/UI/privacy/browser code was adapted into an independent package and freshly tested here.
 
-Required code: [root CI](../../.github/workflows/ci.yml) and [src/lib/observability.ts](src/lib/observability.ts). Implementation/verification history: [WBS](TASK_DECOMPOSITION.md), [actual failure audit](AI_Failure_Audit.md).
+Final local verification: **108 Vitest and17 Playwright tests pass**; Lighthouse production monitoring build scores **100/100/100/100 on mobile and desktop**. Actual interactive LCP292ms, INP56ms and CLS0.0018308189577526516 meet strict targets in one session. These results do not establish field percentiles, hosted Sentry ingestion, remote HW6 CI or deployment. [WBS](TASK_DECOMPOSITION.md), [actual AI failure audit](AI_Failure_Audit.md), [read-only HW1-HW6 review](REPOSITORY_REVIEW.md).
 
-## Setup and required checks
+## Setup and checks
 
-Use **Node20.19+ in the20.x line and npm10**. Engine-strict rejects other Node majors/unsupported dependencies. From this owning directory:
+Use **Node20.19+ in the20.x line, npm10**, the owning package.json/package-lock.json and engine-strict configuration. From Lab6_HW/HW6:
 
 ```sh
 npm ci
@@ -19,83 +19,72 @@ npx playwright install --with-deps
 npx playwright test
 ```
 
-npm run test is Vitest. Default Playwright includes separate ui and observability projects, both headless Chromium. Build both bundles first: UI uses4196, isolated SDK verification4198. npm run test:monitoring is the optional standalone observation configuration. For interactive use: npm run dev; production preview: npm run build then npm run preview. Optional live feed requires an operator-owned canonical same-origin GET /api/football satisfying [CONTRACTS.md](CONTRACTS.md); no provider key belongs in frontend code and no real feed is claimed.
+npm run test runs Vitest, bounded to2 workers to avoid competing jsdom/child-process imports. Playwright uses one headless Chromium worker:13 dashboard/Stories/AA cases plus4 SDK/security/error/vitals cases. Build both bundles first; UI uses4196 and isolated observation4198. npm run dev starts development; npm run build then npm run preview serves local production preview. To repeat the controlled80s traffic replay, npm run measure:spike -- fresh-run-id; existing evidence directories are refused and missed numeric budgets now fail the command.
 
-Copy [.env.example](.env.example) to ignored .env.local if needed, then rebuild. Vite and the security-header builder use matching production env-file/shell precedence. Runtime monitoring initialization fails open for football rendering; production header generation rejects invalid config so a failed build must not be published. Every VITE variable is public; private-looking VITE names are rejected before bundling/headers.
+Copy [.env.example](.env.example) to ignored .env.local if needed and rebuild. Vite and generated security headers use matching production env-file/shell precedence. All VITE values are public; private-looking names are rejected. Header generation fails closed on invalid config, while monitoring runtime failures do not crash football rendering.
 
-| Configuration | Default / meaning |
+| Variable | Meaning/default |
 | --- | --- |
-| VITE_DATA_MODE | demo; live never silently falls back to fictional results |
-| VITE_REFRESH_MS | 30000ms; validated10000-300000; stale data labeled after120000ms |
-| VITE_SENTRY_DSN | empty/off; public HTTPS project DSN with no private password/query/hash |
+| VITE_DATA_MODE | demo; live requires an authorized canonical same-origin GET /api/football |
+| VITE_REFRESH_MS | 30000ms; bounded10000-300000; source stale after120000ms |
+| VITE_SENTRY_DSN | empty/off; public HTTPS project DSN, no private password/query/hash |
 | VITE_SENTRY_ENVIRONMENT | production; development/verification/test also accepted |
-| VITE_RELEASE | local-unreleased; exact public release/build ID; CI uses commit SHA |
-| VITE_SENTRY_TRACES_SAMPLE_RATE | only1 accepted; exact contract uses tracesSampleRate:1.0 |
-| VITE_SENTRY_TUNNEL | optional exact /monitoring/envelope; configure a real trusted server first |
-| VITE_TRACE_API_ORIGIN | empty/off; only exact HTTPS api.s3t-lab6.uit.edu.vn origin, optional trailing slash |
+| VITE_RELEASE | local-unreleased; CI uses source SHA |
+| VITE_SENTRY_TRACES_SAMPLE_RATE | only1 accepted; fixed contract sampling1.0 |
+| VITE_SENTRY_TUNNEL | optional exact /monitoring/envelope; requires a real trusted receiver |
+| VITE_TRACE_API_ORIGIN | optional exact https://api.s3t-lab6.uit.edu.vn/; otherwise blank |
 
-The trace API variable authorizes narrowly anchored trace propagation/CSP only; it does not configure a live football provider. localhost/loopback and relative football requests are narrowly matched. Lookalike domains, arbitrary API origins, HTTP lab URLs, credentials and extra configured paths/query are rejected. No global wildcard is used. SENTRY_AUTH_TOKEN would be private server/CI configuration; source-map upload is not implemented or claimed. .env files/dependencies/build output are ignored.
+The optional lab origin authorizes tracing/CSP only; it does not provide a football feed. The static app has no provider-key proxy. See [feed contract](CONTRACTS.md). Live mode never silently substitutes fictional results. Keep SENTRY_AUTH_TOKEN and provider credentials server-side; source-map upload is not implemented.
 
-## CI contract and preservation
+## Architecture and reuse
 
-The root workflow name is **Full-Stack CI Quality Pipeline**, triggers push and pull_request, and adds quality-gate on ubuntu-latest with actions/checkout@v4, actions/setup-node@v4, Node20, cache:npm and cache-dependency-path:Lab6_HW/HW6/package-lock.json. All run commands default to Lab6_HW/HW6. It runs exact npm ci/typecheck/lint/test, both production/monitoring builds, npx playwright install --with-deps and npx playwright test. Repository permissions stay contents:read, checkout credentials are not persisted and no PR secrets are required. Failure evidence is uploaded; gates are not made optional.
+Pure src/domain contracts/streak/standings/Story eligibility depend on neither React nor Sentry. Application feed lifecycle injects adapters, validates snapshots, aborts requests, polls/backoffs and retains labeled stale data. Presentation uses stable IDs, semantic pressed controls, keyboard/native dialogs, reduced motion, responsive tables and visible focus. Wins/draws reset the run; postponed/scheduled/live/void/abandoned fixtures do not extend it. Corrections/duplicates/conflicts and season boundaries are validated. Partial history yields an explicit lower bound/unknown. Official second-bottom is rankN-1 for a complete N>=2 table; delta is prior rank minus current rank, with incompatible references unavailable.
 
-Existing HW3 verify job bytes/semantics and lab6-pr.yml are preserved. Typed YAML/contract tests compare the old job fixture and exact required commands/order/paths. [Preservation hashes](verification/ci-preservation.json) and [actual local equivalent checks](verification/ci-2026-12-28/README.md) are retained. No remote git push/Actions run is claimed. Local execution is Windows: successful browser install does not prove Ubuntu OS-library installation. actionlint was unavailable; actual YAML parsing and typed contract checks passed.
-
-## Sentry and actual Web Vitals
-
-src/lib/observability.ts imports @sentry/react11.29.0 and initializes before createRoot with VITE_SENTRY_DSN, browserTracingIntegration() and fixed1.0 sampling. Successful initialization is idempotent; missing/invalid DSN or SDK failure does not crash the app. React ErrorBoundary, native global error handlers and native tracing/vitals remain enabled when configured.
-
-trackCoreWebVitals uses supported web-vitals5.1 onLCP/onINP/onCLS and Sentry.metrics.distribution. It registers once per page outside React effects, avoids duplicate callbacks/StrictMode registration and forwards only validated numeric names/values/units, not DOM entries, IDs or attribution. LCP/INP remain milliseconds; CLS is unitless. A real API-reported zero is valid; missing, non-finite, negative or unsupported metrics stay absent. There is no FID/TBT substitution or fabricated zero. Normal SDK batching remains on visible interactions; final hidden callbacks flush pending numeric records.
-
-| Metric | Strict target |
-| --- | --- |
-| LCP | <2500ms (2.5s) |
-| INP | <200ms |
-| CLS | <0.1 unitless |
-
-Unit tests enforce exact failing boundaries and validation. Browser tests exercise real interaction/page lifecycle and record actual wire units/values/classifications; they do not turn a timing miss into a production-SLO guarantee. [Corrected explicit callback evidence](verification/explicit-vitals-corrected-2026-12-28/README.md) records one real local session: LCP412ms, INP128ms, CLS0.0018308189577526516, all strict targets met. The earlier216ms INP miss and storage-failing run remain saved. [Accepted final checks](verification/accepted-final-2026-12-28/README.md) passed104 unit and17 browser tests; latest actual values were LCP288ms, INP112ms and the same unitless CLS0.0018308189577526516. These are separate real sessions, not inferred values or a percentile.
-
-The local verification build forces a clearly synthetic DSN, real SDK and bounded same-origin HTTP envelope receiver; no hosted ingestion or credentials are needed. It rejects wrong Host/Origin, unsafe paths and oversized payloads, serves generated strict CSP and records scrubbed runtime errors. It is a test receiver, not a production service. Playwright observation-project tracing is off to avoid measurement overhead; **Sentry tracing stays enabled1.0**. UI failure traces remain enabled. Metrics/error collection does not establish field p75, hosted Sentry acceptance or matchday capacity.
-
-Privacy: dataCollection disables user/cookies/HTTP bodies/headers/query/frame context. Event/span/metric hooks strip raw messages, user/request/DOM fields and source context while retaining safe trace IDs and numeric native vitals. Unexpected browser diagnostics are checked; deliberately dispatched synthetic ErrorEvents are labeled separately. Source maps/private credentials are not published. Configured headers permit only self, the actual authorized ingest origin or fixed tunnel, and the optional exact lab API; inline styles use hashes, never unsafe-inline/eval.
-
-SDK references: [Sentry React tracing](https://docs.sentry.io/platforms/javascript/guides/react/tracing/instrumentation/automatic-instrumentation/), [supported metric API](https://docs.sentry.io/platforms/javascript/guides/react/metrics/), [web-vitals callbacks](https://github.com/GoogleChrome/web-vitals). Installed types and actual local browser envelopes, not docs alone, establish this package's compatibility.
-
-## Architecture and retained functionality
+main.tsx initializes validation and monitoring before dynamically importing bootstrap.tsx, where React19 createRoot/StrictMode and MonitoringBoundary render the dashboard. This module boundary separates startup work while preserving early monitoring. Failed module loading has an accessible retry message and captured exception. Offscreen panels retain semantic DOM through native content-visibility:auto; modal navigation avoids scrolling the inert background. Fixed English UTC display avoids three eager ICU constructors; equivalence regressions cover leap day/timezone rollover and invalid input.
 
 ```mermaid
 flowchart LR
-  UI[React dashboard and keyboard Stories] --> App[Injected feed lifecycle]
+  UI[Dashboard and keyboard Stories] --> App[Injected feed lifecycle]
   App --> Domain[Pure streak / standings / season rules]
-  App --> Adapter[Zod validated same-origin or fictional demo feed]
-  UI --> Boundary[Sentry error boundary]
-  Boundary --> Init[Required lib observability module]
-  Init --> SDK[Native browser tracing and global errors]
-  Init --> Vitals[Supported callbacks / numeric privacy / strict budgets]
-  Vitals --> Metrics[Actual Sentry distributions]
-  SDK --> Sink[Configured project or isolated local receiver]
-  Metrics --> Sink
+  App --> Feed[Zod validated demo or same-origin feed]
+  Boot[Early monitoring before React bootstrap] --> SDK[Sentry tracing / native errors / ErrorBoundary]
+  Boot --> Vitals[Supported actual Web Vitals callbacks]
+  Vitals --> Sink[Numeric distributions / local verifier or configured project]
+  SDK --> Sink
 ```
 
-Losses count newest final selected-team matches only; wins/draws reset. Postponed/scheduled/live/void/abandoned matches do not extend the streak. Revisions/duplicates/conflicts, season boundaries and incomplete history are validated; unknown is not invented zero. Official second-from-bottom is rankN-1 in a complete N>=2 table, and delta is prior rank minus current rank. Stable IDs, semantic pressed controls, native dialog focus/Escape/navigation, reduced motion, responsive tables, reflow and safe Story removal are preserved. Automated AA/contrast plus scripted keyboard checks and visual review are not complete human screen-reader/cross-browser certification.
+## Exact CI and monitoring contracts
 
-## Actual production measurement and limits
+[Repository-root ci.yml](../../.github/workflows/ci.yml) is named Full-Stack CI Quality Pipeline, triggers push/pull_request, and adds quality-gate on ubuntu-latest with checkout@v4, setup-node@v4, Node20, npm cache and Lab6_HW/HW6/package-lock.json. Run steps use the HW6 working directory and exact npm ci/typecheck/lint/test plus npx playwright install --with-deps/test; both builds precede browser checks. Read-only repository permission, no persisted checkout credentials, no PR secrets or optional gates. Existing HW3 verify job bytes/semantics and lab6-pr.yml are preserved and tested.
 
-[Production Lighthouse reports](verification/lighthouse-2026-12-28/README.md) retain original lossless JSON/HTML, hashes, URL/config/time/browser/commands. Mobile **95/100/100/100**, desktop **100/100/100/100**, real SDK enabled with synthetic local delivery. Mobile Performance remains below the100 target:249ms TBT and framework/SDK dependency/coverage diagnostics remain; required tracing/error/Story functionality was retained. Navigation Lighthouse does not measure INP; neither TBT nor its legacy FID diagnostic is reported as INP.
+Required [src/lib/observability.ts](src/lib/observability.ts) imports @sentry/react11.29.0 and calls Sentry.init with validated VITE_SENTRY_DSN, browserTracingIntegration() and **tracesSampleRate:1.0**. Anchored localhost/loopback/relative targets and the optional exact lab API reject arbitrary/lookalike origins. Initialization is idempotent before createRoot; no/invalid DSN keeps football usable. Native tracing/global error handlers/React ErrorBoundary remain enabled when configured.
 
-The app/build/CI use Node20.20.2. Current Lighthouse13.9.1 was run separately on Node24.12 because the older Node20-compatible Lighthouse tree had30 advisories and was removed from the application/CI graph. This external CLI did not modify any prior homework or change the Node20 contract. It measured the actual Node20-built production monitoring bundle. No old homework's scores were reused.
+trackCoreWebVitals uses supported web-vitals5.1 onLCP/onINP/onCLS and Sentry.metrics.distribution. Registration/duplicate/unsupported/failure guards preserve genuine zero versus absent values. Only validated numeric names/values/units are sent. LCP/INP remain milliseconds, CLS unitless; strict targets are **<2500ms / <200ms / <0.1**. Boundary values fail. Normal visible SDK batching remains; final hidden callbacks flush. TBT/FID never stand in for INP.
 
-On this host D was nearly full. Independent dependencies live at C:/Users/me/AppData/Local/Temp/codex-hw6-dependencies-20261227 behind ignored HW6/node_modules. Generated browser output lives at C:/Users/me/AppData/Local/Temp/codex-hw6-runtime-20261228 behind ignored test-results. The earlier full failed archive is preserved there with a recorded SHA256; critical failed logs/metric data are committed. Current browser evidence archives intentionally contain current JSON only, not stale duplicated screenshots. These are temporary host-local storage workarounds; a normal install/test run needs enough disk. No earlier homework/user files were deleted. ESLint9 is registry-deprecated; the exact Node20 contract and time-specific zero-advisory checks do not imply ongoing tooling maintenance.
+Privacy filters remove user/request/DOM/message/source details and retain safe IDs/numeric vitals. Strict generated CSP uses exact inline stylesheet hashes and narrow ingest/tunnel/API origins without unsafe-inline/eval. Actual verification uses a synthetic DSN, real SDK and bounded local receiver with Host/Origin/path/payload guards. The test receiver is never deployed as a production backend. Playwright observation tracing is off; **Sentry tracing stays1.0**. Actual controlled runtime ErrorEvents are deliberate fixtures, not claims of live user incidents.
 
-No hosted Sentry, verified real football feed, deployment, remote Actions execution, field percentiles, full human assistive-technology review or Linux-runtime result is fabricated. See the WBS and actual audit for all passing/failed/unexecuted evidence.
+Installed API types and browser envelopes verify SDK compatibility. References: [Sentry tracing](https://docs.sentry.io/platforms/javascript/guides/react/tracing/instrumentation/automatic-instrumentation/), [Sentry metrics](https://docs.sentry.io/platforms/javascript/guides/react/metrics/), [web-vitals](https://github.com/GoogleChrome/web-vitals).
 
-Final review also fixes a real env-file/CSP mismatch and tests it in isolated child processes: file-provided public DSN/API, shell precedence, blank API override, tunnel-only self delivery and private-key-name rejection all pass. An actual failing pre-fix assertion and a subsequent case-timeout failure are preserved separately. The measured compiled production asset hashes still match after this Node-only correction. Final source/workflow/evidence review and current accepted results are in the final guide.
+## Actual final evidence - 2026-12-28
 
-The local SDK receiver applies generated _headers for verification. A production host must apply equivalent headers; Vite preview is a local preview and does not itself configure your hosting platform.
+| Check | Observed result |
+| --- | --- |
+| Own-lock clean install/typecheck/ESLint/both builds/full browser install/audit | All9 recorded commands exit0; audit0 known advisories at execution |
+| Vitest / Chromium E2E |108 /17 pass;0 failures/pending/skips/flaky |
+| Accessibility |10 axe scans,0 confirmed violations;25 incomplete node occurrences retained; keyboard/focus/reflow/contrast checks pass |
+| Current explicit callbacks | LCP292ms, INP56ms, CLS0.0018308189577526516; one session |
+| Lighthouse final mobile / desktop |100/100/100/100 for both; original JSON/HTML preserved |
+| Final Lighthouse LCP / CLS | Mobile625.219ms /0; desktop165.45ms /0.001291080378772888 |
+| Corrected controlled traffic replay |1774 requests/max16 concurrent; LCP1096ms, INP40ms, CLS0.025482455873842593; one captured controlled error |
 
-Deployment candidate and release verification/rollback: [DEPLOYMENT.md](DEPLOYMENT.md). No HW6 publication receipt is claimed.
+[Final clean execution](verification/final-followup-2026-12-28/README.md) saves commands/raw logs/machine reports/envelopes and AI-viewed screenshots; compiled monitored bytes exactly match Lighthouse. [All fresh Lighthouse stages](verification/lighthouse-followup-2026-12-28/README.md) preserve baseline93 mobile and94/96/98 intermediates before final100, default mobile/desktop configuration, time/URL/tool/browser and raw/compressed hashes. Remaining framework/SDK coverage and dependency diagnostics are retained despite rounded100 category scores. Local runs vary; no repeatability/field guarantee. Navigation Lighthouse does not measure INP.
 
-## Follow-up accepted results - 2026-12-28
+[Replay evidence](verification/matchday/README.md) retains the first200ms INP miss and corrected strict-gate run. [Earlier independent viewport sessions](verification/interactive-2026-12-28/README.md) precede the last Story change and are not relabeled final. The AI audit preserves actual installation/audit/env-header/timeouts/evidence-orchestration failures and fixes; no earlier failure was overwritten.
 
-[Fresh Lighthouse ledger](verification/lighthouse-followup-2026-12-28/README.md): final mobile/desktop **100/100/100/100**, all prior93/94/96/98 mobile attempts retained. Final [clean checks](verification/final-followup-2026-12-28/README.md) passed108 Vitest/17 Playwright and all9 commands, with actual LCP292ms/INP56ms/CLS0.0018308189577526516. The rebuilt monitored bundle exactly matches measured bytes. [Controlled replay](verification/matchday/README.md) corrected1774-request run meets strict budgets; first INP200ms miss remains saved. These current results supersede earlier task4.1 metrics above without relabeling old evidence. Required early Sentry/tracing/errors, tracker/standings/Stories, keyboard and security remain enabled.
+App/server/CI checks use actual Node20.20.2/npm10.9.0. Current external Lighthouse13.9.1 runs on separate Node24.12/Chrome161 so the obsolete vulnerable Lighthouse12 graph stays outside the app/CI graph. On this nearly-full D drive, independent own-manifest dependencies and ignored browser runtime output use C temp stores/junctions; normal installation needs adequate disk. No prior homework or user data was deleted. ESLint9 registry deprecation remains documented; terminal warnings are distinct from verified zero unexpected browser diagnostics.
+
+## Deployment and remaining external acceptance
+
+[DEPLOYMENT.md](DEPLOYMENT.md) and netlify.toml provide a static-host candidate with correct base/publish/runtime, generated headers, public env setup, promotion checks and rollback instructions. Publish ordinary dist only, never dist-monitoring/source/secrets/test receiver. No HW6 deployment/URL/hosted headers are verified.
+
+[Read-only public GitHub checks](verification/deployment-2026-12-28/review.json) found14 historical HW3 runs and no matching HW6 source (commit endpoint422); these are not HW6 CI results. No matching hosted Ubuntu run, real football source, real Sentry config/ingestion, physical-device/field p75, source-map upload or full human assistive-technology/cross-browser review is claimed. actionlint was unavailable; actual YAML parsing/typed workflow and preservation tests passed. Automated AA and Lighthouse scores do not certify all WCAG2.2AA. External acceptance is explicitly Blocked in WBS7.1.

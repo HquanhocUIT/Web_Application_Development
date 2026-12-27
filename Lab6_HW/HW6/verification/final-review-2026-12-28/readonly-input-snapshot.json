@@ -1,0 +1,119 @@
+{
+  "reviewedAt": "2026-12-27T18:19:52.108746+00:00",
+  "homeworks": [
+    {
+      "homework": 1,
+      "docs": {
+        "README.md": "0c6ce1df3518699e102c9d97f796a23a0940e7128a1b2343655801eb8e5953b3",
+        ".env.example": "2657122ade136ce82a10967bd6f78554f1f687a1a550832d5de26b2c5eed354f",
+        "TASK_DECOMPOSITION.md": "3ee63bd2a24ddd213b16d2731a28561ed5acaf0b7ba74e38ea34fc42b488ce48",
+        "AI_Failure_Audit.md": "c0df78d6cbb2dc5928658b294e0ece7a498baf9020ce7057c9e7dc7678506874"
+      },
+      "history": [
+        "d14de2f docs(hw1): WBS 6.5 revalidate final audit and retain acceptance blockers",
+        "fc840b3 docs(hw1): WBS 6.4.3 finalize failure audit and honest requirement review",
+        "8b805db perf(hw1): WBS 6.4.2 reduce startup work and verify optimization limits",
+        "ae83e51 test(hw1): WBS 6.4.1 capture fresh mobile and desktop production baseline"
+      ],
+      "status": []
+    },
+    {
+      "homework": 2,
+      "docs": {
+        "README.md": "2aab6124a88d87f3a8952dc3a548f4dca0b8b7b324d603ed5950fc9d2f22239e",
+        ".env.example": "cccc07295edf9c77a587b27833003a44188baf103ae2cff7e7221b75fd75553e",
+        "TASK_DECOMPOSITION.md": "004e83ff3486f93eeafd893775decd37c10e8124bdc56c359ce998e40d151c0b",
+        "AI_Failure_Audit.md": "6e8ed59c57ac845a578fb4ccd8c498922d5279b5195e6b003eeae8b3ac48356f"
+      },
+      "history": [
+        "a71aa0b docs(hw2): WBS 8.3 finalize approved Lighthouse evidence and renewed audit",
+        "97e7983 fix(hw2): WBS 8.2 apply human-approved QA fixture patch and verify Lighthouse",
+        "4a3fae7 test(hw2): WBS 8.1 capture Lighthouse and MCP fixture baseline",
+        "8d1baee fix(hw2): WBS 7.3 complete final security accessibility and evidence review"
+      ],
+      "status": []
+    },
+    {
+      "homework": 3,
+      "docs": {
+        "README.md": "07e49de31d02df12c57dfd6f214c2a76155bcbfeb393910939f1a9cadca8704c",
+        ".env.example": "4e654fb63f7dd7284a64f379f3cc93bd0c6014e14bfbc127d27580b8b3d2b342",
+        "TASK_DECOMPOSITION.md": "64fa6367d1a97956f2696c5c47ea0018cddb7ae733f05394159af922a05e4c1a",
+        "AI_Failure_Audit.md": "b45556ad48d499c7e77a204d3bedfb037b708adfe214a08ad01509ac5fe73953"
+      },
+      "history": [
+        "677c122 feat(hw3): WBS 8.3 complete honest requirements security history and regression review",
+        "9d960d2 feat(hw3): WBS 8.2 finalize architecture audit and verified optimized release evidence",
+        "06fe789 feat(hw3): WBS 8.1 optimize measured production delivery and verify lab budgets",
+        "5b9df54 feat(hw3): WBS 7.2 publish verified owner-private HW3 demo release"
+      ],
+      "status": []
+    },
+    {
+      "homework": 4,
+      "docs": {
+        "README.md": "01b1be6fa0aab1518d0c41adc34b1f0718a12af6be0be01ad6630bf7447d31f7",
+        ".env.example": "d7f514fc22b736a2c6ac0c83a1bc437d685f00b0c8b62ad507a4798ab2ecbb76",
+        "TASK_DECOMPOSITION.md": "28cd74526783eb70625d4c2fad8ac28ad2a72e68da94cd16737459aacb4e9f62",
+        "AI_Failure_Audit.md": "30b4d96c7e36ebd80aad703927f564361444247f697b16afbec3e8ec862afb56"
+      },
+      "history": [
+        "4b2a8fd docs(hw4): WBS 5.3 verify final contracts audit and fresh regression evidence",
+        "6dc7226 feat(hw4): WBS 5.2 finalize honest contracts security documentation and WBS review",
+        "3e30aa8 feat(hw4): WBS 5.1 optimize production delivery and retain actual Lighthouse regressions",
+        "d655125 feat(hw4): WBS 4.3 verify browser upload card Stories and accessibility contracts"
+      ],
+      "status": []
+    },
+    {
+      "homework": 5,
+      "docs": {
+        "README.md": "882bea12c4adf4e0da5304405356313bc658924607046836a68e153ab0ebb406",
+        ".env.example": "605f0f485b3dfe031cd83c631b8a2c99541af6c1dc852b7b25a47b10e918058d",
+        "TASK_DECOMPOSITION.md": "2d0c95b398bcddf15072bff2adcb4e21913078455ac3effaae31f4ea6d2dc4d8",
+        "AI_Failure_Audit.md": "84f6e08cb42d5dfdd90632254b57c3cc89c4db5a1870f49e344fab9e0497cc85"
+      },
+      "history": [
+        "80dd785 feat(hw5): WBS 6.1 finalize complete requirement audit clean-install checks and honest evidence",
+        "e3db745 feat(hw5): WBS 5.3 apply exact human-approved fixture patch through MCP and verify perfect Lighthouse scores",
+        "b274791 feat(hw5): WBS 5.2 measure controlled Lighthouse baseline and prepare exact review",
+        "f9d9390 docs(hw5): WBS 5.1 verify MCP contracts and add scoped root guidance"
+      ],
+      "status": []
+    },
+    {
+      "homework": 6,
+      "docs": {
+        "README.md": "a90ee36d107493c4015ebbbb432a91e717727e8419958228ccc3171c3adefcf4",
+        ".env.example": "4c45a15b08eea6a20f1cdd2f7edeacacdbedf460957f43999030dc575e04d689",
+        "TASK_DECOMPOSITION.md": "7cef9cc031455c0f52b0982898d71f870b0114bb595ad5bd7723e85901bc8eb5",
+        "AI_Failure_Audit.md": "0859be1341eefbe67930eadf357a32b1e20a469b1cd6693265418d6fa4cfe0d7"
+      },
+      "history": [
+        "4e268b2 fix(hw6): WBS 5.1 replace premature claim with executed deployment verification",
+        "c076c42 feat(hw6): WBS 5.1 add deployment candidate and verify remote availability",
+        "8ef1ae9 docs(hw6): plan WBS 5.1-6.1 deployment performance and final review",
+        "a628706 feat(hw6): WBS 4.1 verify env-aware headers and finalize audited CI observability evidence"
+      ],
+      "status": [
+        " M Lab6_HW/HW6/.gitattributes",
+        " M Lab6_HW/HW6/TASK_DECOMPOSITION.md",
+        " M Lab6_HW/HW6/scripts/spike.ts",
+        " M Lab6_HW/HW6/src/main.tsx",
+        " M Lab6_HW/HW6/src/ui/Stories.tsx",
+        " M Lab6_HW/HW6/src/ui/format.ts",
+        " M Lab6_HW/HW6/src/ui/stories.css",
+        " M Lab6_HW/HW6/src/ui/styles.css",
+        " M Lab6_HW/HW6/tests/browser/stories.spec.ts",
+        " M Lab6_HW/HW6/vite.config.ts",
+        "?? Lab6_HW/HW6/src/bootstrap.tsx",
+        "?? Lab6_HW/HW6/src/ui/format.test.ts",
+        "?? Lab6_HW/HW6/verification/followup-performance-2026-12-28/",
+        "?? Lab6_HW/HW6/verification/followup-performance-corrected-2026-12-28/",
+        "?? Lab6_HW/HW6/verification/interactive-2026-12-28/",
+        "?? Lab6_HW/HW6/verification/lighthouse-followup-2026-12-28/",
+        "?? Lab6_HW/HW6/verification/matchday/"
+      ]
+    }
+  ]
+}
