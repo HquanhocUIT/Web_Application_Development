@@ -88,7 +88,7 @@ Earlier Done tasks record their actual historical scope. This follow-up verifies
 - Dependencies: 5.1.
 - Acceptance: preserve fresh mobile/desktop before/after Lighthouse JSON/HTML, URL/config/versions/times/hashes; inspect actionable diagnostics and optimize while preserving tracker/Stories/early Sentry tracing and errors. Target all four categories100; LCP<2500ms, INP<200ms, CLS<0.1; honestly document misses. Measure INP through actual interactive web-vitals, never TBT substitution.
 - Tests: actual Lighthouse production monitoring build with real SDK/local synthetic receiver, independent interactive metric envelopes; typecheck/lint/Vitest/Playwright/build regressions; preserve failed attempts as well as accepted reports.
-- Status: Not started.
+- Status: Done.
 
 ### 6.1 Final HW6 audit and read-only HW1-HW6 requirement review
 - Dependencies: 5.2.
@@ -99,3 +99,7 @@ Earlier Done tasks record their actual historical scope. This follow-up verifies
 ## 5.1 corrected actual evidence - 2026-12-28
 
 The initial c076c42 completion note was premature: default Python3.10 could not import tomllib and the PowerShell command sequence continued to the finish helper. Status was reopened; explicit installed Python3.11 executed actual checks. verification/deployment-2026-12-28/review.json and logs now record real successful Node20 typecheck/lint/build and5 release/CI tests, parsed TOML/paths, public API14 historical HW3 runs with no matching HW6 SHA (422), no local env files/session Sentry configuration. The copied candidate manifest unsupported checksPassedBeforePackaging:true was corrected to null with a tested assertion. Portable HW6 Netlify config/runbook is a locally reviewed candidate, not hosted execution/publication. This paragraph supersedes the unsupported initial completion assertion and the mistake is retained in the failure audit.
+
+## 5.2 actual evidence - 2026-12-28
+
+Fresh real-SDK production Lighthouse baseline mobile93/desktop100; preserved layout94/bootstrap96/UTC98 intermediates and final after-stories mobile/desktop100/100/100/100 with20 lossless reports, hashes/config/URL/version/time and exact diff. Retained early Sentry/tracing1.0 and features; semantic offscreen containment, module bootstrap, equivalent UTC formatting and modal scroll/blur work optimized. One real child ETIMEDOUT failure107/108 retained; bounded2-worker corrected108/17 passes. Final own-lock clean Node20 run all9 checks0,108 unit/17 browser,10 axe0 violations/25 incomplete nodes, audit0; final build hashes equal Lighthouse. Current explicit LCP292ms/INP56ms/CLS0.0018308189577526516; separate pre-Story viewport sessions retained. First replay INP200 fails target despite old functional exit0; strict budget gate now enforced. Corrected1774 requests/max16,1096ms/40ms/0.025482455873842593 and scrubbed error pass. All evidence under verification/lighthouse-followup-2026-12-28, final-followup-2026-12-28 and matchday; no hosted/field guarantee.

@@ -1,0 +1,139 @@
+{
+  "node": "v20.20.2",
+  "npm": "10.9.0",
+  "checks": 8,
+  "unit": {
+    "numTotalTests": 108,
+    "numPassedTests": 108,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  },
+  "playwright": {
+    "startTime": "2026-12-27T18:16:05.711Z",
+    "duration": 45760.947,
+    "expected": 17,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "axe": {
+    "scans": 10,
+    "violations": 0,
+    "incompleteNodeOccurrences": 25
+  },
+  "explicitMetrics": [
+    {
+      "scope": "Actual supported web-vitals callbacks, real Sentry SDK distributions, synthetic DSN/local receiver. One headless session, not hosted ingestion or production field p75.",
+      "support": [
+        "element",
+        "event",
+        "first-input",
+        "interaction-contentful-paint",
+        "largest-contentful-paint",
+        "layout-shift",
+        "long-animation-frame",
+        "longtask",
+        "mark",
+        "measure",
+        "navigation",
+        "paint",
+        "resource",
+        "soft-navigation",
+        "visibility-state"
+      ],
+      "samples": [
+        {
+          "name": "LCP",
+          "value": 464,
+          "unit": "millisecond",
+          "timestamp": 1798395408.697
+        },
+        {
+          "name": "CLS",
+          "value": 0.0018308189577526516,
+          "unit": "none",
+          "timestamp": 1798395408.7295
+        },
+        {
+          "name": "INP",
+          "value": 152,
+          "unit": "millisecond",
+          "timestamp": 1798395408.9667997
+        }
+      ],
+      "classified": [
+        {
+          "name": "LCP",
+          "value": 464,
+          "unit": "millisecond",
+          "maxExclusive": 2500,
+          "meetsTarget": true,
+          "timestamp": 1798395408.697,
+          "wireUnit": "millisecond"
+        },
+        {
+          "name": "CLS",
+          "value": 0.0018308189577526516,
+          "unit": "none",
+          "maxExclusive": 0.1,
+          "meetsTarget": true,
+          "timestamp": 1798395408.7295,
+          "wireUnit": "none"
+        },
+        {
+          "name": "INP",
+          "value": 152,
+          "unit": "millisecond",
+          "maxExclusive": 200,
+          "meetsTarget": true,
+          "timestamp": 1798395408.9667997,
+          "wireUnit": "millisecond"
+        }
+      ],
+      "latest": [
+        {
+          "name": "LCP",
+          "value": 464,
+          "unit": "millisecond",
+          "maxExclusive": 2500,
+          "meetsTarget": true,
+          "timestamp": 1798395408.697,
+          "wireUnit": "millisecond"
+        },
+        {
+          "name": "INP",
+          "value": 152,
+          "unit": "millisecond",
+          "maxExclusive": 200,
+          "meetsTarget": true,
+          "timestamp": 1798395408.9667997,
+          "wireUnit": "millisecond"
+        },
+        {
+          "name": "CLS",
+          "value": 0.0018308189577526516,
+          "unit": "none",
+          "maxExclusive": 0.1,
+          "meetsTarget": true,
+          "timestamp": 1798395408.7295,
+          "wireUnit": "none"
+        }
+      ],
+      "allObservedLatestTargetsMet": true,
+      "diagnostics": [],
+      "targets": {
+        "LCP": "<2500 milliseconds",
+        "INP": "<200 milliseconds",
+        "CLS": "<0.1 unitless"
+      }
+    }
+  ],
+  "audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  }
+}

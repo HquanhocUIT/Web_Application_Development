@@ -148,7 +148,6 @@
 }
 .story-dialog::backdrop {
   background: #10271fbd;
-  backdrop-filter: blur(4px);
 }
 .dialog-toolbar {
   display: flex;

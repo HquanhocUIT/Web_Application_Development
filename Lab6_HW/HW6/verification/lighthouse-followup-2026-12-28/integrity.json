@@ -1,0 +1,26 @@
+{
+  "verifiedReports": [
+    "before/mobile.report.json.gz",
+    "before/mobile.report.html.gz",
+    "before/desktop.report.json.gz",
+    "before/desktop.report.html.gz",
+    "after-layout/mobile.report.json.gz",
+    "after-layout/mobile.report.html.gz",
+    "after-layout/desktop.report.json.gz",
+    "after-layout/desktop.report.html.gz",
+    "after-bootstrap/mobile.report.json.gz",
+    "after-bootstrap/mobile.report.html.gz",
+    "after-bootstrap/desktop.report.json.gz",
+    "after-bootstrap/desktop.report.html.gz",
+    "after-utc/mobile.report.json.gz",
+    "after-utc/mobile.report.html.gz",
+    "after-utc/desktop.report.json.gz",
+    "after-utc/desktop.report.html.gz",
+    "after-stories/mobile.report.json.gz",
+    "after-stories/mobile.report.html.gz",
+    "after-stories/desktop.report.json.gz",
+    "after-stories/desktop.report.html.gz"
+  ],
+  "count": 20,
+  "finalBuildMatchesCleanRebuild": true
+}

@@ -32,6 +32,8 @@ export default defineConfig(({ mode }) => {
   server: { host: '127.0.0.1', strictPort: true },
   preview: { host: '127.0.0.1', strictPort: true },
   test: {
+    // Bound concurrent jsdom/child-process imports on CI and shared machines.
+    maxWorkers: 2,
     setupFiles: ['./src/validation.ts'],
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}'],

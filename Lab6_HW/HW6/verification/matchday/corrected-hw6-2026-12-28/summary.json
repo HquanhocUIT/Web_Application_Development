@@ -1,0 +1,227 @@
+{
+  "completedAt": "2026-12-27T18:24:41.482Z",
+  "elapsedMs": 80221,
+  "browser": "161.0.8219.4",
+  "requests": 1774,
+  "maxConcurrent": 16,
+  "uiRequests": 23,
+  "checks": 37,
+  "errorTriggered": true,
+  "capturedRuntimeErrorEvents": 1,
+  "metrics": {
+    "lcp": 1096,
+    "inp": 40,
+    "cls": 0.025482455873842593
+  },
+  "metricSampleCounts": {
+    "lcp": 1,
+    "inp": 1,
+    "cls": 1
+  },
+  "budgetsMet": {
+    "lcp": true,
+    "inp": true,
+    "cls": true
+  },
+  "envelopes": 26,
+  "diagnostics": [
+    {
+      "kind": "error",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+      "expectedRateLimit": true
+    }
+  ],
+  "heap": [
+    {
+      "atMs": 1600,
+      "usedSize": 7713840
+    },
+    {
+      "atMs": 3741,
+      "usedSize": 7847448
+    },
+    {
+      "atMs": 5880,
+      "usedSize": 8402188
+    },
+    {
+      "atMs": 7985,
+      "usedSize": 7595228
+    },
+    {
+      "atMs": 10117,
+      "usedSize": 7541248
+    },
+    {
+      "atMs": 12233,
+      "usedSize": 8425512
+    },
+    {
+      "atMs": 14333,
+      "usedSize": 9724296
+    },
+    {
+      "atMs": 16467,
+      "usedSize": 7858564
+    },
+    {
+      "atMs": 18584,
+      "usedSize": 8072508
+    },
+    {
+      "atMs": 20901,
+      "usedSize": 8202396
+    },
+    {
+      "atMs": 23046,
+      "usedSize": 8193320
+    },
+    {
+      "atMs": 25359,
+      "usedSize": 8871504
+    },
+    {
+      "atMs": 27483,
+      "usedSize": 8953316
+    },
+    {
+      "atMs": 29602,
+      "usedSize": 9194976
+    },
+    {
+      "atMs": 31914,
+      "usedSize": 6901136
+    },
+    {
+      "atMs": 34021,
+      "usedSize": 6951504
+    },
+    {
+      "atMs": 36155,
+      "usedSize": 7351008
+    },
+    {
+      "atMs": 38263,
+      "usedSize": 7297948
+    },
+    {
+      "atMs": 40362,
+      "usedSize": 7167864
+    },
+    {
+      "atMs": 42463,
+      "usedSize": 7015724
+    },
+    {
+      "atMs": 44564,
+      "usedSize": 6791692
+    },
+    {
+      "atMs": 46662,
+      "usedSize": 7421092
+    },
+    {
+      "atMs": 48780,
+      "usedSize": 7251412
+    },
+    {
+      "atMs": 50880,
+      "usedSize": 7090656
+    },
+    {
+      "atMs": 52979,
+      "usedSize": 6867996
+    },
+    {
+      "atMs": 55080,
+      "usedSize": 7502360
+    },
+    {
+      "atMs": 57178,
+      "usedSize": 7325740
+    },
+    {
+      "atMs": 59268,
+      "usedSize": 7160372
+    },
+    {
+      "atMs": 61364,
+      "usedSize": 6956116
+    },
+    {
+      "atMs": 63465,
+      "usedSize": 7610264
+    },
+    {
+      "atMs": 65565,
+      "usedSize": 7429652
+    },
+    {
+      "atMs": 67665,
+      "usedSize": 7264344
+    },
+    {
+      "atMs": 69765,
+      "usedSize": 7042104
+    },
+    {
+      "atMs": 71871,
+      "usedSize": 7250880
+    },
+    {
+      "atMs": 73971,
+      "usedSize": 6646344
+    },
+    {
+      "atMs": 76099,
+      "usedSize": 6746476
+    },
+    {
+      "atMs": 78201,
+      "usedSize": 7574616
+    }
+  ],
+  "perPhase": [
+    {
+      "phase": "baseline",
+      "requests": 45,
+      "statusCounts": {
+        "200": 45
+      },
+      "p95RequestMs": 3.3954000000012456
+    },
+    {
+      "phase": "ramp",
+      "requests": 182,
+      "statusCounts": {
+        "200": 182
+      },
+      "p95RequestMs": 3.2651999999980035
+    },
+    {
+      "phase": "burst",
+      "requests": 1088,
+      "statusCounts": {
+        "200": 1088
+      },
+      "p95RequestMs": 119.34800000000178
+    },
+    {
+      "phase": "rate-limit",
+      "requests": 92,
+      "statusCounts": {
+        "429": 92
+      },
+      "p95RequestMs": 2.510099999999511
+    },
+    {
+      "phase": "recovery",
+      "requests": 367,
+      "statusCounts": {
+        "200": 367
+      },
+      "p95RequestMs": 1.9912999999942258
+    }
+  ],
+  "limitation": "One synthetic browser session, not field p75; HTTP generator throughput is not real supporter traffic."
+}

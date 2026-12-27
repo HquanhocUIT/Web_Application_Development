@@ -1,2 +1,3 @@
 # Preserve immutable Lighthouse report/hash metadata bytes on Windows.
 verification/lighthouse-2026-12-28/** -text
+verification/lighthouse-followup-2026-12-28/** -text

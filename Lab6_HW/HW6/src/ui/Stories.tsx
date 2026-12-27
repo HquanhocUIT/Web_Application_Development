@@ -30,8 +30,11 @@ export function Stories({ stories, demo }: { stories: readonly Story[]; demo: bo
     setSelectedId(next._id)
     if (openId) setOpenId(next._id)
     const button = buttons.current.get(next._id)
-    button?.scrollIntoView?.({ block: 'nearest', inline: 'nearest', behavior: 'instant' })
-    if (focus) button?.focus()
+    // The carousel behind a modal is inert. Do not scroll/reflow it on dialog navigation.
+    if (!openId) {
+      button?.scrollIntoView?.({ block: 'nearest', inline: 'nearest', behavior: 'instant' })
+      if (focus) button?.focus()
+    }
   }
   function move(direction: number, focus = false) {
     if (stories.length) choose(stories[(index + direction + stories.length) % stories.length]?._id, focus)

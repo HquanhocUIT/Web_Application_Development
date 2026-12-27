@@ -1,0 +1,282 @@
+{
+  "startedAt": "2026-12-27T18:09:49.297764+00:00",
+  "applicationBuildNode": "v20.20.2",
+  "measurementCliNode": "v24.12.0",
+  "scope": "Actual HW6 Node20-built production monitoring bundle, fictional demo, real SDK with synthetic DSN/local tunnel. External current Lighthouse CLI on Node24 is read-only to the prior installed tool; main Node20 package/CI dependencies unchanged. No hosted ingestion, field p75 or real feed claim.",
+  "sourceCommit": "4e268b2e79273f4f005a48a760630962e5f750af",
+  "rawDirectory": "C:\\Users\\me\\AppData\\Local\\Temp\\hw6-lighthouse-6yk_wc7_",
+  "runs": [
+    {
+      "formFactor": "mobile",
+      "command": [
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\eb62d7a9c49ba99e\\node_modules\\node\\bin\\node.exe",
+        "C:\\Users\\me\\AppData\\Local\\Temp\\codex-hw5-dependencies-20261227\\node_modules\\lighthouse\\cli\\index.js",
+        "http://127.0.0.1:4198/",
+        "--quiet",
+        "--output=json",
+        "--output=html",
+        "--output-path=C:\\Users\\me\\AppData\\Local\\Temp\\hw6-lighthouse-6yk_wc7_\\mobile",
+        "--only-categories=performance,accessibility,best-practices,seo",
+        "--chrome-flags=--headless=new",
+        "--no-enable-error-reporting"
+      ],
+      "exitCode": 0,
+      "lighthouseVersion": "13.9.1",
+      "fetchTime": "2026-12-27T18:09:57.085Z",
+      "url": "http://127.0.0.1:4198/",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36",
+      "config": {
+        "output": [
+          "json",
+          "html"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "mobile",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "warnings": [],
+      "scores": {
+        "performance": 93,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "artifacts": [
+        {
+          "path": "mobile.report.json.gz",
+          "rawSha256": "17028e2e624c58aa67d45c7abc3f5f694b1c441656e357f0366a527a3080224c",
+          "compressedSha256": "d23afc8bc9befc17353b8ee11eef8510fa180393adc44ddf8a13b51ba02f506c",
+          "rawBytes": 551693
+        },
+        {
+          "path": "mobile.report.html.gz",
+          "rawSha256": "cf9dc6146bf69c795517e8fa60989bbbb8da32403d9a195b30b35fb9dd056702",
+          "compressedSha256": "2e0285ed2c230da32e43fa6cf13343044317653446b1d64b3da4b527775532b8",
+          "rawBytes": 656466
+        }
+      ],
+      "metrics": {
+        "largest-contentful-paint": 744.8422,
+        "cumulative-layout-shift": 0.0012741904104281,
+        "total-blocking-time": 324
+      },
+      "nonPassing": [
+        {
+          "id": "total-blocking-time",
+          "title": "Total Blocking Time",
+          "score": 0.76,
+          "displayValue": "320\u00a0ms"
+        },
+        {
+          "id": "max-potential-fid",
+          "title": "Max Potential First Input Delay",
+          "score": 0.57,
+          "displayValue": "230\u00a0ms"
+        },
+        {
+          "id": "interactive",
+          "title": "Time to Interactive",
+          "score": 0.99,
+          "displayValue": "2.1\u00a0s"
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 60\u00a0KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "displayValue": null
+        }
+      ]
+    },
+    {
+      "formFactor": "desktop",
+      "command": [
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\eb62d7a9c49ba99e\\node_modules\\node\\bin\\node.exe",
+        "C:\\Users\\me\\AppData\\Local\\Temp\\codex-hw5-dependencies-20261227\\node_modules\\lighthouse\\cli\\index.js",
+        "http://127.0.0.1:4198/",
+        "--quiet",
+        "--output=json",
+        "--output=html",
+        "--output-path=C:\\Users\\me\\AppData\\Local\\Temp\\hw6-lighthouse-6yk_wc7_\\desktop",
+        "--only-categories=performance,accessibility,best-practices,seo",
+        "--chrome-flags=--headless=new",
+        "--no-enable-error-reporting",
+        "--preset=desktop"
+      ],
+      "exitCode": 0,
+      "lighthouseVersion": "13.9.1",
+      "fetchTime": "2026-12-27T18:10:10.315Z",
+      "url": "http://127.0.0.1:4198/",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36",
+      "config": {
+        "output": [
+          "json",
+          "html"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "desktop",
+        "throttling": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1350,
+          "height": 940,
+          "deviceScaleFactor": 1,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "warnings": [],
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "artifacts": [
+        {
+          "path": "desktop.report.json.gz",
+          "rawSha256": "5f568e192e129b167c20bca480d3f3876e1281649a62eaf942b3ec945831267a",
+          "compressedSha256": "3a35338618a4c9a4da24acf1de6e45adf8d9095b36b7ec0117ee2edb98ff57fd",
+          "rawBytes": 550720
+        },
+        {
+          "path": "desktop.report.html.gz",
+          "rawSha256": "08b99f4c8f1f80e89d0bd487ce91279109d9a05d409bf59567a8b52267652c53",
+          "compressedSha256": "d3b159ec0808c26843a6fdcdf781c73121b880379eacd2b7f26f3381b14be72b",
+          "rawBytes": 655705
+        }
+      ],
+      "metrics": {
+        "largest-contentful-paint": 168.04795000000001,
+        "cumulative-layout-shift": 0.001291080378772888,
+        "total-blocking-time": 4.5
+      },
+      "nonPassing": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 61\u00a0KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "displayValue": null
+        }
+      ]
+    }
+  ],
+  "buildHashes": {
+    "favicon.svg": "be75fd54a84db27f3d852d1536cb3bfb0c13cef40af993f7dd7b3af2af8e5c3c",
+    "index.html": "ecf715a9255bd6f654f78bb492f2c705daab0d3ce0179dec1ca260d74df8504f",
+    "robots.txt": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95",
+    "_headers": "e263978aae5732058b8cc0ccadb93d74929cba9879621051dce2c97cedc3b344",
+    "assets/index-BOGLIO59.css": "441e6d7a74444cedb2db5450439f6c2063d9e210701da4e7ba0fe6dacf310801",
+    "assets/index-Coup5cBw.js": "cc3ec50371190592e39c73a72aaf3790573a531b0c8e07b4f2aa1b146835a3bc",
+    "assets/observability-BQl3kxm-.js": "085584692cdfb473c8bff1136275890840fa07459a98555bc76969f4d18c3f97",
+    "assets/react-D5entB1X.js": "0b5760de050ab1f850ba0d543607dcf6bf3c0a6541b916e3f021349aac67fac1",
+    "assets/rolldown-runtime-Dl_DZoUm.js": "7a1c0346b11423c38dcbc809c9d58e8fe4ec9729b5485a68ba43b83bcbff0a89",
+    "assets/validation-BeT_BbjF.js": "72612ef5ef8244d7d305c6a2f6eadc16b521ee5b29723d06d779b1e22a68340f",
+    "demo/football.json": "fcd407d501dd4f6879c1e65f196b889bb25da970180aa929424f7868d96d83bc"
+  },
+  "finishedAt": "2026-12-27T18:10:18.872811+00:00",
+  "inp": "Navigation Lighthouse does not measure INP; use actual interactive web-vitals distribution evidence, not TBT substitution."
+}

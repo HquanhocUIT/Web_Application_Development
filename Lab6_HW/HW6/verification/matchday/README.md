@@ -1,0 +1,9 @@
+# Actual controlled HW6 traffic replay
+
+Both runs use an owned loopback server, fictional replay, one headless Chromium session and the real enabled Sentry SDK with synthetic DSN/local envelopes. The80s plan ramps5->20->80 requests/s with max16 concurrent, controlled429 phase and recovery; it is not production user capacity or field p75. Browser Story/refresh interactions and expected streak values are checked throughout; a deliberate native runtime ErrorEvent is captured and scrubbed. Each run retains plan, all request samples, UI checks, memory/diagnostics, metric summary and actual envelopes.
+
+Before Story optimization: final-hw6-2026-12-28 has1786 requests/max16, LCP1744ms, INP200ms, CLS0.025482455873842593, one controlled error. INP fails strict<200. Original functional harness exited0 despite false budget status; no performance pass is claimed.
+
+After Story optimization: corrected-hw6-2026-12-28 has1774 requests/max16, LCP1096ms, INP40ms, CLS0.025482455873842593, one controlled error. All strict targets met, script exit0. The script now fails on any numeric budget miss as well as functionality/error/diagnostic failures. Unnecessary background scrolling and decorative blur were removed; this sequential local comparison cannot uniquely prove the cause of a timing difference or guarantee field SLOs. Rate-limit resource diagnostics are explicitly marked expected, never described as zero unexpected application warnings by hiding them.
+
+Commands actually executed with Node20: npm run measure:spike -- final-hw6-2026-12-28; after the source change, npm run measure:spike -- corrected-hw6-2026-12-28. Existing output directories are refused. Source HEAD in plan is the pre-commit checkout; final implementation is in the WBS5.2 commit and lossless source diff/build hashes, not a claim that uncommitted code was already in that HEAD.

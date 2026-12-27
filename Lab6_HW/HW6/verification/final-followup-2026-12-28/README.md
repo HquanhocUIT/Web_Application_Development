@@ -1,0 +1,7 @@
+# Final clean source verification - 2026-12-28
+
+Actual Node20.20.2/npm10.9.0; all9 recorded commands exit0: independent owning-lock clean npm ci, tsc noEmit, ESLint,108 Vitest, ordinary production build, enabled-SDK build, exact full Playwright install --with-deps,17 headless Playwright, npm audit0. See commands.json for exact paths/arguments/runtime/times, raw-logs.zip for exact capture and provenance for readable EOF-padding normalization. Windows installation does not establish Ubuntu system-library/remote CI execution. ESLint9 deprecation warning is retained; zero browser-console diagnostics is a separate app-flow result.
+
+summary.json records actual test counts, metric units/budgets, axe violations and incomplete node occurrences. browser-output.zip contains current JSON/envelopes/diagnostics; explicit metrics are real web-vitals distributions with synthetic DSN/local Sentry transport. The Story keyboard case now runs at390px and verifies navigating a modal does not scroll the inert background carousel, while preserving focus trapping/Escape/return.
+
+All final dist-monitoring file hashes equal the after-stories Lighthouse-measured build. Two actual screenshots were AI-viewed and retained; keyboard/contrast/reflow and automated scans support the tested states, not full WCAG certification or physical-device coverage. Historical failed/intermediate runs remain separate. No hosted/deployed/field result is claimed.

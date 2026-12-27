@@ -9,8 +9,8 @@ import { startMonitoringServer } from '../tests/support/monitoring-server'
 import { envelopeItems, vitalSamples } from '../tests/support/envelopes'
 
 const run = z.string().regex(/^[a-z][a-z0-9-]{0,40}$/).parse(process.argv[2] ?? 'initial')
-const directory = `verification/release-2026-12-25/spikes/${run}`
-await mkdir('verification/release-2026-12-25/spikes', { recursive: true })
+const directory = `verification/matchday/${run}`
+await mkdir('verification/matchday', { recursive: true })
 await mkdir(directory) // Refuse to overwrite evidence.
 const phases = [
   { name: 'baseline', start: 0, end: 10, requestsPerSecond: 5 },
@@ -120,7 +120,7 @@ try {
   await writeFile(`${directory}/checks.json`, JSON.stringify(checks, null, 2))
   await writeFile(`${directory}/envelopes.json`, JSON.stringify(host.envelopes, null, 2))
   console.info(JSON.stringify({ directory, requests: requests.length, metrics, budgetsMet: summary.budgetsMet, errorEvents, maxConcurrent }))
-  if (!errorEvents || samples.length < 3 || diagnostics.some((d) => !d.expectedRateLimit) || !checks.some((c) => c.atMs > 70_000)) throw new Error('Controlled spike acceptance failed; inspect actual summary.')
+  if (!Object.values(summary.budgetsMet).every(Boolean) || !errorEvents || samples.length < 3 || diagnostics.some((d) => !d.expectedRateLimit) || !checks.some((c) => c.atMs > 70_000)) throw new Error('Controlled spike acceptance failed; inspect actual summary.')
 } catch (error) {
   const failure = error instanceof Error ? error.message : 'Unknown spike failure'
   await writeFile(`${directory}/failure.json`, JSON.stringify({ failure, requests: requests.length, checks, diagnostics }, null, 2))

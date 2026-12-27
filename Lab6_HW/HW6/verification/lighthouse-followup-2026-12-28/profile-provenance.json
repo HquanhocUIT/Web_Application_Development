@@ -1,0 +1,6 @@
+{
+  "scope": "Diagnostic single Chromium startup CPU profile, 4x CPU slowdown, 412x823 mobile viewport; not Lighthouse, not Web Vitals or field p75. Real Sentry/local synthetic receiver. Identifies sampled startup work; not a proven isolated cause.",
+  "rawSha256": "90d126ad435f28c30d5cb95ee95acc4ac65c3d4c2de9e9bccdc9c953dbc77f4f",
+  "rawBytes": 268278,
+  "command": "Node20 --import tsx TEMP/hw6_profile.mjs"
+}

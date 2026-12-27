@@ -1,0 +1,131 @@
+{
+  "startedAt": "2026-12-27T18:17:03.068Z",
+  "node": "v20.20.2",
+  "scope": "Real web-vitals callbacks and Sentry SDK distributions, production monitoring bundle, synthetic DSN/local collector. Actual browser input at two viewports, no CPU/network throttling; viewport emulation is not physical mobile hardware, field p75 or hosted ingestion.",
+  "sessions": [
+    {
+      "width": 390,
+      "diagnostics": [],
+      "samples": [
+        {
+          "name": "LCP",
+          "value": 1532,
+          "unit": "millisecond",
+          "timestamp": 1798395425.0026002
+        },
+        {
+          "name": "CLS",
+          "value": 0,
+          "unit": "none",
+          "timestamp": 1798395425.0049002
+        },
+        {
+          "name": "CLS",
+          "value": 0.042645052083333336,
+          "unit": "none",
+          "timestamp": 1798395425.1546001
+        },
+        {
+          "name": "LCP",
+          "value": 1712,
+          "unit": "millisecond",
+          "timestamp": 1798395425.1829002
+        },
+        {
+          "name": "INP",
+          "value": 96,
+          "unit": "millisecond",
+          "timestamp": 1798395425.4257
+        }
+      ],
+      "latest": [
+        {
+          "name": "LCP",
+          "value": 1712,
+          "unit": "millisecond",
+          "timestamp": 1798395425.1829002,
+          "maxExclusive": 2500,
+          "meetsTarget": true
+        },
+        {
+          "name": "INP",
+          "value": 96,
+          "unit": "millisecond",
+          "timestamp": 1798395425.4257,
+          "maxExclusive": 200,
+          "meetsTarget": true
+        },
+        {
+          "name": "CLS",
+          "value": 0.042645052083333336,
+          "unit": "none",
+          "timestamp": 1798395425.1546001,
+          "maxExclusive": 0.1,
+          "meetsTarget": true
+        }
+      ],
+      "allObservedLatestTargetsMet": true
+    },
+    {
+      "width": 1440,
+      "diagnostics": [],
+      "samples": [
+        {
+          "name": "LCP",
+          "value": 332,
+          "unit": "millisecond",
+          "timestamp": 1798395426.6164
+        },
+        {
+          "name": "CLS",
+          "value": 7.790075231481482e-05,
+          "unit": "none",
+          "timestamp": 1798395426.6188998
+        },
+        {
+          "name": "CLS",
+          "value": 0.001162362105758102,
+          "unit": "none",
+          "timestamp": 1798395426.7594
+        },
+        {
+          "name": "INP",
+          "value": 184,
+          "unit": "millisecond",
+          "timestamp": 1798395427.0156999
+        }
+      ],
+      "latest": [
+        {
+          "name": "LCP",
+          "value": 332,
+          "unit": "millisecond",
+          "timestamp": 1798395426.6164,
+          "maxExclusive": 2500,
+          "meetsTarget": true
+        },
+        {
+          "name": "INP",
+          "value": 184,
+          "unit": "millisecond",
+          "timestamp": 1798395427.0156999,
+          "maxExclusive": 200,
+          "meetsTarget": true
+        },
+        {
+          "name": "CLS",
+          "value": 0.001162362105758102,
+          "unit": "none",
+          "timestamp": 1798395426.7594,
+          "maxExclusive": 0.1,
+          "meetsTarget": true
+        }
+      ],
+      "allObservedLatestTargetsMet": true
+    }
+  ],
+  "browser": "161.0.8219.4",
+  "finishedAt": "2026-12-27T18:17:07.837Z",
+  "sourceStage": "after-utc, before later Story scroll/backdrop optimization",
+  "buildHashesReference": "../lighthouse-followup-2026-12-28/after-utc/summary.json"
+}

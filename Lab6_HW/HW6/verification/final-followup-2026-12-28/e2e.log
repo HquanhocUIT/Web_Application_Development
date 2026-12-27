@@ -1,0 +1,22 @@
+
+Running 17 tests using 1 worker
+
+  ok  1 [ui] › tests\browser\accessibility.spec.ts:14:3 › responsive AA dashboard and story dialog at 320px (6.0s)
+  ok  2 [ui] › tests\browser\accessibility.spec.ts:14:3 › responsive AA dashboard and story dialog at 390px (3.8s)
+  ok  3 [ui] › tests\browser\accessibility.spec.ts:14:3 › responsive AA dashboard and story dialog at 768px (2.5s)
+  ok  4 [ui] › tests\browser\accessibility.spec.ts:14:3 › responsive AA dashboard and story dialog at 1440px (2.5s)
+  ok  5 [ui] › tests\browser\accessibility.spec.ts:36:1 › skip link, actual doubled text, horizontal table keyboard access and reflow (2.5s)
+  ok  6 [ui] › tests\browser\accessibility.spec.ts:60:1 › long provider names and large partial loss runs stay within the mobile page (463ms)
+  ok  7 [ui] › tests\browser\accessibility.spec.ts:77:1 › validation error feedback and empty state have no automated AA violations (966ms)
+  ok  8 [ui] › tests\browser\accessibility.spec.ts:84:1 › review computed contrast for short glyphs and decorative-background incomplete findings (865ms)
+  ok  9 [ui] › tests\browser\dashboard.spec.ts:8:1 › dashboard consumes refreshed corrections without incrementing duplicate losses (693ms)
+  ok 10 [ui] › tests\browser\dashboard.spec.ts:27:1 › empty, malformed and loading states do not display invented zero results (856ms)
+  ok 11 [ui] › tests\browser\smoke.spec.ts:4:1 › production entry renders without console diagnostics (340ms)
+  ok 12 [ui] › tests\browser\stories.spec.ts:7:1 › native Story dialog supports keyboard navigation, trapping, Escape and focus return (732ms)
+  ok 13 [ui] › tests\browser\stories.spec.ts:33:1 › an active Story disappears safely after match-finality correction (631ms)
+  ok 14 [observability] › tests\monitoring\vitals.spec.ts:6:1 › verification receiver restricts origins and paths and serves generated security headers (285ms)
+  ok 15 [observability] › tests\monitoring\vitals.spec.ts:17:1 › real enabled SDK sends native LCP, INP and CLS after interaction and page lifecycle (3.6s)
+  ok 16 [observability] › tests\monitoring\vitals.spec.ts:60:1 › native global error handler captures a controlled runtime ErrorEvent and redacts its message (882ms)
+  ok 17 [observability] › tests\monitoring\vitals.spec.ts:77:1 › explicit trackCoreWebVitals sends actual distributions with correct units and strict target classifications (1.3s)
+
+  17 passed (38.2s)

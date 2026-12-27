@@ -5,6 +5,7 @@ import { normalizeSnapshot } from '../../src/domain/contracts'
 
 const demo = normalizeSnapshot(JSON.parse(readFileSync('public/demo/football.json', 'utf8')))
 test('native Story dialog supports keyboard navigation, trapping, Escape and focus return', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 })
   await page.goto('/')
   const first = page.getByRole('button', { name: /Still here\. Still singing\./ })
   await first.focus()
@@ -20,7 +21,10 @@ test('native Story dialog supports keyboard navigation, trapping, Escape and foc
   await expect(dialog.getByRole('button', { name: 'Next story' })).toBeFocused()
   await page.keyboard.press('Tab')
   await expect(page.getByRole('button', { name: 'Close story' })).toBeFocused()
+  const strip = page.getByRole('list', { name: 'Choose a post-match story' })
+  const backgroundScroll = await strip.evaluate((node) => node.scrollLeft)
   await page.keyboard.press('ArrowRight')
+  expect(await strip.evaluate((node) => node.scrollLeft)).toBeCloseTo(backgroundScroll, 1)
   await expect(dialog.getByRole('heading')).toHaveText('The scarf stays on.')
   await page.keyboard.press('Escape')
   await expect(dialog).not.toBeVisible()

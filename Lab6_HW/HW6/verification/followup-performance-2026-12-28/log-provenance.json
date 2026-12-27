@@ -1,0 +1,17 @@
+{
+  "lint.log": {
+    "capturedSha256": "b6f61766236ebbf899d1fb9f0f5835a02e475d7934ed4dcf79ede731876bf2d3",
+    "readableSha256": "0859e6c03bdc698c32313581edac86b98235b867efe61782c02883e266186921",
+    "note": "Only trailing blank display padding normalized; archive retains exact captured bytes."
+  },
+  "typecheck.log": {
+    "capturedSha256": "be7428cb8fd63f3a1321993de72c1d27ed0e7a4b15bde38b49a187a40d38efd1",
+    "readableSha256": "98d9147b95abb3ca3bab66162c3547255cfdc44cc411da6ca257b72dd0d2f5af",
+    "note": "Only trailing blank display padding normalized; archive retains exact captured bytes."
+  },
+  "unit.log": {
+    "capturedSha256": "7c3c73f1a3a93614136a429f7fa22f2a523abd6b659e727e2c70b1f3b06a2697",
+    "readableSha256": "7c3c73f1a3a93614136a429f7fa22f2a523abd6b659e727e2c70b1f3b06a2697",
+    "note": "Only trailing blank display padding normalized; archive retains exact captured bytes."
+  }
+}

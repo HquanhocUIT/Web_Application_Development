@@ -1,21 +1,20 @@
 import './validation'
 import './observability/instrument'
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { readConfig } from './application/config'
-import { createFootballProvider } from './adapters/football'
-import { App } from './ui/App'
-import { MonitoringBoundary } from './observability/MonitoringBoundary'
 import './ui/styles.css'
+import { captureException } from '@sentry/react'
 
-const root = document.getElementById('root')
-if (!root) throw new Error('Missing application root')
-let application
-try {
-  const config = readConfig(import.meta.env)
-  const provider = createFootballProvider(config.mode)
-  application = <App config={config} provider={provider} />
-} catch {
-  application = <main className="configuration-error"><h1>Matchday configuration needs attention</h1><p>Check VITE_DATA_MODE and VITE_REFRESH_MS against .env.example, then rebuild. No live results or demo fallback have been assumed.</p></main>
-}
-createRoot(root).render(<StrictMode><MonitoringBoundary>{application}</MonitoringBoundary></StrictMode>)
+// Monitoring starts synchronously before any dashboard code. A module boundary
+// lets the browser process pending work between instrumentation and React boot.
+void import('./bootstrap').catch((error: unknown) => {
+  captureException(error)
+  const root = document.getElementById('root')
+  if (root) {
+    const main = document.createElement('main')
+    const title = document.createElement('h1')
+    title.textContent = 'Matchday could not start'
+    const detail = document.createElement('p')
+    detail.textContent = 'Reload this page to retry. If the problem continues, contact the site operator.'
+    main.append(title, detail)
+    root.replaceChildren(main)
+  }
+})

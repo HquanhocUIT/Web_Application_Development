@@ -1112,3 +1112,11 @@ h1,
 
 /* Isolate panel layout/style work while preserving natural size and all content. */
 .panel { contain: layout style; }
+
+/* Keep offscreen panels in the semantic DOM while the browser skips their
+   layout/paint until needed. Focus, in-page search and scrolling reveal them. */
+.details-grid > .panel,
+.stories-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}

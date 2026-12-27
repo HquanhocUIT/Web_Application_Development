@@ -95,3 +95,7 @@ Final review also fixes a real env-file/CSP mismatch and tests it in isolated ch
 The local SDK receiver applies generated _headers for verification. A production host must apply equivalent headers; Vite preview is a local preview and does not itself configure your hosting platform.
 
 Deployment candidate and release verification/rollback: [DEPLOYMENT.md](DEPLOYMENT.md). No HW6 publication receipt is claimed.
+
+## Follow-up accepted results - 2026-12-28
+
+[Fresh Lighthouse ledger](verification/lighthouse-followup-2026-12-28/README.md): final mobile/desktop **100/100/100/100**, all prior93/94/96/98 mobile attempts retained. Final [clean checks](verification/final-followup-2026-12-28/README.md) passed108 Vitest/17 Playwright and all9 commands, with actual LCP292ms/INP56ms/CLS0.0018308189577526516. The rebuilt monitored bundle exactly matches measured bytes. [Controlled replay](verification/matchday/README.md) corrected1774-request run meets strict budgets; first INP200ms miss remains saved. These current results supersede earlier task4.1 metrics above without relabeling old evidence. Required early Sentry/tracing/errors, tracker/standings/Stories, keyboard and security remain enabled.
