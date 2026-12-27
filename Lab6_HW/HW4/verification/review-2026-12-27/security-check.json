@@ -1,0 +1,8 @@
+{
+  "runtimeFilesChecked": 17,
+  "gridFSOrObsoleteHerokuMatches": [],
+  "privateKeyBlocks": [],
+  "serverSecretOrAdminMarkersInBrowserOutput": [],
+  "unsafeTrackedFiles": [],
+  "limits": "Bounded pattern/bundle/dataflow review, not proof of absence of every secret or a penetration test. No ignored credential file read."
+}

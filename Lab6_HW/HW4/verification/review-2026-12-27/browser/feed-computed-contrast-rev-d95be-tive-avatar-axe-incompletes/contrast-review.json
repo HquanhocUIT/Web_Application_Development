@@ -1,0 +1,26 @@
+[
+  {
+    "foreground": "rgb(25, 60, 56)",
+    "background": "rgba(0, 0, 0, 0)",
+    "label": "Previous story",
+    "ratio": 11.01909513491925
+  },
+  {
+    "foreground": "rgb(25, 60, 56)",
+    "background": "rgba(0, 0, 0, 0)",
+    "label": "Next story",
+    "ratio": 11.01909513491925
+  },
+  {
+    "foreground": "rgb(25, 60, 56)",
+    "background": "rgb(231, 223, 203)",
+    "label": "M",
+    "ratio": 9.064288278527325
+  },
+  {
+    "foreground": "rgb(25, 60, 56)",
+    "background": "rgb(231, 223, 203)",
+    "label": "O",
+    "ratio": 9.064288278527325
+  }
+]

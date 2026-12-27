@@ -74,6 +74,12 @@ Cloudinary documentation https://cloudinary.com/documentation/authentication_sig
 - Tests: final unit/integration/browser/AA/no-emit/lint/build; source/evidence links, secret/build tracking, scoped Git review. Do not claim whole HW4 complete while live or UI requirements remain unsupported.
 - Status: Done.
 
+### 5.3 Independent final contract and evidence review (2026-12-27)
+- Dependencies: 5.2; live3.2 remains independently Blocked.
+- Acceptance: reread rules/code/reuse and original contracts; audit only observed AI failures with affected files, causes, fixes and traceable evidence; reconcile README/WBS and actual Lighthouse reports without claiming new measurements. Preserve previous evidence and unrelated work.
+- Tests: fresh no-emit/lint/unit/integration/production build/configured Playwright; exact source/build fingerprint comparison, secret/obsolete dependency checks, Markdown/env links and scoped history review. Retain current raw reports, distinguish local fixtures/live/manual limitations and commit this review.
+- Status: Done.
+
 ## Execution
 
 Mark one ready task In progress, implement/test, record actual results, mark Done and commit with its WBS ID before starting the next. Preserve HW1-HW3 and all unrelated dirty files. Never fabricate tests, metrics, expiry or deployment evidence.
@@ -113,3 +119,7 @@ Captured actual18 mobile/desktop Lighthouse JSON+HTML reports across baseline/op
 ## 5.2 execution evidence
 
 Finalized architecture/setup/reuse README, all9 safe environment settings, exact-contract/security review, actual AI failure audit and current42-file fingerprints (old backend-only fingerprint retained separately). Checked42 local Markdown links, no broken paths; every environment name documented. Final source already passed fresh npm ci,48 unit/integration,12 E2E, production/verification builds, no-emit/lint and audit0 vulnerabilities; repeated no-emit/lint and exact source/build comparisons pass. Bounded runtime/dependency review:0 GridFS/herokuapp.com matches,0 private-key blocks/server-secret markers/Admin SDK/maps/env in public bundle,0 unsafe tracked env/build/dependency artifacts. Reviewed10 WBS leaves/history; planning preceded implementation, all completed prior leaves have scoped commits. HW1-HW3/workflows and unrelated dirty files unchanged. Local contracts/review are Done;3.2 remains Blocked, mobile median99 range81-99 below target100, manual/cross-browser/live/deployment limits explicit. Actual final evidence verification/final, lighthouse, REQUIREMENT_REVIEW.md, security-history-review.json and documentation-check.json.
+
+## 5.3 independent final review evidence - 2026-12-27
+
+Rechecked project/root rules, exact signing/card contracts, HW1 auth/upload/PostCard/Stories reuse and task history. Rewrote AI_Failure_Audit.md with affected files, bounded causes/fixes and evidence provenance; corrected the actual range81?99 typo. Saved raw failed8-pass/2-fail browser results remain linked; transcript-only setup/lint/orchestration observations are explicitly not given invented raw logs. No application changes required. Fresh actual Node24.12.0/npm11.7.0 checks all exit0: no-emit, lint,48 unit/integration, production build, configured verification build,12 headless E2E and npm audit0 known vulnerabilities. Seven axe scans0 violations,10 incomplete glyph/avatar node occurrences retained,4 passing computed contrast samples. Normal flows have empty diagnostics; expected controlled400/401/403 resource errors retained separately. All42 saved source fingerprints and rebuilt production bytes match the source/build of the18 preserved December26 Lighthouse reports, which were parsed but not rerun: mobile81/99/99 (median99), desktop100 each, other categories100. Source/config/bundle checks find0 GridFS/dead Heroku/private-key/server-secret marker issues; bounded scope is not a penetration test. README/env links/history checked; actual fresh evidence is verification/review-2026-12-27. Live3.2 stays Blocked and mobile100/human-AA/deployment limits remain explicit. Final staged-path/whitespace review precedes the scoped5.3 commit; unrelated work preserved.

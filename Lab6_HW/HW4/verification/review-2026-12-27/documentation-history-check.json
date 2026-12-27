@@ -1,0 +1,95 @@
+{
+  "localLinksChecked": 48,
+  "brokenLinks": [],
+  "environmentNames": [
+    "CLOUDINARY_CLOUD_NAME",
+    "CLOUDINARY_API_KEY",
+    "CLOUDINARY_API_SECRET",
+    "GOOGLE_APPLICATION_CREDENTIALS",
+    "FIREBASE_PROJECT_ID",
+    "PORT",
+    "VITE_FIREBASE_API_KEY",
+    "VITE_FIREBASE_AUTH_DOMAIN",
+    "VITE_FIREBASE_PROJECT_ID"
+  ],
+  "tasks": [
+    {
+      "id": "0.1",
+      "statusAtCapture": "Done. Actual inspection above; no implementation in planning commit.",
+      "commits": [
+        "f275a98 docs(hw4): WBS 0.1 compare contracts and plan signed evidence feed"
+      ]
+    },
+    {
+      "id": "1.1",
+      "statusAtCapture": "Done.",
+      "commits": [
+        "6f7e0ae feat(hw4): WBS 1.1 set up typed server and Firebase authentication"
+      ]
+    },
+    {
+      "id": "2.1",
+      "statusAtCapture": "Done.",
+      "commits": [
+        "b4e665f feat(hw4): WBS 2.1 implement authenticated Cloudinary contract"
+      ]
+    },
+    {
+      "id": "3.1",
+      "statusAtCapture": "Done.",
+      "commits": [
+        "ac830ee feat(hw4): WBS 3.1 integrate direct uploads with progress cancellation and expiry checks"
+      ]
+    },
+    {
+      "id": "3.2",
+      "statusAtCapture": "Blocked. User confirmed no authorized Cloudinary/Firebase configuration; requested local verification only. Actual remote upload/one-hour expiry acceptance and rejection remain unverified.",
+      "commits": [
+        "77c5394 docs(hw4): WBS 3.2 record blocked live upload and expiry checks"
+      ]
+    },
+    {
+      "id": "4.1",
+      "statusAtCapture": "Done.",
+      "commits": [
+        "5f7e103 feat(hw4): WBS 4.1 implement exact typed accessible evidence card"
+      ]
+    },
+    {
+      "id": "4.2",
+      "statusAtCapture": "Done.",
+      "commits": [
+        "371611a feat(hw4): WBS 4.2 integrate responsive feed Stories and signed upload UI"
+      ]
+    },
+    {
+      "id": "4.3",
+      "statusAtCapture": "Done.",
+      "commits": [
+        "d655125 feat(hw4): WBS 4.3 verify browser upload card Stories and accessibility contracts"
+      ]
+    },
+    {
+      "id": "5.1",
+      "statusAtCapture": "Done.",
+      "commits": [
+        "3e30aa8 feat(hw4): WBS 5.1 optimize production delivery and retain actual Lighthouse regressions"
+      ]
+    },
+    {
+      "id": "5.2",
+      "statusAtCapture": "Done.",
+      "commits": [
+        "6dc7226 feat(hw4): WBS 5.2 finalize honest contracts security documentation and WBS review"
+      ]
+    },
+    {
+      "id": "5.3",
+      "statusAtCapture": "In progress.",
+      "commits": []
+    }
+  ],
+  "note": "Review5.3 is In progress at capture; its final scoped commit follows successful checks.3.2 stays Blocked.",
+  "finalLocalLinksChecked": 52,
+  "finalBrokenLinks": []
+}

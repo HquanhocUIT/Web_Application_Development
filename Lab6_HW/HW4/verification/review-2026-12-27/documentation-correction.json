@@ -1,0 +1,9 @@
+{
+  "file": "AI_Failure_Audit.md",
+  "originalSha256": "0259c930d22a2efe4e5054b224efbe3354b6d16cbc761f74c20ccc2c008bc962",
+  "originalText": "range81?99",
+  "replacement": "range 81-99",
+  "originalPresent": true,
+  "cause": "Literal question mark confirmed; originating encoding step not established.",
+  "baseCommit": "6dc7226cb2f90954b7551c2721d39a6fb905cb6a"
+}

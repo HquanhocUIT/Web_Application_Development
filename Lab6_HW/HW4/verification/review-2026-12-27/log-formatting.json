@@ -1,0 +1,10 @@
+{
+  "typecheck.log": {
+    "originalSha256": "4cbcf084897b32e39ea1777020ef40d014ed1a93e41d989b824bcc428f471938",
+    "displayNormalization": "Only trailing blank lines at EOF removed for Git whitespace policy."
+  },
+  "lint.log": {
+    "originalSha256": "f8831be23f93371221439c0f03b99d64c79d2662aba1f58332de10dc5c62e7d5",
+    "displayNormalization": "Only trailing blank lines at EOF removed for Git whitespace policy."
+  }
+}

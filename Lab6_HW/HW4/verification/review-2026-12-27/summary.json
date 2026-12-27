@@ -1,0 +1,311 @@
+{
+  "checkedAt": "2026-12-27T14:21:54.749897+00:00",
+  "node": "v24.12.0",
+  "npm": "11.7.0",
+  "unit": {
+    "numTotalTests": 48,
+    "numPassedTests": 48,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  },
+  "browser": {
+    "startTime": "2026-12-27T14:20:07.813Z",
+    "duration": 27155.626,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "axeScans": 7,
+  "axeViolations": 0,
+  "axeIncompleteNodeOccurrences": 10,
+  "contrastSamples": 4,
+  "minimumContrastRatio": 9.064288278527325,
+  "diagnostics": [
+    {
+      "test": "feed-card-toggles-by-keybo-316b9-d-after-actual-feed-reorder",
+      "messages": []
+    },
+    {
+      "test": "feed-computed-contrast-rev-d95be-tive-avatar-axe-incompletes",
+      "messages": []
+    },
+    {
+      "test": "feed-controlled-Firebase-c-aeafc-an-accessible-sign-in-error",
+      "messages": [
+        "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+      ]
+    },
+    {
+      "test": "feed-controlled-signing401-f1cfd--never-begin-storage-upload",
+      "messages": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ]
+    },
+    {
+      "test": "feed-controlled-storage-fa-2525c--fresh-signing-instructions",
+      "messages": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ]
+    },
+    {
+      "test": "feed-Firebase-client-login-ff7e1-t-using-controlled-services",
+      "messages": []
+    },
+    {
+      "test": "feed-pending-upload-cancel-d98fb-ns-up-without-adding-a-post",
+      "messages": []
+    },
+    {
+      "test": "feed-responsive-AA-feed-and-modal-at-1440px",
+      "messages": []
+    },
+    {
+      "test": "feed-responsive-AA-feed-and-modal-at-320px",
+      "messages": []
+    },
+    {
+      "test": "feed-responsive-AA-feed-and-modal-at-768px",
+      "messages": []
+    },
+    {
+      "test": "feed-skip-link-doubled-tex-89e1c-rm-errors-remain-accessible",
+      "messages": []
+    },
+    {
+      "test": "feed-Stories-modal-support-eb488-scape-and-focus-restoration",
+      "messages": []
+    }
+  ],
+  "vulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "sourceFingerprintsCompared": 42,
+  "sourceDifferences": [],
+  "rebuiltProductionVsPreviousLighthouseDifferences": [],
+  "lighthouseReexecuted": false,
+  "verifiedPreviousLighthouseReports": [
+    {
+      "run": "before",
+      "profile": "mobile",
+      "fetchTime": "2026-12-26T15:53:04.057Z",
+      "scores": {
+        "performance": 96,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "version": "13.9.1"
+    },
+    {
+      "run": "before",
+      "profile": "desktop",
+      "fetchTime": "2026-12-26T15:53:16.705Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "version": "13.9.1"
+    },
+    {
+      "run": "final-1",
+      "profile": "mobile",
+      "fetchTime": "2026-12-26T15:57:29.429Z",
+      "scores": {
+        "performance": 80,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "version": "13.9.1"
+    },
+    {
+      "run": "final-1",
+      "profile": "desktop",
+      "fetchTime": "2026-12-26T15:57:43.624Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "version": "13.9.1"
+    },
+    {
+      "run": "final-2",
+      "profile": "mobile",
+      "fetchTime": "2026-12-26T15:57:57.523Z",
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "version": "13.9.1"
+    },
+    {
+      "run": "final-2",
+      "profile": "desktop",
+      "fetchTime": "2026-12-26T15:58:09.416Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "version": "13.9.1"
+    },
+    {
+      "run": "final-3",
+      "profile": "mobile",
+      "fetchTime": "2026-12-26T15:58:25.468Z",
+      "scores": {
+        "performance": 95,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "version": "13.9.1"
+    },
+    {
+      "run": "final-3",
+      "profile": "desktop",
+      "fetchTime": "2026-12-26T15:58:37.456Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "version": "13.9.1"
+    },
+    {
+      "run": "mini",
+      "profile": "mobile",
+      "fetchTime": "2026-12-26T15:55:48.812Z",
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "version": "13.9.1"
+    },
+    {
+      "run": "mini",
+      "profile": "desktop",
+      "fetchTime": "2026-12-26T15:56:00.309Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "version": "13.9.1"
+    },
+    {
+      "run": "optimized",
+      "profile": "mobile",
+      "fetchTime": "2026-12-26T15:54:03.364Z",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "version": "13.9.1"
+    },
+    {
+      "run": "optimized",
+      "profile": "desktop",
+      "fetchTime": "2026-12-26T15:54:14.649Z",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "version": "13.9.1"
+    },
+    {
+      "run": "reviewed-1",
+      "profile": "mobile",
+      "fetchTime": "2026-12-26T16:00:13.610Z",
+      "scores": {
+        "performance": 81,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "version": "13.9.1"
+    },
+    {
+      "run": "reviewed-1",
+      "profile": "desktop",
+      "fetchTime": "2026-12-26T16:00:26.935Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "version": "13.9.1"
+    },
+    {
+      "run": "reviewed-2",
+      "profile": "mobile",
+      "fetchTime": "2026-12-26T16:00:41.871Z",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "version": "13.9.1"
+    },
+    {
+      "run": "reviewed-2",
+      "profile": "desktop",
+      "fetchTime": "2026-12-26T16:00:54.724Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "version": "13.9.1"
+    },
+    {
+      "run": "reviewed-3",
+      "profile": "mobile",
+      "fetchTime": "2026-12-26T16:01:08.520Z",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "version": "13.9.1"
+    },
+    {
+      "run": "reviewed-3",
+      "profile": "desktop",
+      "fetchTime": "2026-12-26T16:01:20.701Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "version": "13.9.1"
+    }
+  ],
+  "scope": "Local fixture verification only; real Firebase/Cloudinary acceptance and provider expiry still blocked."
+}

@@ -1,0 +1,43 @@
+{
+  "startedAt": "2026-12-27T14:18:46.044262+00:00",
+  "node": "v24.12.0",
+  "npm": "11.7.0",
+  "checks": [
+    {
+      "name": "typecheck",
+      "command": "npm run typecheck",
+      "exitCode": 0
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    {
+      "name": "unit",
+      "command": "npm test",
+      "exitCode": 0
+    },
+    {
+      "name": "production-build",
+      "command": "npm run build",
+      "exitCode": 0
+    },
+    {
+      "name": "verification-build",
+      "command": "npm run build:verification",
+      "exitCode": 0
+    },
+    {
+      "name": "browser",
+      "command": "npm run test:e2e",
+      "exitCode": 0
+    },
+    {
+      "name": "audit",
+      "command": "npm audit --json",
+      "exitCode": 0
+    }
+  ],
+  "finishedAt": "2026-12-27T14:20:50.298622+00:00"
+}
