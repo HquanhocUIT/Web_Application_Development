@@ -1,0 +1,55 @@
+# HW6 WBS: GitHub Actions CI and Sentry observability
+
+Planning date: 2026-12-27. Read repository-root AGENTS.md and Lab6_HW/project_rules.md. Scope: HW6 plus the expressly requested repository-root .github/workflows/ci.yml. Preserve HW3's verify job, lab6-pr.yml, all earlier homework implementations and unrelated dirty work. The combined request authorizes implementation after this planning-only commit.
+
+## Actual comparison and intended reuse
+
+HW3 already has React 19/createRoot, strict TypeScript/Zod, pure season-aware streak/official standings/delta logic, abortable validated feeds, fictional demo, responsive dashboard and keyboard Stories. Reuse its compatible src/domain, application, adapters, UI, demo assets, accessibility/unit/browser tests, strict configuration and secure build/header patterns by adapting independent copies into HW6. Lab6_Ex/Ex3 provides compatible Vitest/Playwright pipeline patterns. Do not copy historical reports, deployment receipts, dependencies or claims of live service verification.
+
+Root ci.yml currently has name HW3 CI, push/PR triggers and a verify job using Node24.12, pinned v6 actions, npm11.7, HW3 working/cache paths, unit/UI/native-SDK tests and release artifacts. HW6 requires workflow name Full-Stack CI Quality Pipeline and an additional quality-gate ubuntu-latest job using checkout@v4/setup-node@v4, Node20 and HW6 npm cache/working paths. Keep the existing HW3 job semantically and textually unchanged; add the required independent job and change only the requested workflow display name. lab6-pr.yml remains untouched. Existing global read-only permissions and push/PR triggers are compatible.
+
+Installed HW3 package engines were inspected: Sentry11.29, Vite8.4, ESLint10.17, React plugin6 and jsdom28 accept Node20.19+; Playwright1.66 requires Node20+. HW3's own package/runtime test enforces24.12 and must be adapted, not copied as proof of Node20 compatibility. Use an actual Node20.19+ runtime and compatible npm for fresh HW6 execution, own package/lockfile and clean install. Workspace D has only about32MB free: create an independent owning-manifest dependency store on C and ignored HW6/node_modules junction if necessary; do not share/edit previous-homework installs or remove unrelated files.
+
+HW3 has src/observability/monitoring.ts rather than required src/lib/observability.ts. It uses Sentry.init/browserTracingIntegration, native LCP/INP/CLS and strong event/span redaction, but default sampling0.1 and same-origin football-only propagation. HW6 needs exact new module, fixed tracesSampleRate:1.0, localhost targets and optional exact https://api.s3t-lab6.uit.edu.vn/ origin. Use anchored allowlists rather than substring matches; configuration cannot widen propagation to arbitrary hosts. Default DSN is empty/off, public HTTPS project DSN validation remains, server/private credentials never enter VITE variables.
+
+Implement exported trackCoreWebVitals with supported browser/web-vitals APIs (verify actual installed exports/types), numeric LCP/INP in milliseconds and unitless CLS, strict target budgets LCP<2500ms, INP<200ms, CLS<0.1. Preserve native Sentry tracing/error collection and redaction. Initialization/observer registration occurs once before createRoot; no fake zeroes, FID/TBT substitutes or duplicated StrictMode observers. Actual browser interaction/page lifecycle must produce real LCP/INP/CLS and a controlled runtime-error envelope using a synthetic DSN and local bounded receiver. Local collection is not hosted Sentry ingestion or field p75.
+
+Primary docs inspected: Sentry React automatic instrumentation and GoogleChrome/web-vitals README. Validate pinned installed APIs and live local behavior; documentation alone is not execution evidence. No HW6 code or dependencies exist in this planning commit.
+
+## Numbered deliverables
+
+### 0.1 Compare contracts and commit WBS
+- Dependencies: none.
+- Acceptance: read applicable rules; inspect actual root workflow, HW3/earlier code, dependencies and monitoring/browser fixtures; document gaps, scope and evidence limits before implementation.
+- Tests: read-only review, staged planning-only paths and whitespace checks.
+- Status: Done. This plan is the only new file in the planning commit.
+
+### 1.1 Independent Node20-compatible tracker foundation
+- Dependencies: 0.1.
+- Acceptance: independent strict React/TypeScript/Zod package and lockfile; reuse compatible HW3 domain/feed/UI/Stories/build/browser/monitoring scaffolding. Adapt identities/runtime assertions and remove copied deployment claims. README, safe .env.example and actual failure audit exist. Keep fictional demo clearly labeled and earlier labs untouched.
+- Tests: actual Node20/npm versions; clean npm ci; typecheck/lint/Vitest/build; production Playwright dashboard/streak/standings/Stories/a11y and zero-console regressions. Record actual failures and scoped evidence.
+- Status: Not started.
+
+### 2.1 Exact root GitHub Actions contract and local quality gates
+- Dependencies: 1.1.
+- Acceptance: name Full-Stack CI Quality Pipeline; push and pull_request; add quality-gate on ubuntu-latest with checkout@v4/setup-node@v4, node-version20/cache:npm/cache-dependency-path:Lab6_HW/HW6/package-lock.json and default working-directory:Lab6_HW/HW6. Include exact npm ci, npm run typecheck/lint/test, npx playwright install --with-deps and npx playwright test commands; add required production/monitoring builds. Preserve HW3 verify job and all other workflows. No PR credentials, continue-on-error or skipped quality gates.
+- Tests: YAML schema/contract validation and actionlint when available; compare preserved HW3 job/other workflow bytes; actual Node20 equivalent clean install/typecheck/lint/Vitest/build/headless Playwright. Windows cannot prove Ubuntu system-library installation; record that distinction. Do not claim a remote CI run or push without authorization/evidence.
+- Status: Not started.
+
+### 3.1 Required Sentry module, configuration and security
+- Dependencies: 2.1.
+- Acceptance: src/lib/observability.ts imports @sentry/react, initializes from VITE_SENTRY_DSN before React, browserTracingIntegration(), fixed tracesSampleRate:1.0 and anchored localhost plus optionally configured exact lab API targets. Retain event/span/metric privacy filters, error boundary, safe fail-open app initialization, no secrets/sourcemap disclosure and strict generated CSP. Supported pinned SDK APIs and once-only setup.
+- Tests: strict compilation, unit option/config/allowlist/redaction/idempotency tests; production and enabled-SDK build; default/no/invalid DSN produce no unintended outbound delivery. Header/CSP validation and runtime error collection fixture.
+- Status: Not started.
+
+### 3.2 Actual Web Vitals tracking and runtime/browser integration
+- Dependencies: 3.1.
+- Acceptance: export/invoke trackCoreWebVitals for actual LCP, INP, CLS with correct units and explicit strict target classifications; no fabricated absent samples or substitute metrics. Preserve dashboard and Stories while recording real browser interaction/lifecycle metrics and controlled scrubbed runtime errors through real SDK/local collector. Main npx playwright test includes UI plus enabled-observability checks.
+- Tests: unit boundary cases (2500ms/200ms/0.1 fail strict targets, valid zero CLS retained, invalid/absent values not invented), supported observer callback behavior/duplicates, native/browser metric envelopes/units and redaction; retained source/actual value receipts. Report measured budgets honestly as local sessions, not hosted/field claims.
+- Status: Not started.
+
+### 4.1 Current-scope final review, documentation and evidence
+- Dependencies: 3.2.
+- Acceptance: verify all stated CI/observability contracts, retained tracker/standings/Stories/responsive AA behavior, safe config, source/history/scope. Final README architecture/setup/env/CI/monitoring instructions, real AI failures and results, WBS statuses and per-task commits. Preserve actual reports/logs; distinguish unavailable hosted ingestion/remote CI and full human accessibility review. Target applicable production Lighthouse categories and record actual scores if measured; no fabricated metrics.
+- Tests: final owning-lockfile checks, typecheck/lint/unit/build and headless UI/observability/accessibility; actual metric-unit/budget/error evidence, source/workflow/env/security review and staged diff. No unrelated homework modification or live-service/deployment claim.
+- Status: Not started.
