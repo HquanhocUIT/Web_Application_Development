@@ -1,0 +1,17 @@
+{
+  "recordedAt": "2026-12-27T16:41:57.108Z",
+  "source": "Actual session-user approval of this exact manifest and MCP application",
+  "manifestSha256": "cee10e221a8874b1aec863573ee6bfc43bb0e71334c66d87b0db5cfbaa820ed6",
+  "input": {
+    "projectId": "qa",
+    "path": "page.html",
+    "auditId": "e14ebb98-54f9-45be-baec-aa696ea47edc",
+    "findingId": "finding-1",
+    "before": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>HW5 controlled inaccessible fixture</title></head>\n<body><main><h1>Controlled demo</h1><button></button></main></body>\n</html>\n",
+    "after": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"description\" content=\"A controlled local fixture for the HW5 MCP accessibility auditor and Lighthouse quality checks. No live services or personal data are used.\">\n  <title>HW5 controlled QA fixture</title>\n  <style>\n    body { margin: 20px; color: #111; background: #fff; font: 18px/1.5 system-ui, sans-serif; }\n    main { display: grid; gap: 16px; max-width: 42rem; }\n    h1 { margin: 0; line-height: 1.2; }\n    button { justify-self: start; min-width: 44px; min-height: 44px; padding: 8px 16px; color: #111; background: #eee; border: 1px solid #555; border-radius: 4px; font: inherit; cursor: pointer; }\n    button:focus-visible { outline: 3px solid #111; outline-offset: 3px; }\n  </style>\n</head>\n<body><main><h1>Controlled demo</h1><button type=\"button\">Send</button></main></body>\n</html>\n",
+    "apply": true
+  },
+  "freshRule": "accessible-name",
+  "authorized": true,
+  "scope": "One invocation only; this wx receipt prevents accidental automatic replay."
+}

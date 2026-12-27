@@ -1,0 +1,18 @@
+{
+  "executable": "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\eb62d7a9c49ba99e\\node_modules\\node\\bin\\node.exe",
+  "args": [
+    "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5\\node_modules\\lighthouse\\cli\\index.js",
+    "http://127.0.0.1:62022/qa",
+    "--quiet",
+    "--output=json",
+    "--output=html",
+    "--output-path=C:\\Users\\me\\AppData\\Local\\Temp\\hw5-lighthouse-DZQYg3\\desktop",
+    "--only-categories=performance,accessibility,best-practices,seo",
+    "--chrome-flags=--headless=new",
+    "--no-enable-error-reporting",
+    "--preset=desktop"
+  ],
+  "chromePath": "C:\\Users\\me\\AppData\\Local\\ms-playwright\\chromium-1260\\chrome-win64\\chrome.exe",
+  "stdout": "",
+  "stderr": ""
+}

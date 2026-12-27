@@ -1,0 +1,104 @@
+{
+  "measuredAt": "2026-12-27T16:43:41.310Z",
+  "method": "Actual opaque rendered RGB/ancestor background values; WCAG sRGB relative luminance and (lighter+0.05)/(darker+0.05). Focus checked against actual offset background. Conservative 4.5:1 text and 3:1 focus thresholds; ratios compared before rounding.",
+  "reference": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+  "limitation": "Focused programmatic check, not complete manual WCAG conformance. Original axe color-contrast incomplete retained unchanged.",
+  "results": [
+    {
+      "viewport": "mobile",
+      "width": 320,
+      "styles": {
+        "heading": {
+          "foreground": "rgb(17, 17, 17)",
+          "background": "rgb(255, 255, 255)",
+          "opacity": "1"
+        },
+        "button": {
+          "foreground": "rgb(17, 17, 17)",
+          "background": "rgb(238, 238, 238)",
+          "opacity": "1"
+        },
+        "focus": {
+          "foreground": "rgb(17, 17, 17)",
+          "background": "rgb(255, 255, 255)",
+          "style": "solid",
+          "width": "3px",
+          "offset": "3px",
+          "active": true
+        },
+        "horizontalOverflow": false
+      },
+      "contrast": {
+        "heading": 18.883060964594996,
+        "button": 16.275267230207366,
+        "focus": 18.883060964594996
+      },
+      "screenshot": "mobile-focus.png",
+      "consoleIssues": 0
+    },
+    {
+      "viewport": "tablet",
+      "width": 768,
+      "styles": {
+        "heading": {
+          "foreground": "rgb(17, 17, 17)",
+          "background": "rgb(255, 255, 255)",
+          "opacity": "1"
+        },
+        "button": {
+          "foreground": "rgb(17, 17, 17)",
+          "background": "rgb(238, 238, 238)",
+          "opacity": "1"
+        },
+        "focus": {
+          "foreground": "rgb(17, 17, 17)",
+          "background": "rgb(255, 255, 255)",
+          "style": "solid",
+          "width": "3px",
+          "offset": "3px",
+          "active": true
+        },
+        "horizontalOverflow": false
+      },
+      "contrast": {
+        "heading": 18.883060964594996,
+        "button": 16.275267230207366,
+        "focus": 18.883060964594996
+      },
+      "screenshot": "tablet-focus.png",
+      "consoleIssues": 0
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "styles": {
+        "heading": {
+          "foreground": "rgb(17, 17, 17)",
+          "background": "rgb(255, 255, 255)",
+          "opacity": "1"
+        },
+        "button": {
+          "foreground": "rgb(17, 17, 17)",
+          "background": "rgb(238, 238, 238)",
+          "opacity": "1"
+        },
+        "focus": {
+          "foreground": "rgb(17, 17, 17)",
+          "background": "rgb(255, 255, 255)",
+          "style": "solid",
+          "width": "3px",
+          "offset": "3px",
+          "active": true
+        },
+        "horizontalOverflow": false
+      },
+      "contrast": {
+        "heading": 18.883060964594996,
+        "button": 16.275267230207366,
+        "focus": 18.883060964594996
+      },
+      "screenshot": "desktop-focus.png",
+      "consoleIssues": 0
+    }
+  ]
+}

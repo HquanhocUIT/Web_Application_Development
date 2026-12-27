@@ -100,7 +100,7 @@ Historical tasks 0.1?4.1 and their evidence remain complete. This follow-up expl
 - Dependencies: 5.2 and explicit user approval of the exact fixture change/invocation/application.
 - Acceptance: fresh MCP finding confirms reviewed issue; record human scope and manifest/source hashes; native/operator consent before invocation plus independent source-bound execution gate. Apply only the approved fixture HTML through the actual MCP tool; preserve controls and other demos. Obtain actual after mobile/desktop reports targeting 100/100/100/100; report any limitation honestly.
 - Tests: exact approved diff/content, actual applied:true report and current approval binding, zero verified after violations (retaining incompletes), responsive/keyboard/focus/console regression plus full suite; all reports retained without overwrite.
-- Status: Not started.
+- Status: Done.
 
 ### 6.1 Final requirement, failure and evidence review
 - Dependencies: 5.3.
@@ -115,3 +115,7 @@ Fresh strict main/core typechecks, ESLint, build and full44-test unit/integratio
 ## 5.2 actual evidence - 2026-12-27
 
 Added a separate copy of the intentional bad demo and reused compatible HW2 static loopback/Lighthouse patterns. Exact Host/GET/path/CSP/robots guards and report no-overwrite tests pass. Pinned owning dev Lighthouse13.9.1; fresh strict typecheck/lint/build,8 focused tests and full46 tests pass,0fail/cancel/skip/todo; npm audit0 known advisories. Logs: verification/followup-2026-12-27/task-5-2 and task-5-2-full. Actual mobile/desktop baseline each100/84/100/91 with full lossless JSON/HTML, URL/time/config/browser/commands/hashes and text+structured MCP output at verification/lighthouse-2026-12-27/before. MCP reports2 finding occurrences for one unnamed button plus size review, no hidden source modifications. External exact one-file review diff/manifest prepared; session user explicitly approved this exact fixture patch and MCP application after the request. Production mutation has not executed in this task; 5.3 will bind that real approval and perform fresh audit/application/after runs. Evidence byte attributes preserve files without disabling whitespace checks.
+
+## 5.3 actual evidence - 2026-12-27
+
+Actual session-user approval of exact one-file review was recorded and independently bound at invocation and server IPC execution after a fresh matching MCP audit. Real tool returned approved:true/applied:true; resulting source equals reviewed SHA256e9061172a255b804beed1370a003e4a4552321fccd33f9983348bbc59782c079. Other demos byte-unchanged. Mobile and desktop after Lighthouse13.9.1 scores100/100/100/100; raw lossless reports/commands/config/times/source and receipts/hashes are under verification/lighthouse-2026-12-27. After MCP0 verified violations retains1 contrast incomplete; actual rendered-color follow-up passes conservative text/focus thresholds, screenshots inspected. Added 320/768/1440px keyboard/control/metadata/console regression. Post-change strict typecheck/lint/build/full47 tests all pass,0fail/cancel/skip/todo; npm audit0 known advisories. Actual logs: verification/followup-2026-12-27/task-5-3. No full WCAG, dynamic-app, live provider or terminal-human claim.

@@ -1,0 +1,11 @@
+{
+  "verifiedAt": "2026-12-27T16:41:57.150Z",
+  "approved": true,
+  "applied": true,
+  "boundaryApprovals": 1,
+  "originalSourceSha256": "2b11ee16282317b81493f6e5ea23d3b5fcc511a02c991058bb6ee57bf495461c",
+  "actualUpdatedSha256": "e9061172a255b804beed1370a003e4a4552321fccd33f9983348bbc59782c079",
+  "expectedUpdatedSha256": "e9061172a255b804beed1370a003e4a4552321fccd33f9983348bbc59782c079",
+  "originalDemosUnchanged": true,
+  "note": "Actual MCP application with real session consent, not a synthetic approval test or a live-terminal session."
+}

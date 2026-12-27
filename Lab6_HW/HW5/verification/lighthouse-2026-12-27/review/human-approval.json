@@ -1,0 +1,20 @@
+{
+  "recordedAt": "2026-12-27T16:41:53.914502+00:00",
+  "authority": "Actual session user reply to request_user_input_async, not a model response, source instruction, test mock or live-terminal claim.",
+  "questionItemId": "call_04538a907338422b93248e5454c96a6c / 0",
+  "decision": "Approve this exact fixture patch and MCP application",
+  "approved": true,
+  "scope": {
+    "path": "demo/lighthouse-target/page.html",
+    "sourceVersion": "2b11ee16282317b81493f6e5ea23d3b5fcc511a02c991058bb6ee57bf495461c",
+    "updatedSha256": "e9061172a255b804beed1370a003e4a4552321fccd33f9983348bbc59782c079",
+    "manifestSha256": "cee10e221a8874b1aec863573ee6bfc43bb0e71334c66d87b0db5cfbaa820ed6",
+    "reviewDiffSha256": "4a8d2987bcc8d35f05788e0b7159ce1731bfe1331c4a605a1fa9752d1fe85d43",
+    "operations": [
+      "invoke propose_a11y_patch",
+      "apply exact reviewed source replacement"
+    ],
+    "freshMatchingFindingRequired": true,
+    "otherFilesAuthorized": false
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "audit.log": {
+    "capturedSha256": "4dae2c61437faa208f2dd5b42b72688587c9b1dd7e68e60e162136f3ecb37d2a",
+    "readableSha256": "4dae2c61437faa208f2dd5b42b72688587c9b1dd7e68e60e162136f3ecb37d2a",
+    "readableNormalization": "trailing blank display lines only"
+  },
+  "build.log": {
+    "capturedSha256": "ad3a323395aaf26607609825ed4cee1a9e1b7cf7c7f903a25f53d9b15190252d",
+    "readableSha256": "c82be9bba5451a0b56cffb76a1d32a95607f1518e18c9421e64f760fee3ec26f",
+    "readableNormalization": "trailing blank display lines only"
+  },
+  "lint.log": {
+    "capturedSha256": "149f826def5e100314f182b09970414bf5939fddc721d4386065f3f2ec2e7e8f",
+    "readableSha256": "c30626ed844a37dd9724d9c6a6176596730a803a4755a47e0d62cb0c9945e2cb",
+    "readableNormalization": "trailing blank display lines only"
+  },
+  "tests.log": {
+    "capturedSha256": "c3f70af6145736c9483de239933ed6c3ca58e7b9e6082ba42d0ac17f08415107",
+    "readableSha256": "c3f70af6145736c9483de239933ed6c3ca58e7b9e6082ba42d0ac17f08415107",
+    "readableNormalization": "trailing blank display lines only"
+  },
+  "typecheck.log": {
+    "capturedSha256": "dd6f4a49c6cb3b61f9bbeb755fbd1fb05fd1cc4bb4c82e1d0b0074d4878fc466",
+    "readableSha256": "bc02f6ff6c9911a2df7e7f0b30b8d2980d83122eefc0ff1f70e0505d8ae22eef",
+    "readableNormalization": "trailing blank display lines only"
+  }
+}

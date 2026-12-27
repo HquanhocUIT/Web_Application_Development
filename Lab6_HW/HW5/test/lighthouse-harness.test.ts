@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { request } from 'node:http'
+import { chromium } from 'playwright'
 import { fixture } from './fixtures.js'
 import { serveLighthouseFixture, lighthouseSource } from './lighthouse-server.js'
 import { reserveReportDirectory } from './report-directory.js'
@@ -30,4 +31,35 @@ test('Lighthouse stages reject unsafe IDs and never overwrite an existing or par
   for (const run of ['../escape', 'a/b', '..', '']) await assert.rejects(reserveReportDirectory(root, run, 'before'))
   await assert.rejects(reserveReportDirectory(root, 'safe', 'invalid'))
   assert.equal(await readFile(sentinel, 'utf8'), 'actual prior evidence')
+})
+
+
+test('human-approved Lighthouse fixture preserves its control and supports keyboard, focus, reflow and zero console issues', { timeout: 30000 }, async (t) => {
+  // The intentionally bad original remains available for detector/demo regressions.
+  assert.match(await readFile('demo/project/page.html', 'utf8'), /<button><\/button>/)
+  const server = await serveLighthouseFixture(); t.after(() => server.close())
+  const browser = await chromium.launch({ headless: true }); t.after(() => browser.close())
+  for (const width of [320, 768, 1440]) {
+    const context = await browser.newContext({ viewport: { width, height: 1000 }, reducedMotion: 'reduce' })
+    try {
+      const page = await context.newPage(), diagnostics: string[] = []
+      page.on('console', (message) => { if (['warning', 'error'].includes(message.type())) diagnostics.push(message.text()) })
+      page.on('pageerror', (error) => diagnostics.push(error.message))
+      await page.goto(server.url)
+      assert.equal(await page.getByRole('heading', { level: 1, name: 'Controlled demo', exact: true }).count(), 1)
+      assert.equal(await page.locator('button').count(), 1)
+      const button = page.getByRole('button', { name: 'Send', exact: true })
+      assert.equal(await button.count(), 1)
+      const box = await button.boundingBox(); assert.ok(box && box.width >= 44 && box.height >= 44)
+      await page.keyboard.press('Tab')
+      assert.equal(await button.evaluate((element) => document.activeElement === element), true)
+      assert.equal(await button.evaluate((element) => getComputedStyle(element).outlineStyle), 'solid')
+      await button.press('Space'); await button.press('Enter'); await button.click()
+      assert.equal(page.url(), server.url)
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+      assert.ok(await page.locator('meta[name="description"]').getAttribute('content'))
+      assert.match(await page.locator('meta[name="viewport"]').getAttribute('content') ?? '', /width=device-width/)
+      assert.deepEqual(diagnostics, [])
+    } finally { await context.close() }
+  }
 })

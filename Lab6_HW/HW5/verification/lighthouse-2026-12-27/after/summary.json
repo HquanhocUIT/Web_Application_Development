@@ -1,0 +1,208 @@
+{
+  "measuredAt": "2026-12-27T16:42:45.808Z",
+  "node": "v24.12.0",
+  "stage": "after",
+  "sourceHash": "e9061172a255b804beed1370a003e4a4552321fccd33f9983348bbc59782c079",
+  "target": "controlled static QA fixture only; Lighthouse is not applicable to the MCP service",
+  "mcpViolationCount": 0,
+  "mcpReviews": [
+    {
+      "id": "finding-1",
+      "ruleId": "color-contrast",
+      "criterion": [
+        "1.4.3"
+      ],
+      "status": "incomplete",
+      "engine": "axe",
+      "location": "axe:color-contrast:1",
+      "summary": "Elements must meet minimum color contrast ratio thresholds"
+    }
+  ],
+  "diagnostics": {
+    "blockedRequests": 0,
+    "consoleIssues": 0,
+    "horizontalOverflow": false,
+    "truncated": false
+  },
+  "temporaryRawReports": "C:\\Users\\me\\AppData\\Local\\Temp\\hw5-lighthouse-DZQYg3",
+  "runs": [
+    {
+      "formFactor": "mobile",
+      "sourceHash": "e9061172a255b804beed1370a003e4a4552321fccd33f9983348bbc59782c079",
+      "lighthouseVersion": "13.9.1",
+      "fetchTime": "2026-12-27T16:42:31.646Z",
+      "url": "http://127.0.0.1:62022/qa",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36",
+      "config": {
+        "output": [
+          "json",
+          "html"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "mobile",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "warnings": [],
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "artifacts": [
+        {
+          "path": "mobile.report.json.gz",
+          "rawSha256": "500e52e54a147fca56df85c16b541f1be80f6569a2890f506b9a9b36b557351c",
+          "compressedSha256": "e6dc90791a05c6a0f5436674fd001d171c0cf7a9f487503460006be5b22cc674",
+          "rawBytes": 306878
+        },
+        {
+          "path": "mobile.report.html.gz",
+          "rawSha256": "d8de638e60dc4146e87fbd4b0c8f09d56eda2c90db9b30ce46192a1141b8370f",
+          "compressedSha256": "d7bbd03d12b67a9fac25a05cb844b59de53f2b635de6f7d472f580ed42c5a59b",
+          "rawBytes": 428951
+        }
+      ],
+      "nonPassing": []
+    },
+    {
+      "formFactor": "desktop",
+      "sourceHash": "e9061172a255b804beed1370a003e4a4552321fccd33f9983348bbc59782c079",
+      "lighthouseVersion": "13.9.1",
+      "fetchTime": "2026-12-27T16:42:41.015Z",
+      "url": "http://127.0.0.1:62022/qa",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36",
+      "config": {
+        "output": [
+          "json",
+          "html"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "desktop",
+        "throttling": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1350,
+          "height": 940,
+          "deviceScaleFactor": 1,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "warnings": [],
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "artifacts": [
+        {
+          "path": "desktop.report.json.gz",
+          "rawSha256": "aec7fc59a4de7da38b84565db58e833a1f388d89675d1235f6c5d7a10ad70f11",
+          "compressedSha256": "88b4222e5417d0a092a141281ef5466ee917afa95f433ba97abe43b8fd5fb216",
+          "rawBytes": 292827
+        },
+        {
+          "path": "desktop.report.html.gz",
+          "rawSha256": "63082dfad9925d5d531503232a7fc1c00075c51854cb2c66b82ba5988c793fa8",
+          "compressedSha256": "c30d88d632490d5f953b58749dfaf27ebd1d51e6e4168fe43daa9a8f7a8dc94f",
+          "rawBytes": 415193
+        }
+      ],
+      "nonPassing": []
+    }
+  ]
+}
