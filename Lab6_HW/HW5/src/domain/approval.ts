@@ -4,6 +4,7 @@ import { z } from 'zod'
 export const previewSchema = z.strictObject({
   projectId: z.string(), path: z.string(), auditId: z.string().uuid(), findingId: z.string(),
   sourceVersion: z.string().regex(/^[a-f0-9]{64}$/), before: z.string().max(4000), after: z.string().max(4000),
+  apply: z.boolean().optional(),
 })
 export type Preview = z.infer<typeof previewSchema>
 export const approvalRequestSchema = z.strictObject({ type: z.literal('hw5-approval-request'), requestId: z.string().uuid(), preview: previewSchema })

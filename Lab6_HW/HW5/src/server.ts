@@ -14,6 +14,8 @@ import { ipcApproval } from './infrastructure/approval-ipc.js'
 import { createProposer } from './application/propose.js'
 import { unifiedDiff, unsafeSource } from './infrastructure/patch.js'
 import { segments } from './infrastructure/files.js'
+import { applyScoped } from './infrastructure/write.js'
+import { refactorSource } from './infrastructure/refactor.js'
 
 try {
   const projects = await loadProjects(process.env.HW5_PROJECT_ROOTS)
@@ -21,7 +23,7 @@ try {
   const store = new AuditStore()
   const auditor = createAuditor(new RouteBrowser(loadRoutes(process.env.HW5_AUDIT_ROUTES)), store)
   const channel = process.send ? ipcApproval() : undefined
-  const proposer = createProposer(projects, store, new ApprovalGate(channel?.ask), { segments, read: readScoped, unsafe: unsafeSource, diff: unifiedDiff })
+  const proposer = createProposer(projects, store, new ApprovalGate(channel?.ask), { segments, read: readScoped, unsafe: unsafeSource, diff: unifiedDiff, refactor: refactorSource, apply: applyScoped })
   const handle = serveStdio(() => createServer(scanner, auditor, proposer), {
     legacy: 'reject', onerror: () => diagnostic('transport'), maxSubscriptions: 0,
   })

@@ -23,9 +23,9 @@ export function createServer(scanner?: Scanner, auditor?: (input: AuditInput, si
     registerWcagTool(server)
   }
   if (proposer) server.registerTool('propose_a11y_patch', {
-    description: 'Requires separate explicit local human approval before execution. Returns a narrow unified diff linked to a recent verified audit finding. Never applies or saves source changes.',
+    description: 'Explicit human approval required before diff generation or source modification. Default proposal-only; apply:true requests a separately reviewed exact source replacement. No self-approval or autonomous writes.',
     inputSchema: proposalInputSchema, outputSchema: proposalReportSchema,
-    annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+    annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
   }, async (input, context) => {
     try { const report = proposalReportSchema.parse(await proposer(input, context.mcpReq.signal)); return { structuredContent: report, content: [{ type: 'text', text: JSON.stringify(report) }] } }
     catch { return { isError: true, content: [{ type: 'text', text: 'Proposal rejected, unavailable or not approved.' }] } }

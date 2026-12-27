@@ -8,7 +8,11 @@ export async function confirm(summary: unknown, io?: OperatorIO): Promise<boolea
   const interactive = io?.interactive ?? Boolean(process.stdin.isTTY && process.stderr.isTTY)
   if (!interactive) return false
   const id = randomUUID()
-  const prompt = `Human review required. No source will be written.\n${terminalSafe(summary)}\nType APPROVE ${id} to allow this exact proposal, or anything else to deny: `
+  const action = typeof summary === 'object' && summary !== null && ['input', 'preview'].some((key) => {
+    const value = Reflect.get(summary, key)
+    return typeof value === 'object' && value !== null && Reflect.get(value, 'apply') === true
+  }) ? 'APPROVE SOURCE MODIFICATION: the exact displayed file/snippet will be replaced after source-version revalidation.' : 'No source will be written.'
+  const prompt = `Human review required. ${action}\n${terminalSafe(summary)}\nType APPROVE ${id} to allow this exact proposal, or anything else to deny: `
   try {
     if (io) return await io.question(prompt) === `APPROVE ${id}`
     const reader = createInterface({ input: process.stdin, output: process.stderr })

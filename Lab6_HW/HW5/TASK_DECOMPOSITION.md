@@ -42,7 +42,7 @@ Official SDK v2 docs confirm McpServer/registerTool/schema/output/serveStdio API
 - Dependencies: 2.1,2.2.
 - Acceptance: propose_a11y_patch unified diffs, JSX syntactic validation and readOnlyHint:false. Explicit human approval before proposal generation/execution; apply:true needs approval bound to that operation/source/arguments. Safe scoped atomic replacement, stale/unauthorized/secret-containing changes rejected. Default denies without a trusted approval channel; tool/model arguments cannot self-approve.
 - Tests: approve/deny/no-channel/expiry/replay/source-change, malformed JSX, exact applied diff/content, unauthorized roots/links, no modifications on rejection and proposal-only mode. Synthetic human channels only in tests; operator has a real interactive path.
-- Status: Not started.
+- Status: Done.
 
 ### 3.2 Bounded agent and transport integration
 - Dependencies: 3.1.
@@ -67,3 +67,7 @@ Exact mcp-dev-agent/tools/auditWcag.ts exports registerWcagTool(McpServer), Zod 
 ## 2.2 actual evidence - 2026-12-27
 
 Added explicit typed scanEnvSecrets registration with readOnlyHint:true, retained bounded AST/regex/Git/env scanning, full REDACTED values and root/link guards. New actual MCP test scans synthetic credentials/env without any approval prompt and proves worktree/index unchanged plus traversal rejection. No-emit/lint/build and14 targeted scanner/detection/filesystem tests passed,0fail/skip. Real scans were limited to controlled synthetic fixtures; actual ignored secrets were not collected. Final machine-output suite will retain all scenarios.
+
+## 3.1 actual evidence - 2026-12-27
+
+Added apply:true operation bound into typed human approval preview; default remains proposal-only. Source-version/expiry/replay gate runs before diff generation and any file effect; direct missing-channel callers fail closed. JSX replacements are exact AST node-range checked and syntax validated without evaluation. Approved existing-file writes use bounded canonical reads, junction/hard-link rejection, revalidation and same-directory atomic replacement; result is schema-validated before writing. Human prompt explicitly warns when source modification is requested. No-emit/lint/build and7 scoped approval/proposal/write tests pass,0fail/skip. Initial6-pass/1-fail Windows file-symlink fixture EPERM was corrected to supported directory junction plus hard-link tests and audited. External uncooperative filesystem races are not claimed OS-level compare-and-swap safe; final docs retain that limit.

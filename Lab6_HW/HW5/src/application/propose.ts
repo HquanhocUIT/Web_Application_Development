@@ -11,6 +11,8 @@ export interface ProposalPorts {
   read(root: string, path: string): Promise<Buffer>
   unsafe(path: string, text: string): boolean
   diff(path: string, before: string, after: string): string
+  refactor?(path: string, original: string, before: string, after: string): string
+  apply?(root: string, path: string, expected: string, updated: string, signal?: AbortSignal): Promise<void>
 }
 const version = (source: string) => createHash('sha256').update(source).digest('hex')
 
@@ -26,14 +28,19 @@ export function createProposer(projects: ReadonlyMap<string, string>, store: Aud
       const original = await read()
       const index = original.indexOf(input.before)
       if (index < 0 || index !== original.lastIndexOf(input.before)) throw new Error()
-      const updated = original.slice(0, index) + input.after + original.slice(index + input.before.length)
+      if (/\.[jt]sx$/i.test(input.path) && !ports.refactor) throw new Error()
+      const updated = ports.refactor ? ports.refactor(input.path, original, input.before, input.after) : original.slice(0, index) + input.after + original.slice(index + input.before.length)
       if (ports.unsafe(input.path, original) || ports.unsafe(input.path, updated)) throw new Error()
       const sourceVersion = version(original)
+      if (input.apply === true && !ports.apply) throw new Error()
       const permit = await gate.authorize({ ...input, sourceVersion }, async () => version(await read()), signal)
       return await permit.run(async () => {
         if (!store.finding(input.auditId, input.findingId)) throw new Error()
-        return proposalReportSchema.parse({ proposalId: randomUUID(), projectId: input.projectId, path: input.path, auditId: input.auditId, findingId: input.findingId,
-          sourceVersion, diff: ports.diff(input.path, original, updated), approved: true, applied: false })
+        const diff = ports.diff(input.path, original, updated)
+        const report = proposalReportSchema.parse({ proposalId: randomUUID(), projectId: input.projectId, path: input.path, auditId: input.auditId, findingId: input.findingId,
+          sourceVersion, diff, approved: true, applied: input.apply === true })
+        if (input.apply === true) await ports.apply!(root, input.path, original, updated, signal)
+        return report
       })
     } catch { throw new Error('Proposal rejected, unavailable or not approved.') }
   }
