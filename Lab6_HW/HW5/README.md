@@ -112,3 +112,15 @@ Final verification passed **44 tests, 0 failures/skips**, both strict typechecks
 ## Follow-up verification
 
 An additive HW5 section in repository-root AGENTS.md documents this package without changing HW2 permissions. Follow-up WBS tasks 5.1?6.1 cover refreshed integration evidence and controlled fixture Lighthouse measurements; previous verification/final results remain historical. .env.example still lists every supported configuration variable and introduces no approval bypass. New measurements and human consent are recorded only when actually executed.
+
+
+## Controlled Lighthouse target
+
+`demo/lighthouse-target/page.html` is a separate copy of the intentionally inaccessible `demo/project/page.html`. The earlier `demo/qa-target` and original demo stay intact. This tiny static HTML is an audit input, not a frontend application or a proxy for MCP service quality. The loopback-only test server accepts only its exact Host and GET /qa, /robots.txt and /favicon.ico, with unchanged restrictive CSP/security headers in both stages. Application scripts, forms and remote resources remain disallowed.
+
+After setup/build, `npm run measure:lighthouse -- before fresh-run-id` audits the current fixture through real MCP and runs pinned Lighthouse 13.9.1 on mobile defaults and the desktop preset. Use `after` for a separate stage and always choose a fresh safe run ID; an existing/partial stage is refused. Stage names label when the current source was measured; rerunning ?before? after a fix does not recreate the historical baseline. The matching Chromium is installed by the normal Playwright setup command. Raw reports are generated on the temporary drive to accommodate this host's limited D space, then saved losslessly as .json.gz and .html.gz under verification/<run-id>/<stage>, with source snapshots/hashes, actual commands, summaries and full MCP results. Gzip preserves the report bytes; no category is skipped or score edited.
+
+Decompress a report using Python: `python -c "import gzip,pathlib; p=pathlib.Path('verification/RUN/before/mobile.report.html.gz'); p.with_suffix('').write_bytes(gzip.decompress(p.read_bytes()))"`, then open the HTML. Substitute the actual run ID and stage. JSON can be decompressed the same way. Baseline/fix consent/evidence are recorded in the WBS and AI failure audit as they occur. A prepared external review diff does not invoke the production mutating tool; its invocation and application both require explicit human approval bound to the exact source/operation. No after scores are claimed while approval is pending.
+
+
+Actual follow-up baseline (2026-12-27): mobile and desktop **100/84/100/91** on the separate deliberately inaccessible fixture, not the MCP server. [Reports and scoped patch review](verification/lighthouse-2026-12-27/README.md) retain full lossless reports, MCP findings and source hashes. Patch invocation/application awaits explicit session-user consent; no after measurement is claimed yet. Root guidance is committed in f9d9390. The renewed full suite is 46/46; a focused post-harness run is 8/8. Subsequent actual results are recorded in the WBS rather than inferred.

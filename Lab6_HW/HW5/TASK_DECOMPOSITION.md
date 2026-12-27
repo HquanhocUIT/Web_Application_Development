@@ -94,7 +94,7 @@ Historical tasks 0.1?4.1 and their evidence remain complete. This follow-up expl
 - Dependencies: 5.1.
 - Acceptance: use a separate copy of the existing intentionally inaccessible demo; preserve original and existing QA target. Reuse compatible HW2 loopback fixture/Lighthouse patterns. Obtain actual mobile/desktop baseline reports and real MCP findings. Prepare a source-hash-bound exact review diff; do not invoke propose_a11y_patch or apply that reviewed fixture edit before explicit human approval.
 - Tests: loopback GET-only harness, valid modern MCP structured output/counts, no source change during measurement, report directories cannot overwrite prior evidence, actual Lighthouse defaults/desktop preset; retain raw reports with tool/config/URL/time/hash. MCP service itself remains Lighthouse-inapplicable.
-- Status: Not started.
+- Status: Done.
 
 ### 5.3 Human-approved fixture fix and after measurements
 - Dependencies: 5.2 and explicit user approval of the exact fixture change/invocation/application.
@@ -111,3 +111,7 @@ Historical tasks 0.1?4.1 and their evidence remain complete. This follow-up expl
 ## 5.1 actual evidence - 2026-12-27
 
 Fresh strict main/core typechecks, ESLint, build and full44-test unit/integration/real Chromium/MCP/IPC/native-agent suite pass,0fail/cancel/skip/todo. npm audit reports0 known advisories. Typed structured outputs/counts, masked synthetic credentials, read-only unchanged files/index, browser cleanup, direct bypass denial, both consent stages and actual approved fixture source application are covered. Logs/commands/raw archive: verification/followup-2026-12-27/task-5-1. Root AGENTS.md existing bytes remain an exact prefix; only scoped HW5 guidance added. Safe env/config reviewed; no actual secret file inspected. Current request explicitly authorizes the root document update.
+
+## 5.2 actual evidence - 2026-12-27
+
+Added a separate copy of the intentional bad demo and reused compatible HW2 static loopback/Lighthouse patterns. Exact Host/GET/path/CSP/robots guards and report no-overwrite tests pass. Pinned owning dev Lighthouse13.9.1; fresh strict typecheck/lint/build,8 focused tests and full46 tests pass,0fail/cancel/skip/todo; npm audit0 known advisories. Logs: verification/followup-2026-12-27/task-5-2 and task-5-2-full. Actual mobile/desktop baseline each100/84/100/91 with full lossless JSON/HTML, URL/time/config/browser/commands/hashes and text+structured MCP output at verification/lighthouse-2026-12-27/before. MCP reports2 finding occurrences for one unnamed button plus size review, no hidden source modifications. External exact one-file review diff/manifest prepared; session user explicitly approved this exact fixture patch and MCP application after the request. Production mutation has not executed in this task; 5.3 will bind that real approval and perform fresh audit/application/after runs. Evidence byte attributes preserve files without disabling whitespace checks.

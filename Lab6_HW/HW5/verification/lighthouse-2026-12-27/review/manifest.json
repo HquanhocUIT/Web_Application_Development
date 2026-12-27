@@ -1,0 +1,22 @@
+{
+  "status": "Awaiting exact user approval; historical review manifest, not a consent flag",
+  "path": "demo/lighthouse-target/page.html",
+  "projectRoot": "demo/lighthouse-target",
+  "projectId": "qa",
+  "relativePath": "page.html",
+  "sourceVersion": "2b11ee16282317b81493f6e5ea23d3b5fcc511a02c991058bb6ee57bf495461c",
+  "expectedUpdatedSha256": "e9061172a255b804beed1370a003e4a4552321fccd33f9983348bbc59782c079",
+  "reviewDiffSha256": "4a8d2987bcc8d35f05788e0b7159ce1731bfe1331c4a605a1fa9752d1fe85d43",
+  "candidate": "proposed-after.html",
+  "before": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>HW5 controlled inaccessible fixture</title></head>\n<body><main><h1>Controlled demo</h1><button></button></main></body>\n</html>\n",
+  "after": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"description\" content=\"A controlled local fixture for the HW5 MCP accessibility auditor and Lighthouse quality checks. No live services or personal data are used.\">\n  <title>HW5 controlled QA fixture</title>\n  <style>\n    body { margin: 20px; color: #111; background: #fff; font: 18px/1.5 system-ui, sans-serif; }\n    main { display: grid; gap: 16px; max-width: 42rem; }\n    h1 { margin: 0; line-height: 1.2; }\n    button { justify-self: start; min-width: 44px; min-height: 44px; padding: 8px 16px; color: #111; background: #eee; border: 1px solid #555; border-radius: 4px; font: inherit; cursor: pointer; }\n    button:focus-visible { outline: 3px solid #111; outline-offset: 3px; }\n  </style>\n</head>\n<body><main><h1>Controlled demo</h1><button type=\"button\">Send</button></main></body>\n</html>\n",
+  "apply": true,
+  "permissionRequested": "Explicit human approval to invoke propose_a11y_patch and apply this exact one-file source change through its independent server execution approval gate. No other file or subsequent source version is authorized.",
+  "mcpEvidence": "../before/mcp-tool-result.json",
+  "detectedViolationCount": 2,
+  "freshFindingRequired": true,
+  "otherDemoHashes": {
+    "demo\\project\\page.html": "2b11ee16282317b81493f6e5ea23d3b5fcc511a02c991058bb6ee57bf495461c",
+    "demo\\qa-target\\page.html": "e9061172a255b804beed1370a003e4a4552321fccd33f9983348bbc59782c079"
+  }
+}

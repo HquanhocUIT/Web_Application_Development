@@ -1,0 +1,59 @@
+TAP version 13
+# Subtest: route authorization rejects remote, credentials, query, lookalike and non-HTTP targets
+ok 1 - route authorization rejects remote, credentials, query, lookalike and non-HTTP targets
+  ---
+  duration_ms: 1.3578
+  type: 'test'
+  ...
+# Subtest: headless ARIA inspection restricts navigation and cleans up success, failure and cancellation
+ok 2 - headless ARIA inspection restricts navigation and cleans up success, failure and cancellation
+  ---
+  duration_ms: 9700.0974
+  type: 'test'
+  ...
+# Subtest: HW5 parser retains structure, suppresses page names/values and validates URL shape
+ok 3 - HW5 parser retains structure, suppresses page names/values and validates URL shape
+  ---
+  duration_ms: 8.802
+  type: 'test'
+  ...
+# HW5 child diagnostic.
+# Subtest: HW5 exact URL tool reports named counts, labels and heading review over real MCP/Chromium
+ok 4 - HW5 exact URL tool reports named counts, labels and heading review over real MCP/Chromium
+  ---
+  duration_ms: 8205.3016
+  type: 'test'
+  ...
+# Subtest: controlled Lighthouse fixture is exact-loopback-host GET-only with stable security and crawler metadata
+ok 5 - controlled Lighthouse fixture is exact-loopback-host GET-only with stable security and crawler metadata
+  ---
+  duration_ms: 178.6056
+  type: 'test'
+  ...
+# Subtest: Lighthouse stages reject unsafe IDs and never overwrite an existing or partial report
+ok 6 - Lighthouse stages reject unsafe IDs and never overwrite an existing or partial report
+  ---
+  duration_ms: 75.0839
+  type: 'test'
+  ...
+# Subtest: typed modern SDK imports and explicit client pin are available
+ok 7 - typed modern SDK imports and explicit client pin are available
+  ---
+  duration_ms: 7.4272
+  type: 'test'
+  ...
+# Subtest: configuration requires explicit bounded absolute project roots and sanitizes errors
+ok 8 - configuration requires explicit bounded absolute project roots and sanitizes errors
+  ---
+  duration_ms: 19.1522
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22532.3379

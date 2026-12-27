@@ -1,0 +1,2 @@
+# Preserve raw Lighthouse report/manifest/snapshot bytes on Windows; retain normal source whitespace checks.
+verification/lighthouse-2026-12-27/** -text

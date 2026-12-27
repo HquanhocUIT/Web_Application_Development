@@ -1,0 +1,22 @@
+--- a/demo/lighthouse-target/page.html
++++ b/demo/lighthouse-target/page.html
+@@ -1,5 +1,17 @@
+ <!doctype html>
+ <html lang="en">
+-<head><meta charset="utf-8"><title>HW5 controlled inaccessible fixture</title></head>
+-<body><main><h1>Controlled demo</h1><button></button></main></body>
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
++  <meta name="description" content="A controlled local fixture for the HW5 MCP accessibility auditor and Lighthouse quality checks. No live services or personal data are used.">
++  <title>HW5 controlled QA fixture</title>
++  <style>
++    body { margin: 20px; color: #111; background: #fff; font: 18px/1.5 system-ui, sans-serif; }
++    main { display: grid; gap: 16px; max-width: 42rem; }
++    h1 { margin: 0; line-height: 1.2; }
++    button { justify-self: start; min-width: 44px; min-height: 44px; padding: 8px 16px; color: #111; background: #eee; border: 1px solid #555; border-radius: 4px; font: inherit; cursor: pointer; }
++    button:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
++  </style>
++</head>
++<body><main><h1>Controlled demo</h1><button type="button">Send</button></main></body>
+ </html>
