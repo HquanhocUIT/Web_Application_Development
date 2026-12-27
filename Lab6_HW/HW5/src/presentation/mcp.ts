@@ -1,7 +1,8 @@
 import { McpServer } from '@modelcontextprotocol/server'
 import { scanInputSchema, scanReportSchema, ScanError } from '../domain/report.js'
 import type { ScanInput, ScanReport } from '../domain/report.js'
-import { auditInputSchema, auditReportSchema } from '../domain/audit.js'
+import { loadRoutes } from '../domain/audit.js'
+import { configureWcagTool, registerWcagTool } from '../../mcp-dev-agent/tools/auditWcag.js'
 import type { AuditInput, AuditReport } from '../domain/audit.js'
 import { proposalInputSchema, proposalReportSchema } from '../domain/proposal.js'
 import type { ProposalInput, ProposalReport } from '../domain/proposal.js'
@@ -30,14 +31,10 @@ export function createServer(scanner?: Scanner, auditor?: (input: AuditInput, si
       return { isError: true, content: [{ type: 'text', text: message }] }
     }
   })
-  if (auditor) server.registerTool('audit_wcag_route', {
-    description: 'Read-only headless accessibility-tree and WCAG AA audit of an operator-authorized local static route. No full conformance claim.',
-    inputSchema: auditInputSchema, outputSchema: auditReportSchema,
-    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
-  }, async (input, context) => {
-    try { const report = auditReportSchema.parse(await auditor(input, context.mcpReq.signal)); return { structuredContent: report, content: [{ type: 'text', text: JSON.stringify(report) }] } }
-    catch { return { isError: true, content: [{ type: 'text', text: 'Audit unavailable or route unauthorized.' }] } }
-  })
+  if (auditor) {
+    configureWcagTool(server, { auditor, routes: loadRoutes(process.env.HW5_AUDIT_ROUTES) })
+    registerWcagTool(server)
+  }
   if (proposer) server.registerTool('propose_a11y_patch', {
     description: 'Requires separate explicit local human approval before execution. Returns a narrow unified diff linked to a recent verified audit finding. Never applies or saves source changes.',
     inputSchema: proposalInputSchema, outputSchema: proposalReportSchema,

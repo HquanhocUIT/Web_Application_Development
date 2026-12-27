@@ -2,7 +2,8 @@ import { ToolLoopAgent, isStepCount, tool } from 'ai'
 import type { LanguageModel, ModelMessage, ToolApprovalResponse } from 'ai'
 import { z } from 'zod'
 import { scanInputSchema, scanReportSchema } from '../domain/report.js'
-import { auditInputSchema, auditReportSchema } from '../domain/audit.js'
+import { auditReportSchema } from '../domain/audit.js'
+import { wcagToolInput } from '../../mcp-dev-agent/tools/auditWcag.js'
 import { proposalInputSchema, proposalReportSchema } from '../domain/proposal.js'
 import type { ProposalInput } from '../domain/proposal.js'
 import { unsafeSource } from '../infrastructure/patch.js'
@@ -31,7 +32,7 @@ export function createQaSession(model: LanguageModel, call: McpCall, ask: AgentC
     prepareStep: () => { if (signal.aborted || steps >= 15) throw new Error('Agent step budget exhausted.'); steps++; return {} },
     tools: {
       scan_env_secrets: tool({ inputSchema: scanInputSchema, execute: async (input) => scanReportSchema.parse(await invoke('scan_env_secrets', input)) }),
-      audit_wcag_route: tool({ inputSchema: auditInputSchema, execute: async (input) => auditReportSchema.parse(await invoke('audit_wcag_route', input)) }),
+      audit_wcag_route: tool({ inputSchema: wcagToolInput, execute: async (input) => auditReportSchema.parse(await invoke('audit_wcag_route', input)) }),
       propose_a11y_patch: tool({ inputSchema: proposalInputSchema, execute: async (input) => proposalReportSchema.parse(await invoke('propose_a11y_patch', input)) }),
     },
   })

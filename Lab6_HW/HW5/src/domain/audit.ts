@@ -19,6 +19,10 @@ export const auditReportSchema = z.strictObject({
   tree: z.array(treeNodeSchema).max(2000),
   diagnostics: z.strictObject({ blockedRequests: z.number().int().nonnegative(), consoleIssues: z.number().int().nonnegative(), horizontalOverflow: z.boolean(), truncated: z.boolean() }),
   limitations: z.array(z.string()),
+  // HW5 public adapter requires these fields; core reports remain compatible with HW2.
+  violationCount: z.number().int().nonnegative().optional(),
+  violations: z.array(auditFindingSchema).max(500).optional(),
+  reviews: z.array(auditFindingSchema).max(500).optional(),
 })
 export type AuditReport = z.infer<typeof auditReportSchema>
 
@@ -37,7 +41,7 @@ export function loadRoutes(raw: string | undefined): ReadonlyMap<string, string>
 }
 
 // Retain structural evidence only: labels, input values and page text never leave this boundary.
-export function summarizeTree(snapshot: string): TreeNode[] {
+export function parseA11ySnapshot(snapshot: string): TreeNode[] {
   return snapshot.split('\n').flatMap((line) => {
     const match = /^\s*-\s+([a-z]+)(?:\s+"([^"\n]*)")?/.exec(line)
     if (!match || !match[1]) return []
@@ -45,3 +49,4 @@ export function summarizeTree(snapshot: string): TreeNode[] {
     return [{ role: match[1], named: Boolean(match[2]?.trim()), ...(level ? { level: Number(level) } : {}) }]
   }).slice(0, 2000)
 }
+export const summarizeTree = parseA11ySnapshot

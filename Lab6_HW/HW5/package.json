@@ -8,7 +8,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --project tsconfig.core.json --noEmit",
-    "lint": "eslint src test",
+    "lint": "eslint src test mcp-dev-agent",
     "build": "tsc",
     "test": "npm run build && node --test --test-concurrency=1 dist/test/*.test.js",
     "start": "node dist/src/server.js",

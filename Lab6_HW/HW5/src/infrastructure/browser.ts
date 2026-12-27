@@ -1,5 +1,5 @@
 import type { Browser, Page } from 'playwright'
-import { authorizedUrl, summarizeTree } from '../domain/audit.js'
+import { authorizedUrl, parseA11ySnapshot } from '../domain/audit.js'
 import type { AuditInput, TreeNode } from '../domain/audit.js'
 
 export type Observation = { tree: TreeNode[]; blockedRequests: number; consoleIssues: number; horizontalOverflow: boolean }
@@ -53,7 +53,7 @@ export class RouteBrowser {
       const snapshot = await page.locator('body').ariaSnapshot({ timeout: 5000 })
       if (!snapshot.trim() || snapshot.length > 500000) throw new Error()
       const horizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
-      const result = await inspect(page, { tree: summarizeTree(snapshot), blockedRequests, consoleIssues, horizontalOverflow })
+      const result = await inspect(page, { tree: parseA11ySnapshot(snapshot), blockedRequests, consoleIssues, horizontalOverflow })
       if (signal?.aborted || expired) throw new Error()
       return result
     } catch { throw new Error('Audit unavailable or route unauthorized.') }

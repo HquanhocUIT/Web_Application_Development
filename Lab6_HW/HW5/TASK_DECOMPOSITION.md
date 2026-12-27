@@ -30,7 +30,7 @@ Official SDK v2 docs confirm McpServer/registerTool/schema/output/serveStdio API
 - Dependencies: 1.1.
 - Acceptance: mcp-dev-agent/tools/auditWcag.ts exports registerWcagTool(server: McpServer), validates URL with Zod, uses headless Chromium/modern accessibility snapshot parsing. Returns text plus structuredContent with violationCount and violations. Unlabeled buttons/form controls and heading structures detected; review limitations honest. Exact operator route authorization and cleanup; readOnlyHint:true.
 - Tests: typed tool listing/call schemas and actual SDK transport; parser synthetic snapshots; controlled accessible/inaccessible HTML, URL rejection/redirect/subrequest blocking and browser cleanup; output counts/secret masking, no source modifications.
-- Status: Not started.
+- Status: Done.
 
 ### 2.2 Autonomous masked static credential scanner
 - Dependencies: 1.1.
@@ -59,3 +59,7 @@ Official SDK v2 docs confirm McpServer/registerTool/schema/output/serveStdio API
 ## 1.1 actual evidence - 2026-12-27
 
 Adapted HW2 typed core/security/agent and33 baseline tests into independent HW5 sources/package. Original full baseline no-emit/lint/build/33 tests passed (0fail/skip), then independent npm ci on preserved C-drive dependency store passed and actual SDK/stdio tests were reexecuted (verification/sdk-baseline.tap). SDK2.6.0/AI7.1.16/Playwright1.66.1 compiled and real modern protocol negotiation passed. Initial D install ENOSPC and rejected removal are audited; preserving partial files onC plus ignored dependency junction resolved storage without deleting earlier work. No provider key or live model claimed. Metadata: verification/baseline.json.
+
+## 2.1 actual evidence - 2026-12-27
+
+Exact mcp-dev-agent/tools/auditWcag.ts exports registerWcagTool(McpServer), Zod URL input plus documented legacy routeId alias, and parseA11ySnapshot used by actual headless Chromium ariaSnapshot path. MCP output has text plus validated violationCount/violations; heading-order and incompletes remain explicit reviews, not false WCAG certainty. Operator exact-loopback URL authorization, masked structural output and cleanup retained. No-emit/build and new full adapter lint passed;9 targeted real parser/browser/auditor/agent/stdio tests passed (0fail/skip). Real MCP URL calls distinguish accessible/inaccessible fixtures and reject remote/unconfigured/query/non-HTTP URLs; source snapshot unchanged. Existing auditId/finding IDs remain compatible with proposals. Console output is in the implementation tool transcript; final suite will retain machine output.
