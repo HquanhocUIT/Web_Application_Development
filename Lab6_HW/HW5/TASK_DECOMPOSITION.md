@@ -79,3 +79,31 @@ Native ToolLoopAgent isStepCount(15), user-approval setting and cumulative budge
 ## 4.1 actual evidence - 2026-12-27
 
 Independent clean npm ci, both strict typechecks, ESLint, build and final explicit-TAP suite passed:44 tests,0fail/cancel/skip/todo (105326.5687ms). npm audit exit0 with0 known advisories. Exact commands and raw archived logs, parsed summary,53 source/config/test hashes and final source/docs/history/scope review are retained under verification/final. Final docs cover architecture, MCP/env/demo and dual human consent; actual failure audit includes ENOSPC, Windows fixture EPERM, CLI lint, BOM loss/fix and corrected JSON example. No runtime sources changed after final suite. All WBS leaf commits through3.2 are HW5-only; final staged paths/whitespace pass. No live provider, full manual WCAG or Lighthouse result claimed; service-only Lighthouse is inapplicable. Unrelated dirty work preserved.
+
+## Follow-up scope requested 2026-12-27
+
+Historical tasks 0.1?4.1 and their evidence remain complete. This follow-up explicitly authorizes an additive repository-root AGENTS.md HW5 section and a controlled Lighthouse demonstration, not changes to other homework implementations.
+
+### 5.1 Renew contracts and repository operating guidance
+- Dependencies: 4.1.
+- Acceptance: verify the three typed tools, hints/output/count/masking/cleanup, approval and source-apply contracts; append scoped HW5 root AGENTS guidance without changing existing instructions; review safe env/setup. Preserve unrelated work.
+- Tests: strict typecheck, lint, build and full current integration/browser/agent suite with fresh logs; review root-document diff and staged scope.
+- Status: Not started.
+
+### 5.2 Controlled fixture and measured review package
+- Dependencies: 5.1.
+- Acceptance: use a separate copy of the existing intentionally inaccessible demo; preserve original and existing QA target. Reuse compatible HW2 loopback fixture/Lighthouse patterns. Obtain actual mobile/desktop baseline reports and real MCP findings. Prepare a source-hash-bound exact review diff; do not invoke propose_a11y_patch or apply that reviewed fixture edit before explicit human approval.
+- Tests: loopback GET-only harness, valid modern MCP structured output/counts, no source change during measurement, report directories cannot overwrite prior evidence, actual Lighthouse defaults/desktop preset; retain raw reports with tool/config/URL/time/hash. MCP service itself remains Lighthouse-inapplicable.
+- Status: Not started.
+
+### 5.3 Human-approved fixture fix and after measurements
+- Dependencies: 5.2 and explicit user approval of the exact fixture change/invocation/application.
+- Acceptance: fresh MCP finding confirms reviewed issue; record human scope and manifest/source hashes; native/operator consent before invocation plus independent source-bound execution gate. Apply only the approved fixture HTML through the actual MCP tool; preserve controls and other demos. Obtain actual after mobile/desktop reports targeting 100/100/100/100; report any limitation honestly.
+- Tests: exact approved diff/content, actual applied:true report and current approval binding, zero verified after violations (retaining incompletes), responsive/keyboard/focus/console regression plus full suite; all reports retained without overwrite.
+- Status: Not started.
+
+### 6.1 Final requirement, failure and evidence review
+- Dependencies: 5.3.
+- Acceptance: current README/env/WBS/AI_Failure_Audit cover actual follow-up results, root guidance, MCP compatibility, detection/masking/cleanup/approval/security and Lighthouse fixture-only scope. Verify incremental commits and authorized paths; no fabricated metrics, ignored secrets or provider execution.
+- Tests: final typecheck/lint/build/integration suite; source/report hashes and readable documentation links; actual Git history/diff/scope checks. Retain older evidence as historical, not relabeled current.
+- Status: Not started.
