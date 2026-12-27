@@ -1,0 +1,37 @@
+{
+  "reviewedAt": "2026-12-27T16:50:22.757Z",
+  "toolAnnotations": [
+    {
+      "name": "scan_env_secrets",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "audit_wcag_route",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "propose_a11y_patch",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "syntheticOnly": true,
+  "maskedFindings": 2,
+  "textEqualsStructuredContent": true,
+  "unchangedFilesAndGit": true,
+  "unauthorizedTraversalRejected": true,
+  "approvalPrompts": 0,
+  "transportFrames": 4
+}

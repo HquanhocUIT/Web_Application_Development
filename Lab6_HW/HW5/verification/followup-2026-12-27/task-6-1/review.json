@@ -1,0 +1,307 @@
+{
+  "reviewedAt": "2026-12-27T16:51:28.534158+00:00",
+  "status": "Passed",
+  "testedSourceCommit": "e3db745",
+  "runtimeSourcesUnchangedAfterTests": true,
+  "sourceFiles": 64,
+  "strictTypedSchemasAndModernSdk": true,
+  "toolAnnotations": {
+    "readOnly": 2,
+    "mutating": 1
+  },
+  "native15StepAndUserApprovalSettings": true,
+  "realUserConsentAndActualMcpApplicationVerified": true,
+  "originalDemosUnchanged": true,
+  "rawReportArchiveSourceAndLogHashesVerified": true,
+  "independentCleanInstallManifestsMatch": true,
+  "rootGuidanceAdditivePrefixPreserved": true,
+  "unrelatedTrackedDiffHashUnchanged": true,
+  "allFollowupCommitPathsAuthorized": true,
+  "history": [
+    "e3db745 feat(hw5): WBS 5.3 apply exact human-approved fixture patch through MCP and verify perfect Lighthouse scores",
+    "b274791 feat(hw5): WBS 5.2 measure controlled Lighthouse baseline and prepare exact review",
+    "f9d9390 docs(hw5): WBS 5.1 verify MCP contracts and add scoped root guidance",
+    "63c1d22 docs(hw5): plan WBS 5.1-6.1 guidance Lighthouse and final review"
+  ],
+  "envNames": [
+    "HW5_PROJECT_ROOTS",
+    "HW5_AUDIT_ROUTES",
+    "AI_GATEWAY_API_KEY",
+    "HW5_MODEL",
+    "HW5_QA_PROMPT"
+  ],
+  "limits": "No real ignored-secret scan, live provider, dynamic app, full human WCAG or terminal-human session claim. MCP Lighthouse inapplicable; only controlled fixture scored.",
+  "localMarkdownLinks": [
+    {
+      "document": "README.md",
+      "target": "verification/followup-2026-12-27/task-6-1/README.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": ".env.example",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "mcp-dev-agent/tools/auditWcag.ts",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "verification/lighthouse-2026-12-27/README.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "../../AGENTS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "TASK_DECOMPOSITION.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "AI_Failure_Audit.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "verification/final/README.md",
+      "exists": true
+    },
+    {
+      "document": "AI_Failure_Audit.md",
+      "target": "verification/lighthouse-2026-12-27/README.md",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "before/summary.json",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "before/mcp-tool-result.json",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "before/source.html",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "after/summary.json",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "after/mcp-tool-result.json",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "after/source.html",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "before/mobile.report.json.gz",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "before/mobile.report.html.gz",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "before/desktop.report.json.gz",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "before/desktop.report.html.gz",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "before/mobile-command.json",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "before/desktop-command.json",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "review/proposed.patch",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "review/manifest.json",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "review/proposed-after.html",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "review/human-approval.json",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "review/invocation-authorization.json",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "review/fresh-mcp-tool-result.json",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "review/execution-approval.json",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "review/actual-proposal-result.json",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "review/actual-mcp.patch",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "review/application-verification.json",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "after/mobile.report.json.gz",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "after/mobile.report.html.gz",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "after/desktop.report.json.gz",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "after/desktop.report.html.gz",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "after/computed-contrast.json",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "after/mobile-focus.png",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "after/desktop-focus.png",
+      "exists": true
+    },
+    {
+      "document": "verification/lighthouse-2026-12-27/README.md",
+      "target": "../../TASK_DECOMPOSITION.md",
+      "exists": true
+    },
+    {
+      "document": "verification/followup-2026-12-27/task-6-1/README.md",
+      "target": "commands.json",
+      "exists": true
+    },
+    {
+      "document": "verification/followup-2026-12-27/task-6-1/README.md",
+      "target": "tests.log",
+      "exists": true
+    },
+    {
+      "document": "verification/followup-2026-12-27/task-6-1/README.md",
+      "target": "summary.json",
+      "exists": true
+    },
+    {
+      "document": "verification/followup-2026-12-27/task-6-1/README.md",
+      "target": "clean-install.log",
+      "exists": true
+    },
+    {
+      "document": "verification/followup-2026-12-27/task-6-1/README.md",
+      "target": "typecheck.log",
+      "exists": true
+    },
+    {
+      "document": "verification/followup-2026-12-27/task-6-1/README.md",
+      "target": "lint.log",
+      "exists": true
+    },
+    {
+      "document": "verification/followup-2026-12-27/task-6-1/README.md",
+      "target": "build.log",
+      "exists": true
+    },
+    {
+      "document": "verification/followup-2026-12-27/task-6-1/README.md",
+      "target": "audit.log",
+      "exists": true
+    },
+    {
+      "document": "verification/followup-2026-12-27/task-6-1/README.md",
+      "target": "raw-logs.zip",
+      "exists": true
+    },
+    {
+      "document": "verification/followup-2026-12-27/task-6-1/README.md",
+      "target": "log-provenance.json",
+      "exists": true
+    },
+    {
+      "document": "verification/followup-2026-12-27/task-6-1/README.md",
+      "target": "scan-tool-result.json",
+      "exists": true
+    },
+    {
+      "document": "verification/followup-2026-12-27/task-6-1/README.md",
+      "target": "tool-schema-review.json",
+      "exists": true
+    },
+    {
+      "document": "verification/followup-2026-12-27/task-6-1/README.md",
+      "target": "source-sha256.json",
+      "exists": true
+    },
+    {
+      "document": "verification/followup-2026-12-27/task-6-1/README.md",
+      "target": "review.json",
+      "exists": true
+    },
+    {
+      "document": "verification/followup-2026-12-27/task-6-1/README.md",
+      "target": "../../lighthouse-2026-12-27/README.md",
+      "exists": true
+    }
+  ],
+  "jsonExamplesParsed": true
+}

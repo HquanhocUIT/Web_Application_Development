@@ -82,7 +82,7 @@ Independent clean npm ci, both strict typechecks, ESLint, build and final explic
 
 ## Follow-up scope requested 2026-12-27
 
-Historical tasks 0.1?4.1 and their evidence remain complete. This follow-up explicitly authorizes an additive repository-root AGENTS.md HW5 section and a controlled Lighthouse demonstration, not changes to other homework implementations.
+Historical tasks 0.1-4.1 and their evidence remain complete. This follow-up explicitly authorizes an additive repository-root AGENTS.md HW5 section and a controlled Lighthouse demonstration, not changes to other homework implementations.
 
 ### 5.1 Renew contracts and repository operating guidance
 - Dependencies: 4.1.
@@ -106,7 +106,7 @@ Historical tasks 0.1?4.1 and their evidence remain complete. This follow-up expl
 - Dependencies: 5.3.
 - Acceptance: current README/env/WBS/AI_Failure_Audit cover actual follow-up results, root guidance, MCP compatibility, detection/masking/cleanup/approval/security and Lighthouse fixture-only scope. Verify incremental commits and authorized paths; no fabricated metrics, ignored secrets or provider execution.
 - Tests: final typecheck/lint/build/integration suite; source/report hashes and readable documentation links; actual Git history/diff/scope checks. Retain older evidence as historical, not relabeled current.
-- Status: Not started.
+- Status: Done.
 
 ## 5.1 actual evidence - 2026-12-27
 
@@ -119,3 +119,7 @@ Added a separate copy of the intentional bad demo and reused compatible HW2 stat
 ## 5.3 actual evidence - 2026-12-27
 
 Actual session-user approval of exact one-file review was recorded and independently bound at invocation and server IPC execution after a fresh matching MCP audit. Real tool returned approved:true/applied:true; resulting source equals reviewed SHA256e9061172a255b804beed1370a003e4a4552321fccd33f9983348bbc59782c079. Other demos byte-unchanged. Mobile and desktop after Lighthouse13.9.1 scores100/100/100/100; raw lossless reports/commands/config/times/source and receipts/hashes are under verification/lighthouse-2026-12-27. After MCP0 verified violations retains1 contrast incomplete; actual rendered-color follow-up passes conservative text/focus thresholds, screenshots inspected. Added 320/768/1440px keyboard/control/metadata/console regression. Post-change strict typecheck/lint/build/full47 tests all pass,0fail/cancel/skip/todo; npm audit0 known advisories. Actual logs: verification/followup-2026-12-27/task-5-3. No full WCAG, dynamic-app, live provider or terminal-human claim.
+
+## 6.1 actual evidence - 2026-12-27
+
+Final independent owning-lockfile npm ci (--ignore-scripts, C-drive store) and main/core strict typechecks, ESLint, build, full47-test TAP integration/unit/real Chromium/MCP/IPC/native-agent suite and npm audit all exit0.47pass,0fail/cancel/skip/todo,115039.5785ms;0 known advisories. Exact current commands/logs/captured-byte archives/summary, supplementary actual masked scanner response with text/structuredContent parity,64 tested source/config/fixture hashes and full review are under verification/followup-2026-12-27/task-6-1. Verified54 local documentation links/JSON examples, real fixture consent/application, report gzip raw hashes and immutable artifact inventory, safe env names, modern SDK/15-step/hints, additive root-guidance prefix and unchanged unrelated tracked-diff hash. Consolidated README and AI audit distinguish actual failures from deliberate bad fixtures and synthetic from actual user consent. Before mobile/desktop100/84/100/91; after both100/100/100/100, MCP0 confirmed plus retained contrast incomplete. Lighthouse applies only to the controlled fixture, not the MCP service. No runtime sources changed after final tested source commit e3db745. All remaining WBS tasks complete; external model/full human WCAG/dynamic-app limits remain explicit.

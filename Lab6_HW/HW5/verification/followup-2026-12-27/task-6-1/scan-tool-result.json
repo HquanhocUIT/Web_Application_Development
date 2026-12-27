@@ -1,0 +1,67 @@
+{
+  "_meta": {
+    "io.modelcontextprotocol/serverInfo": {
+      "name": "hw5-webdev-qa",
+      "version": "0.1.0"
+    }
+  },
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"projectId\":\"fixture\",\"findings\":[{\"ruleId\":\"credential-literal\",\"engine\":\"regex\",\"severity\":\"high\",\"confidence\":\"high\",\"path\":\".env\",\"line\":1,\"column\":11,\"maskedValue\":\"[REDACTED]\"},{\"ruleId\":\"credential-literal\",\"engine\":\"ast\",\"severity\":\"high\",\"confidence\":\"high\",\"path\":\"config.ts\",\"line\":1,\"column\":32,\"maskedValue\":\"[REDACTED]\"}],\"envFiles\":[{\"path\":\".env\",\"example\":false,\"states\":[\"untracked\"]}],\"coverage\":{\"visited\":3,\"scanned\":2,\"bytes\":185,\"skipped\":1,\"truncated\":false,\"git\":\"available\",\"skips\":[{\"path\":\".git\",\"reason\":\"excluded\"}]},\"limitations\":[\"Heuristic detection cannot resolve all dynamic, encoded or unknown credentials; findings do not verify credential validity.\",\"Excluded, unsupported, binary, oversized, unreadable or unapproved ignored env contents are not inspected.\",\"Portable filesystem checks do not eliminate hostile concurrent path replacement; use operator-controlled roots.\"]}"
+    }
+  ],
+  "structuredContent": {
+    "projectId": "fixture",
+    "findings": [
+      {
+        "ruleId": "credential-literal",
+        "engine": "regex",
+        "severity": "high",
+        "confidence": "high",
+        "path": ".env",
+        "line": 1,
+        "column": 11,
+        "maskedValue": "[REDACTED]"
+      },
+      {
+        "ruleId": "credential-literal",
+        "engine": "ast",
+        "severity": "high",
+        "confidence": "high",
+        "path": "config.ts",
+        "line": 1,
+        "column": 32,
+        "maskedValue": "[REDACTED]"
+      }
+    ],
+    "envFiles": [
+      {
+        "path": ".env",
+        "example": false,
+        "states": [
+          "untracked"
+        ]
+      }
+    ],
+    "coverage": {
+      "visited": 3,
+      "scanned": 2,
+      "bytes": 185,
+      "skipped": 1,
+      "truncated": false,
+      "git": "available",
+      "skips": [
+        {
+          "path": ".git",
+          "reason": "excluded"
+        }
+      ]
+    },
+    "limitations": [
+      "Heuristic detection cannot resolve all dynamic, encoded or unknown credentials; findings do not verify credential validity.",
+      "Excluded, unsupported, binary, oversized, unreadable or unapproved ignored env contents are not inspected.",
+      "Portable filesystem checks do not eliminate hostile concurrent path replacement; use operator-controlled roots."
+    ]
+  }
+}

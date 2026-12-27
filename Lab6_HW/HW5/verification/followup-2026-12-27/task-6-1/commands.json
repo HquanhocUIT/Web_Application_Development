@@ -1,0 +1,92 @@
+{
+  "startedAt": "2026-12-27T16:46:40.990321+00:00",
+  "node": "v24.12.0",
+  "npm": "11.7.0",
+  "checks": [
+    {
+      "name": "clean-install",
+      "cwd": "C:\\Users\\me\\AppData\\Local\\Temp\\codex-hw5-dependencies-20261227",
+      "command": [
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\eb62d7a9c49ba99e\\node_modules\\node\\bin\\node.exe",
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\625dabe6afef2ef4\\node_modules\\npm\\bin\\npm-cli.js",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "cwd": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5",
+      "command": [
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\eb62d7a9c49ba99e\\node_modules\\node\\bin\\node.exe",
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\625dabe6afef2ef4\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "lint",
+      "cwd": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5",
+      "command": [
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\eb62d7a9c49ba99e\\node_modules\\node\\bin\\node.exe",
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\625dabe6afef2ef4\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "lint"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "cwd": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5",
+      "command": [
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\eb62d7a9c49ba99e\\node_modules\\node\\bin\\node.exe",
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\625dabe6afef2ef4\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "build"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "tests",
+      "cwd": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5",
+      "command": [
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\eb62d7a9c49ba99e\\node_modules\\node\\bin\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5\\dist\\test\\agent.test.js",
+        "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5\\dist\\test\\approval.test.js",
+        "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5\\dist\\test\\audit.test.js",
+        "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5\\dist\\test\\browser.test.js",
+        "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5\\dist\\test\\detect.test.js",
+        "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5\\dist\\test\\files.test.js",
+        "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5\\dist\\test\\hw5-agent-apply.test.js",
+        "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5\\dist\\test\\hw5-apply.test.js",
+        "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5\\dist\\test\\hw5-scan.test.js",
+        "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5\\dist\\test\\hw5-wcag.test.js",
+        "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5\\dist\\test\\integration.test.js",
+        "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5\\dist\\test\\lighthouse-harness.test.js",
+        "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5\\dist\\test\\operator.test.js",
+        "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5\\dist\\test\\proposal.test.js",
+        "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5\\dist\\test\\scan.test.js",
+        "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5\\dist\\test\\setup.test.js",
+        "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5\\dist\\test\\transport.test.js"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "audit",
+      "cwd": "D:\\CODING\\Web_Application_Development\\Lab6_HW\\HW5",
+      "command": [
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\eb62d7a9c49ba99e\\node_modules\\node\\bin\\node.exe",
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\625dabe6afef2ef4\\node_modules\\npm\\bin\\npm-cli.js",
+        "audit",
+        "--json"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "finishedAt": "2026-12-27T16:49:49.773865+00:00"
+}

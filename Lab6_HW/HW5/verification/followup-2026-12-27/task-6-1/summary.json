@@ -1,0 +1,66 @@
+{
+  "finishedAt": "2026-12-27T16:49:49.773865+00:00",
+  "runtime": {
+    "node": "v24.12.0",
+    "npm": "11.7.0"
+  },
+  "checkExitCodes": {
+    "clean-install": 0,
+    "typecheck": 0,
+    "lint": 0,
+    "build": 0,
+    "tests": 0,
+    "audit": 0
+  },
+  "tests": {
+    "tests": 47,
+    "suites": 0,
+    "pass": 47,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 115039.5785
+  },
+  "dependencyAdvisories": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "liveProviderExecuted": false,
+  "fullManualWcagConformanceClaimed": false,
+  "lighthouseAppliesTo": "Controlled static QA fixture only, not MCP server",
+  "before": {
+    "mobile": [
+      100,
+      84,
+      100,
+      91
+    ],
+    "desktop": [
+      100,
+      84,
+      100,
+      91
+    ]
+  },
+  "after": {
+    "mobile": [
+      100,
+      100,
+      100,
+      100
+    ],
+    "desktop": [
+      100,
+      100,
+      100,
+      100
+    ]
+  },
+  "realUserApprovedFixtureApplied": true,
+  "contrastIncompleteRetained": true
+}
