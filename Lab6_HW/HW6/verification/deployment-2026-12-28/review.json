@@ -1,0 +1,202 @@
+{
+  "date": "2026-12-27T18:09:02.680465+00:00",
+  "hostingConfig": {
+    "build": {
+      "base": "Lab6_HW/HW6",
+      "publish": "dist",
+      "command": "npm ci && npm run typecheck && npm run lint && npm run test && npm run build",
+      "environment": {
+        "NODE_VERSION": "20.20.2",
+        "NPM_VERSION": "10.9.0"
+      }
+    }
+  },
+  "checks": [
+    {
+      "command": [
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\ebaba8b9e55fd0a9\\node_modules\\node\\bin\\node.exe",
+        "D:/node/node_modules/npm/bin/npm-cli.js",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\ebaba8b9e55fd0a9\\node_modules\\node\\bin\\node.exe",
+        "D:/node/node_modules/npm/bin/npm-cli.js",
+        "run",
+        "lint"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\ebaba8b9e55fd0a9\\node_modules\\node\\bin\\node.exe",
+        "D:/node/node_modules/npm/bin/npm-cli.js",
+        "run",
+        "test",
+        "--",
+        "--run",
+        "src/application/release.test.ts",
+        "src/application/ci.test.ts",
+        "src/application/preserved-hw3-ci.test.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\me\\AppData\\Local\\npm-cache\\_npx\\ebaba8b9e55fd0a9\\node_modules\\node\\bin\\node.exe",
+        "D:/node/node_modules/npm/bin/npm-cli.js",
+        "run",
+        "build"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "configurationPresence": {
+    "VITE_SENTRY_DSN": false,
+    "SENTRY_AUTH_TOKEN": false,
+    "GITHUB_TOKEN": false,
+    "GH_TOKEN": false,
+    "NETLIFY_AUTH_TOKEN": false
+  },
+  "localEnvFiles": [],
+  "sourceCommit": "c076c4208527b5219de33b9633daf1eeb00eb380",
+  "github": [
+    {
+      "url": "https://api.github.com/repos/HquanhocUIT/Web_Application_Development/actions/runs?per_page=100",
+      "status": 200,
+      "totalCount": 14,
+      "runs": [
+        {
+          "id": 51647331588,
+          "head_sha": "190869125e6efaea8b8116532ea731993c693edc",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51647331588"
+        },
+        {
+          "id": 51647324739,
+          "head_sha": "190869125e6efaea8b8116532ea731993c693edc",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51647324739"
+        },
+        {
+          "id": 51646134539,
+          "head_sha": "189d988ba2279a8fe34c82f96a625fcb4664beb8",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51646134539"
+        },
+        {
+          "id": 51646128689,
+          "head_sha": "189d988ba2279a8fe34c82f96a625fcb4664beb8",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51646128689"
+        },
+        {
+          "id": 51643227868,
+          "head_sha": "e53e3a21ecb585b173b6f2e33b264c2f2d4aa5cf",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51643227868"
+        },
+        {
+          "id": 51643219281,
+          "head_sha": "e53e3a21ecb585b173b6f2e33b264c2f2d4aa5cf",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51643219281"
+        },
+        {
+          "id": 51640262577,
+          "head_sha": "ed3915e43cd06dcaa8fb2f3cfc57c7e4f420229c",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51640262577"
+        },
+        {
+          "id": 51639967403,
+          "head_sha": "cd854a0fb74ade2d1eace40b6c41f9d250e693ef",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51639967403"
+        },
+        {
+          "id": 51639953561,
+          "head_sha": "cd854a0fb74ade2d1eace40b6c41f9d250e693ef",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51639953561"
+        },
+        {
+          "id": 51639943442,
+          "head_sha": "9808dd5aa4e8a3a190182187762ce865ad77f2d9",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51639943442"
+        },
+        {
+          "id": 51639844797,
+          "head_sha": "e86ef0179768f4be95a64777bc85e6ba03550200",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51639844797"
+        },
+        {
+          "id": 51639839048,
+          "head_sha": "e86ef0179768f4be95a64777bc85e6ba03550200",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51639839048"
+        },
+        {
+          "id": 51637989568,
+          "head_sha": "12932f435bddaa50d6db30438c0a96c3c36ae750",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51637989568"
+        },
+        {
+          "id": 51637989514,
+          "head_sha": "12932f435bddaa50d6db30438c0a96c3c36ae750",
+          "name": "HW3 CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/51637989514"
+        }
+      ],
+      "matchingSourceRuns": 0
+    },
+    {
+      "url": "https://api.github.com/repos/HquanhocUIT/Web_Application_Development/commits/c076c4208527b5219de33b9633daf1eeb00eb380/check-runs",
+      "status": 422
+    }
+  ],
+  "limitations": [
+    "No matching HW6 remote run or Sentry configuration/hosted receipt available. Public historical HW3 successes are not HW6 results.",
+    "Netlify configuration parsed and paths reviewed locally; no Netlify deployment/hosted headers verified."
+  ],
+  "actualVerificationFailure": {
+    "error": "ModuleNotFoundError: No module named tomllib",
+    "runtime": "default Python3.10.11",
+    "impact": "Shell continued to finish helper and premature c076c42 completion claim without evidence. Status reopened and actual Python3.11 checks executed; historical assertion superseded.",
+    "fix": "Explicit py -3.11; dependent commits invoked only after successful tool exit."
+  }
+}

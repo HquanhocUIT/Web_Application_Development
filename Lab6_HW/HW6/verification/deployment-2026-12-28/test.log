@@ -1,0 +1,12 @@
+
+> man-dan-matchday-hw6@0.1.0 test
+> vitest run --run src/application/release.test.ts src/application/ci.test.ts src/application/preserved-hw3-ci.test.ts
+
+
+ RUN  v4.1.12 D:/CODING/Web_Application_Development/Lab6_HW/HW6
+
+
+ Test Files  3 passed (3)
+      Tests  5 passed (5)
+   Start at  01:09:11
+   Duration  4.15s (transform 252ms, setup 634ms, import 403ms, tests 1.91s, environment 5.11s)
