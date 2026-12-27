@@ -1,0 +1,57 @@
+# HW5 WBS: three-tool MCP dev agent and Playwright QA
+
+Planning baseline2026-12-27. Scope is HW5 only; rules ../project_rules.md and ../../AGENTS.md were read. The supplied combined request authorizes implementation after this plan is committed. No implementation is part of the planning commit.
+
+## Comparison and reuse
+
+HW2 uses modern split MCP server/client2.6.0, Zod4.6.7, AI SDK7.1.16 and Playwright1.66.1. Reuse typed domain/application/infrastructure, AST+regex masked scanning, canonical authorized roots/link and size guards, fresh CSP-isolated browser contexts, ariaSnapshot structural parser, axe checks, source-bound expiring one-use approval IPC, stdio-only protocol output and ToolLoopAgent15-step/cumulative budgets. Lab6_Ex/Ex2 is an older MCP pattern; do not regress to incompatible v1 imports or deprecated page.accessibility.snapshot. Read installed APIs/typecheck plus actual SDK negotiation, not just earlier test claims.
+
+HW2 differences: auditor input is routeId instead of URL and output is findings rather than violationCount/violations. Add exact mcp-dev-agent/tools/auditWcag.ts entry registerWcagTool(server: McpServer) with Zod URL validation, authorized exact-URL lookup and a documented legacy routeId alias for compatible agent/tests. Expose parseA11ySnapshot from pure domain parsing and use it in the real browser path. Current locator.ariaSnapshot is the supported accessibility snapshot API; names/page values must remain private. Heading-order skips are detected but remain review candidates, not automatically proven WCAG failures.
+
+HW2 propose_a11y_patch only returns unified diffs and explicitly forbids application. HW5 permits reviewed source modifications: retain approval before proposal execution and add a separately requested apply:true mode bound to the exact source version, arguments and operation. Default is proposal-only. The model has no autonomous writer; native SDK approval and server-side human approval both remain required. A typed JSX syntax check and bounded exact-snippet transform add refactoring safety; no source code is executed. Deny missing/expired/replayed/changed-source approval, unsafe paths, links, secrets and outside-root writes. Document concurrent external-writer limits rather than claiming OS-level compare-and-swap protection.
+
+Official SDK v2 docs confirm McpServer/registerTool/schema/output/serveStdio APIs. SDK compatibility will be executed against HW5's own pinned lockfile. The source protocol2026-07-28 and existing agent budget policy are retained, subject to actual negotiation tests. Previous HW2 tests/reports are not HW5 evidence.
+
+## Numbered tasks
+
+### 0.1 Inspect and commit WBS
+- Dependencies: none.
+- Acceptance: read rules and HW2/earlier code; compare contracts, SDK imports/snapshot API and mutation semantics; plan all work before implementation.
+- Tests: read-only code/docs review, staged path and whitespace check.
+- Status: Done. Actual comparison above; planning-only commit.
+
+### 1.1 Independent typed MCP foundation and reused security core
+- Dependencies: 0.1.
+- Acceptance: own package/lockfile, strict TS, safe .env.example/README/audit, compatible dependencies, bounded roots/stdio/schemas/approval/agent primitives adapted into HW5; preserve source labs. Retained tests must pass in HW5 before counting as evidence.
+- Tests: npm ci, no-emit/lint/build and baseline core/SDK tests, actual modern client/server negotiation. No stdout logs except MCP frames.
+- Status: Not started.
+
+### 2.1 Exact WCAG registration and snapshot parser
+- Dependencies: 1.1.
+- Acceptance: mcp-dev-agent/tools/auditWcag.ts exports registerWcagTool(server: McpServer), validates URL with Zod, uses headless Chromium/modern accessibility snapshot parsing. Returns text plus structuredContent with violationCount and violations. Unlabeled buttons/form controls and heading structures detected; review limitations honest. Exact operator route authorization and cleanup; readOnlyHint:true.
+- Tests: typed tool listing/call schemas and actual SDK transport; parser synthetic snapshots; controlled accessible/inaccessible HTML, URL rejection/redirect/subrequest blocking and browser cleanup; output counts/secret masking, no source modifications.
+- Status: Not started.
+
+### 2.2 Autonomous masked static credential scanner
+- Dependencies: 1.1.
+- Acceptance: scan_env_secrets exposed with readOnlyHint:true, AST+regex bounded scanning and masked outputs within configured canonical project roots; uncommitted/ignored env state handled without exposing values. Independent of source execution.
+- Tests: synthetic credentials/env/Git fixtures, mask assertions, traversal/link/budget/no-write checks and MCP structured output; read-only agent tools require no approval.
+- Status: Not started.
+
+### 3.1 Approved JSX proposals and guarded source application
+- Dependencies: 2.1,2.2.
+- Acceptance: propose_a11y_patch unified diffs, JSX syntactic validation and readOnlyHint:false. Explicit human approval before proposal generation/execution; apply:true needs approval bound to that operation/source/arguments. Safe scoped atomic replacement, stale/unauthorized/secret-containing changes rejected. Default denies without a trusted approval channel; tool/model arguments cannot self-approve.
+- Tests: approve/deny/no-channel/expiry/replay/source-change, malformed JSX, exact applied diff/content, unauthorized roots/links, no modifications on rejection and proposal-only mode. Synthetic human channels only in tests; operator has a real interactive path.
+- Status: Not started.
+
+### 3.2 Bounded agent and transport integration
+- Dependencies: 3.1.
+- Acceptance: native ToolLoopAgent stopWhen:isStepCount(15), proposal user-approval setting/supported native API and server gate; cumulative budgets across resumes, only two read-only tools autonomous. End-to-end operator/IPC source-apply workflow shows action and exact text; stdio stderr-only diagnostics.
+- Tests: synthetic model loops/approval/denial,15-step termination, direct MCP bypass rejection, actual process stdio/IPC negotiation and safe teardown. No real model/provider receipt claimed without access.
+- Status: Not started.
+
+### 4.1 Final local contracts, documentation and regression
+- Dependencies: 3.2.
+- Acceptance: all tool contracts/rules mapped to actual evidence, architecture/setup/MCP config/demo README and complete safe env, actual AI failures/audit, WBS and per-task scoped commits; preserve unrelated dirty work. No standalone frontend is required; Lighthouse is not applicable to the MCP service itself.
+- Tests: fresh unit/integration/headless Playwright/transport checks, typecheck/lint/build, masking/security/history/docs/evidence review, actual logs/results. State static-document/automated WCAG and synthetic model/concurrent-writer limits; no fabricated tests or metrics.
+- Status: Not started.
