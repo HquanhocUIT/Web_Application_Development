@@ -36,7 +36,7 @@ Official SDK v2 docs confirm McpServer/registerTool/schema/output/serveStdio API
 - Dependencies: 1.1.
 - Acceptance: scan_env_secrets exposed with readOnlyHint:true, AST+regex bounded scanning and masked outputs within configured canonical project roots; uncommitted/ignored env state handled without exposing values. Independent of source execution.
 - Tests: synthetic credentials/env/Git fixtures, mask assertions, traversal/link/budget/no-write checks and MCP structured output; read-only agent tools require no approval.
-- Status: Not started.
+- Status: Done.
 
 ### 3.1 Approved JSX proposals and guarded source application
 - Dependencies: 2.1,2.2.
@@ -63,3 +63,7 @@ Adapted HW2 typed core/security/agent and33 baseline tests into independent HW5 
 ## 2.1 actual evidence - 2026-12-27
 
 Exact mcp-dev-agent/tools/auditWcag.ts exports registerWcagTool(McpServer), Zod URL input plus documented legacy routeId alias, and parseA11ySnapshot used by actual headless Chromium ariaSnapshot path. MCP output has text plus validated violationCount/violations; heading-order and incompletes remain explicit reviews, not false WCAG certainty. Operator exact-loopback URL authorization, masked structural output and cleanup retained. No-emit/build and new full adapter lint passed;9 targeted real parser/browser/auditor/agent/stdio tests passed (0fail/skip). Real MCP URL calls distinguish accessible/inaccessible fixtures and reject remote/unconfigured/query/non-HTTP URLs; source snapshot unchanged. Existing auditId/finding IDs remain compatible with proposals. Console output is in the implementation tool transcript; final suite will retain machine output.
+
+## 2.2 actual evidence - 2026-12-27
+
+Added explicit typed scanEnvSecrets registration with readOnlyHint:true, retained bounded AST/regex/Git/env scanning, full REDACTED values and root/link guards. New actual MCP test scans synthetic credentials/env without any approval prompt and proves worktree/index unchanged plus traversal rejection. No-emit/lint/build and14 targeted scanner/detection/filesystem tests passed,0fail/skip. Real scans were limited to controlled synthetic fixtures; actual ignored secrets were not collected. Final machine-output suite will retain all scenarios.
