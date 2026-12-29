@@ -6,13 +6,13 @@ Authorization: user asked to push the complete HW1-HW6 deliverable. Preserve all
 - Dependencies:none.
 - Acceptance: remote main is an ancestor of the original source; all104 unpublished commits affect only Lab6_HW, root AGENTS.md and the directly required ci.yml. Review every newly reachable blob and bounded archives for private credentials, forbidden env/key files and oversized assets. Preserve actual evidence and distinguish synthetic fixtures.
 - Verification: Git scope/ancestry/object inventory, known-secret-pattern review, archive checks and current remote-head equality.
-- Status: In progress.
+- Status: Done. Original104 commits reviewed; only authorized paths,1689 blobs/133074338 bytes,2066 text payloads and579 archive entries inspected; no known-pattern candidates or forbidden names. Largest original blob2839354 bytes. This bounded scan is not a universal security certification.
 
 ## P2 Publish latest Word and complete evidence package
 - Dependencies:P1.
 - Acceptance: all six independent packages/docs remain byte-identical; add original/clean Word versions, raw42-image/six-report ZIP and manifests under reports. Default document is the requested clean version. No fake cloud/CI results.
 - Verification: DOCX/ZIP integrity,42 unchanged images and six real Lighthouse report records; staged paths, size/hash review and original source-tree equality.
-- Status: Not started.
+- Status: In progress.
 
 ## P3 Fast-forward GitHub main and verify delivery
 - Dependencies:P2.

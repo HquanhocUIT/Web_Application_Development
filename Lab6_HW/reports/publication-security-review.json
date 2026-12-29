@@ -1,0 +1,12 @@
+{
+  "scannedAt": "2026-12-29T17:06:27.995303+00:00",
+  "sourceHead": "8fb4f875c272d4ad0f4d2c2a9f55b7ae419a6b8f",
+  "newReachableBlobs": 1689,
+  "totalUncompressedBlobBytes": 133074338,
+  "largestBlobBytes": 2839354,
+  "scannedTextPayloads": 2066,
+  "archiveEntriesInspected": 579,
+  "forbiddenNames": [],
+  "candidates": [],
+  "scope": "Known-pattern scan of all104 newly reachable source commits and bounded ZIP/GZ contents. Values masked. Heuristics do not certify absence of every possible secret."
+}
