@@ -1,0 +1,14 @@
+{
+  "source": "Lab6_HW1-HW6_Anh_minh_chung.docx",
+  "output": "Lab6_HW1-HW6_Minh_chung_khong_chu_thich.docx",
+  "removedGalleryParagraphs": 126,
+  "clearedRunningParts": [
+    "word/header1.xml",
+    "word/footer1.xml"
+  ],
+  "unchangedOriginalImages": 42,
+  "headingsRetained": 42,
+  "imageOrderUnchanged": true,
+  "bytes": 2696877,
+  "sha256": "dbdc31dfc579bec55135b97806463737081ad95c94ec9ff6f222128a254a766e"
+}

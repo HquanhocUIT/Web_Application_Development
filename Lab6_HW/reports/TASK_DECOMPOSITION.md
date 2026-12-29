@@ -12,10 +12,10 @@ Authorization: user asked to push the complete HW1-HW6 deliverable. Preserve all
 - Dependencies:P1.
 - Acceptance: all six independent packages/docs remain byte-identical; add original/clean Word versions, raw42-image/six-report ZIP and manifests under reports. Default document is the requested clean version. No fake cloud/CI results.
 - Verification: DOCX/ZIP integrity,42 unchanged images and six real Lighthouse report records; staged paths, size/hash review and original source-tree equality.
-- Status: In progress.
+- Status: Done. Both42-image Word packages and42-image/six-report ZIP validated; hashes/manifests linked. All six original homework subtree IDs and root CI/guidance remain unchanged.
 
 ## P3 Fast-forward GitHub main and verify delivery
 - Dependencies:P2.
 - Acceptance: push the complete commit history and deliverables to origin main; verify remote SHA, all six folders and report blobs. Observe real CI if available; a pending/failed/unexecuted check is not a passing check.
 - Verification: non-force Git push, ls-remote/public GitHub API and exact remote blob hashes; preserve receipt and unrelated worktree state.
-- Status: Not started.
+- Status: In progress.

@@ -1,0 +1,19 @@
+{
+  "document": "Lab6_HW1-HW6_Anh_minh_chung.docx",
+  "bytes": 2698385,
+  "sha256": "6ca7fe19ddee4c6b4f50f0ba73306dd1309c0feee053ea37045cfc39b0e0420f",
+  "images": 42,
+  "uniqueEmbeddedImages": 42,
+  "imagesPerHomework": 7,
+  "finalImage": "HW6_07_lighthouse.png",
+  "finalImageIsLighthouse": true,
+  "similarityCandidates": [],
+  "validation": "OpenXML package,42 original unique embedded images,all42 captions,43 explicit page breaks and picture-height bounds passed.",
+  "explicitPageBreaks": 43,
+  "maximumPictureHeightCm": 13.7,
+  "wordOpenedReadOnly": true,
+  "pdfExportVerified": false,
+  "renderLimitation": "Word opened the report read-only, but PDF export/repagination did not complete during bounded attempts. Owned Word processes closed. No rendered-page count or successful PDF export claimed.",
+  "originalSourceUnchanged": true,
+  "checkedAt": "2026-12-28T18:06:04.371483+00:00"
+}

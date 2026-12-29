@@ -1,0 +1,32 @@
+{
+  "preparedAt": "2026-12-29T17:09:20.767019+00:00",
+  "originalSourceCommit": "8fb4f875c272d4ad0f4d2c2a9f55b7ae419a6b8f",
+  "remoteBaseBeforePublication": "a9ffaee31285087e25172b0e2c36cb79c8193bb9",
+  "originalTaskCommitsPreserved": 104,
+  "artifacts": [
+    {
+      "path": "Lab6_HW/reports/Lab6_HW1-HW6_Minh_chung_khong_chu_thich.docx",
+      "bytes": 2696877,
+      "sha256": "dbdc31dfc579bec55135b97806463737081ad95c94ec9ff6f222128a254a766e"
+    },
+    {
+      "path": "Lab6_HW/reports/Lab6_HW1-HW6_Anh_minh_chung.docx",
+      "bytes": 2698385,
+      "sha256": "6ca7fe19ddee4c6b4f50f0ba73306dd1309c0feee053ea37045cfc39b0e0420f"
+    },
+    {
+      "path": "Lab6_HW/reports/Lab6_HW1-HW6_Anh_goc_va_bao_cao.zip",
+      "bytes": 4176990,
+      "sha256": "fb53d12149578b2fc38eb57902557df5902b7e775db326337af0d6e9d0873082"
+    }
+  ],
+  "screenshots": 42,
+  "imagesPerHomework": 7,
+  "archiveContainsSixFreshDesktopLighthouseReports": true,
+  "sourceFilesComparedForCapture": 337,
+  "sourceCodeChangedForPublication": false,
+  "secretScan": "publication-security-review.json",
+  "scope": "Publish all existing Lab6_HW history plus reports/overview only; preserve unrelated dirty files. No force push.",
+  "runtimeChecks": "Previous dated unit/E2E evidence retained; no application source change and no new full-suite execution claimed for publication.",
+  "ci": "Will run on actual pushed HEAD; not yet a passing remote receipt."
+}

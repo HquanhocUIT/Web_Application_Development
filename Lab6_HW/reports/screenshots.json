@@ -1,0 +1,716 @@
+[
+  {
+    "hw": 1,
+    "index": 1,
+    "file": "HW1_01_newsfeed.png",
+    "title": "Newsfeed và nội dung hư cấu",
+    "caption": "Giao diện React đang chạy; Stories, newsfeed và vùng đăng nhập có nhãn rõ ràng. Đây là fixture cục bộ, không phải dịch vụ cloud.",
+    "scope": "Original isolated browser fixture: real Mongo Replica Set; injected fake identity/storage.",
+    "action": "Loaded application and asserted main heading.",
+    "url": "https://127.0.0.1:4174/",
+    "capturedAt": "2026-12-28T17:42:59.672Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "sha256": "704453f91d0c8c73ec84ab02fa697d3924bbc26b2d61c5ee0b7308661cbddb76",
+    "bytes": 116670
+  },
+  {
+    "hw": 1,
+    "index": 2,
+    "file": "HW1_02_story-modal.png",
+    "title": "Stories: mở và chuyển nội dung",
+    "caption": "Đã mở modal và bấm Next story; ảnh thể hiện trạng thái tương tác khác trang newsfeed.",
+    "scope": "Controlled fictional Story UI.",
+    "action": "Open Story, press Next story, assert visible native dialog.",
+    "url": "https://127.0.0.1:4174/",
+    "capturedAt": "2026-12-28T17:43:00.036Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "sha256": "04a2e230f40b2d015492c172d4faca4cface44eb7228f1b4a62d83992f82a42b",
+    "bytes": 90804
+  },
+  {
+    "hw": 1,
+    "index": 3,
+    "file": "HW1_03_media-preview.png",
+    "title": "Đăng nhập fixture và xem trước tệp",
+    "caption": "Đã đăng nhập bằng adapter kiểm thử, chọn PNG và nhập mô tả. Không dùng tài khoản Firebase thật.",
+    "scope": "Local injected identity adapter; actual native file preview.",
+    "action": "Sign in locally, select actual PNG bytes, fill validated caption/alt fields.",
+    "url": "https://127.0.0.1:4174/",
+    "capturedAt": "2026-12-28T17:43:01.264Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "sha256": "c985bdc9c1cb8a707780f2abb0c95ab0cf050c4df76ed25b9296d70ade1d2652",
+    "bytes": 31323
+  },
+  {
+    "hw": 1,
+    "index": 4,
+    "file": "HW1_04_optimistic-post.png",
+    "title": "Bài đăng chờ xác nhận",
+    "caption": "Thẻ Pending post xuất hiện thật khi phản hồi lưu bài bị trì hoãn có kiểm soát. Đây là trạng thái optimistic, không phải ảnh ghép.",
+    "scope": "Actual signed local FormData upload and optimistic client state; save response delayed by fixture.",
+    "action": "Submit media; assert pending card while save request is outstanding.",
+    "url": "https://127.0.0.1:4174/",
+    "capturedAt": "2026-12-28T17:43:01.609Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "sha256": "0407a6e18c2cd09b152cbf6ae1593ef0f397b4dd0f5f75a1ac5a9fa28364a2b7",
+    "bytes": 19459
+  },
+  {
+    "hw": 1,
+    "index": 5,
+    "file": "HW1_05_published.png",
+    "title": "Bài đăng đã được lưu và hiển thị",
+    "caption": "Bài đăng mới xuất hiện sau khi API và MongoDB cục bộ xác nhận. Tệp kiểm thử không phải bằng chứng về một sự kiện có thật.",
+    "scope": "Real local HTTP/API/Mongo integration; fake storage provider.",
+    "action": "Wait for published card after API acknowledgement.",
+    "url": "https://127.0.0.1:4174/",
+    "capturedAt": "2026-12-28T17:43:04.775Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "sha256": "53ab2bcd63c2a6c2ac5fee03e7f90007bd075fab4703d63e0943425cdbff7bc9",
+    "bytes": 24415
+  },
+  {
+    "hw": 1,
+    "index": 6,
+    "file": "HW1_06_mobile-filter.png",
+    "title": "Bộ lọc newsfeed trên màn hình hẹp",
+    "caption": "Đổi viewport sang 430px và chọn Creativity để kiểm tra trạng thái lọc thật trên giao diện responsive.",
+    "scope": "Actual responsive demo filter; no API impersonation.",
+    "action": "Resize viewport, select category and scroll to filtered feed.",
+    "url": "https://127.0.0.1:4174/",
+    "capturedAt": "2026-12-28T17:43:05.111Z",
+    "viewport": {
+      "width": 430,
+      "height": 820
+    },
+    "sha256": "206e72c310e64066c86787f098ec21daf54db583fc8c33b6906c1932abe9e8c8",
+    "bytes": 35471
+  },
+  {
+    "hw": 1,
+    "index": 7,
+    "file": "HW1_07_lighthouse.png",
+    "title": "Lighthouse: 100 / 100 / 100 / 100",
+    "caption": "Báo cáo Lighthouse mới đo ngày 29/12/2026: Performance 100, Accessibility 100, Best Practices 100, SEO 100. Đo đúng bản dựng sản xuất/demo, không sửa điểm.",
+    "scope": "Fresh actual native Lighthouse HTML report; not an invented dashboard.",
+    "action": "Ran recorded standard desktop Lighthouse command and opened the untouched generated report.; recapture: Open same untouched report at1000x1120 and expand native metric descriptions.",
+    "url": "file:///C:/Users/me/Documents/Lab6_HW_Minh_chung_2026-12-29/evidence/HW1-lighthouse/desktop.report.html",
+    "capturedAt": "2026-12-28T17:49:53.425Z",
+    "viewport": {
+      "width": 1000,
+      "height": 1120
+    },
+    "sha256": "5a9a0c0329c45b9cb71683913574efc104c6e12e7c4519691807d21802435c67",
+    "bytes": 120072
+  },
+  {
+    "hw": 2,
+    "index": 1,
+    "file": "HW2_01_mcp-tools.png",
+    "title": "Ba công cụ MCP và quyền thực thi",
+    "caption": "Kết quả listTools mới chạy qua stdio thật; client pin 2026-07-28.",
+    "scope": "Actual browser rendering of an explicitly labeled read-only evidence viewer.",
+    "action": "Opened viewer containing actual source or actual recorded/executed tool outputs.",
+    "url": "http://127.0.0.1:4630/HW2-mcp-tools",
+    "capturedAt": "2026-12-28T17:45:22.075Z",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "sha256": "518ace75d28ed3b279a20403c0d8d254d69b7800caaa29f1c71e0651424da4a9",
+    "bytes": 64709
+  },
+  {
+    "hw": 2,
+    "index": 2,
+    "file": "HW2_02_secret-scan.png",
+    "title": "AST + regex: phát hiện và che giá trị",
+    "caption": "Bốn phát hiện từ dự án synthetic được tạo riêng; mọi giá trị trả về là [REDACTED].",
+    "scope": "Actual browser rendering of an explicitly labeled read-only evidence viewer.",
+    "action": "Opened viewer containing actual source or actual recorded/executed tool outputs.",
+    "url": "http://127.0.0.1:4630/HW2-secret-scan",
+    "capturedAt": "2026-12-28T17:45:22.393Z",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "sha256": "8082fdffd519b623914ac8f5a8680bae6bf30a14c351359c56ed89d97d1a7c51",
+    "bytes": 61477
+  },
+  {
+    "hw": 2,
+    "index": 3,
+    "file": "HW2_03_wcag-findings.png",
+    "title": "WCAG: phân biệt lỗi xác nhận và mục cần xem xét",
+    "caption": "Dữ liệu trả trực tiếp từ audit_wcag_route trên trang kiểm thử chưa đạt.",
+    "scope": "Actual browser rendering of an explicitly labeled read-only evidence viewer.",
+    "action": "Opened viewer containing actual source or actual recorded/executed tool outputs.",
+    "url": "http://127.0.0.1:4630/HW2-wcag-findings",
+    "capturedAt": "2026-12-28T17:45:22.778Z",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "sha256": "b90fc3ab864cc75a85e3805ffb81ecad95a3fa652bfb754f64a1b803f0950390",
+    "bytes": 57112
+  },
+  {
+    "hw": 2,
+    "index": 4,
+    "file": "HW2_04_qa-keyboard.png",
+    "title": "Trang QA: tên nút và focus bàn phím",
+    "caption": "Mở trang fixture đã được duyệt trước đây và dùng Tab để hiển thị focus. MCP Server không có frontend sản phẩm.",
+    "scope": "Actual controlled static QA fixture, not MCP application UI.",
+    "action": "Load existing approved fixture; use actual keyboard Tab.",
+    "url": "http://127.0.0.1:4630/HW2-controlled-qa",
+    "capturedAt": "2026-12-28T17:45:23.102Z",
+    "viewport": {
+      "width": 600,
+      "height": 760
+    },
+    "sha256": "4da1bb71f6c41fbdf58db4cc4cc300ce903f8aa8460c363d4367126b6b74d2ea",
+    "bytes": 7541
+  },
+  {
+    "hw": 2,
+    "index": 5,
+    "file": "HW2_05_approved-diff.png",
+    "title": "Đề xuất patch có phê duyệt: hồ sơ đã lưu",
+    "caption": "Chụp hồ sơ ngày 24/12, không gọi lại công cụ mutating và không xin quyền thay cho người dùng.",
+    "scope": "Actual browser rendering of an explicitly labeled read-only evidence viewer.",
+    "action": "Opened viewer containing actual source or actual recorded/executed tool outputs.",
+    "url": "http://127.0.0.1:4630/HW2-approved-diff",
+    "capturedAt": "2026-12-28T17:45:23.460Z",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "sha256": "478735812d018c3ab5c3b3f020df0bad103b5f97e3abedd3e1af3d452e683272",
+    "bytes": 90599
+  },
+  {
+    "hw": 2,
+    "index": 6,
+    "file": "HW2_06_agent-budget.png",
+    "title": "Giới hạn agent và kết quả kiểm thử đã lưu",
+    "caption": "Mã cấu hình thực dùng isStepCount(15); transcript là lần kiểm thử đã lưu, không phải chạy model thật hôm nay.",
+    "scope": "Actual browser rendering of an explicitly labeled read-only evidence viewer.",
+    "action": "Opened viewer containing actual source or actual recorded/executed tool outputs.",
+    "url": "http://127.0.0.1:4630/HW2-agent-budget",
+    "capturedAt": "2026-12-28T17:45:23.822Z",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "sha256": "34db5d3a393c89ed999e2026d769ef587ef4e3428286bee8d36116f78989c149",
+    "bytes": 103127
+  },
+  {
+    "hw": 2,
+    "index": 7,
+    "file": "HW2_07_lighthouse.png",
+    "title": "Lighthouse: 100 / 100 / 100 / 100",
+    "caption": "Báo cáo Lighthouse mới đo ngày 29/12/2026: Performance 100, Accessibility 100, Best Practices 100, SEO 100. Chỉ chấm trang QA; không chấm MCP Server.",
+    "scope": "Fresh actual native Lighthouse HTML report; not an invented dashboard.",
+    "action": "Ran recorded standard desktop Lighthouse command and opened the untouched generated report.",
+    "url": "file:///C:/Users/me/Documents/Lab6_HW_Minh_chung_2026-12-29/evidence/HW2-lighthouse/desktop.report.html",
+    "capturedAt": "2026-12-28T17:45:34.094Z",
+    "viewport": {
+      "width": 1400,
+      "height": 980
+    },
+    "sha256": "b4ecaa029716f4b6077538a2ef8e7467dfeeb9602c6aef196493bbf63b7d91b3",
+    "bytes": 53287
+  },
+  {
+    "hw": 5,
+    "index": 1,
+    "file": "HW5_01_typed-contract.png",
+    "title": "HW5: contract auditWcag.ts và tool schema",
+    "caption": "Mã nguồn đúng vị trí hợp đồng; bên phải là schema/cờ quyền lấy từ MCP đang chạy.",
+    "scope": "Actual browser rendering of an explicitly labeled read-only evidence viewer.",
+    "action": "Opened viewer containing actual source or actual recorded/executed tool outputs.",
+    "url": "http://127.0.0.1:4630/HW5-typed-contract",
+    "capturedAt": "2026-12-28T17:45:34.413Z",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "sha256": "264c0d3f5ff6db1379dd6c307e70ec9c85832d4574524c4afc39bad31abb0b64",
+    "bytes": 87702
+  },
+  {
+    "hw": 5,
+    "index": 2,
+    "file": "HW5_02_scan-env.png",
+    "title": "Credential scan: vị trí, engine và .env chưa commit",
+    "caption": "Kết quả mới từ scanner thật; chỉ quét dữ liệu synthetic thuộc thư mục cho phép.",
+    "scope": "Actual browser rendering of an explicitly labeled read-only evidence viewer.",
+    "action": "Opened viewer containing actual source or actual recorded/executed tool outputs.",
+    "url": "http://127.0.0.1:4630/HW5-scan-env",
+    "capturedAt": "2026-12-28T17:45:34.724Z",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "sha256": "38a394cf1965b3f2d3fc1dc7ea36166019c048ab218aabd24671fb100eee8e67",
+    "bytes": 53553
+  },
+  {
+    "hw": 5,
+    "index": 3,
+    "file": "HW5_03_structured-wcag.png",
+    "title": "structuredContent.violationCount và violations",
+    "caption": "Trang đã sửa có 0 vi phạm xác nhận; mục incomplete vẫn được giữ nguyên.",
+    "scope": "Actual browser rendering of an explicitly labeled read-only evidence viewer.",
+    "action": "Opened viewer containing actual source or actual recorded/executed tool outputs.",
+    "url": "http://127.0.0.1:4630/HW5-structured-wcag",
+    "capturedAt": "2026-12-28T17:45:35.044Z",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "sha256": "6f2858aa23d2599e0c825373e5832c85395bbed0e37fd21ed2f0604c3a6da254",
+    "bytes": 58878
+  },
+  {
+    "hw": 5,
+    "index": 4,
+    "file": "HW5_04_human-approved-application.png",
+    "title": "Patch đã được người dùng duyệt và MCP áp dụng",
+    "caption": "Đây là hồ sơ phê duyệt/áp dụng ngày 27/12; không thực hiện thay đổi mới trong lần chụp ảnh.",
+    "scope": "Actual browser rendering of an explicitly labeled read-only evidence viewer.",
+    "action": "Opened viewer containing actual source or actual recorded/executed tool outputs.",
+    "url": "http://127.0.0.1:4630/HW5-human-approved-application",
+    "capturedAt": "2026-12-28T17:45:35.396Z",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "sha256": "43fe4813bea3d3213f6ee18ea77c6f6568ace9bbb6157b1e1b12735a9874f230",
+    "bytes": 93263
+  },
+  {
+    "hw": 5,
+    "index": 5,
+    "file": "HW5_05_regression-evidence.png",
+    "title": "47 kiểm thử: approval, giới hạn bước và an toàn",
+    "caption": "Transcript gốc đã lưu của lần revalidation 27/12; không biến thành kết quả chạy mới.",
+    "scope": "Actual browser rendering of an explicitly labeled read-only evidence viewer.",
+    "action": "Opened viewer containing actual source or actual recorded/executed tool outputs.",
+    "url": "http://127.0.0.1:4630/HW5-regression-evidence",
+    "capturedAt": "2026-12-28T17:45:35.730Z",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "sha256": "970b441440e09b31c68233a914bf2710c5a321de12c1aa11abc12063a214f220",
+    "bytes": 99799
+  },
+  {
+    "hw": 5,
+    "index": 6,
+    "file": "HW5_06_execution-boundary.png",
+    "title": "Execution boundary: authorize trước khi sửa tệp",
+    "caption": "Mã nguồn thực kiểm tra phiên bản và dùng permit.run; việc chụp trang này không gọi công cụ mutating.",
+    "scope": "Actual browser rendering of an explicitly labeled read-only evidence viewer.",
+    "action": "Opened viewer containing actual source or actual recorded/executed tool outputs.",
+    "url": "http://127.0.0.1:4630/HW5-execution-boundary",
+    "capturedAt": "2026-12-28T17:45:36.062Z",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "sha256": "1d7388fd353a439b540529e722f3376aac44aafd1b1bbaf952e365a7c959b146",
+    "bytes": 88954
+  },
+  {
+    "hw": 5,
+    "index": 7,
+    "file": "HW5_07_lighthouse.png",
+    "title": "Lighthouse: 100 / 100 / 100 / 100",
+    "caption": "Báo cáo Lighthouse mới đo ngày 29/12/2026: Performance 100, Accessibility 100, Best Practices 100, SEO 100. Chỉ chấm trang QA; không chấm MCP Server.",
+    "scope": "Fresh actual native Lighthouse HTML report; not an invented dashboard.",
+    "action": "Ran recorded standard desktop Lighthouse command and opened the untouched generated report.",
+    "url": "file:///C:/Users/me/Documents/Lab6_HW_Minh_chung_2026-12-29/evidence/HW5-lighthouse/desktop.report.html",
+    "capturedAt": "2026-12-28T17:45:46.103Z",
+    "viewport": {
+      "width": 1400,
+      "height": 900
+    },
+    "sha256": "0bc01bd83cea13960ada06fdd2069b68d3908ee6d5767844f0b48e5dd9f0f5ee",
+    "bytes": 38708
+  },
+  {
+    "hw": 3,
+    "index": 1,
+    "file": "HW3_01_streak-overview.png",
+    "title": "Losing streak và vị trí áp chót",
+    "caption": "Dashboard đang đọc bộ dữ liệu hư cấu đã kiểm định schema: 3 trận thua, hạng 5/6 và giảm 1 bậc.",
+    "scope": "HW3 actual production monitoring build; fictional demo; real SDK/local synthetic collector.",
+    "action": "Assert streak3 and render overview.",
+    "url": "http://127.0.0.1:4293/",
+    "capturedAt": "2026-12-28T17:45:46.977Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "sha256": "01a5af09283df8c9b29824920ca2e9cc1d5f078492415f5c3be732c229e7f8d5",
+    "bytes": 80494
+  },
+  {
+    "hw": 3,
+    "index": 2,
+    "file": "HW3_02_results-all.png",
+    "title": "Tám kết quả và thống kê mùa giải",
+    "caption": "Đã bấm All để mở toàn bộ kết quả chung với bảng xếp hạng chính thức của bộ demo.",
+    "scope": "Actual result filter and complete fictional standings.",
+    "action": "Select All results and scroll to results/table.",
+    "url": "http://127.0.0.1:4293/",
+    "capturedAt": "2026-12-28T17:45:47.296Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "sha256": "6112464769e569b925b7a02b35eb790a5db01777fbaec96082d304b2be34552a",
+    "bytes": 58543
+  },
+  {
+    "hw": 3,
+    "index": 3,
+    "file": "HW3_03_reaction-story.png",
+    "title": "Fan reaction Stories sau trận",
+    "caption": "Modal đang hiển thị Story thứ hai sau thao tác ArrowRight thật.",
+    "scope": "Actual native keyboard Story dialog; fictional fan reaction.",
+    "action": "Open reaction Story and navigate with keyboard.",
+    "url": "http://127.0.0.1:4293/",
+    "capturedAt": "2026-12-28T17:45:47.665Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "sha256": "ae031d32ad77b87c5c878973ccab3a8546581cfd02a2a55c5089e91d5bf4450a",
+    "bytes": 121755
+  },
+  {
+    "hw": 3,
+    "index": 4,
+    "file": "HW3_04_draw-resets-streak.png",
+    "title": "Một trận hòa làm streak về 0",
+    "caption": "Phản hồi demo được hiệu chỉnh có kiểm soát thành hòa 2–2; nút Refresh đưa bộ đếm về 0, không cộng nhầm thông báo.",
+    "scope": "Controlled Playwright response override, explicitly fictional scenario; app code unchanged.",
+    "action": "Override latest final score to draw; refresh; assert streak0.",
+    "url": "http://127.0.0.1:4293/",
+    "capturedAt": "2026-12-28T17:45:48.009Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "sha256": "4f7cd1e0b1008771436ec5c813bff35792d537b3672361bd0962cc1586dbe542",
+    "bytes": 77566
+  },
+  {
+    "hw": 3,
+    "index": 5,
+    "file": "HW3_05_unknown-empty.png",
+    "title": "Thiếu dữ liệu: hiển thị chưa biết thay vì số 0",
+    "caption": "Trạng thái rỗng có kiểm soát cho thấy không bịa số liệu hoặc bảng xếp hạng.",
+    "scope": "Controlled empty-history fixture; no real football feed claim.",
+    "action": "Override empty incomplete history and assert unknown streak.",
+    "url": "http://127.0.0.1:4293/",
+    "capturedAt": "2026-12-28T17:45:48.330Z",
+    "viewport": {
+      "width": 520,
+      "height": 820
+    },
+    "sha256": "e0f8051a79f42bba93ae089a92c184471efc88cef9710fa0618f5e1ee76703fd",
+    "bytes": 41795
+  },
+  {
+    "hw": 3,
+    "index": 6,
+    "file": "HW3_06_github-actions.png",
+    "title": "GitHub Actions: hồ sơ HW3 thật",
+    "caption": "Truy vấn read-only GitHub cho run của HW3; không dùng run này làm minh chứng CI của HW6.",
+    "scope": "Actual browser rendering of an explicitly labeled read-only evidence viewer.",
+    "action": "Opened viewer containing actual source or actual recorded/executed tool outputs.",
+    "url": "http://127.0.0.1:4630/HW3-github-actions",
+    "capturedAt": "2026-12-28T17:45:49.447Z",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "sha256": "722b093ea2d1034c7e99a5b5f40471ab6780dfd2dea246f3691ce20542355b92",
+    "bytes": 69223
+  },
+  {
+    "hw": 3,
+    "index": 7,
+    "file": "HW3_07_lighthouse.png",
+    "title": "Lighthouse: 100 / 100 / 100 / 100",
+    "caption": "Báo cáo Lighthouse mới đo ngày 29/12/2026: Performance 100, Accessibility 100, Best Practices 100, SEO 100. Đo đúng bản dựng sản xuất/demo, không sửa điểm.",
+    "scope": "Fresh actual native Lighthouse HTML report; not an invented dashboard.",
+    "action": "Ran recorded standard desktop Lighthouse command and opened the untouched generated report.; recapture: Use native Expand view and scroll to performance metric explanations; score header remains real.",
+    "url": "file:///C:/Users/me/Documents/Lab6_HW_Minh_chung_2026-12-29/evidence/HW3-lighthouse/desktop.report.html",
+    "capturedAt": "2026-12-28T17:49:54.012Z",
+    "viewport": {
+      "width": 1340,
+      "height": 840
+    },
+    "sha256": "858b8de9737f61d9993200f521cdf8f955503e820a6e4afc428387f223e52619",
+    "bytes": 46769
+  },
+  {
+    "hw": 4,
+    "index": 1,
+    "file": "HW4_01_evidence-feed.png",
+    "title": "Evidence Feed: contract giao diện",
+    "caption": "Giao diện thực với ảnh gốc hư cấu, thời gian, caption và vùng tham gia. Backend dùng cấu hình synthetic riêng.",
+    "scope": "Actual HW4 verification production bundle with controlled Firebase/Cloudinary configuration.",
+    "action": "Open fixture production UI.",
+    "url": "http://127.0.0.1:4294/",
+    "capturedAt": "2026-12-28T17:46:25.142Z",
+    "viewport": {
+      "width": 1320,
+      "height": 860
+    },
+    "sha256": "9ccd8446dae6b557f89aecb3b37ee5adb9e739fce39d1b954aa53933387e6cd0",
+    "bytes": 88018
+  },
+  {
+    "hw": 4,
+    "index": 2,
+    "file": "HW4_02_verification-toggle.png",
+    "title": "aria-pressed: Evidence Verified",
+    "caption": "Dùng Space để bật trạng thái trên card. Dòng cảnh báo giải thích đây chỉ là dấu UI, không xác thực bằng chứng.",
+    "scope": "Actual local UI mark; not evidence authentication.",
+    "action": "Keyboard Space toggles aria-pressed to true.",
+    "url": "http://127.0.0.1:4294/",
+    "capturedAt": "2026-12-28T17:46:25.443Z",
+    "viewport": {
+      "width": 1320,
+      "height": 860
+    },
+    "sha256": "3b110ec48e421fa5bd047662c10ef28ae869b54f537b3bb722f0c1570e61d5e0",
+    "bytes": 75435
+  },
+  {
+    "hw": 4,
+    "index": 3,
+    "file": "HW4_03_story-context.png",
+    "title": "Stories giữ nguyên ngữ cảnh",
+    "caption": "Chuyển sang Keep the whole picture trong modal Stories bằng nút Next thật.",
+    "scope": "Actual HW4 native Story modal.",
+    "action": "Open story and click Next.",
+    "url": "http://127.0.0.1:4294/",
+    "capturedAt": "2026-12-28T17:46:25.762Z",
+    "viewport": {
+      "width": 1320,
+      "height": 860
+    },
+    "sha256": "c5a43cd20551dc2dbf4450bc0c00ae38f7c75220cce26e8c17ef9f3ae5a30f89",
+    "bytes": 98332
+  },
+  {
+    "hw": 4,
+    "index": 4,
+    "file": "HW4_04_upload-preview.png",
+    "title": "Firebase fixture và media preview",
+    "caption": "Đã đăng nhập qua phản hồi Firebase giả lập và chọn tệp thật; preview dùng object URL của trình duyệt.",
+    "scope": "Controlled Firebase HTTP responses; actual client/file preview; not live Firebase acceptance.",
+    "action": "Sign in using intercepted synthetic auth, select PNG, fill caption.",
+    "url": "http://127.0.0.1:4294/",
+    "capturedAt": "2026-12-28T17:46:26.340Z",
+    "viewport": {
+      "width": 1320,
+      "height": 860
+    },
+    "sha256": "a93c6f6466f38e088469db8f20c82982a27716c9a5f2e4d67ec748c2a63be992",
+    "bytes": 70140
+  },
+  {
+    "hw": 4,
+    "index": 5,
+    "file": "HW4_05_upload-rollback.png",
+    "title": "Upload thất bại: rollback và nút Retry",
+    "caption": "Lần gửi storage đầu tiên được cố ý trả 403. Giao diện bỏ pending và cung cấp Retry, không báo thành công giả.",
+    "scope": "Deliberate local storage rejection; actual rollback UI.",
+    "action": "Inject controlled403 storage response and assert error.; recapture: Repeat actual controlled403 flow at820px and scroll so error and Retry button are both visible.",
+    "url": "http://127.0.0.1:4294/",
+    "capturedAt": "2026-12-28T17:49:55.408Z",
+    "viewport": {
+      "width": 820,
+      "height": 880
+    },
+    "sha256": "d34b64f7e6ccc76b93e3b0000382bed0b02ef48db2ca41600ef87b5dbdc5abee",
+    "bytes": 59427
+  },
+  {
+    "hw": 4,
+    "index": 6,
+    "file": "HW4_06_retry-mobile.png",
+    "title": "Retry thành công và card mới ở mobile",
+    "caption": "Lần Retry nhận phản hồi storage synthetic thành công, thêm card thứ ba; ảnh chụp ở viewport 390px.",
+    "scope": "Actual second signed request and local UI addition; not live Cloudinary upload/expiry verification.",
+    "action": "Retry controlled upload; assert3 cards; resize to390px.",
+    "url": "http://127.0.0.1:4294/",
+    "capturedAt": "2026-12-28T17:46:27.218Z",
+    "viewport": {
+      "width": 390,
+      "height": 840
+    },
+    "sha256": "f18081b3653621f87184995fbc9f2e6d8dee2e90a7e512b0a64bc119034f12b8",
+    "bytes": 29547
+  },
+  {
+    "hw": 4,
+    "index": 7,
+    "file": "HW4_07_lighthouse.png",
+    "title": "Lighthouse: 100 / 100 / 100 / 100",
+    "caption": "Báo cáo Lighthouse mới đo ngày 29/12/2026: Performance 100, Accessibility 100, Best Practices 100, SEO 100. Đo đúng bản dựng sản xuất/demo, không sửa điểm.",
+    "scope": "Fresh actual native Lighthouse HTML report; not an invented dashboard.",
+    "action": "Ran recorded standard desktop Lighthouse command and opened the untouched generated report.",
+    "url": "file:///C:/Users/me/Documents/Lab6_HW_Minh_chung_2026-12-29/evidence/HW4-lighthouse/desktop.report.html",
+    "capturedAt": "2026-12-28T17:46:39.174Z",
+    "viewport": {
+      "width": 1080,
+      "height": 900
+    },
+    "sha256": "f891ff6038c981ec758e78a0b3897e0d4e5adeab63edb8975e7475575271182b",
+    "bytes": 109281
+  },
+  {
+    "hw": 6,
+    "index": 1,
+    "file": "HW6_01_responsive-overview.png",
+    "title": "HW6: tracker responsive trên mobile",
+    "caption": "Viewport 430px hiển thị bộ đếm, vị trí 5/6 và chênh lệch thứ hạng, không tràn toàn trang.",
+    "scope": "Actual HW6 production monitoring build; fictional demo.",
+    "action": "Load actual dashboard at430px.",
+    "url": "http://127.0.0.1:4296/",
+    "capturedAt": "2026-12-28T17:46:39.791Z",
+    "viewport": {
+      "width": 430,
+      "height": 900
+    },
+    "sha256": "71f6daff38831af4fc2b18d2443aac74e44189676c6a0417df475e5ed50899db",
+    "bytes": 48150
+  },
+  {
+    "hw": 6,
+    "index": 2,
+    "file": "HW6_02_keyboard-standings.png",
+    "title": "Bảng xếp hạng cuộn bằng bàn phím",
+    "caption": "Focus vào vùng bảng và dùng ArrowRight; cột thống kê vẫn truy cập được trên màn hình hẹp.",
+    "scope": "Actual semantic responsive table with native keyboard scrolling.",
+    "action": "Focus standings region; press ArrowRight.",
+    "url": "http://127.0.0.1:4296/",
+    "capturedAt": "2026-12-28T17:46:40.056Z",
+    "viewport": {
+      "width": 430,
+      "height": 900
+    },
+    "sha256": "6742ce9ab504418799fbd86c070c0ce0e54cebc82b586c0c754f76340cff4e52",
+    "bytes": 34070
+  },
+  {
+    "hw": 6,
+    "index": 3,
+    "file": "HW6_03_mobile-story.png",
+    "title": "Stories: điều hướng End trong modal",
+    "caption": "Đã mở modal trên mobile và chuyển đến Story cuối bằng phím End. Khác trạng thái Stories của HW3.",
+    "scope": "Actual final HW6 Story component with inert background-scroll fix.",
+    "action": "Open modal and use End key.",
+    "url": "http://127.0.0.1:4296/",
+    "capturedAt": "2026-12-28T17:46:40.340Z",
+    "viewport": {
+      "width": 430,
+      "height": 900
+    },
+    "sha256": "c0d29610cc87f0b105bc253877e161d7dc153a21fc35ff8e7998b0da98504dc9",
+    "bytes": 52409
+  },
+  {
+    "hw": 6,
+    "index": 4,
+    "file": "HW6_04_validation-error.png",
+    "title": "Zod: dữ liệu lỗi không biến thành số liệu thật",
+    "caption": "Response malformed có kiểm soát bị từ chối, giao diện có cảnh báo và không bịa streak.",
+    "scope": "Controlled invalid payload response; source unchanged.",
+    "action": "Override malformed JSON; reload and assert validation error.",
+    "url": "http://127.0.0.1:4296/",
+    "capturedAt": "2026-12-28T17:46:40.728Z",
+    "viewport": {
+      "width": 1250,
+      "height": 780
+    },
+    "sha256": "3847bb6d1f2d8a417bce1f0e7b39ac3b6f805dcad12ace44c4968c5b4e8b7741",
+    "bytes": 49521
+  },
+  {
+    "hw": 6,
+    "index": 5,
+    "file": "HW6_05_quality-gate.png",
+    "title": "Đúng workflow contract và thư mục HW6",
+    "caption": "Chụp mã workflow hiện có. Không có remote run HW6 được xác minh; ảnh này không mượn kết quả CI của HW3.",
+    "scope": "Actual browser rendering of an explicitly labeled read-only evidence viewer.",
+    "action": "Opened viewer containing actual source or actual recorded/executed tool outputs.",
+    "url": "http://127.0.0.1:4630/HW6-quality-gate",
+    "capturedAt": "2026-12-28T17:46:43.531Z",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "sha256": "fda130c65d30a4ceb3a3d454c29580f5e2f8bcd3aaccaaf1d02ef7081a86cd46",
+    "bytes": 52549
+  },
+  {
+    "hw": 6,
+    "index": 6,
+    "file": "HW6_06_sdk-web-vitals.png",
+    "title": "Core Web Vitals nhận qua Sentry SDK thật",
+    "caption": "Các mẫu số lấy trực tiếp từ envelope mới thu ở local; DSN synthetic, không phải dashboard Sentry cloud.",
+    "scope": "Actual browser rendering of an explicitly labeled read-only evidence viewer.",
+    "action": "Opened viewer containing actual source or actual recorded/executed tool outputs.",
+    "url": "http://127.0.0.1:4630/HW6-sdk-web-vitals",
+    "capturedAt": "2026-12-28T17:46:43.843Z",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "sha256": "3e50d061de34f6922436c7c5e19b4457a84d9dd0689398d8208ba3b47519a443",
+    "bytes": 68707
+  },
+  {
+    "hw": 6,
+    "index": 7,
+    "file": "HW6_07_lighthouse.png",
+    "title": "Lighthouse: 100 / 100 / 100 / 100",
+    "caption": "Báo cáo Lighthouse mới đo ngày 29/12/2026: Performance 100, Accessibility 100, Best Practices 100, SEO 100. Đo đúng bản dựng sản xuất/demo, không sửa điểm.",
+    "scope": "Fresh actual native Lighthouse HTML report; not an invented dashboard.",
+    "action": "Ran recorded standard desktop Lighthouse command and opened the untouched generated report.",
+    "url": "file:///C:/Users/me/Documents/Lab6_HW_Minh_chung_2026-12-29/evidence/HW6-lighthouse/desktop.report.html",
+    "capturedAt": "2026-12-28T17:46:55.376Z",
+    "viewport": {
+      "width": 1400,
+      "height": 900
+    },
+    "sha256": "4e5da0e7c6880db7d9949586ac1689abe0df41d09fd265b53622ebc928ff030d",
+    "bytes": 88871
+  }
+]

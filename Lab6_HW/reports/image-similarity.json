@@ -1,0 +1,9 @@
+{
+  "algorithm": "256-bit dHash, advisory similarity candidates only; exact SHA256 duplicates are forbidden. No screenshot pixels edited.",
+  "images": 42,
+  "uniqueSha256": 42,
+  "candidates": [],
+  "comparisonCount": 861,
+  "minimumDhash256Distance": 51,
+  "manualRetakes": 3
+}
