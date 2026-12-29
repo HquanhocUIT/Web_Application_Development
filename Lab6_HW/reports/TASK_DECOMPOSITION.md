@@ -18,4 +18,4 @@ Authorization: user asked to push the complete HW1-HW6 deliverable. Preserve all
 - Dependencies:P2.
 - Acceptance: push the complete commit history and deliverables to origin main; verify remote SHA, all six folders and report blobs. Observe real CI if available; a pending/failed/unexecuted check is not a passing check.
 - Verification: non-force Git push, ls-remote/public GitHub API and exact remote blob hashes; preserve receipt and unrelated worktree state.
-- Status: In progress.
+- Status: Done. Complete107-commit fast-forward pushed and ls-remote/GitHub tree verified. All six homework subtree IDs and required files match source; report blobs match; clean Word downloaded from GitHub matches SHA256 and contains42 images. CI observed separately in publication-receipt.json; not fabricated as passed.

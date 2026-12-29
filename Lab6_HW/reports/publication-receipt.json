@@ -1,0 +1,114 @@
+{
+  "verifiedAt": "2026-12-29T17:12:05.172502+00:00",
+  "payloadCommit": "523acfbdf19fbca5f818ab18f7c26218b1f91190",
+  "remoteMainMatches": true,
+  "homeworkSubtrees": [
+    {
+      "path": "Lab6_HW/HW1",
+      "subtreeSha": "e67f0777e5717b6ac19273d295b22f53baa77ddf",
+      "requiredFiles": [
+        "README.md",
+        "TASK_DECOMPOSITION.md",
+        "AI_Failure_Audit.md",
+        ".env.example",
+        "package.json",
+        "package-lock.json"
+      ]
+    },
+    {
+      "path": "Lab6_HW/HW2",
+      "subtreeSha": "3d4b72ce1cca01aa7f53a28e1f101fa121b887cc",
+      "requiredFiles": [
+        "README.md",
+        "TASK_DECOMPOSITION.md",
+        "AI_Failure_Audit.md",
+        ".env.example",
+        "package.json",
+        "package-lock.json"
+      ]
+    },
+    {
+      "path": "Lab6_HW/HW3",
+      "subtreeSha": "c8d37d38e6cabaf0aec2b08ed0fee2d350e93333",
+      "requiredFiles": [
+        "README.md",
+        "TASK_DECOMPOSITION.md",
+        "AI_Failure_Audit.md",
+        ".env.example",
+        "package.json",
+        "package-lock.json"
+      ]
+    },
+    {
+      "path": "Lab6_HW/HW4",
+      "subtreeSha": "0f243d442abd5f685080c2e201115c9ee1851adc",
+      "requiredFiles": [
+        "README.md",
+        "TASK_DECOMPOSITION.md",
+        "AI_Failure_Audit.md",
+        ".env.example",
+        "package.json",
+        "package-lock.json"
+      ]
+    },
+    {
+      "path": "Lab6_HW/HW5",
+      "subtreeSha": "221554fe713d0ff42722d8de72b9ec7143edf090",
+      "requiredFiles": [
+        "README.md",
+        "TASK_DECOMPOSITION.md",
+        "AI_Failure_Audit.md",
+        ".env.example",
+        "package.json",
+        "package-lock.json"
+      ]
+    },
+    {
+      "path": "Lab6_HW/HW6",
+      "subtreeSha": "7a3c2881ce4f81687fb1d51b2f77f878173bcdca",
+      "requiredFiles": [
+        "README.md",
+        "TASK_DECOMPOSITION.md",
+        "AI_Failure_Audit.md",
+        ".env.example",
+        "package.json",
+        "package-lock.json"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "Lab6_HW/reports/Lab6_HW1-HW6_Minh_chung_khong_chu_thich.docx",
+      "bytes": 2696877,
+      "sha256": "dbdc31dfc579bec55135b97806463737081ad95c94ec9ff6f222128a254a766e",
+      "remoteBlobSha": "23f43fa62e88fba45c9f89d44406431f9b579556",
+      "remoteBlobMatches": true,
+      "rawDownloadSha256Matches": true
+    },
+    {
+      "path": "Lab6_HW/reports/Lab6_HW1-HW6_Anh_minh_chung.docx",
+      "bytes": 2698385,
+      "sha256": "6ca7fe19ddee4c6b4f50f0ba73306dd1309c0feee053ea37045cfc39b0e0420f",
+      "remoteBlobSha": "065d4fc7dd68ba27c2a4e850ce46417d8b14c6e3",
+      "remoteBlobMatches": true
+    },
+    {
+      "path": "Lab6_HW/reports/Lab6_HW1-HW6_Anh_goc_va_bao_cao.zip",
+      "bytes": 4176990,
+      "sha256": "fb53d12149578b2fc38eb57902557df5902b7e775db326337af0d6e9d0873082",
+      "remoteBlobSha": "913ad871b29b8521cd53770c7350a27e96073983",
+      "remoteBlobMatches": true
+    }
+  ],
+  "originalTaskCommitsPreserved": 104,
+  "ciAtVerification": [
+    {
+      "id": 52571678699,
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/HquanhocUIT/Web_Application_Development/actions/runs/52571678699",
+      "headSha": "523acfbdf19fbca5f818ab18f7c26218b1f91190"
+    }
+  ],
+  "limits": "Source/package publication verified. Remote CI status is observed separately; not a hosted feed/Sentry/deployment receipt."
+}
